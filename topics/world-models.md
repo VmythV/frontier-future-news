@@ -2,6 +2,42 @@
 
 # World models / 世界模型
 
+<a id="2026-11-27-xiaomi-auto-world-model-2-simulation"></a>
+## [小米确认汽车世界模型 2.0 已用于合成数据和仿真测试](https://weibo.com/ttarticle/p/show?id=2309405369910959407174)
+
+**English:** [Xiaomi reports using Auto World Model 2.0 for synthetic data and simulation tests](https://weibo.com/ttarticle/p/show?id=2309405369910959407174)
+
+- **发布 / Published:** `2026-11-27T09:00:03Z`
+- **来源 / Source:** [小米技术](https://weibo.com/ttarticle/p/show?id=2309405369910959407174) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `simulation`, `multi-view`, `robotics`, `synthetic-data`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+小米于 11 月 27 日宣布，汽车世界模型 2.0 已用于生成合成数据和仿真测试。模型可预测车辆沿给定轨迹行驶或机器人执行动作后的场景变化。团队已于 11 月 1 日提交技术报告。
+
+On November 27, Xiaomi announced that it was using its world model to generate data and run simulations. The model predicts how a scene will change under a driving trajectory or robot action. The team had submitted its technical report on November 1.
+
+### 技术点 / Technical points
+
+- 模型支持 1 至 7 路相机视角，训练语料共 1,260 万段视频，涵盖驾驶场景和机器人操作。
+  - The model handles between one and seven camera views. Its training corpus spans 12.6 million clips, including driving scenes and robot manipulation.
+- WorldRec 2.0 提供持久的三维场景表示，帮助模型在切换视角和连续预测时保持物体与道路几何的一致性。
+  - WorldRec 2.0 supplies a persistent 3D scene representation so that objects and road geometry can stay consistent across viewpoints and successive predictions.
+
+### 为什么重要 / Why it matters
+
+仿真器能随动作更新场景，便可测试驾驶或操作策略在自己的决策改变后续观测时会如何应对。
+
+A simulator that responds to actions can test how a driving or manipulation policy behaves as its own decisions change what it sees next.
+
+### 链接 / Links
+
+[Evidence 1](https://xiaomiautoworldmodel.github.io/CausalWorldModel/) · [Evidence 2](https://arxiv.org/abs/2611.01677)
+
+---
+
 <a id="2026-11-26-shownow-eight-future-world-model-weights"></a>
 ## [ShowNow 发布 5B 世界模型权重，可提前生成八种玩家操作的后续画面](https://huggingface.co/songyiren/ShowNow-5B-8F)
 

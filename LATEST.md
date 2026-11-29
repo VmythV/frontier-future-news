@@ -2,6 +2,114 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-11-28-deep-agents-code-mcp-approvals"></a>
+## [Deep Agents Code 0.2.16 按实际命令或连接地址核对 MCP 授权](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code==0.2.16)
+
+**English:** [Deep Agents Code 0.2.16 ties MCP approval to the command or endpoint that will run](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code==0.2.16)
+
+- **发布 / Published:** `2026-11-28T22:44:03Z`
+- **来源 / Source:** [LangChain](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code==0.2.16) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `mcp`, `human-oversight`, `agent-safety`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
+
+### 摘要 / Summary
+
+LangChain 更新了项目 MCP 服务的审批界面，用户可以看到环境变量展开后的启动命令或连接地址。启动配置改变了智能体实际使用的服务时，系统会重新请求授权。
+
+LangChain updated the approval screen for project MCP servers. It shows the command or connection address after environment variables are resolved and asks again when changes to launch settings alter what the agent would use.
+
+### 技术点 / Technical points
+
+- 已保存的授权会核对实际启动或连接服务时使用的命令、参数、环境变量和 URL。
+  - Saved approvals now depend on the resolved command, arguments, environment and URL used to start or connect to the server.
+- 界面会遮盖名称疑似涉及敏感信息的变量值。单独轮换请求头或 OAuth 配置中的令牌不会使授权失效。
+  - The prompt masks values of variables with sensitive-looking names. Rotating a token in a header or OAuth setting does not itself invalidate approval.
+
+### 为什么重要 / Why it matters
+
+用户可以确认智能体即将使用哪个工具服务，并在项目以后更换服务时重新作出决定。
+
+Users can review which tool service their agent is about to use and retain control if a project changes that service later.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/langchain-ai/deepagents/pull/8057) · [Evidence 2](https://github.com/langchain-ai/deepagents/pull/8062)
+
+---
+
+<a id="2026-11-28-qwen-code-029-broker-failover"></a>
+## [Qwen Code 0.29.0 支持在服务故障切换后恢复原智能体轮次](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0)
+
+**English:** [Qwen Code 0.29.0 resumes interrupted agent turns after broker failover](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0)
+
+- **发布 / Published:** `2026-11-28T10:00:05Z`
+- **来源 / Source:** [Qwen Code](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `agent-runtime`, `reliability`, `tool-use`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
+
+### 摘要 / Summary
+
+当工具调用期间发生故障、由备用 Broker 接管时，Qwen Code 的托管运行环境可以恢复编码智能体原先的执行轮次。系统先记录工具结果并核对保存的执行状态，再让智能体继续。
+
+Qwen Code’s hosted runtime can resume a coding agent’s original turn when another broker takes over during a tool call. It records the tool result and checks the saved execution state before letting the agent continue.
+
+### 技术点 / Technical points
+
+- 接管时若工具尚未执行完，接替的 Broker 会向原执行进程查询结果。
+  - If the tool is still running at handover, the replacement broker queries the original worker for its result.
+- 维护者报告的两项故障切换测试中，原轮次均完成，文件仅编辑一次，工具结果和最终回复也各有一条。
+  - In two failover tests reported by the maintainers, the original turn completed with one file edit, one recorded tool result and one final reply.
+
+### 为什么重要 / Why it matters
+
+恢复已有的工具结果，可以让编码会话在服务中断后继续，也能降低重复执行已成功文件编辑的风险。
+
+Recovering a tool result keeps a coding session moving after a service interruption and reduces the risk of replaying a file edit that already succeeded.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/QwenLM/qwen-code/pull/18455) · [Evidence 2](https://github.com/QwenLM/qwen-code/pull/18463)
+
+---
+
+<a id="2026-11-28-hermes-agent-idle-gateway-compaction"></a>
+## [Hermes Agent 0.23.5 可在会话空闲时后台压缩历史记录](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5)
+
+**English:** [Hermes Agent 0.23.5 summarizes idle gateway chats in the background](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5)
+
+- **发布 / Published:** `2026-11-28T03:20:13Z`
+- **来源 / Source:** [Nous Research](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `memory`, `context-management`, `agent-runtime`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `73/100`
+
+### 摘要 / Summary
+
+Hermes Agent 可在网关会话空闲达到设定时长后，后台生成历史摘要，本地模型也可使用。用户返回时，下一轮对话可直接使用压缩后的上下文。
+
+Hermes Agent can summarize a gateway chat after a configurable idle period, including on local model routes. When the user returns, the next turn can start with the shorter history already in place.
+
+### 技术点 / Technical points
+
+- 每个频道可单独设定空闲时长或关闭此功能。Hermes 根据已保存的对话记录判断上次活动时间。
+  - Each channel can override the idle threshold or disable the feature. Hermes uses the stored transcript to determine when the conversation was last active.
+- 网关会跳过正在执行或有消息待处理的会话，并在生成摘要前再次检查新输入。
+  - The gateway skips chats with an active turn or pending input and checks for arriving messages again before summarizing.
+
+### 为什么重要 / Why it matters
+
+将摘要工作安排在空闲时段，可缩短用户回到长对话后发送第一条消息的等待时间。
+
+Moving summarization into an idle period can spare users a wait on the first message they send when returning to a long-running conversation.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/NousResearch/hermes-agent/pull/160641)
+
+---
+
 <a id="2026-11-27-pydantic-ai-277-history-compaction"></a>
 ## [Pydantic AI 2.77 支持应用在智能体运行中请求并跟踪对话压缩](https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0)
 
@@ -38,6 +146,42 @@ Applications can now locate a compaction step in a run trace when investigating 
 
 ---
 
+<a id="2026-11-27-arete-monocular-stereo-hand-depth"></a>
+## [Arete Robotics 发布单目与双目手部追踪的逐帧对照数据](https://huggingface.co/datasets/arete-robotics/mono-vs-stereo-hands)
+
+**English:** [Arete Robotics measures the wrist-depth gap between monocular and stereo hand tracking](https://huggingface.co/datasets/arete-robotics/mono-vs-stereo-hands)
+
+- **发布 / Published:** `2026-11-27T21:04:38Z`
+- **来源 / Source:** [Arete Robotics](https://huggingface.co/datasets/arete-robotics/mono-vs-stereo-hands) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `dataset`, `benchmark`, `robotics`, `egocentric-vision`, `hand-tracking`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
+
+### 摘要 / Summary
+
+Arete Robotics 发布了 6 段头戴相机视频的配对手部轨迹。在 15,371 个按手、按帧计的观测中，单目估计的腕部深度与双目三角测量参考值的差异中位数为 53.5 毫米。
+
+Arete Robotics released paired hand tracks from six head-mounted video clips. Across 15,371 hand-frame observations, a monocular estimate of wrist depth differed from the stereo triangulation reference by a median of 53.5 mm.
+
+### 技术点 / Technical points
+
+- 腕部深度绝对差异的第 90 百分位为 138.7 毫米。两种方法逐帧比较的是同一只手。
+  - The 90th-percentile absolute wrist-depth difference was 138.7 mm. Both estimates used the same hand in the same frame.
+- 数据集提供逐帧关节位置、对照脚本和汇总结果。作为参考的双目测量也会受标定误差影响。
+  - The release includes per-frame joint positions, comparison scripts and aggregate results. The stereo reference is itself subject to calibration error.
+
+### 为什么重要 / Why it matters
+
+研究者可用这些配对轨迹估计，把单目拍摄的人类示范转为机器人训练数据时，深度估计会引入多大不确定性。
+
+The paired tracks let researchers estimate the depth uncertainty they may introduce when converting single-camera human demonstrations into robot training data.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/arete-robotics/mono-vs-stereo-hands/commit/b66e79bbfdee3dc1d6d6b909fe05a7d700aea5b9)
+
+---
+
 <a id="2026-11-27-rl2-vla-fractal-steering-weights"></a>
 ## [RL²-VLA 发布 Fractal 权重，可在推理时引导冻结的机器人策略](https://huggingface.co/rl2-vla/rl2-vla-qam-fractal)
 
@@ -71,6 +215,74 @@ The checkpoint lets researchers test selective intervention on Fractal using an 
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/rl2-vla/rl2-vla-qam-fractal/commit/93bbd8b27d7e64ecfed389b4a868391bb16f5c3b) · [Evidence 2](https://arxiv.org/abs/2607.26991)
+
+---
+
+<a id="2026-11-27-unitree-avatar-v3-guardian-teleoperation"></a>
+## [宇树演示“身外化身 V3.0 守护”全身实时遥操作](https://www.youtube.com/watch?v=QfGNLCojRvM)
+
+**English:** [Unitree demonstrates real-time whole-body teleoperation with Embodied Avatar V3.0 Guardian](https://www.youtube.com/watch?v=QfGNLCojRvM)
+
+- **发布 / Published:** `2026-11-27T10:44:57Z`
+- **来源 / Source:** [Unitree Robotics](https://www.youtube.com/watch?v=QfGNLCojRvM) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `humanoid`, `teleoperation`, `data-collection`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `71/100`
+
+### 摘要 / Summary
+
+宇树发布了由操作员实时控制机器人全身动作的演示。公司列出的用途包括远程作业和采集人工操作示范。
+
+Unitree published a demonstration of a human operator controlling a robot’s whole body. The company identifies remote work and the collection of human demonstrations as uses for the system.
+
+### 技术点 / Technical points
+
+- 宇树给出的最高同步率为 99.8%。
+  - Unitree reports a peak synchronization rate of 99.8% for the system.
+- 公司公布的最低端到端延迟为 80 毫秒。
+  - The company gives 80 milliseconds as its lowest end-to-end latency.
+
+### 为什么重要 / Why it matters
+
+用遥操作采集训练示范时，人的动作与机器人响应之间的时差，会影响每个动作与哪一帧观测配对。
+
+When teleoperation supplies training examples, the timing between a human movement and the robot’s response affects which observation is paired with each action.
+
+---
+
+<a id="2026-11-27-xiaomi-auto-world-model-2-simulation"></a>
+## [小米确认汽车世界模型 2.0 已用于合成数据和仿真测试](https://weibo.com/ttarticle/p/show?id=2309405369910959407174)
+
+**English:** [Xiaomi reports using Auto World Model 2.0 for synthetic data and simulation tests](https://weibo.com/ttarticle/p/show?id=2309405369910959407174)
+
+- **发布 / Published:** `2026-11-27T09:00:03Z`
+- **来源 / Source:** [小米技术](https://weibo.com/ttarticle/p/show?id=2309405369910959407174) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `simulation`, `multi-view`, `robotics`, `synthetic-data`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+小米于 11 月 27 日宣布，汽车世界模型 2.0 已用于生成合成数据和仿真测试。模型可预测车辆沿给定轨迹行驶或机器人执行动作后的场景变化。团队已于 11 月 1 日提交技术报告。
+
+On November 27, Xiaomi announced that it was using its world model to generate data and run simulations. The model predicts how a scene will change under a driving trajectory or robot action. The team had submitted its technical report on November 1.
+
+### 技术点 / Technical points
+
+- 模型支持 1 至 7 路相机视角，训练语料共 1,260 万段视频，涵盖驾驶场景和机器人操作。
+  - The model handles between one and seven camera views. Its training corpus spans 12.6 million clips, including driving scenes and robot manipulation.
+- WorldRec 2.0 提供持久的三维场景表示，帮助模型在切换视角和连续预测时保持物体与道路几何的一致性。
+  - WorldRec 2.0 supplies a persistent 3D scene representation so that objects and road geometry can stay consistent across viewpoints and successive predictions.
+
+### 为什么重要 / Why it matters
+
+仿真器能随动作更新场景，便可测试驾驶或操作策略在自己的决策改变后续观测时会如何应对。
+
+A simulator that responds to actions can test how a driving or manipulation policy behaves as its own decisions change what it sees next.
+
+### 链接 / Links
+
+[Evidence 1](https://xiaomiautoworldmodel.github.io/CausalWorldModel/) · [Evidence 2](https://arxiv.org/abs/2611.01677)
 
 ---
 
@@ -497,211 +709,3 @@ The experiments show how much long-horizon performance can change when the plann
 ### 链接 / Links
 
 [Evidence 1](https://syed-nazmus-sakib.github.io/graph-anchors/)
-
----
-
-<a id="2026-11-25-egousebench-changing-context-computer-agents"></a>
-## [EgoUseBench 测试电脑智能体能否随用户所见调整任务](https://arxiv.org/abs/2611.34466)
-
-**English:** [EgoUseBench tests whether computer agents can revise a task as the user’s surroundings change](https://arxiv.org/abs/2611.34466)
-
-- **发布 / Published:** `2026-11-25T14:36:38Z`
-- **来源 / Source:** [EgoUseBench authors (arXiv)](https://arxiv.org/abs/2611.34466) · `research`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `computer-use`, `benchmark`, `multimodal`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
-
-### 摘要 / Summary
-
-EgoUseBench 用超过 74 小时的第一视角影像构建了 693 项电脑操作任务。在受测模型中，需要根据持续传入的画面行动时，平均成功率比只接收明确指令时相对下降了 26.3%。
-
-EgoUseBench uses more than 74 hours of first-person footage to build 693 computer-use tasks. Across the models tested, average success was 26.3% lower in relative terms when agents had to act on streaming observations than when they received explicit instructions alone.
-
-### 技术点 / Technical points
-
-- 三种设置分别只给出指令、在执行前提供录像，或在执行过程中持续提供新画面。
-  - Three settings supply instructions alone, a recording before execution, or observations that arrive while the agent acts.
-- 基准分别记录用户看到的内容、用户的要求和网站当前状态。
-  - The benchmark tracks what the user has seen, what they require and the current website state separately.
-
-### 为什么重要 / Why it matters
-
-这套任务能检验新信息出现后，智能体的网页操作是否仍符合用户意图。
-
-It tests whether a web action still serves the user's intent after new information arrives mid-task.
-
----
-
-<a id="2026-11-25-worldphy-robot-video-physical-plausibility"></a>
-## [WorldPhy 从六个物理维度评估世界模型生成的机器人视频](https://arxiv.org/abs/2611.34130)
-
-**English:** [WorldPhy checks whether generated robot videos obey six physical constraints](https://arxiv.org/abs/2611.34130)
-
-- **发布 / Published:** `2026-11-25T10:30:48Z`
-- **来源 / Source:** [WorldPhy authors (arXiv)](https://arxiv.org/abs/2611.34130) · `research`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `benchmark`, `robotics`, `learned-physics`, `video-prediction`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
-
-### 摘要 / Summary
-
-WorldPhy 为 300 张起始图像配上操作指令，用来评测视频世界模型。作者评测了 13 个模型。视频既要符合指令，也要通过六项物理检查，其中包括物体是否相互穿透，以及运动能否由接触解释。
-
-WorldPhy pairs 300 starting images with manipulation instructions to test video world models. The authors evaluated 13 models. Each video must follow the instruction and pass all six physical checks, including whether objects pass through one another and whether contact explains their movement.
-
-### 技术点 / Technical points
-
-- WorldPhyReward 从超过 1.2 万条人工标注中学习，对每个维度分别给出判断和理由。
-  - WorldPhyReward learns from more than 12,000 human annotations and returns a separate decision and explanation for each dimension.
-- 任务覆盖单臂和双臂操作，包含外部相机、腕部相机和头部相机视角。
-  - The tasks include single- and dual-arm manipulation viewed from external, wrist or head cameras.
-
-### 为什么重要 / Why it matters
-
-逐项评分可以指出，看似完成的操作是否依赖物体穿透等不可能发生的交互。
-
-A per-dimension score reveals when an apparently successful manipulation depends on a physically impossible interaction.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/chuziyuan139/WorldPhy)
-
----
-
-<a id="2026-11-25-worldreforge-failed-grasp-dynamics"></a>
-## [WorldReforge 用抓取失误训练世界模型预测物体运动](https://arxiv.org/abs/2611.33925)
-
-**English:** [WorldReforge trains robot world models to predict what happens after a grasp misses](https://arxiv.org/abs/2611.33925)
-
-- **发布 / Published:** `2026-11-25T07:45:51Z`
-- **来源 / Source:** [WorldReforge authors (arXiv)](https://arxiv.org/abs/2611.33925) · `research`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `world-model`, `simulation`, `manipulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
-
-### 摘要 / Summary
-
-夹爪闭合得太晚，可能会把物体推开。WorldReforge 用 6.2 万条仿真轨迹训练世界模型，让它预测抓取动作稍有偏差时物体会怎样移动。作者报告，采用该方法后，Cosmos3 Nano 的物体轨迹误差整体降低了 28.2%。
-
-A gripper that closes too late may push an object instead of lifting it. WorldReforge uses 62,000 simulated trajectories to teach a world model how such small changes in a grasp alter the object's path. On Cosmos3 Nano the authors report a 28.2% reduction in overall object trajectory error.
-
-### 技术点 / Technical points
-
-- 仿真器改变抓取的位置、朝向和闭合时机，并记录物体位姿与接触状态。
-  - The simulator varies grasp position, orientation and closing time and records the object's pose and contact state.
-- 一项训练信号提高接触区域的重建权重，另一项让模型跨帧追踪物体表面的同一点。
-  - One training signal emphasizes reconstruction at contact regions. Another tracks the same points on an object's surface across frames.
-
-### 为什么重要 / Why it matters
-
-规划器比较两种抓法时，需要判断手部动作的差异何时会改变物体的运动。
-
-A planner comparing two candidate grasps needs to predict when their effects on the object will diverge.
-
-### 链接 / Links
-
-[Evidence 1](https://aim-uofa.github.io/WorldReforge/)
-
----
-
-<a id="2026-11-25-claude-code-21332-loads-skills-from-mcp-servers"></a>
-## [Claude Code 2.1.332 开始支持从 MCP 服务器加载技能](https://github.com/anthropics/claude-code/releases/tag/v2.1.332)
-
-**English:** [Claude Code 2.1.332 adds beta support for skills from MCP servers](https://github.com/anthropics/claude-code/releases/tag/v2.1.332)
-
-- **发布 / Published:** `2026-11-25T01:32:14Z`
-- **来源 / Source:** [Anthropic](https://github.com/anthropics/claude-code/releases/tag/v2.1.332) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `mcp`, `agent-skills`, `coding-agents`, `tool-use`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `74/100`
-
-### 摘要 / Summary
-
-Anthropic 在 Claude Code 2.1.332 中加入对 MCP 服务器技能的测试版支持。开发者可以在斜杠菜单中选择服务器提供的技能，并控制技能加载时触发的命令。
-
-Anthropic added beta support for MCP-hosted skills in Claude Code 2.1.332. Developers can select a server's skills from the slash menu and control which commands may execute while a skill loads.
-
-### 技术点 / Technical points
-
-- 菜单用服务器名作为技能名称的前缀，帮助用户识别每项技能的来源。
-  - Server-provided skills appear under a name that combines the server and skill, making their origin visible in the menu.
-- 新增的 PreSkillShellCommand 钩子在加载过程中运行，可在内嵌 shell 命令执行前将其拒绝。
-  - The new PreSkillShellCommand hook runs during loading and can deny an inline shell command before it executes.
-
-### 为什么重要 / Why it matters
-
-团队可以集中提供编码技能，也可以在技能加载时检查其中请求执行的命令。
-
-Teams can distribute coding skills centrally and inspect commands requested during skill loading.
-
----
-
-<a id="2026-11-25-dexengine-arm-hand-trajectories"></a>
-## [DexEngine 将人手操作演示转成机械臂与灵巧手可执行的轨迹](https://arxiv.org/abs/2611.33579)
-
-**English:** [DexEngine turns human hand movements into trajectories a robot arm and hand can execute](https://arxiv.org/abs/2611.33579)
-
-- **发布 / Published:** `2026-11-25T00:46:23Z`
-- **来源 / Source:** [DexEngine authors (arXiv)](https://arxiv.org/abs/2611.33579) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `dataset`, `simulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
-
-### 摘要 / Summary
-
-DexEngine 将人手与物体的交互记录适配到四种灵巧手。它先把操作放到机械臂可及的位置，再在物理仿真中校正手臂和手的联合动作。作者报告，用校正后的数据训练，策略能更好地完成操作。
-
-DexEngine adapts recorded hand–object interactions to four robot hands. It places each interaction within reach of the arm, then corrects the combined motion in a physics simulator. The authors report that these corrections improved the resulting manipulation policies.
-
-### 技术点 / Technical points
-
-- 残差强化学习策略会修正映射后的动作，使机械臂移动时，灵巧手仍能维持与物体的接触。
-  - A residual reinforcement learning policy adjusts the retargeted motion so that the hand can maintain contact as the arm moves.
-- 论文使用了九个人类演示数据集。作者的数据卡列出可再分发的 59,594 条轨迹，来自其中六个数据集。
-  - The paper draws on nine human datasets. The authors’ data card lists 59,594 redistributable trajectories derived from six of them.
-
-### 为什么重要 / Why it matters
-
-让模型学习手臂和手的联合动作，可以在同一条演示里保留可达范围和接触约束。
-
-Training on a hand and its attached arm gives the policy examples that respect both reach and contact constraints.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/Wongyun/DexEngine)
-
----
-
-<a id="2026-11-24-pydantic-ai-native-desktop-computer-use"></a>
-## [Pydantic AI 2.74.0 加入跨模型的桌面操作接口](https://github.com/pydantic/pydantic-ai/releases/tag/v2.74.0)
-
-**English:** [Pydantic AI 2.74.0 adds a shared desktop interface for computer-use agents](https://github.com/pydantic/pydantic-ai/releases/tag/v2.74.0)
-
-- **发布 / Published:** `2026-11-24T23:22:14Z`
-- **来源 / Source:** [Pydantic AI](https://github.com/pydantic/pydantic-ai/releases/tag/v2.74.0) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `computer-use`, `agent-runtime`, `tool-use`, `open-source`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
-
-### 摘要 / Summary
-
-Pydantic AI 新增桌面操作能力。模型发出鼠标和键盘动作，运行框架在工作区的桌面上按顺序执行，再将截图交回模型。
-
-Pydantic AI added desktop control to its agent harness. The model sends mouse and keyboard actions, the harness executes them in order on the workspace display, and the model receives a screenshot.
-
-### 技术点 / Technical points
-
-- 该版本将统一接口接到 OpenAI、Anthropic 和 Google 的原生桌面工具，并为 Docker、Daytona 和 E2B 等后端增加桌面支持。
-  - The release maps the interface to native computer tools from OpenAI, Anthropic and Google and adds desktop support to backends including Docker, Daytona and E2B.
-- 如果桌面大小已不同于模型最近收到的截图，运行框架会拒绝带坐标的动作，并让模型重新截图。
-  - If the display size has changed since the last screenshot, the harness rejects coordinate-based actions and prompts the model to take another screenshot.
-
-### 为什么重要 / Why it matters
-
-开发者可以在不同模型和桌面环境之间复用操作流程，同时避免窗口尺寸变化后按旧坐标点击。
-
-Developers can reuse a desktop workflow across model providers and backends while avoiding clicks based on outdated screen dimensions.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/pydantic/pydantic-ai/pull/11037)

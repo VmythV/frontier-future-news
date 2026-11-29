@@ -2,6 +2,114 @@
 
 # Agents / 智能体
 
+<a id="2026-11-28-deep-agents-code-mcp-approvals"></a>
+## [Deep Agents Code 0.2.16 按实际命令或连接地址核对 MCP 授权](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code==0.2.16)
+
+**English:** [Deep Agents Code 0.2.16 ties MCP approval to the command or endpoint that will run](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code==0.2.16)
+
+- **发布 / Published:** `2026-11-28T22:44:03Z`
+- **来源 / Source:** [LangChain](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code==0.2.16) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `mcp`, `human-oversight`, `agent-safety`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
+
+### 摘要 / Summary
+
+LangChain 更新了项目 MCP 服务的审批界面，用户可以看到环境变量展开后的启动命令或连接地址。启动配置改变了智能体实际使用的服务时，系统会重新请求授权。
+
+LangChain updated the approval screen for project MCP servers. It shows the command or connection address after environment variables are resolved and asks again when changes to launch settings alter what the agent would use.
+
+### 技术点 / Technical points
+
+- 已保存的授权会核对实际启动或连接服务时使用的命令、参数、环境变量和 URL。
+  - Saved approvals now depend on the resolved command, arguments, environment and URL used to start or connect to the server.
+- 界面会遮盖名称疑似涉及敏感信息的变量值。单独轮换请求头或 OAuth 配置中的令牌不会使授权失效。
+  - The prompt masks values of variables with sensitive-looking names. Rotating a token in a header or OAuth setting does not itself invalidate approval.
+
+### 为什么重要 / Why it matters
+
+用户可以确认智能体即将使用哪个工具服务，并在项目以后更换服务时重新作出决定。
+
+Users can review which tool service their agent is about to use and retain control if a project changes that service later.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/langchain-ai/deepagents/pull/8057) · [Evidence 2](https://github.com/langchain-ai/deepagents/pull/8062)
+
+---
+
+<a id="2026-11-28-qwen-code-029-broker-failover"></a>
+## [Qwen Code 0.29.0 支持在服务故障切换后恢复原智能体轮次](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0)
+
+**English:** [Qwen Code 0.29.0 resumes interrupted agent turns after broker failover](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0)
+
+- **发布 / Published:** `2026-11-28T10:00:05Z`
+- **来源 / Source:** [Qwen Code](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `agent-runtime`, `reliability`, `tool-use`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
+
+### 摘要 / Summary
+
+当工具调用期间发生故障、由备用 Broker 接管时，Qwen Code 的托管运行环境可以恢复编码智能体原先的执行轮次。系统先记录工具结果并核对保存的执行状态，再让智能体继续。
+
+Qwen Code’s hosted runtime can resume a coding agent’s original turn when another broker takes over during a tool call. It records the tool result and checks the saved execution state before letting the agent continue.
+
+### 技术点 / Technical points
+
+- 接管时若工具尚未执行完，接替的 Broker 会向原执行进程查询结果。
+  - If the tool is still running at handover, the replacement broker queries the original worker for its result.
+- 维护者报告的两项故障切换测试中，原轮次均完成，文件仅编辑一次，工具结果和最终回复也各有一条。
+  - In two failover tests reported by the maintainers, the original turn completed with one file edit, one recorded tool result and one final reply.
+
+### 为什么重要 / Why it matters
+
+恢复已有的工具结果，可以让编码会话在服务中断后继续，也能降低重复执行已成功文件编辑的风险。
+
+Recovering a tool result keeps a coding session moving after a service interruption and reduces the risk of replaying a file edit that already succeeded.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/QwenLM/qwen-code/pull/18455) · [Evidence 2](https://github.com/QwenLM/qwen-code/pull/18463)
+
+---
+
+<a id="2026-11-28-hermes-agent-idle-gateway-compaction"></a>
+## [Hermes Agent 0.23.5 可在会话空闲时后台压缩历史记录](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5)
+
+**English:** [Hermes Agent 0.23.5 summarizes idle gateway chats in the background](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5)
+
+- **发布 / Published:** `2026-11-28T03:20:13Z`
+- **来源 / Source:** [Nous Research](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `memory`, `context-management`, `agent-runtime`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `73/100`
+
+### 摘要 / Summary
+
+Hermes Agent 可在网关会话空闲达到设定时长后，后台生成历史摘要，本地模型也可使用。用户返回时，下一轮对话可直接使用压缩后的上下文。
+
+Hermes Agent can summarize a gateway chat after a configurable idle period, including on local model routes. When the user returns, the next turn can start with the shorter history already in place.
+
+### 技术点 / Technical points
+
+- 每个频道可单独设定空闲时长或关闭此功能。Hermes 根据已保存的对话记录判断上次活动时间。
+  - Each channel can override the idle threshold or disable the feature. Hermes uses the stored transcript to determine when the conversation was last active.
+- 网关会跳过正在执行或有消息待处理的会话，并在生成摘要前再次检查新输入。
+  - The gateway skips chats with an active turn or pending input and checks for arriving messages again before summarizing.
+
+### 为什么重要 / Why it matters
+
+将摘要工作安排在空闲时段，可缩短用户回到长对话后发送第一条消息的等待时间。
+
+Moving summarization into an idle period can spare users a wait on the first message they send when returning to a long-running conversation.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/NousResearch/hermes-agent/pull/160641)
+
+---
+
 <a id="2026-11-27-pydantic-ai-277-history-compaction"></a>
 ## [Pydantic AI 2.77 支持应用在智能体运行中请求并跟踪对话压缩](https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0)
 

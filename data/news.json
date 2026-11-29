@@ -30176,6 +30176,293 @@
         "technical_depth": 12,
         "traction": 0
       }
+    },
+    {
+      "id": "2026-11-27-xiaomi-auto-world-model-2-simulation",
+      "published_at": "2026-11-27T09:00:03Z",
+      "collected_at": "2026-11-29T00:06:26Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "simulation",
+        "multi-view",
+        "robotics",
+        "synthetic-data"
+      ],
+      "title_en": "Xiaomi reports using Auto World Model 2.0 for synthetic data and simulation tests",
+      "title_zh": "小米确认汽车世界模型 2.0 已用于合成数据和仿真测试",
+      "summary_en": "On November 27, Xiaomi announced that it was using its world model to generate data and run simulations. The model predicts how a scene will change under a driving trajectory or robot action. The team had submitted its technical report on November 1.",
+      "summary_zh": "小米于 11 月 27 日宣布，汽车世界模型 2.0 已用于生成合成数据和仿真测试。模型可预测车辆沿给定轨迹行驶或机器人执行动作后的场景变化。团队已于 11 月 1 日提交技术报告。",
+      "tech_points_en": [
+        "The model handles between one and seven camera views. Its training corpus spans 12.6 million clips, including driving scenes and robot manipulation.",
+        "WorldRec 2.0 supplies a persistent 3D scene representation so that objects and road geometry can stay consistent across viewpoints and successive predictions."
+      ],
+      "tech_points_zh": [
+        "模型支持 1 至 7 路相机视角，训练语料共 1,260 万段视频，涵盖驾驶场景和机器人操作。",
+        "WorldRec 2.0 提供持久的三维场景表示，帮助模型在切换视角和连续预测时保持物体与道路几何的一致性。"
+      ],
+      "why_it_matters_en": "A simulator that responds to actions can test how a driving or manipulation policy behaves as its own decisions change what it sees next.",
+      "why_it_matters_zh": "仿真器能随动作更新场景，便可测试驾驶或操作策略在自己的决策改变后续观测时会如何应对。",
+      "source": {
+        "name": "小米技术",
+        "type": "primary",
+        "url": "https://weibo.com/ttarticle/p/show?id=2309405369910959407174",
+        "language": "zh"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://xiaomiautoworldmodel.github.io/CausalWorldModel/",
+        "https://arxiv.org/abs/2611.01677"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 2
+      }
+    },
+    {
+      "id": "2026-11-27-unitree-avatar-v3-guardian-teleoperation",
+      "published_at": "2026-11-27T10:44:57Z",
+      "collected_at": "2026-11-29T00:06:26Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "humanoid",
+        "teleoperation",
+        "data-collection"
+      ],
+      "title_en": "Unitree demonstrates real-time whole-body teleoperation with Embodied Avatar V3.0 Guardian",
+      "title_zh": "宇树演示“身外化身 V3.0 守护”全身实时遥操作",
+      "summary_en": "Unitree published a demonstration of a human operator controlling a robot’s whole body. The company identifies remote work and the collection of human demonstrations as uses for the system.",
+      "summary_zh": "宇树发布了由操作员实时控制机器人全身动作的演示。公司列出的用途包括远程作业和采集人工操作示范。",
+      "tech_points_en": [
+        "Unitree reports a peak synchronization rate of 99.8% for the system.",
+        "The company gives 80 milliseconds as its lowest end-to-end latency."
+      ],
+      "tech_points_zh": [
+        "宇树给出的最高同步率为 99.8%。",
+        "公司公布的最低端到端延迟为 80 毫秒。"
+      ],
+      "why_it_matters_en": "When teleoperation supplies training examples, the timing between a human movement and the robot’s response affects which observation is paired with each action.",
+      "why_it_matters_zh": "用遥操作采集训练示范时，人的动作与机器人响应之间的时差，会影响每个动作与哪一帧观测配对。",
+      "source": {
+        "name": "Unitree Robotics",
+        "type": "primary",
+        "url": "https://www.youtube.com/watch?v=QfGNLCojRvM",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [],
+      "confidence": "high",
+      "score": 71,
+      "score_breakdown": {
+        "relevance": 27,
+        "evidence": 23,
+        "novelty": 11,
+        "technical_depth": 7,
+        "traction": 3
+      }
+    },
+    {
+      "id": "2026-11-27-arete-monocular-stereo-hand-depth",
+      "published_at": "2026-11-27T21:04:38Z",
+      "collected_at": "2026-11-29T00:06:26Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "dataset",
+        "benchmark",
+        "robotics",
+        "egocentric-vision",
+        "hand-tracking"
+      ],
+      "title_en": "Arete Robotics measures the wrist-depth gap between monocular and stereo hand tracking",
+      "title_zh": "Arete Robotics 发布单目与双目手部追踪的逐帧对照数据",
+      "summary_en": "Arete Robotics released paired hand tracks from six head-mounted video clips. Across 15,371 hand-frame observations, a monocular estimate of wrist depth differed from the stereo triangulation reference by a median of 53.5 mm.",
+      "summary_zh": "Arete Robotics 发布了 6 段头戴相机视频的配对手部轨迹。在 15,371 个按手、按帧计的观测中，单目估计的腕部深度与双目三角测量参考值的差异中位数为 53.5 毫米。",
+      "tech_points_en": [
+        "The 90th-percentile absolute wrist-depth difference was 138.7 mm. Both estimates used the same hand in the same frame.",
+        "The release includes per-frame joint positions, comparison scripts and aggregate results. The stereo reference is itself subject to calibration error."
+      ],
+      "tech_points_zh": [
+        "腕部深度绝对差异的第 90 百分位为 138.7 毫米。两种方法逐帧比较的是同一只手。",
+        "数据集提供逐帧关节位置、对照脚本和汇总结果。作为参考的双目测量也会受标定误差影响。"
+      ],
+      "why_it_matters_en": "The paired tracks let researchers estimate the depth uncertainty they may introduce when converting single-camera human demonstrations into robot training data.",
+      "why_it_matters_zh": "研究者可用这些配对轨迹估计，把单目拍摄的人类示范转为机器人训练数据时，深度估计会引入多大不确定性。",
+      "source": {
+        "name": "Arete Robotics",
+        "type": "primary",
+        "url": "https://huggingface.co/datasets/arete-robotics/mono-vs-stereo-hands",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/datasets/arete-robotics/mono-vs-stereo-hands/commit/b66e79bbfdee3dc1d6d6b909fe05a7d700aea5b9"
+      ],
+      "confidence": "high",
+      "score": 75,
+      "score_breakdown": {
+        "relevance": 25,
+        "evidence": 24,
+        "novelty": 14,
+        "technical_depth": 12,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-11-28-hermes-agent-idle-gateway-compaction",
+      "published_at": "2026-11-28T03:20:13Z",
+      "collected_at": "2026-11-29T00:06:26Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "memory",
+        "context-management",
+        "agent-runtime",
+        "open-source"
+      ],
+      "title_en": "Hermes Agent 0.23.5 summarizes idle gateway chats in the background",
+      "title_zh": "Hermes Agent 0.23.5 可在会话空闲时后台压缩历史记录",
+      "summary_en": "Hermes Agent can summarize a gateway chat after a configurable idle period, including on local model routes. When the user returns, the next turn can start with the shorter history already in place.",
+      "summary_zh": "Hermes Agent 可在网关会话空闲达到设定时长后，后台生成历史摘要，本地模型也可使用。用户返回时，下一轮对话可直接使用压缩后的上下文。",
+      "tech_points_en": [
+        "Each channel can override the idle threshold or disable the feature. Hermes uses the stored transcript to determine when the conversation was last active.",
+        "The gateway skips chats with an active turn or pending input and checks for arriving messages again before summarizing."
+      ],
+      "tech_points_zh": [
+        "每个频道可单独设定空闲时长或关闭此功能。Hermes 根据已保存的对话记录判断上次活动时间。",
+        "网关会跳过正在执行或有消息待处理的会话，并在生成摘要前再次检查新输入。"
+      ],
+      "why_it_matters_en": "Moving summarization into an idle period can spare users a wait on the first message they send when returning to a long-running conversation.",
+      "why_it_matters_zh": "将摘要工作安排在空闲时段，可缩短用户回到长对话后发送第一条消息的等待时间。",
+      "source": {
+        "name": "Nous Research",
+        "type": "primary",
+        "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/NousResearch/hermes-agent/pull/160641"
+      ],
+      "confidence": "high",
+      "score": 73,
+      "score_breakdown": {
+        "relevance": 26,
+        "evidence": 24,
+        "novelty": 12,
+        "technical_depth": 11,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-11-28-qwen-code-029-broker-failover",
+      "published_at": "2026-11-28T10:00:05Z",
+      "collected_at": "2026-11-29T00:06:26Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "coding-agents",
+        "agent-runtime",
+        "reliability",
+        "tool-use",
+        "open-source"
+      ],
+      "title_en": "Qwen Code 0.29.0 resumes interrupted agent turns after broker failover",
+      "title_zh": "Qwen Code 0.29.0 支持在服务故障切换后恢复原智能体轮次",
+      "summary_en": "Qwen Code’s hosted runtime can resume a coding agent’s original turn when another broker takes over during a tool call. It records the tool result and checks the saved execution state before letting the agent continue.",
+      "summary_zh": "当工具调用期间发生故障、由备用 Broker 接管时，Qwen Code 的托管运行环境可以恢复编码智能体原先的执行轮次。系统先记录工具结果并核对保存的执行状态，再让智能体继续。",
+      "tech_points_en": [
+        "If the tool is still running at handover, the replacement broker queries the original worker for its result.",
+        "In two failover tests reported by the maintainers, the original turn completed with one file edit, one recorded tool result and one final reply."
+      ],
+      "tech_points_zh": [
+        "接管时若工具尚未执行完，接替的 Broker 会向原执行进程查询结果。",
+        "维护者报告的两项故障切换测试中，原轮次均完成，文件仅编辑一次，工具结果和最终回复也各有一条。"
+      ],
+      "why_it_matters_en": "Recovering a tool result keeps a coding session moving after a service interruption and reduces the risk of replaying a file edit that already succeeded.",
+      "why_it_matters_zh": "恢复已有的工具结果，可以让编码会话在服务中断后继续，也能降低重复执行已成功文件编辑的风险。",
+      "source": {
+        "name": "Qwen Code",
+        "type": "primary",
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/QwenLM/qwen-code/pull/18455",
+        "https://github.com/QwenLM/qwen-code/pull/18463"
+      ],
+      "confidence": "high",
+      "score": 81,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 15,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-11-28-deep-agents-code-mcp-approvals",
+      "published_at": "2026-11-28T22:44:03Z",
+      "collected_at": "2026-11-29T00:06:26Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "tool-use",
+        "mcp",
+        "human-oversight",
+        "agent-safety",
+        "open-source"
+      ],
+      "title_en": "Deep Agents Code 0.2.16 ties MCP approval to the command or endpoint that will run",
+      "title_zh": "Deep Agents Code 0.2.16 按实际命令或连接地址核对 MCP 授权",
+      "summary_en": "LangChain updated the approval screen for project MCP servers. It shows the command or connection address after environment variables are resolved and asks again when changes to launch settings alter what the agent would use.",
+      "summary_zh": "LangChain 更新了项目 MCP 服务的审批界面，用户可以看到环境变量展开后的启动命令或连接地址。启动配置改变了智能体实际使用的服务时，系统会重新请求授权。",
+      "tech_points_en": [
+        "Saved approvals now depend on the resolved command, arguments, environment and URL used to start or connect to the server.",
+        "The prompt masks values of variables with sensitive-looking names. Rotating a token in a header or OAuth setting does not itself invalidate approval."
+      ],
+      "tech_points_zh": [
+        "已保存的授权会核对实际启动或连接服务时使用的命令、参数、环境变量和 URL。",
+        "界面会遮盖名称疑似涉及敏感信息的变量值。单独轮换请求头或 OAuth 配置中的令牌不会使授权失效。"
+      ],
+      "why_it_matters_en": "Users can review which tool service their agent is about to use and retain control if a project changes that service later.",
+      "why_it_matters_zh": "用户可以确认智能体即将使用哪个工具服务，并在项目以后更换服务时重新作出决定。",
+      "source": {
+        "name": "LangChain",
+        "type": "primary",
+        "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code==0.2.16",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/langchain-ai/deepagents/pull/8057",
+        "https://github.com/langchain-ai/deepagents/pull/8062"
+      ],
+      "confidence": "high",
+      "score": 75,
+      "score_breakdown": {
+        "relevance": 27,
+        "evidence": 24,
+        "novelty": 13,
+        "technical_depth": 11,
+        "traction": 0
+      }
     }
   ]
 }
