@@ -2,6 +2,78 @@
 
 # Agents / 智能体
 
+<a id="2026-11-29-opencode-243-structured-subagents"></a>
+## [OpenCode 2.4.3 支持在 Code Mode 中等待子智能体返回经校验的结构化结果](https://github.com/anomalyco/opencode/releases/tag/v2.4.3)
+
+**English:** [OpenCode 2.4.3 lets Code Mode scripts await schema-validated subagent results](https://github.com/anomalyco/opencode/releases/tag/v2.4.3)
+
+- **发布 / Published:** `2026-11-29T19:38:33Z`
+- **来源 / Source:** [OpenCode](https://github.com/anomalyco/opencode/releases/tag/v2.4.3) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `multi-agent`, `structured-output`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
+
+### 摘要 / Summary
+
+OpenCode 在 Code Mode 中新增两种需显式启用的调用。脚本可以把任务交给子智能体，也可以单独调用模型，两者都能按调用方提供的 JSON Schema 校验返回数据。
+
+OpenCode added two opt-in calls to Code Mode. A script can delegate work to a child agent or make an isolated model call. Both can return data checked against a JSON Schema supplied by the caller.
+
+### 技术点 / Technical points
+
+- 智能体调用会等待子会话结束。子智能体的结构化输出若未通过校验，会收到出错字段的路径并可据此修正。
+  - The agent call waits for its child session to finish. If the child's structured output fails validation, it receives the failing field paths and can correct them.
+- 单独的模型调用不带工具和对话历史，可用于脚本中的一次结构化转换。
+  - The separate model call uses neither tools nor conversation history, which lets a script request a single structured transformation.
+
+### 为什么重要 / Why it matters
+
+脚本可以把委派任务返回的已校验字段直接传给下一步，省去解析自由文本回复的工作。
+
+Scripts can pass validated fields from a delegated task to the next step without parsing free-form replies.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/anomalyco/opencode/pull/66278)
+
+---
+
+<a id="2026-11-29-qwen-code-0291-worker-polling"></a>
+## [Qwen Code 0.29.1 支持托管执行器主动领取已释放的会话](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1)
+
+**English:** [Qwen Code 0.29.1 lets hosted workers claim released sessions by polling](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1)
+
+- **发布 / Published:** `2026-11-29T17:43:37Z`
+- **来源 / Source:** [Qwen Code](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `scheduling`, `reliability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `76/100`
+
+### 摘要 / Summary
+
+Qwen Code 为托管编程智能体新增可选调度模式。执行器可主动轮询并领取已释放的会话，默认仍使用轮转分配。多个会话还可复用同一个外部工作区。
+
+Qwen Code added an opt-in scheduling mode for hosted coding agents. Workers can poll for released sessions instead of waiting for round-robin assignment, and sessions can reuse an external workspace.
+
+### 技术点 / Technical points
+
+- 执行器会跳过无法加载的会话，一次轮询也不会阻塞无关执行器。
+  - A worker skips sessions it cannot load, and one worker's poll need not block unrelated workers.
+- 共享外部工作区允许并发分派只读任务，也支持会话重新接入和恢复。
+  - A shared external workspace supports concurrent read-only dispatch as well as reattachment and recovery.
+
+### 为什么重要 / Why it matters
+
+执行器主动领取会话为任务池增加了一种分配方式，共用工作区则减少了为每个会话保留独立副本的需要。
+
+Worker-side claiming gives operators another way to distribute released sessions across a pool, while workspace reuse reduces the need for separate copies.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/QwenLM/qwen-code/pull/18626)
+
+---
+
 <a id="2026-11-28-deep-agents-code-mcp-approvals"></a>
 ## [Deep Agents Code 0.2.16 按实际命令或连接地址核对 MCP 授权](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code==0.2.16)
 
@@ -38,6 +110,42 @@ Users can review which tool service their agent is about to use and retain contr
 
 ---
 
+<a id="2026-11-28-actionproof-costly-verification-adapters"></a>
+## [ActionProof 公开适配器，用于测试智能体何时愿意付出成本核验决策](https://huggingface.co/atharvgaur18/actionproof-hidden-world-adapters)
+
+**English:** [ActionProof releases adapters for testing when agents pay to verify a decision](https://huggingface.co/atharvgaur18/actionproof-hidden-world-adapters)
+
+- **发布 / Published:** `2026-11-28T20:40:16Z`
+- **来源 / Source:** [ActionProof](https://huggingface.co/atharvgaur18/actionproof-hidden-world-adapters) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `reinforcement-learning`, `tool-use`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
+
+### 摘要 / Summary
+
+ActionProof 公开了用于模拟采购任务的 Tiny Aya Global 适配器及训练日志。每组训练轨迹共享一个隐藏状态，作者借此检验智能体在行动前是否愿意付出成本查阅证据。
+
+ActionProof released Tiny Aya Global adapters and training logs for a simulated procurement task. The authors tested whether agents would pay to read evidence before acting when training rollouts in each group shared a hidden state.
+
+### 技术点 / Technical points
+
+- 在 300 个未见测试任务上，标准 GRPO 的五次训练均得到不会主动查证的策略，经核验的完成率与初始模型相同，为 68.7%。
+  - On 300 unseen test tasks, standard GRPO produced no verification reads in any of five runs, matching the warm-start model's 68.7% verified completion rate.
+- 省去按组内奖励标准差相除的步骤后，同一测试中每轮平均查阅 1.62 次，经核验的完成率为 80.7%。
+  - Removing the division by within-group reward standard deviation yielded an average of 1.62 reads per episode and 80.7% verified completion in the same test.
+
+### 为什么重要 / Why it matters
+
+这些训练记录让研究者可以在同一模型家族和模拟环境内，单独考察奖励归一化对主动获取信息的影响。
+
+The released runs let researchers isolate how reward normalization affects information gathering within one model family and simulator.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/atharvgaur1845/actionproof-v2/tree/submission-candidate)
+
+---
+
 <a id="2026-11-28-qwen-code-029-broker-failover"></a>
 ## [Qwen Code 0.29.0 支持在服务故障切换后恢复原智能体轮次](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0)
 
@@ -71,6 +179,42 @@ Recovering a tool result keeps a coding session moving after a service interrupt
 ### 链接 / Links
 
 [Evidence 1](https://github.com/QwenLM/qwen-code/pull/18455) · [Evidence 2](https://github.com/QwenLM/qwen-code/pull/18463)
+
+---
+
+<a id="2026-11-28-longmemos-memory-audit-kit"></a>
+## [LongMemOS 公开五项智能体记忆基准的逐题评测记录](https://huggingface.co/datasets/LongmemOS/longmemos-benchmarks)
+
+**English:** [LongMemOS publishes question-level records for five agent memory benchmarks](https://huggingface.co/datasets/LongmemOS/longmemos-benchmarks)
+
+- **发布 / Published:** `2026-11-28T03:45:52Z`
+- **来源 / Source:** [LongMemOS](https://huggingface.co/datasets/LongmemOS/longmemos-benchmarks) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `memory`, `benchmark`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `77/100`
+
+### 摘要 / Summary
+
+LongMemOS 公开了 10,957 条逐题记录和离线核验工具。读者可以从总分追溯到每道题的判定，包括只获得部分分数的回答。
+
+LongMemOS released 10,957 question-level records and an offline verifier. Readers can trace the project's aggregate scores back to individual judgments, including partial credit.
+
+### 技术点 / Technical points
+
+- 工具核对文件摘要和题目标识，再根据已保存的判定重算分数，无需重新运行模型。
+  - The verifier checks file digests and question identities, then recalculates scores from stored judgments without rerunning the model.
+- 工具分别报告 LoCoMo 前四类题和全部五类题的成绩，并在 BEAM 上区分达标率与按评分细则计算的均分。
+  - The kit reports LoCoMo's first four categories separately from the full five and distinguishes a threshold pass rate from a mean rubric score on BEAM.
+
+### 为什么重要 / Why it matters
+
+研究者可以检验题目范围和汇总规则如何影响项目报告的记忆评测成绩。
+
+Researchers can check how the project's choice of denominator and aggregation rule affects its reported memory scores.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/LongmemOS/longmemos-benchmarks/blob/main/public-audit-kit/README.md) · [Evidence 2](https://zenodo.org/records/24623205)
 
 ---
 

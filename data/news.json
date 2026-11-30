@@ -30463,6 +30463,476 @@
         "technical_depth": 11,
         "traction": 0
       }
+    },
+    {
+      "id": "2026-11-28-longmemos-memory-audit-kit",
+      "published_at": "2026-11-28T03:45:52Z",
+      "collected_at": "2026-11-30T00:06:56Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "memory",
+        "benchmark",
+        "evaluation"
+      ],
+      "title_en": "LongMemOS publishes question-level records for five agent memory benchmarks",
+      "title_zh": "LongMemOS 公开五项智能体记忆基准的逐题评测记录",
+      "summary_en": "LongMemOS released 10,957 question-level records and an offline verifier. Readers can trace the project's aggregate scores back to individual judgments, including partial credit.",
+      "summary_zh": "LongMemOS 公开了 10,957 条逐题记录和离线核验工具。读者可以从总分追溯到每道题的判定，包括只获得部分分数的回答。",
+      "tech_points_en": [
+        "The verifier checks file digests and question identities, then recalculates scores from stored judgments without rerunning the model.",
+        "The kit reports LoCoMo's first four categories separately from the full five and distinguishes a threshold pass rate from a mean rubric score on BEAM."
+      ],
+      "tech_points_zh": [
+        "工具核对文件摘要和题目标识，再根据已保存的判定重算分数，无需重新运行模型。",
+        "工具分别报告 LoCoMo 前四类题和全部五类题的成绩，并在 BEAM 上区分达标率与按评分细则计算的均分。"
+      ],
+      "why_it_matters_en": "Researchers can check how the project's choice of denominator and aggregation rule affects its reported memory scores.",
+      "why_it_matters_zh": "研究者可以检验题目范围和汇总规则如何影响项目报告的记忆评测成绩。",
+      "source": {
+        "name": "LongMemOS",
+        "type": "primary",
+        "url": "https://huggingface.co/datasets/LongmemOS/longmemos-benchmarks",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/datasets/LongmemOS/longmemos-benchmarks/blob/main/public-audit-kit/README.md",
+        "https://zenodo.org/records/24623205"
+      ],
+      "confidence": "high",
+      "score": 77,
+      "score_breakdown": {
+        "relevance": 27,
+        "evidence": 24,
+        "novelty": 13,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-11-28-buddhawm-six-control-checkpoints",
+      "published_at": "2026-11-28T12:11:02Z",
+      "collected_at": "2026-11-30T00:06:56Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "visual-planning",
+        "latent-dynamics",
+        "goal-conditioned-control"
+      ],
+      "title_en": "BuddhaWM releases world-action checkpoints for six visual control environments",
+      "title_zh": "BuddhaWM 公开六个视觉控制环境的世界动作模型权重",
+      "summary_en": "BuddhaWM published environment-specific checkpoints for Cube, Drawer, PushT, Puzzle, Reacher and TwoRoom. The model learns to fill in missing actions and visual states, so the same network can predict a trajectory or plan toward a goal image.",
+      "summary_zh": "BuddhaWM 为 Cube、Drawer、PushT、Puzzle、Reacher 和 TwoRoom 分别公开了权重。模型学习补全缺失的动作和视觉状态，同一网络既能预测轨迹，也能规划通往目标图像的动作。",
+      "tech_points_en": [
+        "Training masks different parts of a sequence. One task predicts future visual states from actions, while another infers the actions between the start and goal states.",
+        "The PushT package includes action normalization statistics and both regular and moving-average weights from training step 40,000."
+      ],
+      "tech_points_zh": [
+        "训练时遮住序列的不同部分。一类任务根据动作预测未来视觉状态，另一类任务根据起点和目标推断中间的动作。",
+        "PushT 权重包包含动作归一化统计量，以及训练到第 40,000 步时的常规权重和滑动平均权重。"
+      ],
+      "why_it_matters_en": "The checkpoints let researchers compare planning methods while holding the learned dynamics for each environment fixed.",
+      "why_it_matters_zh": "研究者可以在每个环境中固定已学到的动力学，单独比较不同规划方法的表现。",
+      "source": {
+        "name": "BuddhaWM",
+        "type": "primary",
+        "url": "https://github.com/Thrillcrazyer/BuddhaWM",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/Thrillcrazyer/BuddhaWM-pusht",
+        "https://huggingface.co/Thrillcrazyer/BuddhaWM-tworoom/commits/main"
+      ],
+      "confidence": "high",
+      "score": 79,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 23,
+        "novelty": 14,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-11-28-landv-video-lidar-world-weights",
+      "published_at": "2026-11-28T14:49:31Z",
+      "collected_at": "2026-11-30T00:06:56Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "multimodal",
+        "lidar",
+        "simulation"
+      ],
+      "title_en": "LandV releases weights that predict camera video and LiDAR together",
+      "title_zh": "LandV 公开同步预测多路视频与激光雷达的世界模型权重",
+      "summary_en": "LandV takes one synchronized observation of a driving scene and predicts the next 16 frames from six cameras along with 360-degree LiDAR scans at 12 Hz. The team released the joint inference weights and configuration.",
+      "summary_zh": "LandV 从驾驶场景的一次同步观测出发，以 12 Hz 预测接下来 16 帧的六路摄像头画面及对应的 360 度激光雷达扫描。团队公开了联合推理权重和配置。",
+      "tech_points_en": [
+        "Users can change the weather, introduce a vehicle or specify a different ego trajectory and inspect the effect on both sensor streams.",
+        "The inference example starts from a nuScenes scene and saves the predicted images and scans in the same output file."
+      ],
+      "tech_points_zh": [
+        "用户可以改变天气、添加车辆或指定不同的自车轨迹，观察两种传感器的预测如何随之变化。",
+        "推理示例以 nuScenes 场景为起点，将预测的图像和雷达扫描保存在同一文件中。"
+      ],
+      "why_it_matters_en": "Paired forecasts make it possible to check whether a changed object or trajectory appears consistently in image space and in 3D.",
+      "why_it_matters_zh": "成对的预测结果让研究者能核对，物体或轨迹的变化在图像和三维空间中是否一致。",
+      "source": {
+        "name": "LandV team",
+        "type": "primary",
+        "url": "https://huggingface.co/feng8/LandV",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/fjscfy/LandV",
+        "https://huggingface.co/feng8/LandV/commit/07848ed5347b5f33ad1c9a37f73a860c28493d0e"
+      ],
+      "confidence": "high",
+      "score": 83,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-11-28-actionproof-costly-verification-adapters",
+      "published_at": "2026-11-28T20:40:16Z",
+      "collected_at": "2026-11-30T00:06:56Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "reinforcement-learning",
+        "tool-use",
+        "benchmark"
+      ],
+      "title_en": "ActionProof releases adapters for testing when agents pay to verify a decision",
+      "title_zh": "ActionProof 公开适配器，用于测试智能体何时愿意付出成本核验决策",
+      "summary_en": "ActionProof released Tiny Aya Global adapters and training logs for a simulated procurement task. The authors tested whether agents would pay to read evidence before acting when training rollouts in each group shared a hidden state.",
+      "summary_zh": "ActionProof 公开了用于模拟采购任务的 Tiny Aya Global 适配器及训练日志。每组训练轨迹共享一个隐藏状态，作者借此检验智能体在行动前是否愿意付出成本查阅证据。",
+      "tech_points_en": [
+        "On 300 unseen test tasks, standard GRPO produced no verification reads in any of five runs, matching the warm-start model's 68.7% verified completion rate.",
+        "Removing the division by within-group reward standard deviation yielded an average of 1.62 reads per episode and 80.7% verified completion in the same test."
+      ],
+      "tech_points_zh": [
+        "在 300 个未见测试任务上，标准 GRPO 的五次训练均得到不会主动查证的策略，经核验的完成率与初始模型相同，为 68.7%。",
+        "省去按组内奖励标准差相除的步骤后，同一测试中每轮平均查阅 1.62 次，经核验的完成率为 80.7%。"
+      ],
+      "why_it_matters_en": "The released runs let researchers isolate how reward normalization affects information gathering within one model family and simulator.",
+      "why_it_matters_zh": "这些训练记录让研究者可以在同一模型家族和模拟环境内，单独考察奖励归一化对主动获取信息的影响。",
+      "source": {
+        "name": "ActionProof",
+        "type": "primary",
+        "url": "https://huggingface.co/atharvgaur18/actionproof-hidden-world-adapters",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/atharvgaur1845/actionproof-v2/tree/submission-candidate"
+      ],
+      "confidence": "high",
+      "score": 81,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 24,
+        "novelty": 15,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-11-29-driversi-world-action-checkpoints",
+      "published_at": "2026-11-29T07:45:42Z",
+      "collected_at": "2026-11-30T00:06:56Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "simulation",
+        "planning",
+        "autonomous-driving"
+      ],
+      "title_en": "DriveRSI releases driving checkpoints that combine a policy, simulator and evaluator",
+      "title_zh": "DriveRSI 公开将驾驶策略、模拟器和评估器整合在一起的模型权重",
+      "summary_en": "DriveRSI released weights for a driving world-action model that assigns policy, simulation and evaluation to separate experts within one network. The release includes checkpoints for NAVSIM and closed-loop HUGSIM evaluation under a non-commercial research license.",
+      "summary_zh": "DriveRSI 公开驾驶世界动作模型权重，在同一网络内由不同专家分别承担策略、模拟和评估。面向 NAVSIM 和 HUGSIM 闭环评测的权重均可用于非商业研究。",
+      "tech_points_en": [
+        "The Scale variant also trains on synthetic scenes from SimScale. In the authors' zero-shot closed-loop HUGSIM test, its HD-Score was 45.1 versus 38.8 for the base DriveRSI model.",
+        "The evaluation code separates single-trajectory planning from selecting the best of eight candidates on NAVSIM."
+      ],
+      "tech_points_zh": [
+        "Scale 版本还利用 SimScale 的合成场景训练。在作者的 HUGSIM 零样本闭环测试中，其 HD-Score 为 45.1，基础版 DriveRSI 为 38.8。",
+        "评测代码在 NAVSIM 上分别测量单轨迹规划和从八条候选轨迹中择优的表现。"
+      ],
+      "why_it_matters_en": "The released variants make it possible to test how synthetic training scenes affect driving decisions as the simulated environment responds.",
+      "why_it_matters_zh": "借助这些模型，研究者可以在模拟环境持续响应车辆动作的条件下，检验合成训练场景如何影响驾驶决策。",
+      "source": {
+        "name": "DriveRSI team",
+        "type": "primary",
+        "url": "https://huggingface.co/DriveRSI/DriveRSI",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/DriveRSI/DriveRSI",
+        "https://huggingface.co/DriveRSI/DriveRSI/commit/43701307d298fe088100f0066abe944ab2234c70"
+      ],
+      "confidence": "high",
+      "score": 84,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-11-29-guidedvtla-tactile-training-data",
+      "published_at": "2026-11-29T08:52:28Z",
+      "collected_at": "2026-11-30T00:06:56Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "dataset",
+        "tactile",
+        "manipulation"
+      ],
+      "title_en": "GuidedVTLA publishes 400 simulated manipulation demonstrations with touch and vision",
+      "title_zh": "GuidedVTLA 公开 400 段同步记录视觉与触觉的仿真操作示范",
+      "summary_en": "The GuidedVTLA team released the UniVTAC training data for eight manipulation tasks. The 400 demonstrations cover 81,499 frames, pairing camera views and robot actions with tactile signals from both sides of the gripper.",
+      "summary_zh": "GuidedVTLA 团队公开了八项操作任务的 UniVTAC 训练数据。400 段示范共 81,499 帧，将摄像头画面、机器人动作与夹爪两侧的触觉信号对齐。",
+      "tech_points_en": [
+        "Each task has 50 demonstrations. Tasks include inserting an HDMI connector, pulling out a key and placing a bottle on a shelf.",
+        "The release pairs main and wrist camera views with left and right tactile images, marker displacements, robot states and actions."
+      ],
+      "tech_points_zh": [
+        "每项任务各有 50 段示范，涵盖插入 HDMI 接头、拔出钥匙和将瓶子放入架子等操作。",
+        "数据同时提供主视角与腕部画面、左右触觉图像、标记点位移，以及机器人状态和动作。"
+      ],
+      "why_it_matters_en": "Aligned observations let researchers test what touch adds to a policy during contact and insertion.",
+      "why_it_matters_zh": "这些同步观测让研究者可以测试，触觉在接触和插入阶段能为操作策略提供多少额外信息。",
+      "source": {
+        "name": "GuidedVTLA team",
+        "type": "primary",
+        "url": "https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/Shengqi77/GuidedVTLA",
+        "https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/commit/1802ccf4c0533d955e9e0f9e5e9fbf0a6d96ffab"
+      ],
+      "confidence": "high",
+      "score": 79,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 24,
+        "novelty": 14,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-11-29-vqactflow-libero90-policy-weights",
+      "published_at": "2026-11-29T15:14:54Z",
+      "collected_at": "2026-11-30T00:06:56Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "manipulation",
+        "flow-matching",
+        "benchmark"
+      ],
+      "title_en": "VQActFlow releases the LIBERO-90 policy checkpoint behind its manipulation results",
+      "title_zh": "VQActFlow 公开用于复现 LIBERO-90 操作实验的策略权重",
+      "summary_en": "The VQActFlow team published the policy checkpoint used for its LIBERO-90 results, alongside an action tokenizer and an optional feasibility critic. The release includes the settings for comparing the same policy with and without critic guidance.",
+      "summary_zh": "VQActFlow 团队公开了 LIBERO-90 实验所用的策略权重，并提供动作分词器和可选的可行性评估模型。研究者可以用配套配置比较同一策略在启用或关闭评估模型引导时的表现。",
+      "tech_points_en": [
+        "The policy predicts 32 actions at a time from two camera views, robot state and a language instruction. It executes the first 16 before replanning.",
+        "At a classifier-free guidance weight of 2.0, the authors report that adding critic guidance raised simulated task success from 77.6% to 80.5%."
+      ],
+      "tech_points_zh": [
+        "策略根据两路摄像头画面、机器人状态和语言指令一次预测 32 步动作，执行前 16 步后重新规划。",
+        "在无分类器引导权重设为 2.0 时，作者报告加入可行性引导后，仿真任务成功率从 77.6% 升至 80.5%。"
+      ],
+      "why_it_matters_en": "The public checkpoint lets other teams test which simulated tasks benefit from steering the action sequence at inference time.",
+      "why_it_matters_zh": "其他团队可以使用这份权重检验，哪些仿真任务能从推理阶段的动作序列调整中获益。",
+      "source": {
+        "name": "VQActFlow team",
+        "type": "primary",
+        "url": "https://huggingface.co/kelvinzhaozg/VQActFlow-LIBERO90-Policy",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/zhigenzhao/VQActFlow",
+        "https://huggingface.co/kelvinzhaozg/VQActFlow-LIBERO90-Policy/commit/e9d073590a04d0b56674fc7d52b8291cd364efd0"
+      ],
+      "confidence": "high",
+      "score": 80,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 14,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-11-29-qwen-code-0291-worker-polling",
+      "published_at": "2026-11-29T17:43:37Z",
+      "collected_at": "2026-11-30T00:06:56Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "coding-agents",
+        "scheduling",
+        "reliability"
+      ],
+      "title_en": "Qwen Code 0.29.1 lets hosted workers claim released sessions by polling",
+      "title_zh": "Qwen Code 0.29.1 支持托管执行器主动领取已释放的会话",
+      "summary_en": "Qwen Code added an opt-in scheduling mode for hosted coding agents. Workers can poll for released sessions instead of waiting for round-robin assignment, and sessions can reuse an external workspace.",
+      "summary_zh": "Qwen Code 为托管编程智能体新增可选调度模式。执行器可主动轮询并领取已释放的会话，默认仍使用轮转分配。多个会话还可复用同一个外部工作区。",
+      "tech_points_en": [
+        "A worker skips sessions it cannot load, and one worker's poll need not block unrelated workers.",
+        "A shared external workspace supports concurrent read-only dispatch as well as reattachment and recovery."
+      ],
+      "tech_points_zh": [
+        "执行器会跳过无法加载的会话，一次轮询也不会阻塞无关执行器。",
+        "共享外部工作区允许并发分派只读任务，也支持会话重新接入和恢复。"
+      ],
+      "why_it_matters_en": "Worker-side claiming gives operators another way to distribute released sessions across a pool, while workspace reuse reduces the need for separate copies.",
+      "why_it_matters_zh": "执行器主动领取会话为任务池增加了一种分配方式，共用工作区则减少了为每个会话保留独立副本的需要。",
+      "source": {
+        "name": "Qwen Code",
+        "type": "primary",
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/QwenLM/qwen-code/pull/18626"
+      ],
+      "confidence": "high",
+      "score": 76,
+      "score_breakdown": {
+        "relevance": 27,
+        "evidence": 24,
+        "novelty": 13,
+        "technical_depth": 12,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-11-29-opencode-243-structured-subagents",
+      "published_at": "2026-11-29T19:38:33Z",
+      "collected_at": "2026-11-30T00:06:56Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "coding-agents",
+        "multi-agent",
+        "structured-output"
+      ],
+      "title_en": "OpenCode 2.4.3 lets Code Mode scripts await schema-validated subagent results",
+      "title_zh": "OpenCode 2.4.3 支持在 Code Mode 中等待子智能体返回经校验的结构化结果",
+      "summary_en": "OpenCode added two opt-in calls to Code Mode. A script can delegate work to a child agent or make an isolated model call. Both can return data checked against a JSON Schema supplied by the caller.",
+      "summary_zh": "OpenCode 在 Code Mode 中新增两种需显式启用的调用。脚本可以把任务交给子智能体，也可以单独调用模型，两者都能按调用方提供的 JSON Schema 校验返回数据。",
+      "tech_points_en": [
+        "The agent call waits for its child session to finish. If the child's structured output fails validation, it receives the failing field paths and can correct them.",
+        "The separate model call uses neither tools nor conversation history, which lets a script request a single structured transformation."
+      ],
+      "tech_points_zh": [
+        "智能体调用会等待子会话结束。子智能体的结构化输出若未通过校验，会收到出错字段的路径并可据此修正。",
+        "单独的模型调用不带工具和对话历史，可用于脚本中的一次结构化转换。"
+      ],
+      "why_it_matters_en": "Scripts can pass validated fields from a delegated task to the next step without parsing free-form replies.",
+      "why_it_matters_zh": "脚本可以把委派任务返回的已校验字段直接传给下一步，省去解析自由文本回复的工作。",
+      "source": {
+        "name": "OpenCode",
+        "type": "primary",
+        "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/anomalyco/opencode/pull/66278"
+      ],
+      "confidence": "high",
+      "score": 81,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 15,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-11-29-heft-grasp-force-benchmark",
+      "published_at": "2026-11-29T23:46:43Z",
+      "collected_at": "2026-11-30T00:06:56Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "grasping",
+        "benchmark",
+        "simulation"
+      ],
+      "title_en": "HEFT releases paired simulation trials for comparing five grip-force strategies",
+      "title_zh": "HEFT 公开五种夹持力策略的配对仿真测试数据",
+      "summary_en": "The HEFT grasp-force benchmark applies five controllers to the same objects, tilt angles and random seeds in MuJoCo. Its held-out split contains 41,700 simulated lifts with 139 unseen objects and records success, drops and crushing.",
+      "summary_zh": "HEFT 夹持力基准在 MuJoCo 中用相同物体、倾角和随机种子测试五种控制策略。留出集记录了对 139 个未见物体的 41,700 次仿真提举，区分成功、掉落和压坏三种结果。",
+      "tech_points_en": [
+        "The release includes 100 Hz traces of commanded grip, measured load, slip and events. The simulated wrist measurements include noise and delay.",
+        "The authors report 92.7% success for HEFT-safe and 66.7% for the AutoGrasp baseline on held-out objects. Object priors use sampled errors and the crushing threshold is modeled."
+      ],
+      "tech_points_zh": [
+        "数据提供 100 Hz 的夹持力指令、负载测量、滑移和事件记录，仿真腕部测量加入了噪声与延迟。",
+        "作者报告 HEFT-safe 和 AutoGrasp 基线在留出物体上的成功率分别为 92.7% 和 66.7%。物体先验中的误差通过采样生成，压坏判定也采用仿真阈值。"
+      ],
+      "why_it_matters_en": "The paired trials let researchers trace why the same simulated lift succeeds with one controller and fails with another.",
+      "why_it_matters_zh": "配对记录让研究者能够追踪，同一次仿真提举为什么在更换控制策略后会从失败变为成功。",
+      "source": {
+        "name": "ACWArob",
+        "type": "primary",
+        "url": "https://huggingface.co/datasets/ACWArob/heft-grasp-benchmark",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/datasets/ACWArob/heft-grasp-benchmark/blob/main/catalog_heldout/report.md",
+        "https://huggingface.co/datasets/ACWArob/heft-grasp-benchmark/commit/52416eff1eab5c1c3a0bcffd28670c9518261637"
+      ],
+      "confidence": "high",
+      "score": 80,
+      "score_breakdown": {
+        "relevance": 27,
+        "evidence": 24,
+        "novelty": 15,
+        "technical_depth": 14,
+        "traction": 0
+      }
     }
   ]
 }

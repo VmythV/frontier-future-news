@@ -2,6 +2,114 @@
 
 # World models / 世界模型
 
+<a id="2026-11-29-driversi-world-action-checkpoints"></a>
+## [DriveRSI 公开将驾驶策略、模拟器和评估器整合在一起的模型权重](https://huggingface.co/DriveRSI/DriveRSI)
+
+**English:** [DriveRSI releases driving checkpoints that combine a policy, simulator and evaluator](https://huggingface.co/DriveRSI/DriveRSI)
+
+- **发布 / Published:** `2026-11-29T07:45:42Z`
+- **来源 / Source:** [DriveRSI team](https://huggingface.co/DriveRSI/DriveRSI) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `simulation`, `planning`, `autonomous-driving`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+DriveRSI 公开驾驶世界动作模型权重，在同一网络内由不同专家分别承担策略、模拟和评估。面向 NAVSIM 和 HUGSIM 闭环评测的权重均可用于非商业研究。
+
+DriveRSI released weights for a driving world-action model that assigns policy, simulation and evaluation to separate experts within one network. The release includes checkpoints for NAVSIM and closed-loop HUGSIM evaluation under a non-commercial research license.
+
+### 技术点 / Technical points
+
+- Scale 版本还利用 SimScale 的合成场景训练。在作者的 HUGSIM 零样本闭环测试中，其 HD-Score 为 45.1，基础版 DriveRSI 为 38.8。
+  - The Scale variant also trains on synthetic scenes from SimScale. In the authors' zero-shot closed-loop HUGSIM test, its HD-Score was 45.1 versus 38.8 for the base DriveRSI model.
+- 评测代码在 NAVSIM 上分别测量单轨迹规划和从八条候选轨迹中择优的表现。
+  - The evaluation code separates single-trajectory planning from selecting the best of eight candidates on NAVSIM.
+
+### 为什么重要 / Why it matters
+
+借助这些模型，研究者可以在模拟环境持续响应车辆动作的条件下，检验合成训练场景如何影响驾驶决策。
+
+The released variants make it possible to test how synthetic training scenes affect driving decisions as the simulated environment responds.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/DriveRSI/DriveRSI) · [Evidence 2](https://huggingface.co/DriveRSI/DriveRSI/commit/43701307d298fe088100f0066abe944ab2234c70)
+
+---
+
+<a id="2026-11-28-landv-video-lidar-world-weights"></a>
+## [LandV 公开同步预测多路视频与激光雷达的世界模型权重](https://huggingface.co/feng8/LandV)
+
+**English:** [LandV releases weights that predict camera video and LiDAR together](https://huggingface.co/feng8/LandV)
+
+- **发布 / Published:** `2026-11-28T14:49:31Z`
+- **来源 / Source:** [LandV team](https://huggingface.co/feng8/LandV) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `multimodal`, `lidar`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+LandV 从驾驶场景的一次同步观测出发，以 12 Hz 预测接下来 16 帧的六路摄像头画面及对应的 360 度激光雷达扫描。团队公开了联合推理权重和配置。
+
+LandV takes one synchronized observation of a driving scene and predicts the next 16 frames from six cameras along with 360-degree LiDAR scans at 12 Hz. The team released the joint inference weights and configuration.
+
+### 技术点 / Technical points
+
+- 用户可以改变天气、添加车辆或指定不同的自车轨迹，观察两种传感器的预测如何随之变化。
+  - Users can change the weather, introduce a vehicle or specify a different ego trajectory and inspect the effect on both sensor streams.
+- 推理示例以 nuScenes 场景为起点，将预测的图像和雷达扫描保存在同一文件中。
+  - The inference example starts from a nuScenes scene and saves the predicted images and scans in the same output file.
+
+### 为什么重要 / Why it matters
+
+成对的预测结果让研究者能核对，物体或轨迹的变化在图像和三维空间中是否一致。
+
+Paired forecasts make it possible to check whether a changed object or trajectory appears consistently in image space and in 3D.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/fjscfy/LandV) · [Evidence 2](https://huggingface.co/feng8/LandV/commit/07848ed5347b5f33ad1c9a37f73a860c28493d0e)
+
+---
+
+<a id="2026-11-28-buddhawm-six-control-checkpoints"></a>
+## [BuddhaWM 公开六个视觉控制环境的世界动作模型权重](https://github.com/Thrillcrazyer/BuddhaWM)
+
+**English:** [BuddhaWM releases world-action checkpoints for six visual control environments](https://github.com/Thrillcrazyer/BuddhaWM)
+
+- **发布 / Published:** `2026-11-28T12:11:02Z`
+- **来源 / Source:** [BuddhaWM](https://github.com/Thrillcrazyer/BuddhaWM) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `visual-planning`, `latent-dynamics`, `goal-conditioned-control`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+BuddhaWM 为 Cube、Drawer、PushT、Puzzle、Reacher 和 TwoRoom 分别公开了权重。模型学习补全缺失的动作和视觉状态，同一网络既能预测轨迹，也能规划通往目标图像的动作。
+
+BuddhaWM published environment-specific checkpoints for Cube, Drawer, PushT, Puzzle, Reacher and TwoRoom. The model learns to fill in missing actions and visual states, so the same network can predict a trajectory or plan toward a goal image.
+
+### 技术点 / Technical points
+
+- 训练时遮住序列的不同部分。一类任务根据动作预测未来视觉状态，另一类任务根据起点和目标推断中间的动作。
+  - Training masks different parts of a sequence. One task predicts future visual states from actions, while another infers the actions between the start and goal states.
+- PushT 权重包包含动作归一化统计量，以及训练到第 40,000 步时的常规权重和滑动平均权重。
+  - The PushT package includes action normalization statistics and both regular and moving-average weights from training step 40,000.
+
+### 为什么重要 / Why it matters
+
+研究者可以在每个环境中固定已学到的动力学，单独比较不同规划方法的表现。
+
+The checkpoints let researchers compare planning methods while holding the learned dynamics for each environment fixed.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/Thrillcrazyer/BuddhaWM-pusht) · [Evidence 2](https://huggingface.co/Thrillcrazyer/BuddhaWM-tworoom/commits/main)
+
+---
+
 <a id="2026-11-27-xiaomi-auto-world-model-2-simulation"></a>
 ## [小米确认汽车世界模型 2.0 已用于合成数据和仿真测试](https://weibo.com/ttarticle/p/show?id=2309405369910959407174)
 

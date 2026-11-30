@@ -2,6 +2,114 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-11-29-heft-grasp-force-benchmark"></a>
+## [HEFT 公开五种夹持力策略的配对仿真测试数据](https://huggingface.co/datasets/ACWArob/heft-grasp-benchmark)
+
+**English:** [HEFT releases paired simulation trials for comparing five grip-force strategies](https://huggingface.co/datasets/ACWArob/heft-grasp-benchmark)
+
+- **发布 / Published:** `2026-11-29T23:46:43Z`
+- **来源 / Source:** [ACWArob](https://huggingface.co/datasets/ACWArob/heft-grasp-benchmark) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `grasping`, `benchmark`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+HEFT 夹持力基准在 MuJoCo 中用相同物体、倾角和随机种子测试五种控制策略。留出集记录了对 139 个未见物体的 41,700 次仿真提举，区分成功、掉落和压坏三种结果。
+
+The HEFT grasp-force benchmark applies five controllers to the same objects, tilt angles and random seeds in MuJoCo. Its held-out split contains 41,700 simulated lifts with 139 unseen objects and records success, drops and crushing.
+
+### 技术点 / Technical points
+
+- 数据提供 100 Hz 的夹持力指令、负载测量、滑移和事件记录，仿真腕部测量加入了噪声与延迟。
+  - The release includes 100 Hz traces of commanded grip, measured load, slip and events. The simulated wrist measurements include noise and delay.
+- 作者报告 HEFT-safe 和 AutoGrasp 基线在留出物体上的成功率分别为 92.7% 和 66.7%。物体先验中的误差通过采样生成，压坏判定也采用仿真阈值。
+  - The authors report 92.7% success for HEFT-safe and 66.7% for the AutoGrasp baseline on held-out objects. Object priors use sampled errors and the crushing threshold is modeled.
+
+### 为什么重要 / Why it matters
+
+配对记录让研究者能够追踪，同一次仿真提举为什么在更换控制策略后会从失败变为成功。
+
+The paired trials let researchers trace why the same simulated lift succeeds with one controller and fails with another.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/ACWArob/heft-grasp-benchmark/blob/main/catalog_heldout/report.md) · [Evidence 2](https://huggingface.co/datasets/ACWArob/heft-grasp-benchmark/commit/52416eff1eab5c1c3a0bcffd28670c9518261637)
+
+---
+
+<a id="2026-11-29-vqactflow-libero90-policy-weights"></a>
+## [VQActFlow 公开用于复现 LIBERO-90 操作实验的策略权重](https://huggingface.co/kelvinzhaozg/VQActFlow-LIBERO90-Policy)
+
+**English:** [VQActFlow releases the LIBERO-90 policy checkpoint behind its manipulation results](https://huggingface.co/kelvinzhaozg/VQActFlow-LIBERO90-Policy)
+
+- **发布 / Published:** `2026-11-29T15:14:54Z`
+- **来源 / Source:** [VQActFlow team](https://huggingface.co/kelvinzhaozg/VQActFlow-LIBERO90-Policy) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `manipulation`, `flow-matching`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+VQActFlow 团队公开了 LIBERO-90 实验所用的策略权重，并提供动作分词器和可选的可行性评估模型。研究者可以用配套配置比较同一策略在启用或关闭评估模型引导时的表现。
+
+The VQActFlow team published the policy checkpoint used for its LIBERO-90 results, alongside an action tokenizer and an optional feasibility critic. The release includes the settings for comparing the same policy with and without critic guidance.
+
+### 技术点 / Technical points
+
+- 策略根据两路摄像头画面、机器人状态和语言指令一次预测 32 步动作，执行前 16 步后重新规划。
+  - The policy predicts 32 actions at a time from two camera views, robot state and a language instruction. It executes the first 16 before replanning.
+- 在无分类器引导权重设为 2.0 时，作者报告加入可行性引导后，仿真任务成功率从 77.6% 升至 80.5%。
+  - At a classifier-free guidance weight of 2.0, the authors report that adding critic guidance raised simulated task success from 77.6% to 80.5%.
+
+### 为什么重要 / Why it matters
+
+其他团队可以使用这份权重检验，哪些仿真任务能从推理阶段的动作序列调整中获益。
+
+The public checkpoint lets other teams test which simulated tasks benefit from steering the action sequence at inference time.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/zhigenzhao/VQActFlow) · [Evidence 2](https://huggingface.co/kelvinzhaozg/VQActFlow-LIBERO90-Policy/commit/e9d073590a04d0b56674fc7d52b8291cd364efd0)
+
+---
+
+<a id="2026-11-29-guidedvtla-tactile-training-data"></a>
+## [GuidedVTLA 公开 400 段同步记录视觉与触觉的仿真操作示范](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC)
+
+**English:** [GuidedVTLA publishes 400 simulated manipulation demonstrations with touch and vision](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC)
+
+- **发布 / Published:** `2026-11-29T08:52:28Z`
+- **来源 / Source:** [GuidedVTLA team](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `dataset`, `tactile`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+GuidedVTLA 团队公开了八项操作任务的 UniVTAC 训练数据。400 段示范共 81,499 帧，将摄像头画面、机器人动作与夹爪两侧的触觉信号对齐。
+
+The GuidedVTLA team released the UniVTAC training data for eight manipulation tasks. The 400 demonstrations cover 81,499 frames, pairing camera views and robot actions with tactile signals from both sides of the gripper.
+
+### 技术点 / Technical points
+
+- 每项任务各有 50 段示范，涵盖插入 HDMI 接头、拔出钥匙和将瓶子放入架子等操作。
+  - Each task has 50 demonstrations. Tasks include inserting an HDMI connector, pulling out a key and placing a bottle on a shelf.
+- 数据同时提供主视角与腕部画面、左右触觉图像、标记点位移，以及机器人状态和动作。
+  - The release pairs main and wrist camera views with left and right tactile images, marker displacements, robot states and actions.
+
+### 为什么重要 / Why it matters
+
+这些同步观测让研究者可以测试，触觉在接触和插入阶段能为操作策略提供多少额外信息。
+
+Aligned observations let researchers test what touch adds to a policy during contact and insertion.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/Shengqi77/GuidedVTLA) · [Evidence 2](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/commit/1802ccf4c0533d955e9e0f9e5e9fbf0a6d96ffab)
+
+---
+
 <a id="2026-11-27-arete-monocular-stereo-hand-depth"></a>
 ## [Arete Robotics 发布单目与双目手部追踪的逐帧对照数据](https://huggingface.co/datasets/arete-robotics/mono-vs-stereo-hands)
 
