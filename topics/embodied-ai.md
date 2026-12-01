@@ -2,6 +2,150 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-11-30-sawman-six-view-aerial-action-clips"></a>
+## [SAWMAN 发布 352,942 段六视角仿真飞行视频，用于训练世界模型](https://huggingface.co/datasets/EmbodiedCity/SAWMAN-Dataset)
+
+**English:** [SAWMAN publishes 352,942 six-view clips for aerial world models](https://huggingface.co/datasets/EmbodiedCity/SAWMAN-Dataset)
+
+- **发布 / Published:** `2026-11-30T16:58:24Z`
+- **来源 / Source:** [EmbodiedCity](https://huggingface.co/datasets/EmbodiedCity/SAWMAN-Dataset) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `dataset`, `simulation`, `aerial-navigation`, `action-conditioning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+EmbodiedCity 发布 SAWMAN 完整数据集及分片校验值。团队在 15 个仿真环境中记录了 95,743 段飞行动作，经时间反转和相机视角重映射，得到 352,942 段视频。
+
+EmbodiedCity completed the SAWMAN dataset and published checksums for its video shards. The release starts from 95,743 recorded movements in 15 simulated environments and reaches 352,942 clips after time reversal and camera-view remapping.
+
+### 技术点 / Technical points
+
+- 每段视频同时呈现六个方向，包含移动前的观测和之后的 20 帧。
+  - Each clip shows six directions simultaneously and contains the observation before a movement plus 20 subsequent frames.
+- 标注分别记录原始动作和增强后的动作标签。时间反转会翻转方向标签，视角重映射则保留帧序。
+  - Annotations distinguish the recorded action from its augmented label. Reversing time reverses the movement label, while view remapping retains frame order.
+
+### 为什么重要 / Why it matters
+
+研究者可检验飞行世界模型在给定移动动作后，对各个方向的景象能否作出彼此一致的预测。
+
+The clips let researchers test whether an aerial world model predicts consistent views in every direction after a specified movement.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/EmbodiedCity/SAWMAN-Dataset/commit/e352f86862e7d4e4e05f4dca734d3afbe48f8a1c) · [Evidence 2](https://github.com/EmbodiedCity/SAWMAN)
+
+---
+
+<a id="2026-11-30-physbrain-robodojo-bimanual-policy"></a>
+## [DeepCybo 发布在 RoboDojo 上微调的 PhysBrain 双臂操作策略](https://huggingface.co/DeepCybo/PhysBrain-1.5-VLA-3B-RoboDojo)
+
+**English:** [DeepCybo releases a PhysBrain policy for bimanual manipulation in RoboDojo](https://huggingface.co/DeepCybo/PhysBrain-1.5-VLA-3B-RoboDojo)
+
+- **发布 / Published:** `2026-11-30T08:26:52Z`
+- **来源 / Source:** [DeepCybo](https://huggingface.co/DeepCybo/PhysBrain-1.5-VLA-3B-RoboDojo) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `vla`, `robotics`, `bimanual-manipulation`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `77/100`
+
+### 摘要 / Summary
+
+DeepCybo 发布了 PhysBrain-1.5-VLA-3B 的 RoboDojo 微调权重。策略根据任务指令、相机图像和机器人状态，预测两条手臂的关节位置及各自的夹爪开度。
+
+DeepCybo released the RoboDojo checkpoint for PhysBrain-1.5-VLA-3B. The policy takes a task instruction, camera images and the robot state to predict joint positions for both arms and the opening of each gripper.
+
+### 技术点 / Technical points
+
+- 这款 3B 动作模型使用 PhysBrain 1.5-2B 作为视觉语言骨干。
+  - The 3B action model uses PhysBrain 1.5-2B as its vision-language backbone.
+- 项目提供 RoboDojo 评测适配器、微调代码，以及从头部和腕部相机录制的任务回合视频。
+  - The project supplies a RoboDojo evaluation adapter, fine-tuning code and episode recordings from head and wrist cameras.
+
+### 为什么重要 / Why it matters
+
+研究者可在统一的仿真环境中复测策略，并在双臂配合失误时从两个视角检查动作。
+
+Researchers can replay the policy in a shared simulator and inspect both camera views when the arms fail to coordinate.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/DeepCybo/PhysBrain-1.5-VLA-3B-RoboDojo/commit/7df5d18fef612b8f6ef2acdef6d2f9f2f5bfc844) · [Evidence 2](https://github.com/DeepCybo-PhysAI/PhysBrain-1.5-VLA-3B)
+
+---
+
+<a id="2026-11-30-innata-robocasa-original-instructions"></a>
+## [智源发布直接按 RoboCasa365 原始指令执行任务的 Innata-0 权重](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-OriginalCmd)
+
+**English:** [BAAI releases an Innata-0 checkpoint tested on unmodified RoboCasa365 instructions](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-OriginalCmd)
+
+- **发布 / Published:** `2026-11-30T04:35:20Z`
+- **来源 / Source:** [Beijing Academy of Artificial Intelligence](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-OriginalCmd) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `simulation`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+智源发布了用 RoboCasa 人类示范微调的独立 Innata-0 世界动作模型。在团队的仿真测试中，策略全程使用任务原始指令，关闭规划与恢复智能体后，共完成 2,500 个回合中的 1,576 个。
+
+BAAI released a standalone Innata-0 world action model fine-tuned on RoboCasa human demonstrations. In the team's simulation runs, the policy completed 1,576 of 2,500 episodes using the original task instruction throughout, with planning and recovery agents disabled.
+
+### 技术点 / Technical points
+
+- 策略读取三个相机视角和机器人状态，连续执行 16 个动作后再次观察场景。
+  - The policy takes three camera views and the robot state, then executes 16 actions before it observes the scene again.
+- 在已见原子任务上，成功回合数为 810/900，在未见组合任务上为 253/800。
+  - Success reached 810 of 900 episodes on seen atomic tasks and 253 of 800 on unseen composite tasks.
+
+### 为什么重要 / Why it matters
+
+这项评测单独考察策略在固定指令下的执行能力，也显示出将技能组合用于陌生任务的难度。
+
+The evaluation isolates what the policy can do with a fixed instruction and shows where unfamiliar combinations of skills remain difficult.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-OriginalCmd/commit/ed3e810adb637971b257a050b27f28a9f439eacc) · [Evidence 2](https://baai-eai.github.io/innata-0/)
+
+---
+
+<a id="2026-11-30-motubrain-four-step-vlabench-policy"></a>
+## [Motubrain 2.0 发布面向 VLABench 的四步蒸馏操作策略](https://huggingface.co/GensPI/Motubrain2.0-VLABench)
+
+**English:** [Motubrain 2.0 releases a four-step manipulation policy for VLABench](https://huggingface.co/GensPI/Motubrain2.0-VLABench)
+
+- **发布 / Published:** `2026-11-30T03:10:50Z`
+- **来源 / Source:** [Motubrain team](https://huggingface.co/GensPI/Motubrain2.0-VLABench) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `manipulation`, `distillation`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
+
+### 摘要 / Summary
+
+Motubrain 团队发布四步蒸馏策略，并在相同的 2,460 个仿真场景中与 30 步教师策略比较。团队报告的平均成功率分别为 67.08% 和 65.04%。
+
+The Motubrain team released a four-step student policy and compared it with its 30-step teacher on the same 2,460 simulated scenes. The authors report average success of 67.08% for the student and 65.04% for the teacher.
+
+### 技术点 / Technical points
+
+- 两种策略均在十项操作任务上接受测试，汇总分数对五个评测组等权平均。
+  - Both policies were tested on ten manipulation tasks. The summary gives equal weight to five evaluation groups.
+- 增幅最大的是未见纹理组，成功率从 72.8% 升至 78.0%。
+  - The largest gain was on unfamiliar textures, where success rose from 72.8% to 78.0%.
+
+### 为什么重要 / Why it matters
+
+研究者可用已发布的权重检验，减少采样步数后，操作策略在不同场景中还能保留多少能力。
+
+The released weights let researchers test how much manipulation performance survives a reduction in sampling steps.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/GensPI/Motubrain2.0-VLABench/commit/28a4e62e99e0a64b7e04df0336303ab05dc2874d) · [Evidence 2](https://huggingface.co/GensPI/Motubrain2.0-VLABench/commit/705ba4452090283592325c312892c075a4d03d32)
+
+---
+
 <a id="2026-11-29-heft-grasp-force-benchmark"></a>
 ## [HEFT 公开五种夹持力策略的配对仿真测试数据](https://huggingface.co/datasets/ACWArob/heft-grasp-benchmark)
 

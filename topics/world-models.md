@@ -2,6 +2,114 @@
 
 # World models / 世界模型
 
+<a id="2026-11-30-sawman-six-view-aerial-action-clips"></a>
+## [SAWMAN 发布 352,942 段六视角仿真飞行视频，用于训练世界模型](https://huggingface.co/datasets/EmbodiedCity/SAWMAN-Dataset)
+
+**English:** [SAWMAN publishes 352,942 six-view clips for aerial world models](https://huggingface.co/datasets/EmbodiedCity/SAWMAN-Dataset)
+
+- **发布 / Published:** `2026-11-30T16:58:24Z`
+- **来源 / Source:** [EmbodiedCity](https://huggingface.co/datasets/EmbodiedCity/SAWMAN-Dataset) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `dataset`, `simulation`, `aerial-navigation`, `action-conditioning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+EmbodiedCity 发布 SAWMAN 完整数据集及分片校验值。团队在 15 个仿真环境中记录了 95,743 段飞行动作，经时间反转和相机视角重映射，得到 352,942 段视频。
+
+EmbodiedCity completed the SAWMAN dataset and published checksums for its video shards. The release starts from 95,743 recorded movements in 15 simulated environments and reaches 352,942 clips after time reversal and camera-view remapping.
+
+### 技术点 / Technical points
+
+- 每段视频同时呈现六个方向，包含移动前的观测和之后的 20 帧。
+  - Each clip shows six directions simultaneously and contains the observation before a movement plus 20 subsequent frames.
+- 标注分别记录原始动作和增强后的动作标签。时间反转会翻转方向标签，视角重映射则保留帧序。
+  - Annotations distinguish the recorded action from its augmented label. Reversing time reverses the movement label, while view remapping retains frame order.
+
+### 为什么重要 / Why it matters
+
+研究者可检验飞行世界模型在给定移动动作后，对各个方向的景象能否作出彼此一致的预测。
+
+The clips let researchers test whether an aerial world model predicts consistent views in every direction after a specified movement.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/EmbodiedCity/SAWMAN-Dataset/commit/e352f86862e7d4e4e05f4dca734d3afbe48f8a1c) · [Evidence 2](https://github.com/EmbodiedCity/SAWMAN)
+
+---
+
+<a id="2026-11-30-eo-jepa-weather-conditioned-land-forecasts"></a>
+## [EO-JEPA 发布利用天气预测地表变化的世界模型权重](https://huggingface.co/Diaa241/EO-JEPA)
+
+**English:** [EO-JEPA releases weights for forecasting land-surface change from weather](https://huggingface.co/Diaa241/EO-JEPA)
+
+- **发布 / Published:** `2026-11-30T05:21:09Z`
+- **来源 / Source:** [EO-JEPA authors](https://huggingface.co/Diaa241/EO-JEPA) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `latent-dynamics`, `earth-observation`, `forecasting`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+EO-JEPA 团队发布了预测器和解码器权重，用于预报 Sentinel-2 影像中的地表变化。模型根据天气在潜在空间中推演。在 EarthNet2021 的 700 天季节性预测任务上，作者报告的 EarthNetScore 为 0.263，对比中最强的学习型基线为 0.219。
+
+EO-JEPA released its predictor and decoders for forecasting changes in Sentinel-2 imagery. Weather drives the model forward in latent space. On the 700-day EarthNet2021 Seasonal track, the authors report an EarthNetScore of 0.263 versus 0.219 for the best learned baseline they compared.
+
+### 技术点 / Technical points
+
+- 预测器使用 ERA5-Land 的 15 个天气变量，每一步向前推演十天。
+  - The predictor uses 15 ERA5-Land weather variables and advances in ten-day steps.
+- 预测状态到输出阶段才由解码器转换成可见光和近红外波段的反射率。
+  - Only the output decoder converts predicted states into reflectance values for the visible and near-infrared bands.
+
+### 为什么重要 / Why it matters
+
+公开权重使研究者能够检验在给定天气条件下，地表预测误差如何随多个生长季累积。
+
+The public weights make it possible to test how errors accumulate over multiple growing seasons under specified weather conditions.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/Diaa241/EO-JEPA/commit/0a61a9fb47f2e88b2ee825a359d0113db6f41e22) · [Evidence 2](https://mbzuai-oryx.github.io/EO-JEPA/)
+
+---
+
+<a id="2026-11-30-innata-robocasa-original-instructions"></a>
+## [智源发布直接按 RoboCasa365 原始指令执行任务的 Innata-0 权重](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-OriginalCmd)
+
+**English:** [BAAI releases an Innata-0 checkpoint tested on unmodified RoboCasa365 instructions](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-OriginalCmd)
+
+- **发布 / Published:** `2026-11-30T04:35:20Z`
+- **来源 / Source:** [Beijing Academy of Artificial Intelligence](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-OriginalCmd) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `simulation`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+智源发布了用 RoboCasa 人类示范微调的独立 Innata-0 世界动作模型。在团队的仿真测试中，策略全程使用任务原始指令，关闭规划与恢复智能体后，共完成 2,500 个回合中的 1,576 个。
+
+BAAI released a standalone Innata-0 world action model fine-tuned on RoboCasa human demonstrations. In the team's simulation runs, the policy completed 1,576 of 2,500 episodes using the original task instruction throughout, with planning and recovery agents disabled.
+
+### 技术点 / Technical points
+
+- 策略读取三个相机视角和机器人状态，连续执行 16 个动作后再次观察场景。
+  - The policy takes three camera views and the robot state, then executes 16 actions before it observes the scene again.
+- 在已见原子任务上，成功回合数为 810/900，在未见组合任务上为 253/800。
+  - Success reached 810 of 900 episodes on seen atomic tasks and 253 of 800 on unseen composite tasks.
+
+### 为什么重要 / Why it matters
+
+这项评测单独考察策略在固定指令下的执行能力，也显示出将技能组合用于陌生任务的难度。
+
+The evaluation isolates what the policy can do with a fixed instruction and shows where unfamiliar combinations of skills remain difficult.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-OriginalCmd/commit/ed3e810adb637971b257a050b27f28a9f439eacc) · [Evidence 2](https://baai-eai.github.io/innata-0/)
+
+---
+
 <a id="2026-11-29-driversi-world-action-checkpoints"></a>
 ## [DriveRSI 公开将驾驶策略、模拟器和评估器整合在一起的模型权重](https://huggingface.co/DriveRSI/DriveRSI)
 

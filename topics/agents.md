@@ -2,6 +2,78 @@
 
 # Agents / 智能体
 
+<a id="2026-11-30-claude-code-workflow-agent-cancellation"></a>
+## [Claude Code 支持单独停止工作流中的一个智能体](https://github.com/anthropics/claude-code/releases/tag/v2.1.333)
+
+**English:** [Claude Code can stop one workflow agent while its peers continue](https://github.com/anthropics/claude-code/releases/tag/v2.1.333)
+
+- **发布 / Published:** `2026-11-30T22:30:49Z`
+- **来源 / Source:** [Anthropic](https://github.com/anthropics/claude-code/releases/tag/v2.1.333) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `code-review`, `coding-agent`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `77/100`
+
+### 摘要 / Summary
+
+Anthropic 发布 Claude Code 2.1.333。Claude 现可停止工作流中指定的一个智能体，让其余智能体继续执行任务。本地代码审查也可使用仓库维护者编写的审查规则。
+
+Anthropic released Claude Code 2.1.333. Claude can now stop an individual agent in a running workflow while other agents continue their tasks. Local code reviews also pick up the repository's own review instructions.
+
+### 技术点 / Technical points
+
+- 本地 /code-review 命令读取仓库默认分支根目录中的 REVIEW.md。
+  - The local /code-review command reads REVIEW.md from the root of the repository's default branch.
+- 在自托管运行器上，新 Claude Code 进程恢复子智能体时，会发出一次提示，说明此前未推送的文件改动可能已丢失。
+  - When a new Claude Code process resumes a subagent on a self-hosted runner, the subagent receives a one-time notice that earlier unpushed file changes may be missing.
+
+### 为什么重要 / Why it matters
+
+工作流可以及时终止单个智能体的任务，同时保留其他并行工作。审查人员也能在本地使用项目共用的规则。
+
+A workflow can cut off a single agent's work without interrupting parallel tasks, while reviewers can apply shared project rules locally.
+
+### 链接 / Links
+
+[Evidence 1](https://api.github.com/repos/anthropics/claude-code/releases/tags/v2.1.333)
+
+---
+
+<a id="2026-11-30-artiassembly-articulated-asset-benchmark"></a>
+## [ArtiAssembly 测试智能体能否把分散零件组装成可活动的三维物体](https://huggingface.co/datasets/AlayaLab/ArtiAssembly)
+
+**English:** [ArtiAssembly tests whether an agent can assemble moving 3D objects from loose parts](https://huggingface.co/datasets/AlayaLab/ArtiAssembly)
+
+- **发布 / Published:** `2026-11-30T13:11:37Z`
+- **来源 / Source:** [AlayaLab](https://huggingface.co/datasets/AlayaLab/ArtiAssembly) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `dataset`, `spatial-intelligence`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+AlayaLab 发布了包含 300 个可活动物体的基准。智能体拿到分散的零件网格、一张参考图和不完整的运动学描述后，需要编写 URDF 文件，说明各部件如何装配、如何运动。
+
+AlayaLab released a benchmark of 300 articulated objects. Given separate part meshes, one reference image and a partial kinematic description, an agent writes a URDF file specifying how the object fits together and moves.
+
+### 技术点 / Technical points
+
+- 模板给出关节类型和运动范围，智能体需要补全关节轴、原点等几何信息。
+  - The template supplies the joint types and their limits. The agent must recover joint axes, origins and other missing geometry.
+- 基准包含 120 个物体的评测子集，按参考装配结果检验各关节的轴向、枢轴位置和运动。
+  - The benchmark includes a 120-object evaluation subset and scores predicted axes, pivots and motion against reference assemblies.
+
+### 为什么重要 / Why it matters
+
+即使装配后的静态外观看起来合理，逐关节评分也能指出哪些部件在仿真中会沿错误的方向运动。
+
+The joint-level scores reveal when a reconstruction looks plausible in a still image but would move incorrectly in simulation.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/AlayaLab/ArtiAssembly/commit/1545d0b0e0e9effa1d964d6c88e4021f758a280a) · [Evidence 2](https://alaya-lab.github.io/AgentAssemble/)
+
+---
+
 <a id="2026-11-29-opencode-243-structured-subagents"></a>
 ## [OpenCode 2.4.3 支持在 Code Mode 中等待子智能体返回经校验的结构化结果](https://github.com/anomalyco/opencode/releases/tag/v2.4.3)
 
@@ -38,6 +110,42 @@ Scripts can pass validated fields from a delegated task to the next step without
 
 ---
 
+<a id="2026-11-29-sagemaker-optimizer-agent-model-evaluation"></a>
+## [SageMaker AI optimizer 智能体将模型选型、调优和上线监测串联起来](https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-optimizer-agent-guided/)
+
+**English:** [SageMaker AI optimizer connects model selection, tuning and production monitoring](https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-optimizer-agent-guided/)
+
+- **发布 / Published:** `2026-11-29T18:56:00Z`
+- **来源 / Source:** [Amazon Web Services](https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-optimizer-agent-guided/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `model-evaluation`, `tool-use`, `monitoring`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `78/100`
+
+### 摘要 / Summary
+
+SageMaker 智能体将应用目标转化为评测标准，按质量、延迟和成本对候选模型排序。如果现有模型未达标，它会比较改进方案的成本，并执行团队选定的方案。
+
+The SageMaker agent turns an application goal into evaluation criteria and ranks candidate models by quality, latency and cost. When the candidates fall short, it estimates the cost of improvement options and runs the ones the team selects.
+
+### 技术点 / Technical points
+
+- 智能体可以测试提示词或训练方案的改动，包括监督微调和直接偏好优化。
+  - The agent can test changes to prompts or training, including supervised fine-tuning and direct preference optimization.
+- 模型部署后，SageMaker 对线上流量抽样评分，并在质量下降时告警。
+  - After deployment, SageMaker scores a sample of live traffic and alerts the team when quality declines.
+
+### 为什么重要 / Why it matters
+
+团队可用同一组应用指标选择模型、判断调优成本是否值得，并在上线后跟踪质量。
+
+Teams can use the same application criteria to choose a model, decide whether tuning is worth the cost, and track quality after launch.
+
+### 链接 / Links
+
+[Evidence 1](https://aws.amazon.com/about-aws/whats-new/recent/feed/)
+
+---
+
 <a id="2026-11-29-qwen-code-0291-worker-polling"></a>
 ## [Qwen Code 0.29.1 支持托管执行器主动领取已释放的会话](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1)
 
@@ -71,6 +179,78 @@ Worker-side claiming gives operators another way to distribute released sessions
 ### 链接 / Links
 
 [Evidence 1](https://github.com/QwenLM/qwen-code/pull/18626)
+
+---
+
+<a id="2026-11-29-agentcore-payments-buyer-approved-checkout"></a>
+## [AgentCore 支持在对话中结账，每笔扣款须由买家确认](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/)
+
+**English:** [AgentCore adds checkout with buyer approval for each charge](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/)
+
+- **发布 / Published:** `2026-11-29T17:00:00Z`
+- **来源 / Source:** [Amazon Web Services](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `authorization`, `payments`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+AWS 为购物智能体开放 AgentCore 结账 API，支持 Stripe、PayPal 和 Amazon Pay。买家可在购物对话中确认商品和总价，支付资料由支付服务商收取。
+
+AWS opened AgentCore checkout APIs for shopping agents using Stripe, PayPal or Amazon Pay. The buyer approves the items and total inside the shopping conversation. The payment provider collects the payment details.
+
+### 技术点 / Technical points
+
+- AgentCore 保存带签名的授权记录，购物智能体无法改写。
+  - AgentCore keeps a signed approval record that the shopping agent cannot alter.
+- 商家可设置支出限额，并选择立即扣款或稍后请款。
+  - Merchants can set spending limits and choose immediate charging or later capture.
+
+### 为什么重要 / Why it matters
+
+即使下单步骤由智能体处理，商家仍可核查买家实际授权购买的商品和金额。
+
+A merchant can audit exactly what a buyer authorized even when an agent handled the steps leading up to payment.
+
+### 链接 / Links
+
+[Evidence 1](https://aws.amazon.com/about-aws/whats-new/recent/feed/)
+
+---
+
+<a id="2026-11-29-aws-transform-mainframe-build-agent"></a>
+## [AWS 预览大型机迁移智能体，可将获批需求追溯到代码和测试](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-mainframe-build-agent/)
+
+**English:** [AWS previews a build agent that traces mainframe migration requirements to tested code](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-mainframe-build-agent/)
+
+- **发布 / Published:** `2026-11-29T08:00:00Z`
+- **来源 / Source:** [Amazon Web Services](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-mainframe-build-agent/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agent`, `multi-agent`, `testing`, `mcp`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+AWS Transform 的大型机迁移预览功能让多个编程智能体依据同一组获批需求并行开发。交付报告把已实现的需求关联到代码和测试，并把待决定的问题交回团队。
+
+AWS Transform can now give parallel coding agents one approved set of requirements for a mainframe migration. A coverage report links each fulfilled requirement to its implementation and tests, and sends unresolved decisions back to the team.
+
+### 技术点 / Technical points
+
+- 构建开始前，架构师审阅拟议架构和需求。
+  - Architects review the proposed architecture and requirements before the build starts.
+- 验收测试在智能体编写代码前确定。团队可从 AWS Transform 或兼容 MCP 的编程智能体发起构建。
+  - Acceptance tests are set before agents write code. Teams can start a build from AWS Transform or an MCP-compatible coding agent.
+
+### 为什么重要 / Why it matters
+
+迁移团队可以逐项核对哪些业务规则已在新系统中得到测试，哪些仍需架构师判断。
+
+Teams can inspect which business rules survived a migration and which ones still need an architect's judgment.
+
+### 链接 / Links
+
+[Evidence 1](https://aws.amazon.com/about-aws/whats-new/recent/feed/)
 
 ---
 
