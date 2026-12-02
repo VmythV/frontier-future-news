@@ -2,6 +2,116 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-01-amazon-ergo-open-weights-coding-agents"></a>
+## [Amazon 发布面向长程编程智能体的 Ergo 模型权重](https://www.aboutamazon.com/amazon-ergo)
+
+**English:** [Amazon releases Ergo weights for long-running coding agents](https://www.aboutamazon.com/amazon-ergo)
+
+- **发布 / Published:** `2026-12-01T17:45:05Z`
+- **来源 / Source:** [Amazon](https://www.aboutamazon.com/amazon-ergo) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agent`, `open-weights`, `mixture-of-experts`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `94/100`
+
+### 摘要 / Summary
+
+Amazon 发布面向软件工程和多步智能体任务的 Ergo。开发者可下载权重自行部署，也可通过 Bedrock 调用。模型卡报告的 DeepSWE 成绩为 74.2%，Terminal-Bench 4.0 成绩为 46.2%。
+
+Amazon released Ergo for software engineering and multi-step agent workflows, with weights available for self-hosting and managed inference on Bedrock. Its model card reports 74.2% on DeepSWE and 46.2% on Terminal-Bench 4.0.
+
+### 技术点 / Technical points
+
+- Ergo 采用混合专家架构，总参数量为 1.1 万亿，每个词元激活 550 亿参数，上下文窗口为 100 万词元。
+  - Ergo uses a mixture-of-experts architecture with 1.1 trillion parameters in total and 55 billion active per token. Its context window is one million tokens.
+- Amazon 按 Ergo 开放权重许可证提供权重，并支持在 SageMaker AI 上微调。
+  - Amazon publishes the weights under its Ergo open-weight license and supports fine-tuning on SageMaker AI.
+
+### 为什么重要 / Why it matters
+
+团队既可使用托管服务，也可在自有基础设施上，评估同一模型处理自身代码库的表现。
+
+Teams can evaluate the same model on their own codebases through a managed service or on infrastructure they control.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/Amazon-FMR/Ergo) · [Evidence 2](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/)
+[Discussion 1](https://news.ycombinator.com/item?id=50718402)
+
+---
+
+<a id="2026-12-01-agentcore-runtime-strands-box-action-policies"></a>
+## [Bedrock AgentCore 支持在本地与云端使用同一套 Strands Box 动作规则](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/)
+
+**English:** [Bedrock AgentCore runs Strands Box with the same action policy locally and in the cloud](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/)
+
+- **发布 / Published:** `2026-12-01T16:00:00Z`
+- **来源 / Source:** [Amazon Web Services](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `agent-runtime`, `sandboxing`, `tool-use`, `safety`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+AWS 为 AgentCore Runtime 加入 Strands Box 支持。开发者可在本地用 Dogwood 策略测试智能体，再沿用相同规则部署到云端。每个云端会话使用独立的微型虚拟机，并在会话内检查动作。
+
+AWS added Strands Box support to AgentCore Runtime. Teams can test an agent against a Dogwood policy locally, then deploy it with the same rules. Each cloud session gets a separate microVM, with policy checks inside the session.
+
+### 技术点 / Technical points
+
+- 检查范围包括文件路径、命令、HTTP 请求和 MCP 工具调用。放行决定可取决于智能体此前执行过的动作。
+  - Checks cover file paths, commands, HTTP requests and MCP tool calls. A decision can depend on the agent’s earlier actions.
+- 网关为获准的出站请求附上工具凭据，CloudWatch Logs 同时记录放行与拒绝的动作。
+  - The gateway supplies tool credentials on approved outbound requests, and CloudWatch Logs records both allowed and denied actions.
+
+### 为什么重要 / Why it matters
+
+调试工具型智能体时，团队可在本地复现被拒绝的动作，并与云端会话的决策日志核对。
+
+Teams can reproduce a denied action locally and compare it with the cloud session’s decision log when debugging a tool-using agent.
+
+### 链接 / Links
+
+[Evidence 1](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-box-storage.html)
+
+---
+
+<a id="2026-12-01-safeworld-isaac-lab-arena-human-robot-safety"></a>
+## [SafeWorld 推出机器人与人共处场景的安全评测](https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/)
+
+**English:** [SafeWorld introduces a benchmark for robots working around people](https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/)
+
+- **发布 / Published:** `2026-12-01T10:00:08Z`
+- **来源 / Source:** [NVIDIA](https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `safety`, `benchmark`, `human-robot-interaction`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
+
+### 摘要 / Summary
+
+SafeWorld 与 NVIDIA 公布了基于 Isaac Lab-Arena 的公开基准，评估机器人在人附近执行任务时的安全表现。SafeWorld 还介绍了配套流程，可将自然语言描述的工作场所危险情形转为多种 Isaac Sim 仿真测试。
+
+SafeWorld and NVIDIA announced a public benchmark built on Isaac Lab-Arena for evaluating robots that perform tasks near people. SafeWorld also described a workflow that turns a plain-language workplace hazard into variations that can be tested in Isaac Sim.
+
+### 技术点 / Technical points
+
+- 首批人机交互场景用于在不同软件版本上重复测试。团队计划衡量任务完成情况、人员检测和机器人的停车表现。
+  - The initial human-robot interaction suite is designed for repeated tests across software releases. Planned metrics cover task completion, human detection and stopping behavior.
+- 双方还将 SafeWorld 的仿真风险测试与 NVIDIA OpenShell 集成，由后者控制机器人智能体对文件和网络的访问。
+  - The partners also integrated SafeWorld’s simulation-based risk checks with NVIDIA OpenShell, which controls the robot agent’s access to files and the network.
+
+### 为什么重要 / Why it matters
+
+重复同一组人机相遇场景，便于开发团队检查软件更新是否改变机器人执行任务时对人员的反应。
+
+Repeating the same encounters lets a team check whether a software update changes how a robot responds to a person while completing its task.
+
+### 链接 / Links
+
+[Evidence 1](https://isaaclabarena.safeworld.ai/) · [Evidence 2](https://www.webwire.com/ViewPressRel.asp?aId=364886)
+[Discussion 1](https://news.ycombinator.com/item?id=50722672)
+
+---
+
 <a id="2026-11-30-claude-code-workflow-agent-cancellation"></a>
 ## [Claude Code 支持单独停止工作流中的一个智能体](https://github.com/anthropics/claude-code/releases/tag/v2.1.333)
 
@@ -38,6 +148,150 @@ A workflow can cut off a single agent's work without interrupting parallel tasks
 
 ---
 
+<a id="2026-11-30-harness-squared-trains-fine-manipulation-skills"></a>
+## [Harness² 用编程智能体为机器人训练精细操作技能](https://arxiv.org/abs/2611.41846)
+
+**English:** [Harness² uses a coding agent to train skills for precision manipulation](https://arxiv.org/abs/2611.41846)
+
+- **发布 / Published:** `2026-11-30T18:39:03Z`
+- **来源 / Source:** [Zekai Li et al. (arXiv)](https://arxiv.org/abs/2611.41846) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robot-manipulation`, `coding-agent`, `sim-to-real`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+Harness² 让编程智能体在仿真中为视觉语言模型补齐操作能力。对于需要精确对准的阶段，它训练视觉定位器；对于需要控制接触的阶段，它训练专门的运动技能。
+
+In Harness², a coding agent uses simulation to build what a vision-language model needs for a task. It trains visual localizers for stages requiring precise alignment and specialized motor skills for stages requiring contact control.
+
+### 技术点 / Technical points
+
+- 在八项 RoboDojo 任务上，作者报告的平均成功率为 69.0%；逐项取此前最佳成绩再求平均为 38.5%。
+  - On eight RoboDojo tasks, the authors report 69.0% average success. Taking the best earlier result on each task gave a 38.5% average.
+- 在两项真实双臂插入任务上，Harness² 未使用真机示范，成功率超过每项任务用 100 条真机示范训练的视觉语言动作模型。
+  - On two physical dual-arm insertion tasks, Harness² used no real-robot demonstrations and outperformed a vision-language-action model trained with 100 real demonstrations per task.
+
+### 为什么重要 / Why it matters
+
+真机实验检验了编程智能体能否在获得真机示范之前，为装配任务构建所需的感知和控制技能。
+
+The physical trials test whether a coding agent can build the perception and control skills needed for assembly before it has access to real-robot demonstrations.
+
+### 链接 / Links
+
+[Evidence 1](https://galaxygeneralrobotics.github.io/Harness-2/)
+
+---
+
+<a id="2026-11-30-recwm-revises-actions-using-predicted-frames"></a>
+## [RecWM 根据预测画面重新检查并修正动作](https://arxiv.org/abs/2611.41827)
+
+**English:** [RecWM revises a planned action after predicting what it would see](https://arxiv.org/abs/2611.41827)
+
+- **发布 / Published:** `2026-11-30T18:30:56Z`
+- **来源 / Source:** [Yifei Dong et al. (arXiv)](https://arxiv.org/abs/2611.41827) · `research`
+- **分类 / Categories:** World models / 世界模型, Agents / 智能体
+- **标签 / Tags:** `planning`, `discrete-diffusion`, `navigation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+RecWM 同时生成推理过程、动作和预测观测。在同一个规划步骤内，模型会检查动作与预想场景是否相符，并可重新生成其中不一致的部分。
+
+RecWM generates reasoning, actions and predicted observations together. Within a single planning step, the model checks whether the proposed action fits the imagined scene and can regenerate parts of either prediction.
+
+### 技术点 / Technical points
+
+- 训练分两步进行：先学习由动作预测观测、由视觉上下文推断动作，再学习联合生成。
+  - Training first teaches the model to predict an observation given an action and to infer actions from visual context. A second stage trains joint generation.
+- 在涵盖网格游戏与第一人称导航的实验中，加入这一检查后，平均规划成功率由仅做联合解码时的 70.9% 提升至 79.1%。
+  - In tests covering grid games and first-person navigation, adding these checks raised average planning success from 70.9% to 79.1% compared with joint decoding alone.
+
+### 为什么重要 / Why it matters
+
+实验检验了世界模型能否从预测场景中及早发现不合适的动作，让规划器有机会修正。
+
+The experiments test whether a predicted scene can reveal a poor action choice early enough for the planner to revise it.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/F1y1113/RecWM)
+
+---
+
+<a id="2026-11-30-terrain-grounded-imagination-legged-locomotion"></a>
+## [Terrain-Grounded Imagination 利用已知地形训练足式机器人行走策略](https://arxiv.org/abs/2611.41771)
+
+**English:** [Terrain-Grounded Imagination trains legged policies with a known terrain map](https://arxiv.org/abs/2611.41771)
+
+- **发布 / Published:** `2026-11-30T18:09:18Z`
+- **来源 / Source:** [Matthias Heyrman and Marco Hutter (arXiv)](https://arxiv.org/abs/2611.41771) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `locomotion`, `model-based-rl`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+Matthias Heyrman 和 Marco Hutter 训练世界模型预测机器人在给定地形上的运动与接触。计算观测、奖励和回合终止条件时，系统直接查询仿真器中已有的地形几何，使模型能专注于机器人的动力学。
+
+Matthias Heyrman and Marco Hutter train a world model to predict a robot’s response to terrain already defined in simulation. Their method queries the terrain geometry when computing observations, rewards and episode endings, so the model can focus on the robot’s motion and contact.
+
+### 技术点 / Technical points
+
+- 在训练迭代次数相同的条件下，PPO 基线在人形机器人 2.5D 地形行走任务上的耗时是该方法的 6.1 倍，在四足机器人多接触行走任务上是 4.9 倍。
+  - At the same iteration count, PPO training took 6.1 times as long for humanoid locomotion on 2.5D terrain and 4.9 times as long for contact-rich quadruped locomotion.
+- 作者报告，该方法的任务成功率与 PPO 相当或更高，但人形机器人跌倒次数更多。
+  - The authors report comparable or better task success than PPO, with more falls for the humanoid.
+
+### 为什么重要 / Why it matters
+
+实验既量化了行走训练可节省的时间，也说明评估人形机器人时需要同时看任务成功率和跌倒次数。
+
+The comparison shows which parts of locomotion training can be accelerated and why fall counts still matter alongside task success.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/leggedrobotics/terrain-grounded-imagination)
+
+---
+
+<a id="2026-11-30-worldolympiad-2-continuous-action-evaluation"></a>
+## [WorldOlympiad 2.0 分别衡量世界模型预测的运动路径和速度](https://arxiv.org/abs/2611.41757)
+
+**English:** [WorldOlympiad 2.0 scores paths and timing in world-model videos](https://arxiv.org/abs/2611.41757)
+
+- **发布 / Published:** `2026-11-30T17:59:09Z`
+- **来源 / Source:** [Chengzhi Wang et al. (arXiv)](https://arxiv.org/abs/2611.41757) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `benchmark`, `motion-tracking`, `robot-manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+WorldOlympiad 2.0 从具身世界模型生成的视频中测量机器人运动。评测智能体构建经过物理仿真检验的参考样例，并适配各模型的输入输出接口。作者为五个模型分别评测了 500 个样例。
+
+WorldOlympiad 2.0 measures robot motion directly in videos generated by embodied world models. Its evaluation agent builds physics-checked reference cases and adapts them to each model’s interface. The authors evaluated five models on 500 cases each.
+
+### 技术点 / Technical points
+
+- 评测器从 RGB 视频帧恢复连续轨迹，先在忽略速度差异的条件下比较路径形状，再比较对应时刻的速度向量。
+  - The evaluator derives continuous trajectories from RGB frames. It compares path shape independently of speed, then compares velocity vectors at corresponding times.
+- 在作者的测试中，GR00T 经仿真器执行得到的轨迹综合得分较高，但在连续动作指标上排名末位。
+  - In the authors’ tests, GR00T rollouts executed in simulation scored well overall yet ranked last on the continuous-action metric.
+
+### 为什么重要 / Why it matters
+
+研究者可以识别这样的模型：画面看起来可信，机器人的运动路线或速度却有偏差。
+
+Researchers can identify a model that produces convincing frames while moving the robot along the wrong path or at the wrong speed.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/alibaba-damo-academy/WorldOlympiad) · [Evidence 2](https://huggingface.co/datasets/Chengzhiwww/WorldOlympiad2.0)
+
+---
+
 <a id="2026-11-30-sawman-six-view-aerial-action-clips"></a>
 ## [SAWMAN 发布 352,942 段六视角仿真飞行视频，用于训练世界模型](https://huggingface.co/datasets/EmbodiedCity/SAWMAN-Dataset)
 
@@ -71,6 +325,78 @@ The clips let researchers test whether an aerial world model predicts consistent
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/datasets/EmbodiedCity/SAWMAN-Dataset/commit/e352f86862e7d4e4e05f4dca734d3afbe48f8a1c) · [Evidence 2](https://github.com/EmbodiedCity/SAWMAN)
+
+---
+
+<a id="2026-11-30-rosetta-touch-force-matched-tactile-data"></a>
+## [Rosetta Touch 用相同按压力比较三类触觉传感器](https://arxiv.org/abs/2611.41552)
+
+**English:** [Rosetta Touch records matched contacts across three tactile sensor families](https://arxiv.org/abs/2611.41552)
+
+- **发布 / Published:** `2026-11-30T16:26:47Z`
+- **来源 / Source:** [Jingchao Hou et al. (arXiv)](https://arxiv.org/abs/2611.41552) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `tactile-sensing`, `dataset`, `robotics`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+Rosetta Touch 论文报告了机器人在 DIGIT、GelSight Mini 和 Daimon 三类传感器上完成的约 6.5 万次按压。机器人在相同位置复现同一施力过程，方便研究者比较各设备对同一次接触的响应。已采集的数据可向团队申请。
+
+Rosetta Touch describes about 65,000 robot-controlled presses on DIGIT, GelSight Mini and Daimon sensors. The robot repeats the same force profile at the same contact location so researchers can measure how each device renders a touch. The recordings collected so far are available by request.
+
+### 技术点 / Technical points
+
+- 主数据集对每类传感器各取一台设备，使用 23 种压头，每种压头执行 945 条力轨迹。另以四台设备采集留出测试数据。
+  - The main collection uses 23 indenter shapes and 945 force trajectories per indenter on one unit from each sensor family. Four additional units supply held-out recordings.
+- 用配对读数训练的编码器能跨传感器类别估计未见物体上的接触力，但迁移到新的 DIGIT 设备时表现不佳。
+  - An encoder trained on paired readings could estimate force on unseen objects across sensor families. It struggled to transfer to new units of DIGIT.
+
+### 为什么重要 / Why it matters
+
+这些配对记录可用于检验：更换触觉传感器后，即使换上的是同型号设备，机器人还需要做多少校准。
+
+Matched inputs make it possible to test how much calibration a robot needs when a tactile sensor is replaced, even with another unit of the same model.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/hsp-iit/rosetta-touch)
+
+---
+
+<a id="2026-11-30-phonebench-cross-app-value-transfer"></a>
+## [PhoneBench 检验手机智能体能否跨应用传递正确的信息](https://arxiv.org/abs/2611.41383)
+
+**English:** [PhoneBench tests whether phone agents carry the right information across apps](https://arxiv.org/abs/2611.41383)
+
+- **发布 / Published:** `2026-11-30T15:19:49Z`
+- **来源 / Source:** [Owais Aijaz et al. (arXiv)](https://arxiv.org/abs/2611.41383) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `computer-use`, `mobile-agents`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+PhoneBench 在安卓模拟器中设置了 13 个应用。困难集的 178 项任务要求智能体澄清歧义，或从一个应用找到时间、电话号码等信息，再到另一个应用使用。作者测试中得分最高的 GLM-5.3-Flash 平均成功率为 10.5%。
+
+PhoneBench puts 13 apps in an Android emulator. Its 178-task hard split asks agents to resolve ambiguities or carry details such as a time or phone number between apps. GLM-5.3-Flash led the authors’ tests with 10.5% average success.
+
+### 技术点 / Technical points
+
+- 评分程序检查应用的最终状态，既核对指定修改，也排查意外改动。作者还用接近完成但含有错误的执行结果检验每个评分程序。
+  - Programmatic checks inspect the final app state for both the requested change and unintended edits. The authors test each checker on executions that come close to the goal but contain an error.
+- 在普通步骤上，表现最好的智能体完成率可达 89%；在需要跨应用传递具体信息的步骤上，最高完成率为 18%。
+  - The strongest agents completed up to 89% of routine steps, but at most 18% of steps that required carrying a value between apps.
+
+### 为什么重要 / Why it matters
+
+逐步评分能区分两类失败：智能体在何处不会操作界面，又在何处找错或用错了信息。
+
+Scoring individual steps helps distinguish trouble operating the interface from trouble identifying and reusing the right detail.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2611.41383v1)
 
 ---
 
@@ -254,6 +580,42 @@ The released weights let researchers test how much manipulation performance surv
 
 ---
 
+<a id="2026-11-30-tensororbit-gripper-conditioned-world-simulator"></a>
+## [TensorOrbit 从一张场景照片预测机器人夹爪动作的后果](https://www.tensorworld.com/blog/orbit/v1.0/)
+
+**English:** [TensorOrbit simulates how objects respond to a robot’s gripper](https://www.tensorworld.com/blog/orbit/v1.0/)
+
+- **发布 / Published:** `2026-11-30T02:19:09Z`
+- **来源 / Source:** [TensorWorld](https://www.tensorworld.com/blog/orbit/v1.0/) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `action-conditioning`, `robot-manipulation`, `sim-to-real`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
+
+### 摘要 / Summary
+
+TensorWorld 发布 TensorOrbit。模型接收场景图像和拟执行的夹爪动作，预测接触、滑动和形变，供机器人策略在同一场景中尝试不同的操作。
+
+TensorWorld introduced a learned simulator that takes a scene image and a proposed gripper motion. It predicts contact, slipping and deformation, letting a robot policy try different ways to manipulate the same object.
+
+### 技术点 / Technical points
+
+- 模型同步生成三个视角的交互画面，分别来自正面和左右腕部。
+  - The model renders the predicted interaction from three synchronized cameras, one facing the scene and one on each wrist.
+- 团队展示了在模拟器中开发的策略在实体机器人上执行 30 项任务，涵盖折叠、倾倒和拔插头。
+  - The team shows policies developed in the simulator running on physical hardware across 30 tasks, including folding, pouring and unplugging.
+
+### 为什么重要 / Why it matters
+
+实验室可从同一张初始图像出发，比较多条抓取轨迹，再安排真机试验。
+
+A lab can compare several grasp trajectories from the same starting image before spending robot time on a physical trial.
+
+### 链接 / Links
+
+[Evidence 1](https://x.com/TensorWorldAI/status/2127225895069098411)
+
+---
+
 <a id="2026-11-29-heft-grasp-force-benchmark"></a>
 ## [HEFT 公开五种夹持力策略的配对仿真测试数据](https://huggingface.co/datasets/ACWArob/heft-grasp-benchmark)
 
@@ -359,363 +721,3 @@ Teams can use the same application criteria to choose a model, decide whether tu
 ### 链接 / Links
 
 [Evidence 1](https://aws.amazon.com/about-aws/whats-new/recent/feed/)
-
----
-
-<a id="2026-11-29-qwen-code-0291-worker-polling"></a>
-## [Qwen Code 0.29.1 支持托管执行器主动领取已释放的会话](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1)
-
-**English:** [Qwen Code 0.29.1 lets hosted workers claim released sessions by polling](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1)
-
-- **发布 / Published:** `2026-11-29T17:43:37Z`
-- **来源 / Source:** [Qwen Code](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `coding-agents`, `scheduling`, `reliability`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `76/100`
-
-### 摘要 / Summary
-
-Qwen Code 为托管编程智能体新增可选调度模式。执行器可主动轮询并领取已释放的会话，默认仍使用轮转分配。多个会话还可复用同一个外部工作区。
-
-Qwen Code added an opt-in scheduling mode for hosted coding agents. Workers can poll for released sessions instead of waiting for round-robin assignment, and sessions can reuse an external workspace.
-
-### 技术点 / Technical points
-
-- 执行器会跳过无法加载的会话，一次轮询也不会阻塞无关执行器。
-  - A worker skips sessions it cannot load, and one worker's poll need not block unrelated workers.
-- 共享外部工作区允许并发分派只读任务，也支持会话重新接入和恢复。
-  - A shared external workspace supports concurrent read-only dispatch as well as reattachment and recovery.
-
-### 为什么重要 / Why it matters
-
-执行器主动领取会话为任务池增加了一种分配方式，共用工作区则减少了为每个会话保留独立副本的需要。
-
-Worker-side claiming gives operators another way to distribute released sessions across a pool, while workspace reuse reduces the need for separate copies.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/QwenLM/qwen-code/pull/18626)
-
----
-
-<a id="2026-11-29-agentcore-payments-buyer-approved-checkout"></a>
-## [AgentCore 支持在对话中结账，每笔扣款须由买家确认](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/)
-
-**English:** [AgentCore adds checkout with buyer approval for each charge](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/)
-
-- **发布 / Published:** `2026-11-29T17:00:00Z`
-- **来源 / Source:** [Amazon Web Services](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `tool-use`, `authorization`, `payments`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
-
-### 摘要 / Summary
-
-AWS 为购物智能体开放 AgentCore 结账 API，支持 Stripe、PayPal 和 Amazon Pay。买家可在购物对话中确认商品和总价，支付资料由支付服务商收取。
-
-AWS opened AgentCore checkout APIs for shopping agents using Stripe, PayPal or Amazon Pay. The buyer approves the items and total inside the shopping conversation. The payment provider collects the payment details.
-
-### 技术点 / Technical points
-
-- AgentCore 保存带签名的授权记录，购物智能体无法改写。
-  - AgentCore keeps a signed approval record that the shopping agent cannot alter.
-- 商家可设置支出限额，并选择立即扣款或稍后请款。
-  - Merchants can set spending limits and choose immediate charging or later capture.
-
-### 为什么重要 / Why it matters
-
-即使下单步骤由智能体处理，商家仍可核查买家实际授权购买的商品和金额。
-
-A merchant can audit exactly what a buyer authorized even when an agent handled the steps leading up to payment.
-
-### 链接 / Links
-
-[Evidence 1](https://aws.amazon.com/about-aws/whats-new/recent/feed/)
-
----
-
-<a id="2026-11-29-vqactflow-libero90-policy-weights"></a>
-## [VQActFlow 公开用于复现 LIBERO-90 操作实验的策略权重](https://huggingface.co/kelvinzhaozg/VQActFlow-LIBERO90-Policy)
-
-**English:** [VQActFlow releases the LIBERO-90 policy checkpoint behind its manipulation results](https://huggingface.co/kelvinzhaozg/VQActFlow-LIBERO90-Policy)
-
-- **发布 / Published:** `2026-11-29T15:14:54Z`
-- **来源 / Source:** [VQActFlow team](https://huggingface.co/kelvinzhaozg/VQActFlow-LIBERO90-Policy) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `manipulation`, `flow-matching`, `benchmark`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
-
-### 摘要 / Summary
-
-VQActFlow 团队公开了 LIBERO-90 实验所用的策略权重，并提供动作分词器和可选的可行性评估模型。研究者可以用配套配置比较同一策略在启用或关闭评估模型引导时的表现。
-
-The VQActFlow team published the policy checkpoint used for its LIBERO-90 results, alongside an action tokenizer and an optional feasibility critic. The release includes the settings for comparing the same policy with and without critic guidance.
-
-### 技术点 / Technical points
-
-- 策略根据两路摄像头画面、机器人状态和语言指令一次预测 32 步动作，执行前 16 步后重新规划。
-  - The policy predicts 32 actions at a time from two camera views, robot state and a language instruction. It executes the first 16 before replanning.
-- 在无分类器引导权重设为 2.0 时，作者报告加入可行性引导后，仿真任务成功率从 77.6% 升至 80.5%。
-  - At a classifier-free guidance weight of 2.0, the authors report that adding critic guidance raised simulated task success from 77.6% to 80.5%.
-
-### 为什么重要 / Why it matters
-
-其他团队可以使用这份权重检验，哪些仿真任务能从推理阶段的动作序列调整中获益。
-
-The public checkpoint lets other teams test which simulated tasks benefit from steering the action sequence at inference time.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/zhigenzhao/VQActFlow) · [Evidence 2](https://huggingface.co/kelvinzhaozg/VQActFlow-LIBERO90-Policy/commit/e9d073590a04d0b56674fc7d52b8291cd364efd0)
-
----
-
-<a id="2026-11-29-guidedvtla-tactile-training-data"></a>
-## [GuidedVTLA 公开 400 段同步记录视觉与触觉的仿真操作示范](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC)
-
-**English:** [GuidedVTLA publishes 400 simulated manipulation demonstrations with touch and vision](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC)
-
-- **发布 / Published:** `2026-11-29T08:52:28Z`
-- **来源 / Source:** [GuidedVTLA team](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `dataset`, `tactile`, `manipulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
-
-### 摘要 / Summary
-
-GuidedVTLA 团队公开了八项操作任务的 UniVTAC 训练数据。400 段示范共 81,499 帧，将摄像头画面、机器人动作与夹爪两侧的触觉信号对齐。
-
-The GuidedVTLA team released the UniVTAC training data for eight manipulation tasks. The 400 demonstrations cover 81,499 frames, pairing camera views and robot actions with tactile signals from both sides of the gripper.
-
-### 技术点 / Technical points
-
-- 每项任务各有 50 段示范，涵盖插入 HDMI 接头、拔出钥匙和将瓶子放入架子等操作。
-  - Each task has 50 demonstrations. Tasks include inserting an HDMI connector, pulling out a key and placing a bottle on a shelf.
-- 数据同时提供主视角与腕部画面、左右触觉图像、标记点位移，以及机器人状态和动作。
-  - The release pairs main and wrist camera views with left and right tactile images, marker displacements, robot states and actions.
-
-### 为什么重要 / Why it matters
-
-这些同步观测让研究者可以测试，触觉在接触和插入阶段能为操作策略提供多少额外信息。
-
-Aligned observations let researchers test what touch adds to a policy during contact and insertion.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/Shengqi77/GuidedVTLA) · [Evidence 2](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/commit/1802ccf4c0533d955e9e0f9e5e9fbf0a6d96ffab)
-
----
-
-<a id="2026-11-29-aws-transform-mainframe-build-agent"></a>
-## [AWS 预览大型机迁移智能体，可将获批需求追溯到代码和测试](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-mainframe-build-agent/)
-
-**English:** [AWS previews a build agent that traces mainframe migration requirements to tested code](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-mainframe-build-agent/)
-
-- **发布 / Published:** `2026-11-29T08:00:00Z`
-- **来源 / Source:** [Amazon Web Services](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-mainframe-build-agent/) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `coding-agent`, `multi-agent`, `testing`, `mcp`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
-
-### 摘要 / Summary
-
-AWS Transform 的大型机迁移预览功能让多个编程智能体依据同一组获批需求并行开发。交付报告把已实现的需求关联到代码和测试，并把待决定的问题交回团队。
-
-AWS Transform can now give parallel coding agents one approved set of requirements for a mainframe migration. A coverage report links each fulfilled requirement to its implementation and tests, and sends unresolved decisions back to the team.
-
-### 技术点 / Technical points
-
-- 构建开始前，架构师审阅拟议架构和需求。
-  - Architects review the proposed architecture and requirements before the build starts.
-- 验收测试在智能体编写代码前确定。团队可从 AWS Transform 或兼容 MCP 的编程智能体发起构建。
-  - Acceptance tests are set before agents write code. Teams can start a build from AWS Transform or an MCP-compatible coding agent.
-
-### 为什么重要 / Why it matters
-
-迁移团队可以逐项核对哪些业务规则已在新系统中得到测试，哪些仍需架构师判断。
-
-Teams can inspect which business rules survived a migration and which ones still need an architect's judgment.
-
-### 链接 / Links
-
-[Evidence 1](https://aws.amazon.com/about-aws/whats-new/recent/feed/)
-
----
-
-<a id="2026-11-29-driversi-world-action-checkpoints"></a>
-## [DriveRSI 公开将驾驶策略、模拟器和评估器整合在一起的模型权重](https://huggingface.co/DriveRSI/DriveRSI)
-
-**English:** [DriveRSI releases driving checkpoints that combine a policy, simulator and evaluator](https://huggingface.co/DriveRSI/DriveRSI)
-
-- **发布 / Published:** `2026-11-29T07:45:42Z`
-- **来源 / Source:** [DriveRSI team](https://huggingface.co/DriveRSI/DriveRSI) · `primary`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `simulation`, `planning`, `autonomous-driving`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
-
-### 摘要 / Summary
-
-DriveRSI 公开驾驶世界动作模型权重，在同一网络内由不同专家分别承担策略、模拟和评估。面向 NAVSIM 和 HUGSIM 闭环评测的权重均可用于非商业研究。
-
-DriveRSI released weights for a driving world-action model that assigns policy, simulation and evaluation to separate experts within one network. The release includes checkpoints for NAVSIM and closed-loop HUGSIM evaluation under a non-commercial research license.
-
-### 技术点 / Technical points
-
-- Scale 版本还利用 SimScale 的合成场景训练。在作者的 HUGSIM 零样本闭环测试中，其 HD-Score 为 45.1，基础版 DriveRSI 为 38.8。
-  - The Scale variant also trains on synthetic scenes from SimScale. In the authors' zero-shot closed-loop HUGSIM test, its HD-Score was 45.1 versus 38.8 for the base DriveRSI model.
-- 评测代码在 NAVSIM 上分别测量单轨迹规划和从八条候选轨迹中择优的表现。
-  - The evaluation code separates single-trajectory planning from selecting the best of eight candidates on NAVSIM.
-
-### 为什么重要 / Why it matters
-
-借助这些模型，研究者可以在模拟环境持续响应车辆动作的条件下，检验合成训练场景如何影响驾驶决策。
-
-The released variants make it possible to test how synthetic training scenes affect driving decisions as the simulated environment responds.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/DriveRSI/DriveRSI) · [Evidence 2](https://huggingface.co/DriveRSI/DriveRSI/commit/43701307d298fe088100f0066abe944ab2234c70)
-
----
-
-<a id="2026-11-28-deep-agents-code-mcp-approvals"></a>
-## [Deep Agents Code 0.2.16 按实际命令或连接地址核对 MCP 授权](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code==0.2.16)
-
-**English:** [Deep Agents Code 0.2.16 ties MCP approval to the command or endpoint that will run](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code==0.2.16)
-
-- **发布 / Published:** `2026-11-28T22:44:03Z`
-- **来源 / Source:** [LangChain](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code==0.2.16) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `tool-use`, `mcp`, `human-oversight`, `agent-safety`, `open-source`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
-
-### 摘要 / Summary
-
-LangChain 更新了项目 MCP 服务的审批界面，用户可以看到环境变量展开后的启动命令或连接地址。启动配置改变了智能体实际使用的服务时，系统会重新请求授权。
-
-LangChain updated the approval screen for project MCP servers. It shows the command or connection address after environment variables are resolved and asks again when changes to launch settings alter what the agent would use.
-
-### 技术点 / Technical points
-
-- 已保存的授权会核对实际启动或连接服务时使用的命令、参数、环境变量和 URL。
-  - Saved approvals now depend on the resolved command, arguments, environment and URL used to start or connect to the server.
-- 界面会遮盖名称疑似涉及敏感信息的变量值。单独轮换请求头或 OAuth 配置中的令牌不会使授权失效。
-  - The prompt masks values of variables with sensitive-looking names. Rotating a token in a header or OAuth setting does not itself invalidate approval.
-
-### 为什么重要 / Why it matters
-
-用户可以确认智能体即将使用哪个工具服务，并在项目以后更换服务时重新作出决定。
-
-Users can review which tool service their agent is about to use and retain control if a project changes that service later.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/langchain-ai/deepagents/pull/8057) · [Evidence 2](https://github.com/langchain-ai/deepagents/pull/8062)
-
----
-
-<a id="2026-11-28-actionproof-costly-verification-adapters"></a>
-## [ActionProof 公开适配器，用于测试智能体何时愿意付出成本核验决策](https://huggingface.co/atharvgaur18/actionproof-hidden-world-adapters)
-
-**English:** [ActionProof releases adapters for testing when agents pay to verify a decision](https://huggingface.co/atharvgaur18/actionproof-hidden-world-adapters)
-
-- **发布 / Published:** `2026-11-28T20:40:16Z`
-- **来源 / Source:** [ActionProof](https://huggingface.co/atharvgaur18/actionproof-hidden-world-adapters) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `reinforcement-learning`, `tool-use`, `benchmark`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
-
-### 摘要 / Summary
-
-ActionProof 公开了用于模拟采购任务的 Tiny Aya Global 适配器及训练日志。每组训练轨迹共享一个隐藏状态，作者借此检验智能体在行动前是否愿意付出成本查阅证据。
-
-ActionProof released Tiny Aya Global adapters and training logs for a simulated procurement task. The authors tested whether agents would pay to read evidence before acting when training rollouts in each group shared a hidden state.
-
-### 技术点 / Technical points
-
-- 在 300 个未见测试任务上，标准 GRPO 的五次训练均得到不会主动查证的策略，经核验的完成率与初始模型相同，为 68.7%。
-  - On 300 unseen test tasks, standard GRPO produced no verification reads in any of five runs, matching the warm-start model's 68.7% verified completion rate.
-- 省去按组内奖励标准差相除的步骤后，同一测试中每轮平均查阅 1.62 次，经核验的完成率为 80.7%。
-  - Removing the division by within-group reward standard deviation yielded an average of 1.62 reads per episode and 80.7% verified completion in the same test.
-
-### 为什么重要 / Why it matters
-
-这些训练记录让研究者可以在同一模型家族和模拟环境内，单独考察奖励归一化对主动获取信息的影响。
-
-The released runs let researchers isolate how reward normalization affects information gathering within one model family and simulator.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/atharvgaur1845/actionproof-v2/tree/submission-candidate)
-
----
-
-<a id="2026-11-28-landv-video-lidar-world-weights"></a>
-## [LandV 公开同步预测多路视频与激光雷达的世界模型权重](https://huggingface.co/feng8/LandV)
-
-**English:** [LandV releases weights that predict camera video and LiDAR together](https://huggingface.co/feng8/LandV)
-
-- **发布 / Published:** `2026-11-28T14:49:31Z`
-- **来源 / Source:** [LandV team](https://huggingface.co/feng8/LandV) · `primary`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `multimodal`, `lidar`, `simulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
-
-### 摘要 / Summary
-
-LandV 从驾驶场景的一次同步观测出发，以 12 Hz 预测接下来 16 帧的六路摄像头画面及对应的 360 度激光雷达扫描。团队公开了联合推理权重和配置。
-
-LandV takes one synchronized observation of a driving scene and predicts the next 16 frames from six cameras along with 360-degree LiDAR scans at 12 Hz. The team released the joint inference weights and configuration.
-
-### 技术点 / Technical points
-
-- 用户可以改变天气、添加车辆或指定不同的自车轨迹，观察两种传感器的预测如何随之变化。
-  - Users can change the weather, introduce a vehicle or specify a different ego trajectory and inspect the effect on both sensor streams.
-- 推理示例以 nuScenes 场景为起点，将预测的图像和雷达扫描保存在同一文件中。
-  - The inference example starts from a nuScenes scene and saves the predicted images and scans in the same output file.
-
-### 为什么重要 / Why it matters
-
-成对的预测结果让研究者能核对，物体或轨迹的变化在图像和三维空间中是否一致。
-
-Paired forecasts make it possible to check whether a changed object or trajectory appears consistently in image space and in 3D.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/fjscfy/LandV) · [Evidence 2](https://huggingface.co/feng8/LandV/commit/07848ed5347b5f33ad1c9a37f73a860c28493d0e)
-
----
-
-<a id="2026-11-28-buddhawm-six-control-checkpoints"></a>
-## [BuddhaWM 公开六个视觉控制环境的世界动作模型权重](https://github.com/Thrillcrazyer/BuddhaWM)
-
-**English:** [BuddhaWM releases world-action checkpoints for six visual control environments](https://github.com/Thrillcrazyer/BuddhaWM)
-
-- **发布 / Published:** `2026-11-28T12:11:02Z`
-- **来源 / Source:** [BuddhaWM](https://github.com/Thrillcrazyer/BuddhaWM) · `primary`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `visual-planning`, `latent-dynamics`, `goal-conditioned-control`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
-
-### 摘要 / Summary
-
-BuddhaWM 为 Cube、Drawer、PushT、Puzzle、Reacher 和 TwoRoom 分别公开了权重。模型学习补全缺失的动作和视觉状态，同一网络既能预测轨迹，也能规划通往目标图像的动作。
-
-BuddhaWM published environment-specific checkpoints for Cube, Drawer, PushT, Puzzle, Reacher and TwoRoom. The model learns to fill in missing actions and visual states, so the same network can predict a trajectory or plan toward a goal image.
-
-### 技术点 / Technical points
-
-- 训练时遮住序列的不同部分。一类任务根据动作预测未来视觉状态，另一类任务根据起点和目标推断中间的动作。
-  - Training masks different parts of a sequence. One task predicts future visual states from actions, while another infers the actions between the start and goal states.
-- PushT 权重包包含动作归一化统计量，以及训练到第 40,000 步时的常规权重和滑动平均权重。
-  - The PushT package includes action normalization statistics and both regular and moving-average weights from training step 40,000.
-
-### 为什么重要 / Why it matters
-
-研究者可以在每个环境中固定已学到的动力学，单独比较不同规划方法的表现。
-
-The checkpoints let researchers compare planning methods while holding the learned dynamics for each environment fixed.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/Thrillcrazyer/BuddhaWM-pusht) · [Evidence 2](https://huggingface.co/Thrillcrazyer/BuddhaWM-tworoom/commits/main)

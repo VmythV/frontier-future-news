@@ -2,6 +2,79 @@
 
 # Agents / 智能体
 
+<a id="2026-12-01-amazon-ergo-open-weights-coding-agents"></a>
+## [Amazon 发布面向长程编程智能体的 Ergo 模型权重](https://www.aboutamazon.com/amazon-ergo)
+
+**English:** [Amazon releases Ergo weights for long-running coding agents](https://www.aboutamazon.com/amazon-ergo)
+
+- **发布 / Published:** `2026-12-01T17:45:05Z`
+- **来源 / Source:** [Amazon](https://www.aboutamazon.com/amazon-ergo) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agent`, `open-weights`, `mixture-of-experts`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `94/100`
+
+### 摘要 / Summary
+
+Amazon 发布面向软件工程和多步智能体任务的 Ergo。开发者可下载权重自行部署，也可通过 Bedrock 调用。模型卡报告的 DeepSWE 成绩为 74.2%，Terminal-Bench 4.0 成绩为 46.2%。
+
+Amazon released Ergo for software engineering and multi-step agent workflows, with weights available for self-hosting and managed inference on Bedrock. Its model card reports 74.2% on DeepSWE and 46.2% on Terminal-Bench 4.0.
+
+### 技术点 / Technical points
+
+- Ergo 采用混合专家架构，总参数量为 1.1 万亿，每个词元激活 550 亿参数，上下文窗口为 100 万词元。
+  - Ergo uses a mixture-of-experts architecture with 1.1 trillion parameters in total and 55 billion active per token. Its context window is one million tokens.
+- Amazon 按 Ergo 开放权重许可证提供权重，并支持在 SageMaker AI 上微调。
+  - Amazon publishes the weights under its Ergo open-weight license and supports fine-tuning on SageMaker AI.
+
+### 为什么重要 / Why it matters
+
+团队既可使用托管服务，也可在自有基础设施上，评估同一模型处理自身代码库的表现。
+
+Teams can evaluate the same model on their own codebases through a managed service or on infrastructure they control.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/Amazon-FMR/Ergo) · [Evidence 2](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/)
+[Discussion 1](https://news.ycombinator.com/item?id=50718402)
+
+---
+
+<a id="2026-12-01-agentcore-runtime-strands-box-action-policies"></a>
+## [Bedrock AgentCore 支持在本地与云端使用同一套 Strands Box 动作规则](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/)
+
+**English:** [Bedrock AgentCore runs Strands Box with the same action policy locally and in the cloud](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/)
+
+- **发布 / Published:** `2026-12-01T16:00:00Z`
+- **来源 / Source:** [Amazon Web Services](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `agent-runtime`, `sandboxing`, `tool-use`, `safety`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+AWS 为 AgentCore Runtime 加入 Strands Box 支持。开发者可在本地用 Dogwood 策略测试智能体，再沿用相同规则部署到云端。每个云端会话使用独立的微型虚拟机，并在会话内检查动作。
+
+AWS added Strands Box support to AgentCore Runtime. Teams can test an agent against a Dogwood policy locally, then deploy it with the same rules. Each cloud session gets a separate microVM, with policy checks inside the session.
+
+### 技术点 / Technical points
+
+- 检查范围包括文件路径、命令、HTTP 请求和 MCP 工具调用。放行决定可取决于智能体此前执行过的动作。
+  - Checks cover file paths, commands, HTTP requests and MCP tool calls. A decision can depend on the agent’s earlier actions.
+- 网关为获准的出站请求附上工具凭据，CloudWatch Logs 同时记录放行与拒绝的动作。
+  - The gateway supplies tool credentials on approved outbound requests, and CloudWatch Logs records both allowed and denied actions.
+
+### 为什么重要 / Why it matters
+
+调试工具型智能体时，团队可在本地复现被拒绝的动作，并与云端会话的决策日志核对。
+
+Teams can reproduce a denied action locally and compare it with the cloud session’s decision log when debugging a tool-using agent.
+
+### 链接 / Links
+
+[Evidence 1](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-box-storage.html)
+
+---
+
 <a id="2026-11-30-claude-code-workflow-agent-cancellation"></a>
 ## [Claude Code 支持单独停止工作流中的一个智能体](https://github.com/anthropics/claude-code/releases/tag/v2.1.333)
 
@@ -35,6 +108,114 @@ A workflow can cut off a single agent's work without interrupting parallel tasks
 ### 链接 / Links
 
 [Evidence 1](https://api.github.com/repos/anthropics/claude-code/releases/tags/v2.1.333)
+
+---
+
+<a id="2026-11-30-harness-squared-trains-fine-manipulation-skills"></a>
+## [Harness² 用编程智能体为机器人训练精细操作技能](https://arxiv.org/abs/2611.41846)
+
+**English:** [Harness² uses a coding agent to train skills for precision manipulation](https://arxiv.org/abs/2611.41846)
+
+- **发布 / Published:** `2026-11-30T18:39:03Z`
+- **来源 / Source:** [Zekai Li et al. (arXiv)](https://arxiv.org/abs/2611.41846) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robot-manipulation`, `coding-agent`, `sim-to-real`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+Harness² 让编程智能体在仿真中为视觉语言模型补齐操作能力。对于需要精确对准的阶段，它训练视觉定位器；对于需要控制接触的阶段，它训练专门的运动技能。
+
+In Harness², a coding agent uses simulation to build what a vision-language model needs for a task. It trains visual localizers for stages requiring precise alignment and specialized motor skills for stages requiring contact control.
+
+### 技术点 / Technical points
+
+- 在八项 RoboDojo 任务上，作者报告的平均成功率为 69.0%；逐项取此前最佳成绩再求平均为 38.5%。
+  - On eight RoboDojo tasks, the authors report 69.0% average success. Taking the best earlier result on each task gave a 38.5% average.
+- 在两项真实双臂插入任务上，Harness² 未使用真机示范，成功率超过每项任务用 100 条真机示范训练的视觉语言动作模型。
+  - On two physical dual-arm insertion tasks, Harness² used no real-robot demonstrations and outperformed a vision-language-action model trained with 100 real demonstrations per task.
+
+### 为什么重要 / Why it matters
+
+真机实验检验了编程智能体能否在获得真机示范之前，为装配任务构建所需的感知和控制技能。
+
+The physical trials test whether a coding agent can build the perception and control skills needed for assembly before it has access to real-robot demonstrations.
+
+### 链接 / Links
+
+[Evidence 1](https://galaxygeneralrobotics.github.io/Harness-2/)
+
+---
+
+<a id="2026-11-30-recwm-revises-actions-using-predicted-frames"></a>
+## [RecWM 根据预测画面重新检查并修正动作](https://arxiv.org/abs/2611.41827)
+
+**English:** [RecWM revises a planned action after predicting what it would see](https://arxiv.org/abs/2611.41827)
+
+- **发布 / Published:** `2026-11-30T18:30:56Z`
+- **来源 / Source:** [Yifei Dong et al. (arXiv)](https://arxiv.org/abs/2611.41827) · `research`
+- **分类 / Categories:** World models / 世界模型, Agents / 智能体
+- **标签 / Tags:** `planning`, `discrete-diffusion`, `navigation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+RecWM 同时生成推理过程、动作和预测观测。在同一个规划步骤内，模型会检查动作与预想场景是否相符，并可重新生成其中不一致的部分。
+
+RecWM generates reasoning, actions and predicted observations together. Within a single planning step, the model checks whether the proposed action fits the imagined scene and can regenerate parts of either prediction.
+
+### 技术点 / Technical points
+
+- 训练分两步进行：先学习由动作预测观测、由视觉上下文推断动作，再学习联合生成。
+  - Training first teaches the model to predict an observation given an action and to infer actions from visual context. A second stage trains joint generation.
+- 在涵盖网格游戏与第一人称导航的实验中，加入这一检查后，平均规划成功率由仅做联合解码时的 70.9% 提升至 79.1%。
+  - In tests covering grid games and first-person navigation, adding these checks raised average planning success from 70.9% to 79.1% compared with joint decoding alone.
+
+### 为什么重要 / Why it matters
+
+实验检验了世界模型能否从预测场景中及早发现不合适的动作，让规划器有机会修正。
+
+The experiments test whether a predicted scene can reveal a poor action choice early enough for the planner to revise it.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/F1y1113/RecWM)
+
+---
+
+<a id="2026-11-30-phonebench-cross-app-value-transfer"></a>
+## [PhoneBench 检验手机智能体能否跨应用传递正确的信息](https://arxiv.org/abs/2611.41383)
+
+**English:** [PhoneBench tests whether phone agents carry the right information across apps](https://arxiv.org/abs/2611.41383)
+
+- **发布 / Published:** `2026-11-30T15:19:49Z`
+- **来源 / Source:** [Owais Aijaz et al. (arXiv)](https://arxiv.org/abs/2611.41383) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `computer-use`, `mobile-agents`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+PhoneBench 在安卓模拟器中设置了 13 个应用。困难集的 178 项任务要求智能体澄清歧义，或从一个应用找到时间、电话号码等信息，再到另一个应用使用。作者测试中得分最高的 GLM-5.3-Flash 平均成功率为 10.5%。
+
+PhoneBench puts 13 apps in an Android emulator. Its 178-task hard split asks agents to resolve ambiguities or carry details such as a time or phone number between apps. GLM-5.3-Flash led the authors’ tests with 10.5% average success.
+
+### 技术点 / Technical points
+
+- 评分程序检查应用的最终状态，既核对指定修改，也排查意外改动。作者还用接近完成但含有错误的执行结果检验每个评分程序。
+  - Programmatic checks inspect the final app state for both the requested change and unintended edits. The authors test each checker on executions that come close to the goal but contain an error.
+- 在普通步骤上，表现最好的智能体完成率可达 89%；在需要跨应用传递具体信息的步骤上，最高完成率为 18%。
+  - The strongest agents completed up to 89% of routine steps, but at most 18% of steps that required carrying a value between apps.
+
+### 为什么重要 / Why it matters
+
+逐步评分能区分两类失败：智能体在何处不会操作界面，又在何处找错或用错了信息。
+
+Scoring individual steps helps distinguish trouble operating the interface from trouble identifying and reusing the right detail.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2611.41383v1)
 
 ---
 
