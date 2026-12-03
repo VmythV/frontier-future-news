@@ -2,6 +2,78 @@
 
 # Agents / 智能体
 
+<a id="2026-12-02-aws-ops-agent-cross-team-constellations"></a>
+## [AWS Ops Agent 支持多个团队的智能体协同排查同一故障](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/)
+
+**English:** [AWS Ops Agent coordinates incident investigations across teams](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/)
+
+- **发布 / Published:** `2026-12-02T08:00:00Z`
+- **来源 / Source:** [Amazon Web Services](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `incident-response`, `agent-runtime`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
+
+### 摘要 / Summary
+
+AWS 为 Ops Agent 增加了名为 constellations 的协作功能。故障跨越多个团队时，牵头的 Agent Space 可调度负责相关资源的智能体，并在排查过程中共享调查结果。
+
+AWS added constellations to Ops Agent. During a cross-team incident, a lead Agent Space can bring in the agents responsible for affected resources and share findings as their investigations progress.
+
+### 技术点 / Technical points
+
+- Ops Agent 学习各团队 Agent Space 之间的关联，并据此选择参与调查的智能体。
+  - Ops Agent learns the relationships among team-specific Agent Spaces and uses them to select participants in an investigation.
+- 每个团队自行设定其智能体的技能、记忆、可执行操作和权限。
+  - Each team continues to configure its own agent’s skills, memory, capabilities and permissions.
+
+### 为什么重要 / Why it matters
+
+发生故障时，不同服务的排查证据可以汇集到同一项调查中，各团队仍掌握自身资源的访问权。
+
+Teams can connect evidence from different services during an outage while retaining control over who may inspect each resource.
+
+### 链接 / Links
+
+[Evidence 1](https://aws.amazon.com/ops-agent/faqs/)
+
+---
+
+<a id="2026-12-01-freehand-model-directed-agent-harness"></a>
+## [Freehand 让前沿智能体自行管理工具调用、上下文和预算](https://arxiv.org/abs/2612.02442)
+
+**English:** [Freehand gives frontier agents control over tools, context and budget](https://arxiv.org/abs/2612.02442)
+
+- **发布 / Published:** `2026-12-01T18:59:11Z`
+- **来源 / Source:** [Zezi Zeng et al. (arXiv)](https://arxiv.org/abs/2612.02442) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `agent-runtime`, `tool-use`, `memory`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `94/100`
+
+### 摘要 / Summary
+
+Freehand 给模型提供 shell 工具、可编辑的记忆和实时资源用量。在 11 组前沿模型测试中，作者报告，相比各模型的原厂智能体工具，平均得分提高 5.1 分，成本降低 49%。
+
+Freehand gives a model shell access, editable memory and a running account of resource use. Across 11 frontier-model settings, the authors report an average gain of 5.1 points and 49% lower cost compared with the corresponding first-party agent software.
+
+### 技术点 / Technical points
+
+- 实验涵盖三个模型家族，任务从终端操作延伸到桌面控制。智能体可以在执行过程中自行决定何时整理上下文。
+  - The experiments paired three model families with tasks ranging from terminal work to desktop control. The agent could decide when to reorganize context as it worked.
+- 在 Terminal-Bench 4 上测试的三款较弱模型，分别搭配原厂运行框架时得分更高。
+  - On Terminal-Bench 4, three lower-tier models each scored higher with their respective first-party harnesses.
+
+### 为什么重要 / Why it matters
+
+这些结果为运行框架选型提供了对照数据，可用来判断模型能力如何影响预设工作流程的价值。
+
+The results give teams choosing an agent runtime concrete measurements of how model capability affects the value of preset workflows.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/microsoft/FreeHand)
+
+---
+
 <a id="2026-12-01-amazon-ergo-open-weights-coding-agents"></a>
 ## [Amazon 发布面向长程编程智能体的 Ergo 模型权重](https://www.aboutamazon.com/amazon-ergo)
 
@@ -72,6 +144,114 @@ Teams can reproduce a denied action locally and compare it with the cloud sessio
 ### 链接 / Links
 
 [Evidence 1](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-box-storage.html)
+
+---
+
+<a id="2026-12-01-roboescape-verifiable-robot-escape-rooms"></a>
+## [RoboEscape 用经过求解验证的仿真密室评测长程机器人智能体](https://arxiv.org/abs/2612.02012)
+
+**English:** [RoboEscape tests long-horizon robot agents in puzzles with verified solutions](https://arxiv.org/abs/2612.02012)
+
+- **发布 / Published:** `2026-12-01T15:16:58Z`
+- **来源 / Source:** [Kaining Ying et al. (arXiv)](https://arxiv.org/abs/2612.02012) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `benchmark`, `planning`, `simulation`, `long-horizon`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
+
+### 摘要 / Summary
+
+RoboEscape 用可复用的机关生成仿真密室，并验证机器人确实能够解开每道谜题。作者测得的最高通关率在单房间关卡为 60%，在多房间关卡降至 18.8%。
+
+RoboEscape builds simulated escape rooms from reusable mechanisms, then checks that a robot can solve each puzzle. In the authors’ evaluation, the best escape rate fell from 60% on single-room levels to 18.8% on multi-room levels.
+
+### 技术点 / Technical points
+
+- 符号规划器检查解题步骤，随后在 Isaac Sim 中实际执行，验证机器人能否完成这些步骤。
+  - A symbolic planner checks the sequence of steps, and execution in Isaac Sim checks whether the robot can carry them out.
+- 11 个受测模型都挑战了 20 个单房间关卡，其中四个模型接受了完整的 100 关测试，覆盖五档难度。
+  - All 11 models attempted the 20 single-room levels. Four also faced the full 100-level benchmark, which spans five difficulty tiers.
+
+### 为什么重要 / Why it matters
+
+已验证的解法和中间进度标记有助于定位机器人在哪一步偏离了可行路径。
+
+A verified solution and intermediate progress markers help evaluators pinpoint where a long sequence of robot actions went wrong.
+
+### 链接 / Links
+
+[Evidence 1](https://fudancvl.github.io/robotics/roboescape/)
+
+---
+
+<a id="2026-12-01-self-context-reversible-agent-history"></a>
+## [Self-Context 让智能体在压缩历史后仍能调回工具调用原文](https://arxiv.org/abs/2612.01681)
+
+**English:** [Self-Context lets agents reopen tool traces after summarizing them](https://arxiv.org/abs/2612.01681)
+
+- **发布 / Published:** `2026-12-01T12:29:13Z`
+- **来源 / Source:** [Ziheng Wang et al. (arXiv)](https://arxiv.org/abs/2612.01681) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `memory`, `context-management`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+Self-Context 让智能体用可编辑的图记录线索和发现，并把已完成的交互折叠成简短笔记。后续决策若依赖某个细节，智能体可以调回当时的完整记录。
+
+Self-Context lets an agent keep an editable graph of leads and findings while folding completed interactions into short notes. If a later decision depends on a detail, the agent can restore the original exchange.
+
+### 技术点 / Technical points
+
+- 团队用两款 270 亿参数的 Qwen 模型评测了 1,019 项任务，涵盖搜索、终端编程和工作区操作。
+  - The authors evaluated 1,019 tasks covering search, terminal coding and workspace operations, using two 27B Qwen models.
+- 在 Terminal-Bench 2.1 上使用 Qwen3.8-27B 时，团队报告，相比基础运行框架，得分提高 7.8 个百分点，交互轮数减少 31.8%。
+  - With Qwen3.8-27B on Terminal-Bench 2.1, the team reports a 7.8 percentage-point gain over the base harness with 31.8% fewer interaction turns.
+
+### 为什么重要 / Why it matters
+
+智能体能重新查阅确切的报错或工具输出，也能节省每一步携带完整历史所占的上下文。
+
+An agent can revisit an exact error message or tool result without carrying the entire trace at every step.
+
+### 链接 / Links
+
+[Evidence 1](https://self-context.github.io/)
+
+---
+
+<a id="2026-12-01-group-evolution-peer-review"></a>
+## [Group Evolution 让研究智能体交叉审查候选结果](https://arxiv.org/abs/2612.00750)
+
+**English:** [Group Evolution uses peer review to select results from research agents](https://arxiv.org/abs/2612.00750)
+
+- **发布 / Published:** `2026-12-01T02:22:56Z`
+- **来源 / Source:** [Sixue Xing et al. (arXiv)](https://arxiv.org/abs/2612.00750) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `formal-verification`, `scientific-discovery`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+Group Evolution 让十个智能体共同维护一个结果库，候选结果须经机器检查和其他智能体审查才能入库。作者报告，该系统针对对抗性多臂老虎机问题中的学习器内存需求，给出了一项通过 Lean 检查的结果。
+
+Group Evolution gives ten agents a shared library of results that survive machine checks and review by other agents. The authors report using it to produce a Lean-checked result on how much memory a learner needs in an adversarial bandit problem.
+
+### 技术点 / Technical points
+
+- 每项提案由三个智能体盲审。审查者可提交可核查的反例或其他证据，阻止结果入库。
+  - Three agents independently review each proposal. A reviewer can block it by presenting evidence that others can check.
+- 证明仓库限定了问题条件，学习器使用多对数级内存，对手预先固定损失序列。作者注明，形式化模型和证明仍待人工审查。
+  - The proof repository specifies a learner with polylogarithmic memory facing an oblivious adversary. Its authors say the formal model and proof have yet to undergo human review.
+
+### 为什么重要 / Why it matters
+
+其他研究者既可检查形式化命题，也可审视智能体据以接纳结果的流程。
+
+Other researchers can inspect the formal statement as well as the process the agents used to accept a result.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/xingsixue123/Group-Evolution) · [Evidence 2](https://github.com/xingsixue123/polylog-memory-bandits)
 
 ---
 

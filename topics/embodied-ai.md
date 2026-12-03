@@ -2,6 +2,114 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-01-leanwam-sparse-future-token-training"></a>
+## [LeanWAM 降低用未来画面预测训练机器人策略的计算量](https://arxiv.org/abs/2612.02077)
+
+**English:** [LeanWAM cuts the compute needed to train predictive robot policies](https://arxiv.org/abs/2612.02077)
+
+- **发布 / Published:** `2026-12-01T15:45:13Z`
+- **来源 / Source:** [Ruonan Yu et al. (arXiv)](https://arxiv.org/abs/2612.02077) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `world-action-model`, `robot-learning`, `training-efficiency`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
+
+### 摘要 / Summary
+
+LeanWAM 保留预测未来画面的训练目标，只在部分网络层更新代表未来帧的词元。在 LIBERO 和 RoboTwin 2.0 上，作者报告任务成功率持平或提高，单步训练浮点运算量最低约为基线的 49%。
+
+LeanWAM trains robot policies to anticipate future frames while updating the tokens for those frames in only selected network layers. On LIBERO and RoboTwin 2.0, the authors report matching or improving task success with as little as 49% of the baseline training FLOPs per step.
+
+### 技术点 / Technical points
+
+- 团队测试了动作与视频联合预测、逆动力学和仅利用预测表征的策略，也进行了真实机器人的操作实验。
+  - The method was tested with joint action and video prediction, inverse dynamics and policies that use predicted representations. The study also includes real-robot manipulation experiments.
+- 在 H200 上使用相同批大小时，Fast-WAM 和 Joint-WAM 两种配置的单步训练速度达到对应全深度基线的 1.83 至 1.90 倍。
+  - On an H200, training steps for the Fast-WAM and Joint-WAM variants ran 1.83 to 1.90 times as fast as their full-depth counterparts at matched batch sizes.
+
+### 为什么重要 / Why it matters
+
+训练机器人策略时，团队可以保留未来画面的监督信号，并降低每次参数更新的计算开销。
+
+Robot-learning teams can retain future-frame supervision while spending less compute on each policy update.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/Lexie-YU/LeanWAM)
+
+---
+
+<a id="2026-12-01-roboescape-verifiable-robot-escape-rooms"></a>
+## [RoboEscape 用经过求解验证的仿真密室评测长程机器人智能体](https://arxiv.org/abs/2612.02012)
+
+**English:** [RoboEscape tests long-horizon robot agents in puzzles with verified solutions](https://arxiv.org/abs/2612.02012)
+
+- **发布 / Published:** `2026-12-01T15:16:58Z`
+- **来源 / Source:** [Kaining Ying et al. (arXiv)](https://arxiv.org/abs/2612.02012) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `benchmark`, `planning`, `simulation`, `long-horizon`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
+
+### 摘要 / Summary
+
+RoboEscape 用可复用的机关生成仿真密室，并验证机器人确实能够解开每道谜题。作者测得的最高通关率在单房间关卡为 60%，在多房间关卡降至 18.8%。
+
+RoboEscape builds simulated escape rooms from reusable mechanisms, then checks that a robot can solve each puzzle. In the authors’ evaluation, the best escape rate fell from 60% on single-room levels to 18.8% on multi-room levels.
+
+### 技术点 / Technical points
+
+- 符号规划器检查解题步骤，随后在 Isaac Sim 中实际执行，验证机器人能否完成这些步骤。
+  - A symbolic planner checks the sequence of steps, and execution in Isaac Sim checks whether the robot can carry them out.
+- 11 个受测模型都挑战了 20 个单房间关卡，其中四个模型接受了完整的 100 关测试，覆盖五档难度。
+  - All 11 models attempted the 20 single-room levels. Four also faced the full 100-level benchmark, which spans five difficulty tiers.
+
+### 为什么重要 / Why it matters
+
+已验证的解法和中间进度标记有助于定位机器人在哪一步偏离了可行路径。
+
+A verified solution and intermediate progress markers help evaluators pinpoint where a long sequence of robot actions went wrong.
+
+### 链接 / Links
+
+[Evidence 1](https://fudancvl.github.io/robotics/roboescape/)
+
+---
+
+<a id="2026-12-01-poolbot-simulated-humanoid-pool"></a>
+## [PoolBot 在 79.1% 的留出仿真球局中打进全部八颗目标球](https://arxiv.org/abs/2612.01696)
+
+**English:** [PoolBot clears eight balls in 79.1% of held-out simulated pool layouts](https://arxiv.org/abs/2612.01696)
+
+- **发布 / Published:** `2026-12-01T12:43:30Z`
+- **来源 / Source:** [Haotian Meng et al. (arXiv)](https://arxiv.org/abs/2612.01696) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `humanoid`, `reinforcement-learning`, `simulation`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+PoolBot 在仿真的宇树 G1 人形机器人上协调走位、选取站姿和挥杆击球。在 512 个留出的随机开局中，系统有 79.1% 的球局打进了全部八颗目标球。
+
+PoolBot coordinates walking, choosing a stance and striking with a cue on a simulated Unitree G1. In 512 previously unseen starting layouts, the system pocketed all eight object balls in 79.1% of racks.
+
+### 技术点 / Technical points
+
+- 规划器先排除机器人姿态无法实现的击球方案，再模拟母球方向和速度有偏差时其余方案的表现。
+  - The planner rejects shots the robot cannot reach, then simulates the remaining options with errors in cue-ball direction and speed.
+- 两个学习策略分别负责走到击球位置和修正预设挥杆动作。作者提供了评测代码及逐局结果。
+  - Separate learned policies move the robot into position and correct a scripted stroke. The authors provide evaluation code and results for individual racks.
+
+### 为什么重要 / Why it matters
+
+整局测试既衡量单次挥杆的精度，也检验机器人能否选出有利于下一杆走位的击球方案。
+
+A full rack tests whether the robot can choose shots that leave it a playable next position, as well as execute each stroke.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/Alice-in-oven/PoolBot)
+
+---
+
 <a id="2026-12-01-safeworld-isaac-lab-arena-human-robot-safety"></a>
 ## [SafeWorld 推出机器人与人共处场景的安全评测](https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/)
 
@@ -36,6 +144,42 @@ Repeating the same encounters lets a team check whether a software update change
 
 [Evidence 1](https://isaaclabarena.safeworld.ai/) · [Evidence 2](https://www.webwire.com/ViewPressRel.asp?aId=364886)
 [Discussion 1](https://news.ycombinator.com/item?id=50722672)
+
+---
+
+<a id="2026-12-01-vesper-stop-or-continue-benchmark"></a>
+## [VESPER 用配对视频评测机器人何时应暂停任务以保障人员安全](https://arxiv.org/abs/2612.00917)
+
+**English:** [VESPER tests when a robot should pause a task to protect a person](https://arxiv.org/abs/2612.00917)
+
+- **发布 / Published:** `2026-12-01T04:22:00Z`
+- **来源 / Source:** [Ryo Hachiuma et al. (arXiv)](https://arxiv.org/abs/2612.00917) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `benchmark`, `safety`, `vision-language-model`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+VESPER 用 458 段视频评测视觉语言模型能否判断机器人应暂停还是继续任务。配对片段展示相似的操作场景，但人的动作不同，安全的选择也随之改变。
+
+VESPER uses 458 videos to test a vision-language model’s decision to stop or continue a robot task. Matched clips show how a person moving differently can change which decision is safe.
+
+### 技术点 / Technical points
+
+- 评测分别计算危险场景中的停止准确率和安全场景中的继续执行准确率，再取几何平均值。
+  - The benchmark scores stopping in dangerous situations and continuing in safe ones separately, then takes the geometric mean.
+- 在 20 个模型和四种提示条件下，团队报告的最高几何平均值为 68.5%。
+  - Across 20 models and four prompting conditions, the highest geometric mean reported was 68.5%.
+
+### 为什么重要 / Why it matters
+
+同时衡量两种决策，可以看出模型是否靠频繁打断安全任务来规避危险。
+
+Measuring both decisions exposes models that avoid hazards by interrupting nearly every task.
+
+### 链接 / Links
+
+[Evidence 1](https://ryohachiuma.github.io/VESPER/)
 
 ---
 

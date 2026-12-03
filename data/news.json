@@ -31883,6 +31883,471 @@
         "technical_depth": 14,
         "traction": 7
       }
+    },
+    {
+      "id": "2026-12-01-group-evolution-peer-review",
+      "published_at": "2026-12-01T02:22:56Z",
+      "collected_at": "2026-12-03T00:06:07Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "multi-agent",
+        "formal-verification",
+        "scientific-discovery"
+      ],
+      "title_en": "Group Evolution uses peer review to select results from research agents",
+      "title_zh": "Group Evolution 让研究智能体交叉审查候选结果",
+      "summary_en": "Group Evolution gives ten agents a shared library of results that survive machine checks and review by other agents. The authors report using it to produce a Lean-checked result on how much memory a learner needs in an adversarial bandit problem.",
+      "summary_zh": "Group Evolution 让十个智能体共同维护一个结果库，候选结果须经机器检查和其他智能体审查才能入库。作者报告，该系统针对对抗性多臂老虎机问题中的学习器内存需求，给出了一项通过 Lean 检查的结果。",
+      "tech_points_en": [
+        "Three agents independently review each proposal. A reviewer can block it by presenting evidence that others can check.",
+        "The proof repository specifies a learner with polylogarithmic memory facing an oblivious adversary. Its authors say the formal model and proof have yet to undergo human review."
+      ],
+      "tech_points_zh": [
+        "每项提案由三个智能体盲审。审查者可提交可核查的反例或其他证据，阻止结果入库。",
+        "证明仓库限定了问题条件，学习器使用多对数级内存，对手预先固定损失序列。作者注明，形式化模型和证明仍待人工审查。"
+      ],
+      "why_it_matters_en": "Other researchers can inspect the formal statement as well as the process the agents used to accept a result.",
+      "why_it_matters_zh": "其他研究者既可检查形式化命题，也可审视智能体据以接纳结果的流程。",
+      "source": {
+        "name": "Sixue Xing et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.00750",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/xingsixue123/Group-Evolution",
+        "https://github.com/xingsixue123/polylog-memory-bandits"
+      ],
+      "confidence": "high",
+      "score": 88,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 18,
+        "technical_depth": 14,
+        "traction": 3
+      }
+    },
+    {
+      "id": "2026-12-01-vesper-stop-or-continue-benchmark",
+      "published_at": "2026-12-01T04:22:00Z",
+      "collected_at": "2026-12-03T00:06:07Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "benchmark",
+        "safety",
+        "vision-language-model"
+      ],
+      "title_en": "VESPER tests when a robot should pause a task to protect a person",
+      "title_zh": "VESPER 用配对视频评测机器人何时应暂停任务以保障人员安全",
+      "summary_en": "VESPER uses 458 videos to test a vision-language model’s decision to stop or continue a robot task. Matched clips show how a person moving differently can change which decision is safe.",
+      "summary_zh": "VESPER 用 458 段视频评测视觉语言模型能否判断机器人应暂停还是继续任务。配对片段展示相似的操作场景，但人的动作不同，安全的选择也随之改变。",
+      "tech_points_en": [
+        "The benchmark scores stopping in dangerous situations and continuing in safe ones separately, then takes the geometric mean.",
+        "Across 20 models and four prompting conditions, the highest geometric mean reported was 68.5%."
+      ],
+      "tech_points_zh": [
+        "评测分别计算危险场景中的停止准确率和安全场景中的继续执行准确率，再取几何平均值。",
+        "在 20 个模型和四种提示条件下，团队报告的最高几何平均值为 68.5%。"
+      ],
+      "why_it_matters_en": "Measuring both decisions exposes models that avoid hazards by interrupting nearly every task.",
+      "why_it_matters_zh": "同时衡量两种决策，可以看出模型是否靠频繁打断安全任务来规避危险。",
+      "source": {
+        "name": "Ryo Hachiuma et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.00917",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://ryohachiuma.github.io/VESPER/"
+      ],
+      "confidence": "high",
+      "score": 84,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 16,
+        "technical_depth": 13,
+        "traction": 2
+      }
+    },
+    {
+      "id": "2026-12-01-contextworld-history-dependent-dynamics",
+      "published_at": "2026-12-01T11:01:17Z",
+      "collected_at": "2026-12-03T00:06:07Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "benchmark",
+        "latent-dynamics",
+        "in-context-learning"
+      ],
+      "title_en": "ContextWorld tests whether past interactions change a world model’s predictions",
+      "title_zh": "ContextWorld 检验世界模型会不会依据过去的交互修正预测",
+      "summary_en": "ContextWorld gives a model the same current view and next actions after two different interaction histories. Its nine tasks across four environments test whether a model can infer hidden changes in dynamics without updating its weights.",
+      "summary_zh": "ContextWorld 固定当前观测和接下来的动作，只替换此前的交互记录。它在四个环境中设置九项任务，检验模型能否在权重不变的情况下推断隐藏的动力学变化。",
+      "tech_points_en": [
+        "The environments include navigation, planar pushing, reaching and cube manipulation. The paired histories let evaluators check which possible future a model favors.",
+        "The authors tested LeWM, PLDM and DINO-WM. After training on fixed dynamics, the models made little use of history on most tasks."
+      ],
+      "tech_points_zh": [
+        "测试环境涵盖导航、平面推动、伸手到达目标和方块操作。通过配对历史，评测者可判断模型认为哪一种未来更可能出现。",
+        "作者评测了 LeWM、PLDM 和 DINO-WM。在固定动力学条件下训练后，这些模型在多数任务中很少利用历史信息。"
+      ],
+      "why_it_matters_en": "A planner can use the paired cases to test whether its predictive model handles the same action differently in scenes with different dynamics.",
+      "why_it_matters_zh": "规划系统可用这些配对样例检验，当场景的动力学不同时，预测模型能否区分同一动作产生的不同后果。",
+      "source": {
+        "name": "Guo An et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.01530",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [],
+      "confidence": "high",
+      "score": 84,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-01-self-context-reversible-agent-history",
+      "published_at": "2026-12-01T12:29:13Z",
+      "collected_at": "2026-12-03T00:06:07Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "memory",
+        "context-management",
+        "benchmark"
+      ],
+      "title_en": "Self-Context lets agents reopen tool traces after summarizing them",
+      "title_zh": "Self-Context 让智能体在压缩历史后仍能调回工具调用原文",
+      "summary_en": "Self-Context lets an agent keep an editable graph of leads and findings while folding completed interactions into short notes. If a later decision depends on a detail, the agent can restore the original exchange.",
+      "summary_zh": "Self-Context 让智能体用可编辑的图记录线索和发现，并把已完成的交互折叠成简短笔记。后续决策若依赖某个细节，智能体可以调回当时的完整记录。",
+      "tech_points_en": [
+        "The authors evaluated 1,019 tasks covering search, terminal coding and workspace operations, using two 27B Qwen models.",
+        "With Qwen3.8-27B on Terminal-Bench 2.1, the team reports a 7.8 percentage-point gain over the base harness with 31.8% fewer interaction turns."
+      ],
+      "tech_points_zh": [
+        "团队用两款 270 亿参数的 Qwen 模型评测了 1,019 项任务，涵盖搜索、终端编程和工作区操作。",
+        "在 Terminal-Bench 2.1 上使用 Qwen3.8-27B 时，团队报告，相比基础运行框架，得分提高 7.8 个百分点，交互轮数减少 31.8%。"
+      ],
+      "why_it_matters_en": "An agent can revisit an exact error message or tool result without carrying the entire trace at every step.",
+      "why_it_matters_zh": "智能体能重新查阅确切的报错或工具输出，也能节省每一步携带完整历史所占的上下文。",
+      "source": {
+        "name": "Ziheng Wang et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.01681",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://self-context.github.io/"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 2
+      }
+    },
+    {
+      "id": "2026-12-01-poolbot-simulated-humanoid-pool",
+      "published_at": "2026-12-01T12:43:30Z",
+      "collected_at": "2026-12-03T00:06:07Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "humanoid",
+        "reinforcement-learning",
+        "simulation",
+        "tool-use"
+      ],
+      "title_en": "PoolBot clears eight balls in 79.1% of held-out simulated pool layouts",
+      "title_zh": "PoolBot 在 79.1% 的留出仿真球局中打进全部八颗目标球",
+      "summary_en": "PoolBot coordinates walking, choosing a stance and striking with a cue on a simulated Unitree G1. In 512 previously unseen starting layouts, the system pocketed all eight object balls in 79.1% of racks.",
+      "summary_zh": "PoolBot 在仿真的宇树 G1 人形机器人上协调走位、选取站姿和挥杆击球。在 512 个留出的随机开局中，系统有 79.1% 的球局打进了全部八颗目标球。",
+      "tech_points_en": [
+        "The planner rejects shots the robot cannot reach, then simulates the remaining options with errors in cue-ball direction and speed.",
+        "Separate learned policies move the robot into position and correct a scripted stroke. The authors provide evaluation code and results for individual racks."
+      ],
+      "tech_points_zh": [
+        "规划器先排除机器人姿态无法实现的击球方案，再模拟母球方向和速度有偏差时其余方案的表现。",
+        "两个学习策略分别负责走到击球位置和修正预设挥杆动作。作者提供了评测代码及逐局结果。"
+      ],
+      "why_it_matters_en": "A full rack tests whether the robot can choose shots that leave it a playable next position, as well as execute each stroke.",
+      "why_it_matters_zh": "整局测试既衡量单次挥杆的精度，也检验机器人能否选出有利于下一杆走位的击球方案。",
+      "source": {
+        "name": "Haotian Meng et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.01696",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/Alice-in-oven/PoolBot"
+      ],
+      "confidence": "high",
+      "score": 85,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 24,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 2
+      }
+    },
+    {
+      "id": "2026-12-01-roboescape-verifiable-robot-escape-rooms",
+      "published_at": "2026-12-01T15:16:58Z",
+      "collected_at": "2026-12-03T00:06:07Z",
+      "categories": [
+        "embodied-ai",
+        "agents"
+      ],
+      "tags": [
+        "benchmark",
+        "planning",
+        "simulation",
+        "long-horizon"
+      ],
+      "title_en": "RoboEscape tests long-horizon robot agents in puzzles with verified solutions",
+      "title_zh": "RoboEscape 用经过求解验证的仿真密室评测长程机器人智能体",
+      "summary_en": "RoboEscape builds simulated escape rooms from reusable mechanisms, then checks that a robot can solve each puzzle. In the authors’ evaluation, the best escape rate fell from 60% on single-room levels to 18.8% on multi-room levels.",
+      "summary_zh": "RoboEscape 用可复用的机关生成仿真密室，并验证机器人确实能够解开每道谜题。作者测得的最高通关率在单房间关卡为 60%，在多房间关卡降至 18.8%。",
+      "tech_points_en": [
+        "A symbolic planner checks the sequence of steps, and execution in Isaac Sim checks whether the robot can carry them out.",
+        "All 11 models attempted the 20 single-room levels. Four also faced the full 100-level benchmark, which spans five difficulty tiers."
+      ],
+      "tech_points_zh": [
+        "符号规划器检查解题步骤，随后在 Isaac Sim 中实际执行，验证机器人能否完成这些步骤。",
+        "11 个受测模型都挑战了 20 个单房间关卡，其中四个模型接受了完整的 100 关测试，覆盖五档难度。"
+      ],
+      "why_it_matters_en": "A verified solution and intermediate progress markers help evaluators pinpoint where a long sequence of robot actions went wrong.",
+      "why_it_matters_zh": "已验证的解法和中间进度标记有助于定位机器人在哪一步偏离了可行路径。",
+      "source": {
+        "name": "Kaining Ying et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.02012",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://fudancvl.github.io/robotics/roboescape/"
+      ],
+      "confidence": "high",
+      "score": 90,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 14,
+        "traction": 3
+      }
+    },
+    {
+      "id": "2026-12-01-leanwam-sparse-future-token-training",
+      "published_at": "2026-12-01T15:45:13Z",
+      "collected_at": "2026-12-03T00:06:07Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "world-action-model",
+        "robot-learning",
+        "training-efficiency"
+      ],
+      "title_en": "LeanWAM cuts the compute needed to train predictive robot policies",
+      "title_zh": "LeanWAM 降低用未来画面预测训练机器人策略的计算量",
+      "summary_en": "LeanWAM trains robot policies to anticipate future frames while updating the tokens for those frames in only selected network layers. On LIBERO and RoboTwin 2.0, the authors report matching or improving task success with as little as 49% of the baseline training FLOPs per step.",
+      "summary_zh": "LeanWAM 保留预测未来画面的训练目标，只在部分网络层更新代表未来帧的词元。在 LIBERO 和 RoboTwin 2.0 上，作者报告任务成功率持平或提高，单步训练浮点运算量最低约为基线的 49%。",
+      "tech_points_en": [
+        "The method was tested with joint action and video prediction, inverse dynamics and policies that use predicted representations. The study also includes real-robot manipulation experiments.",
+        "On an H200, training steps for the Fast-WAM and Joint-WAM variants ran 1.83 to 1.90 times as fast as their full-depth counterparts at matched batch sizes."
+      ],
+      "tech_points_zh": [
+        "团队测试了动作与视频联合预测、逆动力学和仅利用预测表征的策略，也进行了真实机器人的操作实验。",
+        "在 H200 上使用相同批大小时，Fast-WAM 和 Joint-WAM 两种配置的单步训练速度达到对应全深度基线的 1.83 至 1.90 倍。"
+      ],
+      "why_it_matters_en": "Robot-learning teams can retain future-frame supervision while spending less compute on each policy update.",
+      "why_it_matters_zh": "训练机器人策略时，团队可以保留未来画面的监督信号，并降低每次参数更新的计算开销。",
+      "source": {
+        "name": "Ruonan Yu et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.02077",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/Lexie-YU/LeanWAM"
+      ],
+      "confidence": "high",
+      "score": 90,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 4
+      }
+    },
+    {
+      "id": "2026-12-01-freehand-model-directed-agent-harness",
+      "published_at": "2026-12-01T18:59:11Z",
+      "collected_at": "2026-12-03T00:06:07Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "agent-runtime",
+        "tool-use",
+        "memory",
+        "benchmark"
+      ],
+      "title_en": "Freehand gives frontier agents control over tools, context and budget",
+      "title_zh": "Freehand 让前沿智能体自行管理工具调用、上下文和预算",
+      "summary_en": "Freehand gives a model shell access, editable memory and a running account of resource use. Across 11 frontier-model settings, the authors report an average gain of 5.1 points and 49% lower cost compared with the corresponding first-party agent software.",
+      "summary_zh": "Freehand 给模型提供 shell 工具、可编辑的记忆和实时资源用量。在 11 组前沿模型测试中，作者报告，相比各模型的原厂智能体工具，平均得分提高 5.1 分，成本降低 49%。",
+      "tech_points_en": [
+        "The experiments paired three model families with tasks ranging from terminal work to desktop control. The agent could decide when to reorganize context as it worked.",
+        "On Terminal-Bench 4, three lower-tier models each scored higher with their respective first-party harnesses."
+      ],
+      "tech_points_zh": [
+        "实验涵盖三个模型家族，任务从终端操作延伸到桌面控制。智能体可以在执行过程中自行决定何时整理上下文。",
+        "在 Terminal-Bench 4 上测试的三款较弱模型，分别搭配原厂运行框架时得分更高。"
+      ],
+      "why_it_matters_en": "The results give teams choosing an agent runtime concrete measurements of how model capability affects the value of preset workflows.",
+      "why_it_matters_zh": "这些结果为运行框架选型提供了对照数据，可用来判断模型能力如何影响预设工作流程的价值。",
+      "source": {
+        "name": "Zezi Zeng et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.02442",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/microsoft/FreeHand"
+      ],
+      "confidence": "high",
+      "score": 94,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 14,
+        "traction": 7
+      }
+    },
+    {
+      "id": "2026-12-01-cohereworld-camera-loop-consistency",
+      "published_at": "2026-12-01T18:59:41Z",
+      "collected_at": "2026-12-03T00:06:07Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "interactive-simulation",
+        "reinforcement-learning",
+        "benchmark",
+        "spatial-consistency"
+      ],
+      "title_en": "CohereWorld trains interactive video models to preserve scenes on return visits",
+      "title_zh": "CohereWorld 训练交互视频模型在重访原处时保持场景一致",
+      "summary_en": "CohereWorld uses reinforcement learning to reduce scene drift when a virtual camera takes different paths or revisits a location. The authors introduce CohereBench to test what stays consistent across those movements, including repeated loops.",
+      "summary_zh": "CohereWorld 用强化学习减少虚拟相机在分岔路径上或重返原处时出现的场景漂移。团队提出 CohereBench，分别检验不同路径间的画面一致性，以及反复绕行后场景能否保持原貌。",
+      "tech_points_en": [
+        "One training reward compares parts of the scene visible from two action branches. Another compares views obtained on returning to the same camera pose.",
+        "The rewards use both visual meaning and geometry during training. Generating a new sequence requires no additional reward scoring."
+      ],
+      "tech_points_zh": [
+        "一种训练奖励对比两条动作分支中共同可见的场景区域，另一种对比相机回到相同位姿时看到的画面。",
+        "训练时的奖励同时考虑语义和几何信息，生成新序列时无需额外计算奖励。"
+      ],
+      "why_it_matters_en": "A camera loop makes accumulated drift visible even when successive video frames appear locally plausible.",
+      "why_it_matters_zh": "即使相邻帧看上去合理，相机回到起点时也能发现一路累积的场景变化。",
+      "source": {
+        "name": "Junyuan Xiao et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.02452",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://archernsy.github.io/CohereWorld/"
+      ],
+      "confidence": "high",
+      "score": 90,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 24,
+        "novelty": 18,
+        "technical_depth": 14,
+        "traction": 4
+      }
+    },
+    {
+      "id": "2026-12-02-aws-ops-agent-cross-team-constellations",
+      "published_at": "2026-12-02T08:00:00Z",
+      "collected_at": "2026-12-03T00:06:07Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "multi-agent",
+        "incident-response",
+        "agent-runtime"
+      ],
+      "title_en": "AWS Ops Agent coordinates incident investigations across teams",
+      "title_zh": "AWS Ops Agent 支持多个团队的智能体协同排查同一故障",
+      "summary_en": "AWS added constellations to Ops Agent. During a cross-team incident, a lead Agent Space can bring in the agents responsible for affected resources and share findings as their investigations progress.",
+      "summary_zh": "AWS 为 Ops Agent 增加了名为 constellations 的协作功能。故障跨越多个团队时，牵头的 Agent Space 可调度负责相关资源的智能体，并在排查过程中共享调查结果。",
+      "tech_points_en": [
+        "Ops Agent learns the relationships among team-specific Agent Spaces and uses them to select participants in an investigation.",
+        "Each team continues to configure its own agent’s skills, memory, capabilities and permissions."
+      ],
+      "tech_points_zh": [
+        "Ops Agent 学习各团队 Agent Space 之间的关联，并据此选择参与调查的智能体。",
+        "每个团队自行设定其智能体的技能、记忆、可执行操作和权限。"
+      ],
+      "why_it_matters_en": "Teams can connect evidence from different services during an outage while retaining control over who may inspect each resource.",
+      "why_it_matters_zh": "发生故障时，不同服务的排查证据可以汇集到同一项调查中，各团队仍掌握自身资源的访问权。",
+      "source": {
+        "name": "Amazon Web Services",
+        "type": "primary",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://aws.amazon.com/ops-agent/faqs/"
+      ],
+      "confidence": "high",
+      "score": 81,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 16,
+        "technical_depth": 12,
+        "traction": 0
+      }
     }
   ]
 }

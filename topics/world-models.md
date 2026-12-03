@@ -2,6 +2,110 @@
 
 # World models / 世界模型
 
+<a id="2026-12-01-cohereworld-camera-loop-consistency"></a>
+## [CohereWorld 训练交互视频模型在重访原处时保持场景一致](https://arxiv.org/abs/2612.02452)
+
+**English:** [CohereWorld trains interactive video models to preserve scenes on return visits](https://arxiv.org/abs/2612.02452)
+
+- **发布 / Published:** `2026-12-01T18:59:41Z`
+- **来源 / Source:** [Junyuan Xiao et al. (arXiv)](https://arxiv.org/abs/2612.02452) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `interactive-simulation`, `reinforcement-learning`, `benchmark`, `spatial-consistency`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
+
+### 摘要 / Summary
+
+CohereWorld 用强化学习减少虚拟相机在分岔路径上或重返原处时出现的场景漂移。团队提出 CohereBench，分别检验不同路径间的画面一致性，以及反复绕行后场景能否保持原貌。
+
+CohereWorld uses reinforcement learning to reduce scene drift when a virtual camera takes different paths or revisits a location. The authors introduce CohereBench to test what stays consistent across those movements, including repeated loops.
+
+### 技术点 / Technical points
+
+- 一种训练奖励对比两条动作分支中共同可见的场景区域，另一种对比相机回到相同位姿时看到的画面。
+  - One training reward compares parts of the scene visible from two action branches. Another compares views obtained on returning to the same camera pose.
+- 训练时的奖励同时考虑语义和几何信息，生成新序列时无需额外计算奖励。
+  - The rewards use both visual meaning and geometry during training. Generating a new sequence requires no additional reward scoring.
+
+### 为什么重要 / Why it matters
+
+即使相邻帧看上去合理，相机回到起点时也能发现一路累积的场景变化。
+
+A camera loop makes accumulated drift visible even when successive video frames appear locally plausible.
+
+### 链接 / Links
+
+[Evidence 1](https://archernsy.github.io/CohereWorld/)
+
+---
+
+<a id="2026-12-01-leanwam-sparse-future-token-training"></a>
+## [LeanWAM 降低用未来画面预测训练机器人策略的计算量](https://arxiv.org/abs/2612.02077)
+
+**English:** [LeanWAM cuts the compute needed to train predictive robot policies](https://arxiv.org/abs/2612.02077)
+
+- **发布 / Published:** `2026-12-01T15:45:13Z`
+- **来源 / Source:** [Ruonan Yu et al. (arXiv)](https://arxiv.org/abs/2612.02077) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `world-action-model`, `robot-learning`, `training-efficiency`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
+
+### 摘要 / Summary
+
+LeanWAM 保留预测未来画面的训练目标，只在部分网络层更新代表未来帧的词元。在 LIBERO 和 RoboTwin 2.0 上，作者报告任务成功率持平或提高，单步训练浮点运算量最低约为基线的 49%。
+
+LeanWAM trains robot policies to anticipate future frames while updating the tokens for those frames in only selected network layers. On LIBERO and RoboTwin 2.0, the authors report matching or improving task success with as little as 49% of the baseline training FLOPs per step.
+
+### 技术点 / Technical points
+
+- 团队测试了动作与视频联合预测、逆动力学和仅利用预测表征的策略，也进行了真实机器人的操作实验。
+  - The method was tested with joint action and video prediction, inverse dynamics and policies that use predicted representations. The study also includes real-robot manipulation experiments.
+- 在 H200 上使用相同批大小时，Fast-WAM 和 Joint-WAM 两种配置的单步训练速度达到对应全深度基线的 1.83 至 1.90 倍。
+  - On an H200, training steps for the Fast-WAM and Joint-WAM variants ran 1.83 to 1.90 times as fast as their full-depth counterparts at matched batch sizes.
+
+### 为什么重要 / Why it matters
+
+训练机器人策略时，团队可以保留未来画面的监督信号，并降低每次参数更新的计算开销。
+
+Robot-learning teams can retain future-frame supervision while spending less compute on each policy update.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/Lexie-YU/LeanWAM)
+
+---
+
+<a id="2026-12-01-contextworld-history-dependent-dynamics"></a>
+## [ContextWorld 检验世界模型会不会依据过去的交互修正预测](https://arxiv.org/abs/2612.01530)
+
+**English:** [ContextWorld tests whether past interactions change a world model’s predictions](https://arxiv.org/abs/2612.01530)
+
+- **发布 / Published:** `2026-12-01T11:01:17Z`
+- **来源 / Source:** [Guo An et al. (arXiv)](https://arxiv.org/abs/2612.01530) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `benchmark`, `latent-dynamics`, `in-context-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+ContextWorld 固定当前观测和接下来的动作，只替换此前的交互记录。它在四个环境中设置九项任务，检验模型能否在权重不变的情况下推断隐藏的动力学变化。
+
+ContextWorld gives a model the same current view and next actions after two different interaction histories. Its nine tasks across four environments test whether a model can infer hidden changes in dynamics without updating its weights.
+
+### 技术点 / Technical points
+
+- 测试环境涵盖导航、平面推动、伸手到达目标和方块操作。通过配对历史，评测者可判断模型认为哪一种未来更可能出现。
+  - The environments include navigation, planar pushing, reaching and cube manipulation. The paired histories let evaluators check which possible future a model favors.
+- 作者评测了 LeWM、PLDM 和 DINO-WM。在固定动力学条件下训练后，这些模型在多数任务中很少利用历史信息。
+  - The authors tested LeWM, PLDM and DINO-WM. After training on fixed dynamics, the models made little use of history on most tasks.
+
+### 为什么重要 / Why it matters
+
+规划系统可用这些配对样例检验，当场景的动力学不同时，预测模型能否区分同一动作产生的不同后果。
+
+A planner can use the paired cases to test whether its predictive model handles the same action differently in scenes with different dynamics.
+
+---
+
 <a id="2026-11-30-recwm-revises-actions-using-predicted-frames"></a>
 ## [RecWM 根据预测画面重新检查并修正动作](https://arxiv.org/abs/2611.41827)
 
