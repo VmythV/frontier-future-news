@@ -32348,6 +32348,476 @@
         "technical_depth": 12,
         "traction": 0
       }
+    },
+    {
+      "id": "2026-12-02-unboundrun-parkour-revisits",
+      "published_at": "2026-12-02T00:52:35Z",
+      "collected_at": "2026-12-04T00:07:37Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "interactive-generation",
+        "spatial-memory",
+        "benchmark"
+      ],
+      "title_en": "UnboundRun uses 3D visibility to keep parkour scenes consistent on return visits",
+      "title_zh": "UnboundRun 利用三维可见性，让跑酷场景在折返时保持一致",
+      "summary_en": "UnboundRun uses a game engine’s geometry to select what its video model should recall when a player doubles back. On the authors’ Parkour-Revisit routes, the perceptual error between views of the same surfaces fell from 0.380 to 0.314 against a rolling cache.",
+      "summary_zh": "玩家沿原路折返时，UnboundRun 根据游戏引擎的几何信息找出此刻重新进入视野的表面，再从历史画面中取回对应特征。在作者构建的 Parkour-Revisit 路线上，相比按时间顺序保留近期画面的基线，重访画面的感知误差从 0.380 降至 0.314。",
+      "tech_points_en": [
+        "The comparison kept the video renderer and the number of active history entries fixed. The retrieval step accounts for occlusion.",
+        "The full system generated 832 × 480 video at 40 frames per second on three GPUs."
+      ],
+      "tech_points_zh": [
+        "对照实验固定了视频渲染器和可用的历史缓存条目数，检索时考虑了表面之间的遮挡。",
+        "完整系统在三块 GPU 上以每秒 40 帧生成 832 × 480 视频。"
+      ],
+      "why_it_matters_en": "Replaying the same route with known geometry makes changes to a previously seen surface measurable during interactive play.",
+      "why_it_matters_zh": "沿几何结构已知的路线重走一遍，让研究者能量化交互过程中同一表面的外观变化。",
+      "source": {
+        "name": "Xiyao Deng et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.02942",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://yeyinglab.github.io/UnboundRun/"
+      ],
+      "confidence": "high",
+      "score": 85,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 2
+      }
+    },
+    {
+      "id": "2026-12-02-dexunison-dexterous-hand-benchmark",
+      "published_at": "2026-12-02T05:07:57Z",
+      "collected_at": "2026-12-04T00:07:37Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "dexterous-manipulation",
+        "benchmark",
+        "dataset",
+        "simulation"
+      ],
+      "title_en": "DexUnison pairs 100 simulated hand-manipulation tasks with 9,000 demonstrations",
+      "title_zh": "DexUnison 为 100 项仿真灵巧手任务配套 9,000 条示范",
+      "summary_en": "DexUnison tests whether a robot hand can use individual fingers and keep control of an object while moving it within the hand. The authors provide demonstrations, configurable starting states and a success check for each tabletop task.",
+      "summary_zh": "DexUnison 用桌面任务测试机器人能否独立控制手指，并在掌内调整物体时持续控制物体。每项任务都配有示范、可调整的初始状态和判定成功的程序。",
+      "tech_points_en": [
+        "DexFactory turns task descriptions into scene objects and control programs. It uses reinforcement learning to turn retargeted human movements into robot skills.",
+        "Task programs can reuse skills and code that passed checks on earlier tasks."
+      ],
+      "tech_points_zh": [
+        "DexFactory 将任务描述转换为场景物体和控制程序，并用强化学习把映射到机器人上的人手动作训练成可调用的技能。",
+        "新任务的控制程序可以复用在先前任务中通过验证的技能和代码。"
+      ],
+      "why_it_matters_en": "The paired environments and demonstrations let teams train and compare hand policies under the same contact conditions.",
+      "why_it_matters_zh": "研究团队可以在相同的接触条件下，用配套示范训练灵巧手策略并比较表现。",
+      "source": {
+        "name": "Zhongjin Luo et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.03165",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://dexunison.github.io/"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 1
+      }
+    },
+    {
+      "id": "2026-12-02-fantasticml-expert-verified-research-tasks",
+      "published_at": "2026-12-02T07:38:38Z",
+      "collected_at": "2026-12-04T00:07:37Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "research-agents",
+        "benchmark",
+        "evaluation"
+      ],
+      "title_en": "FantasticML puts research agents to work on 48 expert-verified machine-learning questions",
+      "title_zh": "FantasticML 用 48 个经领域专家核验的机器学习问题评估研究智能体",
+      "summary_en": "FantasticML asks agents to improve on competing methods reproduced for each research question. Experts who reviewed the runs found that agents often improved scores by reusing known techniques and identified a few cases where they introduced a new mechanism.",
+      "summary_zh": "FantasticML 为每个研究问题复现多种已有方法，再让智能体尝试改进。审阅实验的专家发现，智能体经常通过复用已有技术提高得分，也在少数案例中提出了新机制。",
+      "tech_points_en": [
+        "At least two specialists helped design and verify each task, including its reference methods and tests of transfer or generalization.",
+        "The team also built FanML-Alchemy, a question-answering dataset for estimating benchmark performance without running the full agent experiments."
+      ],
+      "tech_points_zh": [
+        "每项任务至少有两名领域专家参与设计和核验，覆盖参考方法以及迁移或泛化测试。",
+        "团队还构建了问答数据集 FanML-Alchemy，可在不运行完整智能体实验的情况下估计其基准表现。"
+      ],
+      "why_it_matters_en": "Reproduced baselines let reviewers measure the gain, and expert review helps them assess the idea that produced it.",
+      "why_it_matters_zh": "复现的基线和专家评阅让研究者能同时检查一项改进的实测收益及其背后的研究思路。",
+      "source": {
+        "name": "Bohan Lyu et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.03329",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/Imbernoulli/fantastic-ml"
+      ],
+      "confidence": "high",
+      "score": 88,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 14,
+        "traction": 2
+      }
+    },
+    {
+      "id": "2026-12-02-meme-wam-robot-memory",
+      "published_at": "2026-12-02T08:55:40Z",
+      "collected_at": "2026-12-04T00:07:37Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "world-action-model",
+        "robot-learning",
+        "memory"
+      ],
+      "title_en": "MemE-WAM compresses older observations for robot tasks that depend on memory",
+      "title_zh": "MemE-WAM 压缩较早的观测，帮助机器人完成依赖记忆的操作",
+      "summary_en": "MemE-WAM retains recent robot observations in greater detail and compresses more distant ones. During training, a separate predictor learns to recover past and future transitions, helping the compressed memory retain information needed for action.",
+      "summary_zh": "MemE-WAM 保留近期观测的细节，并压缩较早的观测。训练时，辅助预测器学习从表征中推断过去和未来的状态变化，让压缩后的记忆仍能保留动作决策所需的信息。",
+      "tech_points_en": [
+        "The auxiliary predictor is used only during training. The authors report average success rates of 87.0% on RMBench and 69.5% on RoboMME.",
+        "With the same inference optimizations on both models, MemE-WAM generated action chunks four times as fast as LingBot-VA in the authors’ comparison."
+      ],
+      "tech_points_zh": [
+        "辅助预测器只在训练时使用。作者报告，模型在 RMBench 和 RoboMME 上的平均成功率分别为 87.0% 和 69.5%。",
+        "在两种模型均采用相同推理优化的对照实验中，MemE-WAM 生成动作序列片段的速度为 LingBot-VA 的四倍。"
+      ],
+      "why_it_matters_en": "The method offers a way to use observations from earlier in a manipulation task while limiting the time needed to choose the next actions.",
+      "why_it_matters_zh": "这种方法让机器人在选择下一组动作时可以参考较早的观测，同时控制推理耗时。",
+      "source": {
+        "name": "Mingxin Wang et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.03426",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://thu-wangmx.github.io/MemE-WAM/"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 2
+      }
+    },
+    {
+      "id": "2026-12-02-ai2-molmoweb-2-live-browser-training",
+      "published_at": "2026-12-02T15:59:23Z",
+      "collected_at": "2026-12-04T00:07:37Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "web-agents",
+        "reinforcement-learning",
+        "computer-use",
+        "open-source"
+      ],
+      "title_en": "Ai2 releases MolmoWeb 2 and its recipe for training agents on live websites",
+      "title_zh": "Ai2 发布 MolmoWeb 2，公开在真实网站上训练浏览智能体的方法",
+      "summary_en": "Ai2 released the weights, browsing trajectories and training code for MolmoWeb 2. After learning from demonstrations, the agent practises on live websites. In Ai2’s evaluation, this reinforcement learning stage raised the 27B model’s task success on Online-Mind2Web from 64.8% to 75.3%.",
+      "summary_zh": "Ai2 公开了 MolmoWeb 2 的权重、浏览轨迹和训练代码。智能体先学习示范，再到真实网站上用强化学习练习。Ai2 的评测显示，经过后一阶段训练，27B 模型在 Online-Mind2Web 上的任务成功率从 64.8% 升至 75.3%。",
+      "tech_points_en": [
+        "The evaluator grades an entire browsing attempt in one model call. The supervised training set contains about 34,000 trajectories.",
+        "On the longer workflows in Odysseys, the share of tasks the 27B model completed perfectly rose from 37.8% to 46.0% after reinforcement learning."
+      ],
+      "tech_points_zh": [
+        "评估器一次模型调用即可给整段浏览过程打分。监督训练数据集包含约 3.4 万条轨迹。",
+        "在流程更长的 Odysseys 上，强化学习使 27B 模型完整完成任务的比例从 37.8% 升至 46.0%。"
+      ],
+      "why_it_matters_en": "Releasing both the data and evaluation code lets other teams measure how much live practice adds to learning from demonstrations.",
+      "why_it_matters_zh": "公开训练数据和评测代码后，其他团队也能比较仅用示范训练与加入真实网站练习后的效果。",
+      "source": {
+        "name": "Allen Institute for AI (Ai2)",
+        "type": "primary",
+        "url": "https://huggingface.co/blog/allenai/molmoweb2",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://allenai.org/blog/molmoweb2",
+        "https://github.com/allenai/molmoweb"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-02-synchro-multiview-world-model",
+      "published_at": "2026-12-02T17:46:05Z",
+      "collected_at": "2026-12-04T00:07:37Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "interactive-generation",
+        "multi-view",
+        "spatial-memory"
+      ],
+      "title_en": "Synchro uses shared visual memory to keep four players’ views in sync",
+      "title_zh": "Synchro 用共享视觉记忆同步生成四名玩家的视角",
+      "summary_en": "Synchro generates a short video segment for one viewpoint at a time. Every viewpoint reads from the same history, so a new segment can account for what other players have already seen. The authors report real-time generation for up to four viewpoints with a 1.3B-parameter backbone.",
+      "summary_zh": "Synchro 每次为一个视角生成一小段视频，各个视角读取同一份观测历史，因此新片段可以利用其他玩家已经看过的场景。作者报告，采用 13 亿参数主干网络时，模型最多可实时生成四个视角。",
+      "tech_points_en": [
+        "The team re-rendered real videos from several viewpoints to build SyncOpenVid, a dataset of synchronized views.",
+        "The authors also report consistent 60-second single-view sequences after training on clips no longer than 20 seconds."
+      ],
+      "tech_points_zh": [
+        "团队从多个视角重新渲染真实视频，构建了包含同步视角的 SyncOpenVid 数据集。",
+        "训练片段最长为 20 秒，作者报告模型在单视角下仍能生成场景一致的 60 秒序列。"
+      ],
+      "why_it_matters_en": "Shared observations let researchers test whether players looking at the same place from different angles see compatible events.",
+      "why_it_matters_zh": "研究者可以让不同玩家从多个角度观察同一地点，检验模型为各视角生成的事件是否一致。",
+      "source": {
+        "name": "Zun Wang et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.04228",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://synchro-world-model.github.io/"
+      ],
+      "confidence": "high",
+      "score": 89,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 14,
+        "traction": 2
+      }
+    },
+    {
+      "id": "2026-12-02-anyh-variable-action-horizon",
+      "published_at": "2026-12-02T18:59:51Z",
+      "collected_at": "2026-12-04T00:07:37Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robot-learning",
+        "manipulation",
+        "latency"
+      ],
+      "title_en": "AnyH lets a robot change how many actions it executes before replanning",
+      "title_zh": "AnyH 让机器人在运行时调整重新规划前的动作步数",
+      "summary_en": "AnyH trains one robot policy to accept the number of actions to execute as an input at runtime. With inference delays deliberately added, a physical Franka arm completed 59 of 60 trials in the authors’ experiments.",
+      "summary_zh": "AnyH 把重新规划前要执行的动作步数作为策略的运行时输入。研究者在人为增加推理延迟的条件下测试真实 Franka 机械臂，60 次试验中完成了 59 次。",
+      "tech_points_en": [
+        "Training uses a subset of execution lengths. The policy can also respond to intermediate integer lengths it did not see during training.",
+        "An external controller selects the execution length, and the policy generates the requested actions in a single pass."
+      ],
+      "tech_points_zh": [
+        "训练只选取部分执行步数。部署时，策略也能接受介于这些步数之间、训练中未见过的整数值。",
+        "外部控制器选择执行步数，策略一次前向计算即可生成所需动作。"
+      ],
+      "why_it_matters_en": "A controller can request more steps to cover a delay or fewer to react sooner when an object moves.",
+      "why_it_matters_zh": "控制器可以在推理变慢时要求多执行几步，也可以在物体移动时缩短执行时间，更早依据新观测调整动作。",
+      "source": {
+        "name": "Guian Fang et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.04360",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/Enderfga/AnyH"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 1
+      }
+    },
+    {
+      "id": "2026-12-02-embodiverse-unfamiliar-robot-bodies",
+      "published_at": "2026-12-02T18:59:55Z",
+      "collected_at": "2026-12-04T00:07:37Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "benchmark",
+        "simulation",
+        "robot-control",
+        "fault-tolerance"
+      ],
+      "title_en": "EmbodiVerse tests robot control across 143 bodies and 1,000 simulated tasks",
+      "title_zh": "EmbodiVerse 用 143 种机体和 1,000 项仿真任务测试机器人控制能力",
+      "summary_en": "EmbodiVerse recreates physical tasks in simulation and tests how a model copes with an unfamiliar body, missing configuration details or a faulty component. The authors found that models could infer some properties of their bodies during a task, yet struggled with precise contact and continuous balance control.",
+      "summary_zh": "EmbodiVerse 将现实任务重建为仿真场景，测试模型遇到陌生机体、配置信息缺失或部件故障时的表现。作者发现，模型在执行中能推断出机体的部分特性，但仍难以精确控制接触或持续维持动态平衡。",
+      "tech_points_en": [
+        "The tasks cover both manipulation and locomotion. Fault scenarios include bad sensor readings and malfunctioning actuators.",
+        "Using the same benchmark across different body designs makes it possible to compare how models adapt to a change in hardware."
+      ],
+      "tech_points_zh": [
+        "任务涵盖操作与移动，故障场景包括传感异常和执行器失灵。",
+        "多种机体共用一套基准，便于比较各模型适应硬件变化的能力。"
+      ],
+      "why_it_matters_en": "The benchmark lets teams test whether a policy can recover when its body or sensors behave differently from what it expects.",
+      "why_it_matters_zh": "研究团队可以用这套基准检验，当机体或传感器的行为偏离预期时，策略能否恢复控制。",
+      "source": {
+        "name": "Chengyang Li et al. (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.04362",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://embodiverse.github.io/"
+      ],
+      "confidence": "high",
+      "score": 93,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 19,
+        "technical_depth": 14,
+        "traction": 5
+      }
+    },
+    {
+      "id": "2026-12-03-minimax-m4-agent-evaluation-report",
+      "published_at": "2026-12-03T14:37:30Z",
+      "collected_at": "2026-12-04T00:07:37Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "coding-agents",
+        "computer-use",
+        "evaluation",
+        "multimodal"
+      ],
+      "title_en": "MiniMax reports how reasoning effort affects M4 on computer-use tasks",
+      "title_zh": "MiniMax M4 技术报告量化推理开销对计算机操作成绩的影响",
+      "summary_en": "MiniMax added its M4 technical report to the official repository. On OSWorld v2.1, raising reasoning effort from the lowest to the highest setting took the reported score from 69.4% to 80.0% while using 1.9 times as many output tokens per trajectory.",
+      "summary_zh": "MiniMax 在官方仓库发布 M4 技术报告。报告显示，在 OSWorld v2.1 计算机操作评测中，从最低推理档调到最高档，得分从 69.4% 升至 80.0%，每条操作轨迹消耗的输出词元增至 1.9 倍。",
+      "tech_points_en": [
+        "The multimodal mixture-of-experts model activates 66 billion of its 2.74 trillion parameters per token and supports a context window of one million tokens.",
+        "MiniMax reported a score of 44.0 on SWE-Marathon v1.2 at maximum reasoning effort. The repository listed the weights as forthcoming when the report appeared."
+      ],
+      "tech_points_zh": [
+        "这一多模态混合专家模型共有 2.74 万亿参数，每个词元激活 660 亿参数，支持 100 万词元的上下文窗口。",
+        "MiniMax 报告最高推理档在 SWE-Marathon v1.2 上得分为 44.0。报告发布时，仓库将模型权重列为待发布。"
+      ],
+      "why_it_matters_en": "The paired score and token counts help teams budget for agents that may need many steps to finish a desktop task.",
+      "why_it_matters_zh": "同时给出得分和词元用量，便于团队为需要多步操作的桌面智能体估算推理预算。",
+      "source": {
+        "name": "MiniMax",
+        "type": "primary",
+        "url": "https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee",
+        "language": "en"
+      },
+      "discussion_urls": [
+        "https://news.ycombinator.com/item?id=50747624"
+      ],
+      "evidence_urls": [
+        "https://github.com/MiniMax-AI/MiniMax-M4/blob/834ee3a9b3e95d3412c7429e762e7474cf3809ee/docs/MiniMax_M4_Technical_Report.pdf"
+      ],
+      "confidence": "high",
+      "score": 93,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 15,
+        "traction": 6
+      }
+    },
+    {
+      "id": "2026-12-03-ai2-molmo-3-spatial-robot-manipulation",
+      "published_at": "2026-12-03T15:55:32.523Z",
+      "collected_at": "2026-12-04T00:07:37Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "spatial-intelligence",
+        "robot-learning",
+        "vision-language-model",
+        "manipulation"
+      ],
+      "title_en": "Ai2 tests Molmo 3’s spatial perception in two-arm robot manipulation",
+      "title_zh": "Ai2 用双臂机器人仿真任务检验 Molmo 3 的空间感知能力",
+      "summary_en": "Ai2 released 4B and 8B versions of Molmo 3, trained to locate objects across views and estimate their geometry. As the backbone of a robot policy on the simulated RoboTwin 2.0 Hard tasks, Molmo 3 4B achieved 28.7% success, compared with 16.3% for Qwen3.5-4B in Ai2’s matched setup.",
+      "summary_zh": "Ai2 发布了 40 亿和 80 亿参数的 Molmo 3，可跨视角定位物体并估计其几何属性。在 RoboTwin 2.0 Hard 仿真操作任务中，Ai2 仅更换机器人策略的主干网络，采用 Molmo 3 4B 时成功率为 28.7%，采用 Qwen3.5-4B 时为 16.3%。",
+      "tech_points_en": [
+        "Ai2 built 11 datasets. For depth, surface orientation and cross-view correspondence, it verified individual point labels using geometric measurements.",
+        "On LIBERO and LIBERO-Plus, the Molmo 3 4B policy reached 98.2% and 86.2% success, respectively. Ai2 reports that the Qwen backbones performed similarly on these suites."
+      ],
+      "tech_points_zh": [
+        "Ai2 构建了 11 个数据集，其中深度、表面朝向和跨视角对应关系的标注按点用几何测量核验。",
+        "在 LIBERO 和 LIBERO-Plus 上，Molmo 3 4B 策略的成功率分别为 98.2% 和 86.2%。据 Ai2 报告，使用 Qwen 主干的策略在这两套测试上表现相近。"
+      ],
+      "why_it_matters_en": "Holding the rest of the policy fixed makes it easier to see which manipulation tasks benefit from better spatial perception.",
+      "why_it_matters_zh": "固定策略的其他组件，便于分辨哪些操作任务能从更好的空间感知中受益。",
+      "source": {
+        "name": "Allen Institute for AI (Ai2)",
+        "type": "primary",
+        "url": "https://huggingface.co/blog/allenai/molmo3",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://allenai.org/blog/molmo3",
+        "https://allenai.org/papers/molmo3"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 15,
+        "traction": 0
+      }
     }
   ]
 }

@@ -2,6 +2,79 @@
 
 # Agents / 智能体
 
+<a id="2026-12-03-minimax-m4-agent-evaluation-report"></a>
+## [MiniMax M4 技术报告量化推理开销对计算机操作成绩的影响](https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee)
+
+**English:** [MiniMax reports how reasoning effort affects M4 on computer-use tasks](https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee)
+
+- **发布 / Published:** `2026-12-03T14:37:30Z`
+- **来源 / Source:** [MiniMax](https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `computer-use`, `evaluation`, `multimodal`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `93/100`
+
+### 摘要 / Summary
+
+MiniMax 在官方仓库发布 M4 技术报告。报告显示，在 OSWorld v2.1 计算机操作评测中，从最低推理档调到最高档，得分从 69.4% 升至 80.0%，每条操作轨迹消耗的输出词元增至 1.9 倍。
+
+MiniMax added its M4 technical report to the official repository. On OSWorld v2.1, raising reasoning effort from the lowest to the highest setting took the reported score from 69.4% to 80.0% while using 1.9 times as many output tokens per trajectory.
+
+### 技术点 / Technical points
+
+- 这一多模态混合专家模型共有 2.74 万亿参数，每个词元激活 660 亿参数，支持 100 万词元的上下文窗口。
+  - The multimodal mixture-of-experts model activates 66 billion of its 2.74 trillion parameters per token and supports a context window of one million tokens.
+- MiniMax 报告最高推理档在 SWE-Marathon v1.2 上得分为 44.0。报告发布时，仓库将模型权重列为待发布。
+  - MiniMax reported a score of 44.0 on SWE-Marathon v1.2 at maximum reasoning effort. The repository listed the weights as forthcoming when the report appeared.
+
+### 为什么重要 / Why it matters
+
+同时给出得分和词元用量，便于团队为需要多步操作的桌面智能体估算推理预算。
+
+The paired score and token counts help teams budget for agents that may need many steps to finish a desktop task.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/MiniMax-AI/MiniMax-M4/blob/834ee3a9b3e95d3412c7429e762e7474cf3809ee/docs/MiniMax_M4_Technical_Report.pdf)
+[Discussion 1](https://news.ycombinator.com/item?id=50747624)
+
+---
+
+<a id="2026-12-02-ai2-molmoweb-2-live-browser-training"></a>
+## [Ai2 发布 MolmoWeb 2，公开在真实网站上训练浏览智能体的方法](https://huggingface.co/blog/allenai/molmoweb2)
+
+**English:** [Ai2 releases MolmoWeb 2 and its recipe for training agents on live websites](https://huggingface.co/blog/allenai/molmoweb2)
+
+- **发布 / Published:** `2026-12-02T15:59:23Z`
+- **来源 / Source:** [Allen Institute for AI (Ai2)](https://huggingface.co/blog/allenai/molmoweb2) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `web-agents`, `reinforcement-learning`, `computer-use`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+Ai2 公开了 MolmoWeb 2 的权重、浏览轨迹和训练代码。智能体先学习示范，再到真实网站上用强化学习练习。Ai2 的评测显示，经过后一阶段训练，27B 模型在 Online-Mind2Web 上的任务成功率从 64.8% 升至 75.3%。
+
+Ai2 released the weights, browsing trajectories and training code for MolmoWeb 2. After learning from demonstrations, the agent practises on live websites. In Ai2’s evaluation, this reinforcement learning stage raised the 27B model’s task success on Online-Mind2Web from 64.8% to 75.3%.
+
+### 技术点 / Technical points
+
+- 评估器一次模型调用即可给整段浏览过程打分。监督训练数据集包含约 3.4 万条轨迹。
+  - The evaluator grades an entire browsing attempt in one model call. The supervised training set contains about 34,000 trajectories.
+- 在流程更长的 Odysseys 上，强化学习使 27B 模型完整完成任务的比例从 37.8% 升至 46.0%。
+  - On the longer workflows in Odysseys, the share of tasks the 27B model completed perfectly rose from 37.8% to 46.0% after reinforcement learning.
+
+### 为什么重要 / Why it matters
+
+公开训练数据和评测代码后，其他团队也能比较仅用示范训练与加入真实网站练习后的效果。
+
+Releasing both the data and evaluation code lets other teams measure how much live practice adds to learning from demonstrations.
+
+### 链接 / Links
+
+[Evidence 1](https://allenai.org/blog/molmoweb2) · [Evidence 2](https://github.com/allenai/molmoweb)
+
+---
+
 <a id="2026-12-02-aws-ops-agent-cross-team-constellations"></a>
 ## [AWS Ops Agent 支持多个团队的智能体协同排查同一故障](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/)
 
@@ -35,6 +108,42 @@ Teams can connect evidence from different services during an outage while retain
 ### 链接 / Links
 
 [Evidence 1](https://aws.amazon.com/ops-agent/faqs/)
+
+---
+
+<a id="2026-12-02-fantasticml-expert-verified-research-tasks"></a>
+## [FantasticML 用 48 个经领域专家核验的机器学习问题评估研究智能体](https://arxiv.org/abs/2612.03329)
+
+**English:** [FantasticML puts research agents to work on 48 expert-verified machine-learning questions](https://arxiv.org/abs/2612.03329)
+
+- **发布 / Published:** `2026-12-02T07:38:38Z`
+- **来源 / Source:** [Bohan Lyu et al. (arXiv)](https://arxiv.org/abs/2612.03329) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `research-agents`, `benchmark`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+FantasticML 为每个研究问题复现多种已有方法，再让智能体尝试改进。审阅实验的专家发现，智能体经常通过复用已有技术提高得分，也在少数案例中提出了新机制。
+
+FantasticML asks agents to improve on competing methods reproduced for each research question. Experts who reviewed the runs found that agents often improved scores by reusing known techniques and identified a few cases where they introduced a new mechanism.
+
+### 技术点 / Technical points
+
+- 每项任务至少有两名领域专家参与设计和核验，覆盖参考方法以及迁移或泛化测试。
+  - At least two specialists helped design and verify each task, including its reference methods and tests of transfer or generalization.
+- 团队还构建了问答数据集 FanML-Alchemy，可在不运行完整智能体实验的情况下估计其基准表现。
+  - The team also built FanML-Alchemy, a question-answering dataset for estimating benchmark performance without running the full agent experiments.
+
+### 为什么重要 / Why it matters
+
+复现的基线和专家评阅让研究者能同时检查一项改进的实测收益及其背后的研究思路。
+
+Reproduced baselines let reviewers measure the gain, and expert review helps them assess the idea that produced it.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/Imbernoulli/fantastic-ml)
 
 ---
 

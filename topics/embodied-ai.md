@@ -2,6 +2,186 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-03-ai2-molmo-3-spatial-robot-manipulation"></a>
+## [Ai2 用双臂机器人仿真任务检验 Molmo 3 的空间感知能力](https://huggingface.co/blog/allenai/molmo3)
+
+**English:** [Ai2 tests Molmo 3’s spatial perception in two-arm robot manipulation](https://huggingface.co/blog/allenai/molmo3)
+
+- **发布 / Published:** `2026-12-03T15:55:32.523Z`
+- **来源 / Source:** [Allen Institute for AI (Ai2)](https://huggingface.co/blog/allenai/molmo3) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `spatial-intelligence`, `robot-learning`, `vision-language-model`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+Ai2 发布了 40 亿和 80 亿参数的 Molmo 3，可跨视角定位物体并估计其几何属性。在 RoboTwin 2.0 Hard 仿真操作任务中，Ai2 仅更换机器人策略的主干网络，采用 Molmo 3 4B 时成功率为 28.7%，采用 Qwen3.5-4B 时为 16.3%。
+
+Ai2 released 4B and 8B versions of Molmo 3, trained to locate objects across views and estimate their geometry. As the backbone of a robot policy on the simulated RoboTwin 2.0 Hard tasks, Molmo 3 4B achieved 28.7% success, compared with 16.3% for Qwen3.5-4B in Ai2’s matched setup.
+
+### 技术点 / Technical points
+
+- Ai2 构建了 11 个数据集，其中深度、表面朝向和跨视角对应关系的标注按点用几何测量核验。
+  - Ai2 built 11 datasets. For depth, surface orientation and cross-view correspondence, it verified individual point labels using geometric measurements.
+- 在 LIBERO 和 LIBERO-Plus 上，Molmo 3 4B 策略的成功率分别为 98.2% 和 86.2%。据 Ai2 报告，使用 Qwen 主干的策略在这两套测试上表现相近。
+  - On LIBERO and LIBERO-Plus, the Molmo 3 4B policy reached 98.2% and 86.2% success, respectively. Ai2 reports that the Qwen backbones performed similarly on these suites.
+
+### 为什么重要 / Why it matters
+
+固定策略的其他组件，便于分辨哪些操作任务能从更好的空间感知中受益。
+
+Holding the rest of the policy fixed makes it easier to see which manipulation tasks benefit from better spatial perception.
+
+### 链接 / Links
+
+[Evidence 1](https://allenai.org/blog/molmo3) · [Evidence 2](https://allenai.org/papers/molmo3)
+
+---
+
+<a id="2026-12-02-embodiverse-unfamiliar-robot-bodies"></a>
+## [EmbodiVerse 用 143 种机体和 1,000 项仿真任务测试机器人控制能力](https://arxiv.org/abs/2612.04362)
+
+**English:** [EmbodiVerse tests robot control across 143 bodies and 1,000 simulated tasks](https://arxiv.org/abs/2612.04362)
+
+- **发布 / Published:** `2026-12-02T18:59:55Z`
+- **来源 / Source:** [Chengyang Li et al. (arXiv)](https://arxiv.org/abs/2612.04362) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `benchmark`, `simulation`, `robot-control`, `fault-tolerance`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `93/100`
+
+### 摘要 / Summary
+
+EmbodiVerse 将现实任务重建为仿真场景，测试模型遇到陌生机体、配置信息缺失或部件故障时的表现。作者发现，模型在执行中能推断出机体的部分特性，但仍难以精确控制接触或持续维持动态平衡。
+
+EmbodiVerse recreates physical tasks in simulation and tests how a model copes with an unfamiliar body, missing configuration details or a faulty component. The authors found that models could infer some properties of their bodies during a task, yet struggled with precise contact and continuous balance control.
+
+### 技术点 / Technical points
+
+- 任务涵盖操作与移动，故障场景包括传感异常和执行器失灵。
+  - The tasks cover both manipulation and locomotion. Fault scenarios include bad sensor readings and malfunctioning actuators.
+- 多种机体共用一套基准，便于比较各模型适应硬件变化的能力。
+  - Using the same benchmark across different body designs makes it possible to compare how models adapt to a change in hardware.
+
+### 为什么重要 / Why it matters
+
+研究团队可以用这套基准检验，当机体或传感器的行为偏离预期时，策略能否恢复控制。
+
+The benchmark lets teams test whether a policy can recover when its body or sensors behave differently from what it expects.
+
+### 链接 / Links
+
+[Evidence 1](https://embodiverse.github.io/)
+
+---
+
+<a id="2026-12-02-anyh-variable-action-horizon"></a>
+## [AnyH 让机器人在运行时调整重新规划前的动作步数](https://arxiv.org/abs/2612.04360)
+
+**English:** [AnyH lets a robot change how many actions it executes before replanning](https://arxiv.org/abs/2612.04360)
+
+- **发布 / Published:** `2026-12-02T18:59:51Z`
+- **来源 / Source:** [Guian Fang et al. (arXiv)](https://arxiv.org/abs/2612.04360) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robot-learning`, `manipulation`, `latency`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+AnyH 把重新规划前要执行的动作步数作为策略的运行时输入。研究者在人为增加推理延迟的条件下测试真实 Franka 机械臂，60 次试验中完成了 59 次。
+
+AnyH trains one robot policy to accept the number of actions to execute as an input at runtime. With inference delays deliberately added, a physical Franka arm completed 59 of 60 trials in the authors’ experiments.
+
+### 技术点 / Technical points
+
+- 训练只选取部分执行步数。部署时，策略也能接受介于这些步数之间、训练中未见过的整数值。
+  - Training uses a subset of execution lengths. The policy can also respond to intermediate integer lengths it did not see during training.
+- 外部控制器选择执行步数，策略一次前向计算即可生成所需动作。
+  - An external controller selects the execution length, and the policy generates the requested actions in a single pass.
+
+### 为什么重要 / Why it matters
+
+控制器可以在推理变慢时要求多执行几步，也可以在物体移动时缩短执行时间，更早依据新观测调整动作。
+
+A controller can request more steps to cover a delay or fewer to react sooner when an object moves.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/Enderfga/AnyH)
+
+---
+
+<a id="2026-12-02-meme-wam-robot-memory"></a>
+## [MemE-WAM 压缩较早的观测，帮助机器人完成依赖记忆的操作](https://arxiv.org/abs/2612.03426)
+
+**English:** [MemE-WAM compresses older observations for robot tasks that depend on memory](https://arxiv.org/abs/2612.03426)
+
+- **发布 / Published:** `2026-12-02T08:55:40Z`
+- **来源 / Source:** [Mingxin Wang et al. (arXiv)](https://arxiv.org/abs/2612.03426) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `world-action-model`, `robot-learning`, `memory`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+MemE-WAM 保留近期观测的细节，并压缩较早的观测。训练时，辅助预测器学习从表征中推断过去和未来的状态变化，让压缩后的记忆仍能保留动作决策所需的信息。
+
+MemE-WAM retains recent robot observations in greater detail and compresses more distant ones. During training, a separate predictor learns to recover past and future transitions, helping the compressed memory retain information needed for action.
+
+### 技术点 / Technical points
+
+- 辅助预测器只在训练时使用。作者报告，模型在 RMBench 和 RoboMME 上的平均成功率分别为 87.0% 和 69.5%。
+  - The auxiliary predictor is used only during training. The authors report average success rates of 87.0% on RMBench and 69.5% on RoboMME.
+- 在两种模型均采用相同推理优化的对照实验中，MemE-WAM 生成动作序列片段的速度为 LingBot-VA 的四倍。
+  - With the same inference optimizations on both models, MemE-WAM generated action chunks four times as fast as LingBot-VA in the authors’ comparison.
+
+### 为什么重要 / Why it matters
+
+这种方法让机器人在选择下一组动作时可以参考较早的观测，同时控制推理耗时。
+
+The method offers a way to use observations from earlier in a manipulation task while limiting the time needed to choose the next actions.
+
+### 链接 / Links
+
+[Evidence 1](https://thu-wangmx.github.io/MemE-WAM/)
+
+---
+
+<a id="2026-12-02-dexunison-dexterous-hand-benchmark"></a>
+## [DexUnison 为 100 项仿真灵巧手任务配套 9,000 条示范](https://arxiv.org/abs/2612.03165)
+
+**English:** [DexUnison pairs 100 simulated hand-manipulation tasks with 9,000 demonstrations](https://arxiv.org/abs/2612.03165)
+
+- **发布 / Published:** `2026-12-02T05:07:57Z`
+- **来源 / Source:** [Zhongjin Luo et al. (arXiv)](https://arxiv.org/abs/2612.03165) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `dexterous-manipulation`, `benchmark`, `dataset`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+DexUnison 用桌面任务测试机器人能否独立控制手指，并在掌内调整物体时持续控制物体。每项任务都配有示范、可调整的初始状态和判定成功的程序。
+
+DexUnison tests whether a robot hand can use individual fingers and keep control of an object while moving it within the hand. The authors provide demonstrations, configurable starting states and a success check for each tabletop task.
+
+### 技术点 / Technical points
+
+- DexFactory 将任务描述转换为场景物体和控制程序，并用强化学习把映射到机器人上的人手动作训练成可调用的技能。
+  - DexFactory turns task descriptions into scene objects and control programs. It uses reinforcement learning to turn retargeted human movements into robot skills.
+- 新任务的控制程序可以复用在先前任务中通过验证的技能和代码。
+  - Task programs can reuse skills and code that passed checks on earlier tasks.
+
+### 为什么重要 / Why it matters
+
+研究团队可以在相同的接触条件下，用配套示范训练灵巧手策略并比较表现。
+
+The paired environments and demonstrations let teams train and compare hand policies under the same contact conditions.
+
+### 链接 / Links
+
+[Evidence 1](https://dexunison.github.io/)
+
+---
+
 <a id="2026-12-01-leanwam-sparse-future-token-training"></a>
 ## [LeanWAM 降低用未来画面预测训练机器人策略的计算量](https://arxiv.org/abs/2612.02077)
 

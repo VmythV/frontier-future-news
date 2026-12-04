@@ -2,6 +2,114 @@
 
 # World models / 世界模型
 
+<a id="2026-12-02-synchro-multiview-world-model"></a>
+## [Synchro 用共享视觉记忆同步生成四名玩家的视角](https://arxiv.org/abs/2612.04228)
+
+**English:** [Synchro uses shared visual memory to keep four players’ views in sync](https://arxiv.org/abs/2612.04228)
+
+- **发布 / Published:** `2026-12-02T17:46:05Z`
+- **来源 / Source:** [Zun Wang et al. (arXiv)](https://arxiv.org/abs/2612.04228) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `interactive-generation`, `multi-view`, `spatial-memory`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
+
+### 摘要 / Summary
+
+Synchro 每次为一个视角生成一小段视频，各个视角读取同一份观测历史，因此新片段可以利用其他玩家已经看过的场景。作者报告，采用 13 亿参数主干网络时，模型最多可实时生成四个视角。
+
+Synchro generates a short video segment for one viewpoint at a time. Every viewpoint reads from the same history, so a new segment can account for what other players have already seen. The authors report real-time generation for up to four viewpoints with a 1.3B-parameter backbone.
+
+### 技术点 / Technical points
+
+- 团队从多个视角重新渲染真实视频，构建了包含同步视角的 SyncOpenVid 数据集。
+  - The team re-rendered real videos from several viewpoints to build SyncOpenVid, a dataset of synchronized views.
+- 训练片段最长为 20 秒，作者报告模型在单视角下仍能生成场景一致的 60 秒序列。
+  - The authors also report consistent 60-second single-view sequences after training on clips no longer than 20 seconds.
+
+### 为什么重要 / Why it matters
+
+研究者可以让不同玩家从多个角度观察同一地点，检验模型为各视角生成的事件是否一致。
+
+Shared observations let researchers test whether players looking at the same place from different angles see compatible events.
+
+### 链接 / Links
+
+[Evidence 1](https://synchro-world-model.github.io/)
+
+---
+
+<a id="2026-12-02-meme-wam-robot-memory"></a>
+## [MemE-WAM 压缩较早的观测，帮助机器人完成依赖记忆的操作](https://arxiv.org/abs/2612.03426)
+
+**English:** [MemE-WAM compresses older observations for robot tasks that depend on memory](https://arxiv.org/abs/2612.03426)
+
+- **发布 / Published:** `2026-12-02T08:55:40Z`
+- **来源 / Source:** [Mingxin Wang et al. (arXiv)](https://arxiv.org/abs/2612.03426) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `world-action-model`, `robot-learning`, `memory`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+MemE-WAM 保留近期观测的细节，并压缩较早的观测。训练时，辅助预测器学习从表征中推断过去和未来的状态变化，让压缩后的记忆仍能保留动作决策所需的信息。
+
+MemE-WAM retains recent robot observations in greater detail and compresses more distant ones. During training, a separate predictor learns to recover past and future transitions, helping the compressed memory retain information needed for action.
+
+### 技术点 / Technical points
+
+- 辅助预测器只在训练时使用。作者报告，模型在 RMBench 和 RoboMME 上的平均成功率分别为 87.0% 和 69.5%。
+  - The auxiliary predictor is used only during training. The authors report average success rates of 87.0% on RMBench and 69.5% on RoboMME.
+- 在两种模型均采用相同推理优化的对照实验中，MemE-WAM 生成动作序列片段的速度为 LingBot-VA 的四倍。
+  - With the same inference optimizations on both models, MemE-WAM generated action chunks four times as fast as LingBot-VA in the authors’ comparison.
+
+### 为什么重要 / Why it matters
+
+这种方法让机器人在选择下一组动作时可以参考较早的观测，同时控制推理耗时。
+
+The method offers a way to use observations from earlier in a manipulation task while limiting the time needed to choose the next actions.
+
+### 链接 / Links
+
+[Evidence 1](https://thu-wangmx.github.io/MemE-WAM/)
+
+---
+
+<a id="2026-12-02-unboundrun-parkour-revisits"></a>
+## [UnboundRun 利用三维可见性，让跑酷场景在折返时保持一致](https://arxiv.org/abs/2612.02942)
+
+**English:** [UnboundRun uses 3D visibility to keep parkour scenes consistent on return visits](https://arxiv.org/abs/2612.02942)
+
+- **发布 / Published:** `2026-12-02T00:52:35Z`
+- **来源 / Source:** [Xiyao Deng et al. (arXiv)](https://arxiv.org/abs/2612.02942) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `interactive-generation`, `spatial-memory`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+玩家沿原路折返时，UnboundRun 根据游戏引擎的几何信息找出此刻重新进入视野的表面，再从历史画面中取回对应特征。在作者构建的 Parkour-Revisit 路线上，相比按时间顺序保留近期画面的基线，重访画面的感知误差从 0.380 降至 0.314。
+
+UnboundRun uses a game engine’s geometry to select what its video model should recall when a player doubles back. On the authors’ Parkour-Revisit routes, the perceptual error between views of the same surfaces fell from 0.380 to 0.314 against a rolling cache.
+
+### 技术点 / Technical points
+
+- 对照实验固定了视频渲染器和可用的历史缓存条目数，检索时考虑了表面之间的遮挡。
+  - The comparison kept the video renderer and the number of active history entries fixed. The retrieval step accounts for occlusion.
+- 完整系统在三块 GPU 上以每秒 40 帧生成 832 × 480 视频。
+  - The full system generated 832 × 480 video at 40 frames per second on three GPUs.
+
+### 为什么重要 / Why it matters
+
+沿几何结构已知的路线重走一遍，让研究者能量化交互过程中同一表面的外观变化。
+
+Replaying the same route with known geometry makes changes to a previously seen surface measurable during interactive play.
+
+### 链接 / Links
+
+[Evidence 1](https://yeyinglab.github.io/UnboundRun/)
+
+---
+
 <a id="2026-12-01-cohereworld-camera-loop-consistency"></a>
 ## [CohereWorld 训练交互视频模型在重访原处时保持场景一致](https://arxiv.org/abs/2612.02452)
 
