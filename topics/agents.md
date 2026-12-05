@@ -2,6 +2,115 @@
 
 # Agents / 智能体
 
+<a id="2026-12-04-qwen4-35b-a3b-open-weights-tool-use"></a>
+## [Qwen 开放 Qwen4-35B-A3B 权重，Hugging Face 用 Pi 智能体演示编程任务](https://huggingface.co/blog/qwen4)
+
+**English:** [Qwen releases Qwen4-35B-A3B weights with tool calling and a Pi coding-agent demo](https://huggingface.co/blog/qwen4)
+
+- **发布 / Published:** `2026-12-04T00:00:00.782Z`
+- **来源 / Source:** [Hugging Face](https://huggingface.co/blog/qwen4) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `coding-agents`, `open-weights`, `long-context`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `91/100`
+
+### 摘要 / Summary
+
+Qwen 以 Apache 2.0 许可发布 Qwen4-35B-A3B。Hugging Face 将模型接入 Pi 编程智能体，让它调用前端设计和动画技能制作介绍视频，并公开了产出文件和工具调用示例。
+
+Qwen released Qwen4-35B-A3B under Apache 2.0. Hugging Face demonstrated the model inside the Pi coding agent, where it used frontend and animation skills to make an introductory video, and published the resulting files alongside a tool-calling example.
+
+### 技术点 / Technical points
+
+- 模型可接收文本、图像和视频，原生上下文长度为 1,048,576 个词元。
+  - The checkpoint accepts text, images and video, and supports a native context of 1,048,576 tokens.
+- 据 Hugging Face 介绍，模型每个词元约激活 38 亿参数。主模型约有 350 亿参数，另有约 205 亿参数用于各层的 n-gram 嵌入。
+  - Hugging Face reports about 3.8 billion active parameters per token. The model has roughly 35 billion main parameters plus 20.5 billion in per-layer n-gram embeddings.
+
+### 为什么重要 / Why it matters
+
+开放权重和示例产物提供了可复现的编程智能体任务，方便开发者在自己的硬件上检验模型表现。
+
+The weights and example outputs give developers a concrete coding-agent workflow to reproduce when evaluating the model on their own hardware.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+[Discussion 1](https://news.ycombinator.com/item?id=50755448)
+
+---
+
+<a id="2026-12-03-agentic-data-curation-robot-demonstrations"></a>
+## [编程智能体根据机器人策略的失败表现改写示范程序](https://arxiv.org/abs/2612.06252)
+
+**English:** [Coding agents revise robot demonstrations using failed policy trials](https://arxiv.org/abs/2612.06252)
+
+- **发布 / Published:** `2026-12-03T18:43:37Z`
+- **来源 / Source:** [Agentic Data Curation authors (arXiv)](https://arxiv.org/abs/2612.06252) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `coding-agents`, `imitation-learning`, `simulation`, `robot-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+Agentic Data Curation 让编程智能体修改仿真示范的生成程序。在论文分别训练的 11 项任务上，策略的平均成功率为 98.0%，使用基准原有数据和训练方法时为 34.5%。
+
+Agentic Data Curation uses a coding agent to revise the simulator code that generates training demonstrations. On the study's 11 individually trained tasks, mean policy success reached 98.0%, compared with 34.5% using the benchmarks' published data and training recipes.
+
+### 技术点 / Technical points
+
+- 智能体生成示范、训练策略、分析失败试验并修改代码。它在教学数据中识别出过长停顿和相互矛盾的操作策略。
+  - The agent generates demonstrations, trains a policy, analyzes failed trials and revises the code. It identified pauses and inconsistent strategies in the teaching data.
+- 完整评测跨九套基准、共 25 项任务，涵盖读取状态的策略和视觉语言动作模型。
+  - The full evaluation covers 25 tasks across nine benchmarks and includes both state-based policies and vision-language-action models.
+
+### 为什么重要 / Why it matters
+
+评估学得的策略，能让智能体发现那些容易完成演示却难以模仿的训练样本。
+
+Evaluating the student policy gives the agent a way to detect demonstrations that succeed in simulation but are hard for another policy to imitate.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.06252v1)
+
+---
+
+<a id="2026-12-03-cadagentbench-mechanical-design-agents"></a>
+## [CADAgentBench 检验智能体能否按图重建零件并通过隐藏载荷测试](https://arxiv.org/abs/2612.06015)
+
+**English:** [CADAgentBench tests whether agents can reconstruct parts and design for unseen loads](https://arxiv.org/abs/2612.06015)
+
+- **发布 / Published:** `2026-12-03T16:26:33Z`
+- **来源 / Source:** [CADAgentBench authors (arXiv)](https://arxiv.org/abs/2612.06015) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `tool-use`, `computer-aided-design`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+CADAgentBench 设置了 100 道按图重建题和 100 道结构设计题。11 个受测智能体中，最高总体解题率为 75.0%。有些设计通过了开发时能看到的求解器测试，却未能承受最终评测中的隐藏载荷。
+
+CADAgentBench gives agents 100 drawing reconstruction tasks and 100 structural design tasks. Across 11 agents the best overall solve rate was 75.0%. The authors found designs that passed the solver checks available during development but failed under held-out loads.
+
+### 技术点 / Technical points
+
+- 智能体在任务中可渲染三维零件并调用物理求解器。独立验证程序核对实际尺寸，并施加智能体未见过的载荷。
+  - Agents can render parts in 3D and call a physics solver during a task. A separate verifier checks dimensions and evaluates loads the agent has not seen.
+- 作者改变了零件尺寸并核验题目可解性。重建与设计两个赛道的领先者来自不同模型家族。
+  - The authors varied part dimensions and checked that tasks were solvable. Different model families led the reconstruction and design tracks.
+
+### 为什么重要 / Why it matters
+
+隐藏载荷能揭示工程智能体的一类失误。零件通过了它试过的检查，却仍可能达不到设计要求。
+
+The held-out loads expose a practical failure mode in engineering work. A part can satisfy the checks an agent tried and still fail the design requirements.
+
+### 链接 / Links
+
+[Evidence 1](https://cadagentbench.github.io/)
+
+---
+
 <a id="2026-12-03-minimax-m4-agent-evaluation-report"></a>
 ## [MiniMax M4 技术报告量化推理开销对计算机操作成绩的影响](https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee)
 

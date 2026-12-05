@@ -2,6 +2,150 @@
 
 # World models / 世界模型
 
+<a id="2026-12-03-wddq-minecraft-world-model-training"></a>
+## [WDDQ 用单张 GH200 从头训练可响应玩家动作的 Minecraft 世界模型](https://arxiv.org/abs/2612.06312)
+
+**English:** [WDDQ trains an action-conditioned Minecraft world model on one GH200](https://arxiv.org/abs/2612.06312)
+
+- **发布 / Published:** `2026-12-03T18:59:23Z`
+- **来源 / Source:** [WDDQ authors (arXiv)](https://arxiv.org/abs/2612.06312) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `interactive-video`, `action-conditioning`, `simulation`, `efficient-training`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+WDDQ 根据玩家动作生成后续 Minecraft 画面。作者使用游戏录像的一个子集，在一张 GH200 上从头训练视频自编码器，用时不到 16 小时，随后训练世界模型又用了不到 24 小时。
+
+WDDQ learns to generate Minecraft video in response to player actions. The authors report training its video autoencoder in under 16 hours and its world model in under 24 more on a single GH200, using a subset of recorded gameplay.
+
+### 技术点 / Technical points
+
+- 模型先压缩画面，在压缩表示中预测动作造成的变化，再通过扩散生成下一帧的表示，由因果解码器还原成像素。
+  - The model compresses frames, predicts their evolution in response to actions and uses diffusion to generate the next latent frame. A causal decoder maps the result back to pixels.
+- 在作者的地点重访测试中，WDDQ 生成画面与参考帧之间的感知差异 LPIPS 为 0.4619，低于 MineWorld 的 0.4849 和 Oasis 的 0.5548。
+  - When revisiting locations, WDDQ recorded a lower perceptual discrepancy from the reference frames (LPIPS 0.4619) than MineWorld (0.4849) or Oasis (0.5548) in the authors' test.
+
+### 为什么重要 / Why it matters
+
+这项训练预算使研究者有条件重跑两个阶段，检验改动会怎样影响模型对动作的响应或场景的一致性。
+
+The reported training budget makes it practical to rerun both stages when testing how a change affects action response or scene consistency.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.06312v1)
+
+---
+
+<a id="2026-12-03-toccata-world-model-gradients-hand-object-tracking"></a>
+## [Toccata 用世界模型梯度训练灵巧手跟踪手与物体的运动](https://arxiv.org/abs/2612.06199)
+
+**English:** [Toccata uses world-model gradients to train dexterous hand tracking](https://arxiv.org/abs/2612.06199)
+
+- **发布 / Published:** `2026-12-03T18:17:04Z`
+- **来源 / Source:** [Toccata authors (arXiv)](https://arxiv.org/abs/2612.06199) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `simulation`, `learned-physics`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+Toccata 借助学习到的接触模型提供梯度，训练仿真灵巧手复现人手与物体的协同运动。在作者使用同一世界模型的对照实验中，将策略优化方法换成 PPO 后，跟踪成功率下降了 19 个百分点。
+
+Toccata trains a simulated robot hand to reproduce human hand-object motion using gradients from a learned contact model. In the authors' comparison using the same world model, switching the policy optimizer to PPO lowered tracking success by 19 percentage points.
+
+### 技术点 / Technical points
+
+- 接触前，模型用有符号距离引导手靠近物体。接触后，预测的力与力矩决定物体如何运动。
+  - Before contact the model uses signed distance to guide the hand. Once contact occurs, predicted forces and torques determine how the object moves.
+- 随机化动力学条件下的仿真评测覆盖 107 个物体、1,944 条参考轨迹。
+  - The randomized simulation evaluation covered 1,944 reference trajectories across 107 objects.
+
+### 为什么重要 / Why it matters
+
+在同一模拟环境中比较两种优化方法，可以检验穿过接触过程反传梯度对学习跟踪策略的贡献。
+
+The comparison holds the simulated environment fixed, isolating the benefit of differentiating through contact when learning a tracking policy.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.06199v1)
+
+---
+
+<a id="2026-12-03-sip-successful-imagined-futures"></a>
+## [SIP 用成功动作对应的预测画面训练机器人世界模型](https://arxiv.org/abs/2612.06153)
+
+**English:** [SIP trains robot world models on futures that led to successful actions](https://arxiv.org/abs/2612.06153)
+
+- **发布 / Published:** `2026-12-03T17:43:30Z`
+- **来源 / Source:** [SIP authors (arXiv)](https://arxiv.org/abs/2612.06153) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `world-action-model`, `robot-learning`, `post-training`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+SIP 在机器人完成任务后，保留模型执行时自己预测的未来画面，把这些画面用作后训练目标。在作者的标准真机评测中，Long-WAM 的任务成功率从 63.75% 升至 85.00%。
+
+Self-Imagination Post-Training (SIP) saves the futures a robot model predicted during successful trials and uses them as training targets. In the authors' standard real-robot evaluation, Long-WAM's success rate increased from 63.75% to 85.00%.
+
+### 技术点 / Technical points
+
+- 每次试验只需一个成败标签。SIP 通过流匹配损失更新世界模型，负责把预测转换为动作的网络保持固定。
+  - Each trial needs one success or failure label. SIP updates the world model with its flow-matching loss and keeps the network that converts predictions into actions fixed.
+- 团队还在 LIBERO 和 RoboTwin 2.0 仿真基准上评估了七个基础模型，报告七者经后训练后均有改善。
+  - The team also evaluated seven starting models on the LIBERO and RoboTwin 2.0 simulation benchmarks and reports improvements for all seven.
+
+### 为什么重要 / Why it matters
+
+一次成功试验就能指出现有控制器可以付诸行动的预测，为世界模型提供关于机器人执行能力的反馈。
+
+A successful trial identifies a predicted future the existing controller could turn into useful actions. That gives the predictor feedback about what the robot can execute.
+
+### 链接 / Links
+
+[Evidence 1](https://bofangjia.github.io/SIP/)
+
+---
+
+<a id="2026-12-03-abot-world-05-interaction-data-scaling"></a>
+## [ABot-World-0.5 检验交互数据规模对模拟物理过程的影响](https://arxiv.org/abs/2612.05986)
+
+**English:** [ABot-World-0.5 measures how interaction data changes simulated physics](https://arxiv.org/abs/2612.05986)
+
+- **发布 / Published:** `2026-12-03T16:04:50Z`
+- **来源 / Source:** [ABot-World-0.5 authors (arXiv)](https://arxiv.org/abs/2612.05986) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `interactive-video`, `learned-physics`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+ABot-World 团队逐步扩大交互样本集，观察两个模拟器能否持续呈现动作的物理后果。在 319 个留出视频案例上，训练样本从 15 万增至 120 万时，Iris 的物理一致性评分由 32.43 升至 68.07，Halo 由 41.50 升至 84.32。
+
+The ABot-World team trained two simulators on progressively larger sets of interactions. On 319 held-out video cases, increasing the training set from 150,000 to 1.2 million examples raised the team's physical-consistency score from 32.43 to 68.07 for Iris and from 41.50 to 84.32 for Halo.
+
+### 技术点 / Technical points
+
+- Iris 有 50 亿参数，根据动作生成视频。Halo 有 300 亿参数，可同步生成画面和声音。
+  - Iris has 5 billion parameters and predicts video conditioned on actions. Halo has 30 billion parameters and generates synchronized video and audio.
+- 团队用 Qwen3.8-27B 评估每段生成序列的物理与因果一致性。数据规模最大时，两者在局部接触上的表现趋近，Halo 在需要长期记忆的情形中仍占优势。
+  - The team used Qwen3.8-27B to score the physical and causal consistency of each rollout. The two models converged on local contact at the largest data scale, while Halo retained an advantage on longer-term memory.
+
+### 为什么重要 / Why it matters
+
+在同一组事件上比较两种模型，有助于分辨哪些交互现象可通过增加样本改善，哪些仍受益于更大的模型。
+
+Comparing the two models on the same events helps identify which kinds of physical interaction improve with more examples and which still benefit from a larger model.
+
+### 链接 / Links
+
+[Evidence 1](https://amap-cvlab.github.io/ABot-World/)
+
+---
+
 <a id="2026-12-02-synchro-multiview-world-model"></a>
 ## [Synchro 用共享视觉记忆同步生成四名玩家的视角](https://arxiv.org/abs/2612.04228)
 

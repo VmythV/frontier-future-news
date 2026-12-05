@@ -32818,6 +32818,477 @@
         "technical_depth": 15,
         "traction": 0
       }
+    },
+    {
+      "id": "2026-12-03-abot-world-05-interaction-data-scaling",
+      "published_at": "2026-12-03T16:04:50Z",
+      "collected_at": "2026-12-05T00:07:29Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "interactive-video",
+        "learned-physics",
+        "benchmark"
+      ],
+      "title_en": "ABot-World-0.5 measures how interaction data changes simulated physics",
+      "title_zh": "ABot-World-0.5 检验交互数据规模对模拟物理过程的影响",
+      "summary_en": "The ABot-World team trained two simulators on progressively larger sets of interactions. On 319 held-out video cases, increasing the training set from 150,000 to 1.2 million examples raised the team's physical-consistency score from 32.43 to 68.07 for Iris and from 41.50 to 84.32 for Halo.",
+      "summary_zh": "ABot-World 团队逐步扩大交互样本集，观察两个模拟器能否持续呈现动作的物理后果。在 319 个留出视频案例上，训练样本从 15 万增至 120 万时，Iris 的物理一致性评分由 32.43 升至 68.07，Halo 由 41.50 升至 84.32。",
+      "tech_points_en": [
+        "Iris has 5 billion parameters and predicts video conditioned on actions. Halo has 30 billion parameters and generates synchronized video and audio.",
+        "The team used Qwen3.8-27B to score the physical and causal consistency of each rollout. The two models converged on local contact at the largest data scale, while Halo retained an advantage on longer-term memory."
+      ],
+      "tech_points_zh": [
+        "Iris 有 50 亿参数，根据动作生成视频。Halo 有 300 亿参数，可同步生成画面和声音。",
+        "团队用 Qwen3.8-27B 评估每段生成序列的物理与因果一致性。数据规模最大时，两者在局部接触上的表现趋近，Halo 在需要长期记忆的情形中仍占优势。"
+      ],
+      "why_it_matters_en": "Comparing the two models on the same events helps identify which kinds of physical interaction improve with more examples and which still benefit from a larger model.",
+      "why_it_matters_zh": "在同一组事件上比较两种模型，有助于分辨哪些交互现象可通过增加样本改善，哪些仍受益于更大的模型。",
+      "source": {
+        "name": "ABot-World-0.5 authors (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.05986",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://amap-cvlab.github.io/ABot-World/"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-03-cadagentbench-mechanical-design-agents",
+      "published_at": "2026-12-03T16:26:33Z",
+      "collected_at": "2026-12-05T00:07:29Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "benchmark",
+        "tool-use",
+        "computer-aided-design"
+      ],
+      "title_en": "CADAgentBench tests whether agents can reconstruct parts and design for unseen loads",
+      "title_zh": "CADAgentBench 检验智能体能否按图重建零件并通过隐藏载荷测试",
+      "summary_en": "CADAgentBench gives agents 100 drawing reconstruction tasks and 100 structural design tasks. Across 11 agents the best overall solve rate was 75.0%. The authors found designs that passed the solver checks available during development but failed under held-out loads.",
+      "summary_zh": "CADAgentBench 设置了 100 道按图重建题和 100 道结构设计题。11 个受测智能体中，最高总体解题率为 75.0%。有些设计通过了开发时能看到的求解器测试，却未能承受最终评测中的隐藏载荷。",
+      "tech_points_en": [
+        "Agents can render parts in 3D and call a physics solver during a task. A separate verifier checks dimensions and evaluates loads the agent has not seen.",
+        "The authors varied part dimensions and checked that tasks were solvable. Different model families led the reconstruction and design tracks."
+      ],
+      "tech_points_zh": [
+        "智能体在任务中可渲染三维零件并调用物理求解器。独立验证程序核对实际尺寸，并施加智能体未见过的载荷。",
+        "作者改变了零件尺寸并核验题目可解性。重建与设计两个赛道的领先者来自不同模型家族。"
+      ],
+      "why_it_matters_en": "The held-out loads expose a practical failure mode in engineering work. A part can satisfy the checks an agent tried and still fail the design requirements.",
+      "why_it_matters_zh": "隐藏载荷能揭示工程智能体的一类失误。零件通过了它试过的检查，却仍可能达不到设计要求。",
+      "source": {
+        "name": "CADAgentBench authors (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.06015",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://cadagentbench.github.io/"
+      ],
+      "confidence": "high",
+      "score": 85,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-03-seeingtouch-gripper-displays-tactile-feedback",
+      "published_at": "2026-12-03T16:43:45Z",
+      "collected_at": "2026-12-05T00:07:29Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "tactile-sensing",
+        "manipulation"
+      ],
+      "title_en": "SeeingTouch lets a robot camera read touch from a display on the gripper",
+      "title_zh": "SeeingTouch 把触觉画在夹爪上，让机器人摄像头直接读取",
+      "summary_en": "SeeingTouch converts tactile readings into a contact map shown on a small display fixed to the gripper. On six real manipulation tasks, the authors report 52.5% average success with the display, rising to 68.3% after adding predictive training. Their strongest tactile-encoder baseline reached 49.2%.",
+      "summary_zh": "SeeingTouch 把触觉读数转换成接触图，显示在夹爪的小屏幕上，供摄像头读取。在六项真实操作任务中，团队报告使用显示屏的方案平均成功率为 52.5%，加入预测训练后升至 68.3%。对照组中最好的触觉编码器方案为 49.2%。",
+      "tech_points_en": [
+        "Different sensors feed the same contact-map format. During training the policy also learns to anticipate tactile feedback from an action.",
+        "With two previously unseen tactile sensors and no policy fine-tuning, the predictively trained system averaged 65.0% success. The tactile-encoder baselines ranged from 7.5% to 21.3%."
+      ],
+      "tech_points_zh": [
+        "不同传感器的读数都映射到同一种接触图。训练时，策略还学习根据动作预测随后的触觉反馈。",
+        "换上两种训练中未见的触觉传感器后，经预测训练的系统未经微调便取得 65.0% 的平均成功率，触觉编码器对照组为 7.5% 至 21.3%。"
+      ],
+      "why_it_matters_en": "A shared visual representation offers a way to replace a touch sensor while keeping the manipulation policy in service.",
+      "why_it_matters_zh": "把读数映射成统一的视觉信号，为更换触觉传感器后继续使用原操作策略提供了办法。",
+      "source": {
+        "name": "SeeingTouch authors (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.06044",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://seeingtouch.github.io/"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-03-sagevla-a2-zero-shot-robot-instructions",
+      "published_at": "2026-12-03T17:15:28Z",
+      "collected_at": "2026-12-05T00:07:29Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "vla",
+        "robot-learning",
+        "manipulation",
+        "reasoning"
+      ],
+      "title_en": "SageVLA-A2 follows new instructions on robots seen in pretraining",
+      "title_zh": "SageVLA-A2 在预训练用过的机器人上执行新指令",
+      "summary_en": "Shanghai AI Laboratory tested a single SageVLA-A2 checkpoint on new manipulation tasks using two robot platforms it had seen in pretraining. Across four ARX-LIFT2 tasks, the team reports 80.7% average success with reasoning enabled and 54.3% with reasoning disabled.",
+      "summary_zh": "上海人工智能实验室用同一份 SageVLA-A2 权重，在预训练用过的两种机器人平台上测试新的操作指令。在 ARX-LIFT2 的四项任务中，团队报告开启推理时平均成功率为 80.7%，关闭推理时为 54.3%。",
+      "tech_points_en": [
+        "The backbone processes earlier video frames, reasoning text and discrete actions in a common token space. A flow-matching decoder produces continuous controls.",
+        "Pretraining used roughly 18,000 hours of robot demonstrations and three million multimodal question-answer pairs. The new tasks required no task-specific post-training."
+      ],
+      "tech_points_zh": [
+        "主干网络在同一套词元表示中处理历史画面、推理文本与离散动作，再由流匹配解码器生成连续控制指令。",
+        "预训练使用约 1.8 万小时机器人示范和 300 万组多模态问答。测试这些新任务时没有进行任务专用后训练。"
+      ],
+      "why_it_matters_en": "The reasoning ablation measures how much intermediate reasoning contributed on a fixed robot and task set.",
+      "why_it_matters_zh": "在相同机器人和任务上开关推理，可以直接估计中间推理步骤对操作成功率的贡献。",
+      "source": {
+        "name": "SageVLA-A2 authors (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.06090",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://sage-physicalai.github.io/sagevla-a2/"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-03-sip-successful-imagined-futures",
+      "published_at": "2026-12-03T17:43:30Z",
+      "collected_at": "2026-12-05T00:07:29Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "world-action-model",
+        "robot-learning",
+        "post-training"
+      ],
+      "title_en": "SIP trains robot world models on futures that led to successful actions",
+      "title_zh": "SIP 用成功动作对应的预测画面训练机器人世界模型",
+      "summary_en": "Self-Imagination Post-Training (SIP) saves the futures a robot model predicted during successful trials and uses them as training targets. In the authors' standard real-robot evaluation, Long-WAM's success rate increased from 63.75% to 85.00%.",
+      "summary_zh": "SIP 在机器人完成任务后，保留模型执行时自己预测的未来画面，把这些画面用作后训练目标。在作者的标准真机评测中，Long-WAM 的任务成功率从 63.75% 升至 85.00%。",
+      "tech_points_en": [
+        "Each trial needs one success or failure label. SIP updates the world model with its flow-matching loss and keeps the network that converts predictions into actions fixed.",
+        "The team also evaluated seven starting models on the LIBERO and RoboTwin 2.0 simulation benchmarks and reports improvements for all seven."
+      ],
+      "tech_points_zh": [
+        "每次试验只需一个成败标签。SIP 通过流匹配损失更新世界模型，负责把预测转换为动作的网络保持固定。",
+        "团队还在 LIBERO 和 RoboTwin 2.0 仿真基准上评估了七个基础模型，报告七者经后训练后均有改善。"
+      ],
+      "why_it_matters_en": "A successful trial identifies a predicted future the existing controller could turn into useful actions. That gives the predictor feedback about what the robot can execute.",
+      "why_it_matters_zh": "一次成功试验就能指出现有控制器可以付诸行动的预测，为世界模型提供关于机器人执行能力的反馈。",
+      "source": {
+        "name": "SIP authors (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.06153",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://bofangjia.github.io/SIP/"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-03-toccata-world-model-gradients-hand-object-tracking",
+      "published_at": "2026-12-03T18:17:04Z",
+      "collected_at": "2026-12-05T00:07:29Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "dexterous-manipulation",
+        "simulation",
+        "learned-physics"
+      ],
+      "title_en": "Toccata uses world-model gradients to train dexterous hand tracking",
+      "title_zh": "Toccata 用世界模型梯度训练灵巧手跟踪手与物体的运动",
+      "summary_en": "Toccata trains a simulated robot hand to reproduce human hand-object motion using gradients from a learned contact model. In the authors' comparison using the same world model, switching the policy optimizer to PPO lowered tracking success by 19 percentage points.",
+      "summary_zh": "Toccata 借助学习到的接触模型提供梯度，训练仿真灵巧手复现人手与物体的协同运动。在作者使用同一世界模型的对照实验中，将策略优化方法换成 PPO 后，跟踪成功率下降了 19 个百分点。",
+      "tech_points_en": [
+        "Before contact the model uses signed distance to guide the hand. Once contact occurs, predicted forces and torques determine how the object moves.",
+        "The randomized simulation evaluation covered 1,944 reference trajectories across 107 objects."
+      ],
+      "tech_points_zh": [
+        "接触前，模型用有符号距离引导手靠近物体。接触后，预测的力与力矩决定物体如何运动。",
+        "随机化动力学条件下的仿真评测覆盖 107 个物体、1,944 条参考轨迹。"
+      ],
+      "why_it_matters_en": "The comparison holds the simulated environment fixed, isolating the benefit of differentiating through contact when learning a tracking policy.",
+      "why_it_matters_zh": "在同一模拟环境中比较两种优化方法，可以检验穿过接触过程反传梯度对学习跟踪策略的贡献。",
+      "source": {
+        "name": "Toccata authors (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.06199",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.06199v1"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 24,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-03-agentic-data-curation-robot-demonstrations",
+      "published_at": "2026-12-03T18:43:37Z",
+      "collected_at": "2026-12-05T00:07:29Z",
+      "categories": [
+        "agents",
+        "embodied-ai"
+      ],
+      "tags": [
+        "coding-agents",
+        "imitation-learning",
+        "simulation",
+        "robot-learning"
+      ],
+      "title_en": "Coding agents revise robot demonstrations using failed policy trials",
+      "title_zh": "编程智能体根据机器人策略的失败表现改写示范程序",
+      "summary_en": "Agentic Data Curation uses a coding agent to revise the simulator code that generates training demonstrations. On the study's 11 individually trained tasks, mean policy success reached 98.0%, compared with 34.5% using the benchmarks' published data and training recipes.",
+      "summary_zh": "Agentic Data Curation 让编程智能体修改仿真示范的生成程序。在论文分别训练的 11 项任务上，策略的平均成功率为 98.0%，使用基准原有数据和训练方法时为 34.5%。",
+      "tech_points_en": [
+        "The agent generates demonstrations, trains a policy, analyzes failed trials and revises the code. It identified pauses and inconsistent strategies in the teaching data.",
+        "The full evaluation covers 25 tasks across nine benchmarks and includes both state-based policies and vision-language-action models."
+      ],
+      "tech_points_zh": [
+        "智能体生成示范、训练策略、分析失败试验并修改代码。它在教学数据中识别出过长停顿和相互矛盾的操作策略。",
+        "完整评测跨九套基准、共 25 项任务，涵盖读取状态的策略和视觉语言动作模型。"
+      ],
+      "why_it_matters_en": "Evaluating the student policy gives the agent a way to detect demonstrations that succeed in simulation but are hard for another policy to imitate.",
+      "why_it_matters_zh": "评估学得的策略，能让智能体发现那些容易完成演示却难以模仿的训练样本。",
+      "source": {
+        "name": "Agentic Data Curation authors (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.06252",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.06252v1"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 24,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-03-roboline-navigation-active-speakers",
+      "published_at": "2026-12-03T18:57:03Z",
+      "collected_at": "2026-12-05T00:07:29Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "humanoid",
+        "navigation",
+        "multimodal"
+      ],
+      "title_en": "RoboLINE teaches a simulated humanoid to face a speaker while walking to a goal",
+      "title_zh": "RoboLINE 让仿真人形机器人在导航途中转向说话者",
+      "summary_en": "NVIDIA and University of Washington researchers trained RoboLINE from first-person human video and spatial audio. In unseen Nymeria scenes during active speech, enabling its gaze predictor raised the share of observations facing within 15° of the speaker from 38.18% to 64.32%.",
+      "summary_zh": "英伟达和华盛顿大学研究人员利用人类第一视角视频与空间音频训练 RoboLINE。在未见过的 Nymeria 场景中，开启视线预测后，说话期间机器人面朝方向与说话者相差不超过 15° 的比例从 38.18% 升至 64.32%。",
+      "tech_points_en": [
+        "A timed gaze command can point toward the person speaking while the navigation policy continues toward a separate destination.",
+        "In 429 simulated Nymeria navigation episodes, goal arrival was 59.03% with the gaze commands enabled and 58.97% with them disabled."
+      ],
+      "tech_points_zh": [
+        "系统将转头看向说话者的时机单独建模，导航策略可以同时朝另一个目的地行进。",
+        "在 Nymeria 的 429 次仿真导航中，启用转头指令时到达目标的比例为 59.03%，关闭时为 58.97%。"
+      ],
+      "why_it_matters_en": "Measuring speaker orientation and arrival separately shows whether a robot can attend to someone without giving up progress toward its destination.",
+      "why_it_matters_zh": "同时记录朝向说话者的准确度和到达率，可以判断机器人回应身旁的人时能否继续前往目的地。",
+      "source": {
+        "name": "RoboLINE authors (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.06297",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://research.nvidia.com/labs/amri/projects/RoboLINE/"
+      ],
+      "confidence": "high",
+      "score": 85,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-03-wddq-minecraft-world-model-training",
+      "published_at": "2026-12-03T18:59:23Z",
+      "collected_at": "2026-12-05T00:07:29Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "interactive-video",
+        "action-conditioning",
+        "simulation",
+        "efficient-training"
+      ],
+      "title_en": "WDDQ trains an action-conditioned Minecraft world model on one GH200",
+      "title_zh": "WDDQ 用单张 GH200 从头训练可响应玩家动作的 Minecraft 世界模型",
+      "summary_en": "WDDQ learns to generate Minecraft video in response to player actions. The authors report training its video autoencoder in under 16 hours and its world model in under 24 more on a single GH200, using a subset of recorded gameplay.",
+      "summary_zh": "WDDQ 根据玩家动作生成后续 Minecraft 画面。作者使用游戏录像的一个子集，在一张 GH200 上从头训练视频自编码器，用时不到 16 小时，随后训练世界模型又用了不到 24 小时。",
+      "tech_points_en": [
+        "The model compresses frames, predicts their evolution in response to actions and uses diffusion to generate the next latent frame. A causal decoder maps the result back to pixels.",
+        "When revisiting locations, WDDQ recorded a lower perceptual discrepancy from the reference frames (LPIPS 0.4619) than MineWorld (0.4849) or Oasis (0.5548) in the authors' test."
+      ],
+      "tech_points_zh": [
+        "模型先压缩画面，在压缩表示中预测动作造成的变化，再通过扩散生成下一帧的表示，由因果解码器还原成像素。",
+        "在作者的地点重访测试中，WDDQ 生成画面与参考帧之间的感知差异 LPIPS 为 0.4619，低于 MineWorld 的 0.4849 和 Oasis 的 0.5548。"
+      ],
+      "why_it_matters_en": "The reported training budget makes it practical to rerun both stages when testing how a change affects action response or scene consistency.",
+      "why_it_matters_zh": "这项训练预算使研究者有条件重跑两个阶段，检验改动会怎样影响模型对动作的响应或场景的一致性。",
+      "source": {
+        "name": "WDDQ authors (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.06312",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.06312v1"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 24,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-04-qwen4-35b-a3b-open-weights-tool-use",
+      "published_at": "2026-12-04T00:00:00.782Z",
+      "collected_at": "2026-12-05T00:07:29Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "tool-use",
+        "coding-agents",
+        "open-weights",
+        "long-context"
+      ],
+      "title_en": "Qwen releases Qwen4-35B-A3B weights with tool calling and a Pi coding-agent demo",
+      "title_zh": "Qwen 开放 Qwen4-35B-A3B 权重，Hugging Face 用 Pi 智能体演示编程任务",
+      "summary_en": "Qwen released Qwen4-35B-A3B under Apache 2.0. Hugging Face demonstrated the model inside the Pi coding agent, where it used frontend and animation skills to make an introductory video, and published the resulting files alongside a tool-calling example.",
+      "summary_zh": "Qwen 以 Apache 2.0 许可发布 Qwen4-35B-A3B。Hugging Face 将模型接入 Pi 编程智能体，让它调用前端设计和动画技能制作介绍视频，并公开了产出文件和工具调用示例。",
+      "tech_points_en": [
+        "The checkpoint accepts text, images and video, and supports a native context of 1,048,576 tokens.",
+        "Hugging Face reports about 3.8 billion active parameters per token. The model has roughly 35 billion main parameters plus 20.5 billion in per-layer n-gram embeddings."
+      ],
+      "tech_points_zh": [
+        "模型可接收文本、图像和视频，原生上下文长度为 1,048,576 个词元。",
+        "据 Hugging Face 介绍，模型每个词元约激活 38 亿参数。主模型约有 350 亿参数，另有约 205 亿参数用于各层的 n-gram 嵌入。"
+      ],
+      "why_it_matters_en": "The weights and example outputs give developers a concrete coding-agent workflow to reproduce when evaluating the model on their own hardware.",
+      "why_it_matters_zh": "开放权重和示例产物提供了可复现的编程智能体任务，方便开发者在自己的硬件上检验模型表现。",
+      "source": {
+        "name": "Hugging Face",
+        "type": "primary",
+        "url": "https://huggingface.co/blog/qwen4",
+        "language": "en"
+      },
+      "discussion_urls": [
+        "https://news.ycombinator.com/item?id=50755448"
+      ],
+      "evidence_urls": [
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      ],
+      "confidence": "high",
+      "score": 91,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 7
+      }
     }
   ]
 }

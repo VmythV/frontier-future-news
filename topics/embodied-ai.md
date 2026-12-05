@@ -2,6 +2,222 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-03-roboline-navigation-active-speakers"></a>
+## [RoboLINE 让仿真人形机器人在导航途中转向说话者](https://arxiv.org/abs/2612.06297)
+
+**English:** [RoboLINE teaches a simulated humanoid to face a speaker while walking to a goal](https://arxiv.org/abs/2612.06297)
+
+- **发布 / Published:** `2026-12-03T18:57:03Z`
+- **来源 / Source:** [RoboLINE authors (arXiv)](https://arxiv.org/abs/2612.06297) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `humanoid`, `navigation`, `multimodal`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+英伟达和华盛顿大学研究人员利用人类第一视角视频与空间音频训练 RoboLINE。在未见过的 Nymeria 场景中，开启视线预测后，说话期间机器人面朝方向与说话者相差不超过 15° 的比例从 38.18% 升至 64.32%。
+
+NVIDIA and University of Washington researchers trained RoboLINE from first-person human video and spatial audio. In unseen Nymeria scenes during active speech, enabling its gaze predictor raised the share of observations facing within 15° of the speaker from 38.18% to 64.32%.
+
+### 技术点 / Technical points
+
+- 系统将转头看向说话者的时机单独建模，导航策略可以同时朝另一个目的地行进。
+  - A timed gaze command can point toward the person speaking while the navigation policy continues toward a separate destination.
+- 在 Nymeria 的 429 次仿真导航中，启用转头指令时到达目标的比例为 59.03%，关闭时为 58.97%。
+  - In 429 simulated Nymeria navigation episodes, goal arrival was 59.03% with the gaze commands enabled and 58.97% with them disabled.
+
+### 为什么重要 / Why it matters
+
+同时记录朝向说话者的准确度和到达率，可以判断机器人回应身旁的人时能否继续前往目的地。
+
+Measuring speaker orientation and arrival separately shows whether a robot can attend to someone without giving up progress toward its destination.
+
+### 链接 / Links
+
+[Evidence 1](https://research.nvidia.com/labs/amri/projects/RoboLINE/)
+
+---
+
+<a id="2026-12-03-agentic-data-curation-robot-demonstrations"></a>
+## [编程智能体根据机器人策略的失败表现改写示范程序](https://arxiv.org/abs/2612.06252)
+
+**English:** [Coding agents revise robot demonstrations using failed policy trials](https://arxiv.org/abs/2612.06252)
+
+- **发布 / Published:** `2026-12-03T18:43:37Z`
+- **来源 / Source:** [Agentic Data Curation authors (arXiv)](https://arxiv.org/abs/2612.06252) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `coding-agents`, `imitation-learning`, `simulation`, `robot-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+Agentic Data Curation 让编程智能体修改仿真示范的生成程序。在论文分别训练的 11 项任务上，策略的平均成功率为 98.0%，使用基准原有数据和训练方法时为 34.5%。
+
+Agentic Data Curation uses a coding agent to revise the simulator code that generates training demonstrations. On the study's 11 individually trained tasks, mean policy success reached 98.0%, compared with 34.5% using the benchmarks' published data and training recipes.
+
+### 技术点 / Technical points
+
+- 智能体生成示范、训练策略、分析失败试验并修改代码。它在教学数据中识别出过长停顿和相互矛盾的操作策略。
+  - The agent generates demonstrations, trains a policy, analyzes failed trials and revises the code. It identified pauses and inconsistent strategies in the teaching data.
+- 完整评测跨九套基准、共 25 项任务，涵盖读取状态的策略和视觉语言动作模型。
+  - The full evaluation covers 25 tasks across nine benchmarks and includes both state-based policies and vision-language-action models.
+
+### 为什么重要 / Why it matters
+
+评估学得的策略，能让智能体发现那些容易完成演示却难以模仿的训练样本。
+
+Evaluating the student policy gives the agent a way to detect demonstrations that succeed in simulation but are hard for another policy to imitate.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.06252v1)
+
+---
+
+<a id="2026-12-03-toccata-world-model-gradients-hand-object-tracking"></a>
+## [Toccata 用世界模型梯度训练灵巧手跟踪手与物体的运动](https://arxiv.org/abs/2612.06199)
+
+**English:** [Toccata uses world-model gradients to train dexterous hand tracking](https://arxiv.org/abs/2612.06199)
+
+- **发布 / Published:** `2026-12-03T18:17:04Z`
+- **来源 / Source:** [Toccata authors (arXiv)](https://arxiv.org/abs/2612.06199) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `simulation`, `learned-physics`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+Toccata 借助学习到的接触模型提供梯度，训练仿真灵巧手复现人手与物体的协同运动。在作者使用同一世界模型的对照实验中，将策略优化方法换成 PPO 后，跟踪成功率下降了 19 个百分点。
+
+Toccata trains a simulated robot hand to reproduce human hand-object motion using gradients from a learned contact model. In the authors' comparison using the same world model, switching the policy optimizer to PPO lowered tracking success by 19 percentage points.
+
+### 技术点 / Technical points
+
+- 接触前，模型用有符号距离引导手靠近物体。接触后，预测的力与力矩决定物体如何运动。
+  - Before contact the model uses signed distance to guide the hand. Once contact occurs, predicted forces and torques determine how the object moves.
+- 随机化动力学条件下的仿真评测覆盖 107 个物体、1,944 条参考轨迹。
+  - The randomized simulation evaluation covered 1,944 reference trajectories across 107 objects.
+
+### 为什么重要 / Why it matters
+
+在同一模拟环境中比较两种优化方法，可以检验穿过接触过程反传梯度对学习跟踪策略的贡献。
+
+The comparison holds the simulated environment fixed, isolating the benefit of differentiating through contact when learning a tracking policy.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.06199v1)
+
+---
+
+<a id="2026-12-03-sip-successful-imagined-futures"></a>
+## [SIP 用成功动作对应的预测画面训练机器人世界模型](https://arxiv.org/abs/2612.06153)
+
+**English:** [SIP trains robot world models on futures that led to successful actions](https://arxiv.org/abs/2612.06153)
+
+- **发布 / Published:** `2026-12-03T17:43:30Z`
+- **来源 / Source:** [SIP authors (arXiv)](https://arxiv.org/abs/2612.06153) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `world-action-model`, `robot-learning`, `post-training`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+SIP 在机器人完成任务后，保留模型执行时自己预测的未来画面，把这些画面用作后训练目标。在作者的标准真机评测中，Long-WAM 的任务成功率从 63.75% 升至 85.00%。
+
+Self-Imagination Post-Training (SIP) saves the futures a robot model predicted during successful trials and uses them as training targets. In the authors' standard real-robot evaluation, Long-WAM's success rate increased from 63.75% to 85.00%.
+
+### 技术点 / Technical points
+
+- 每次试验只需一个成败标签。SIP 通过流匹配损失更新世界模型，负责把预测转换为动作的网络保持固定。
+  - Each trial needs one success or failure label. SIP updates the world model with its flow-matching loss and keeps the network that converts predictions into actions fixed.
+- 团队还在 LIBERO 和 RoboTwin 2.0 仿真基准上评估了七个基础模型，报告七者经后训练后均有改善。
+  - The team also evaluated seven starting models on the LIBERO and RoboTwin 2.0 simulation benchmarks and reports improvements for all seven.
+
+### 为什么重要 / Why it matters
+
+一次成功试验就能指出现有控制器可以付诸行动的预测，为世界模型提供关于机器人执行能力的反馈。
+
+A successful trial identifies a predicted future the existing controller could turn into useful actions. That gives the predictor feedback about what the robot can execute.
+
+### 链接 / Links
+
+[Evidence 1](https://bofangjia.github.io/SIP/)
+
+---
+
+<a id="2026-12-03-sagevla-a2-zero-shot-robot-instructions"></a>
+## [SageVLA-A2 在预训练用过的机器人上执行新指令](https://arxiv.org/abs/2612.06090)
+
+**English:** [SageVLA-A2 follows new instructions on robots seen in pretraining](https://arxiv.org/abs/2612.06090)
+
+- **发布 / Published:** `2026-12-03T17:15:28Z`
+- **来源 / Source:** [SageVLA-A2 authors (arXiv)](https://arxiv.org/abs/2612.06090) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `vla`, `robot-learning`, `manipulation`, `reasoning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+上海人工智能实验室用同一份 SageVLA-A2 权重，在预训练用过的两种机器人平台上测试新的操作指令。在 ARX-LIFT2 的四项任务中，团队报告开启推理时平均成功率为 80.7%，关闭推理时为 54.3%。
+
+Shanghai AI Laboratory tested a single SageVLA-A2 checkpoint on new manipulation tasks using two robot platforms it had seen in pretraining. Across four ARX-LIFT2 tasks, the team reports 80.7% average success with reasoning enabled and 54.3% with reasoning disabled.
+
+### 技术点 / Technical points
+
+- 主干网络在同一套词元表示中处理历史画面、推理文本与离散动作，再由流匹配解码器生成连续控制指令。
+  - The backbone processes earlier video frames, reasoning text and discrete actions in a common token space. A flow-matching decoder produces continuous controls.
+- 预训练使用约 1.8 万小时机器人示范和 300 万组多模态问答。测试这些新任务时没有进行任务专用后训练。
+  - Pretraining used roughly 18,000 hours of robot demonstrations and three million multimodal question-answer pairs. The new tasks required no task-specific post-training.
+
+### 为什么重要 / Why it matters
+
+在相同机器人和任务上开关推理，可以直接估计中间推理步骤对操作成功率的贡献。
+
+The reasoning ablation measures how much intermediate reasoning contributed on a fixed robot and task set.
+
+### 链接 / Links
+
+[Evidence 1](https://sage-physicalai.github.io/sagevla-a2/)
+
+---
+
+<a id="2026-12-03-seeingtouch-gripper-displays-tactile-feedback"></a>
+## [SeeingTouch 把触觉画在夹爪上，让机器人摄像头直接读取](https://arxiv.org/abs/2612.06044)
+
+**English:** [SeeingTouch lets a robot camera read touch from a display on the gripper](https://arxiv.org/abs/2612.06044)
+
+- **发布 / Published:** `2026-12-03T16:43:45Z`
+- **来源 / Source:** [SeeingTouch authors (arXiv)](https://arxiv.org/abs/2612.06044) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `tactile-sensing`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+SeeingTouch 把触觉读数转换成接触图，显示在夹爪的小屏幕上，供摄像头读取。在六项真实操作任务中，团队报告使用显示屏的方案平均成功率为 52.5%，加入预测训练后升至 68.3%。对照组中最好的触觉编码器方案为 49.2%。
+
+SeeingTouch converts tactile readings into a contact map shown on a small display fixed to the gripper. On six real manipulation tasks, the authors report 52.5% average success with the display, rising to 68.3% after adding predictive training. Their strongest tactile-encoder baseline reached 49.2%.
+
+### 技术点 / Technical points
+
+- 不同传感器的读数都映射到同一种接触图。训练时，策略还学习根据动作预测随后的触觉反馈。
+  - Different sensors feed the same contact-map format. During training the policy also learns to anticipate tactile feedback from an action.
+- 换上两种训练中未见的触觉传感器后，经预测训练的系统未经微调便取得 65.0% 的平均成功率，触觉编码器对照组为 7.5% 至 21.3%。
+  - With two previously unseen tactile sensors and no policy fine-tuning, the predictively trained system averaged 65.0% success. The tactile-encoder baselines ranged from 7.5% to 21.3%.
+
+### 为什么重要 / Why it matters
+
+把读数映射成统一的视觉信号，为更换触觉传感器后继续使用原操作策略提供了办法。
+
+A shared visual representation offers a way to replace a touch sensor while keeping the manipulation policy in service.
+
+### 链接 / Links
+
+[Evidence 1](https://seeingtouch.github.io/)
+
+---
+
 <a id="2026-12-03-ai2-molmo-3-spatial-robot-manipulation"></a>
 ## [Ai2 用双臂机器人仿真任务检验 Molmo 3 的空间感知能力](https://huggingface.co/blog/allenai/molmo3)
 
