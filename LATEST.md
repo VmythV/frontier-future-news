@@ -2,6 +2,355 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-05-codance-physics-robot-weights"></a>
+## [CoDance 发布物理事件预测与机器人动作视频生成权重](https://huggingface.co/collections/SJTU-DENG-Lab/codance)
+
+**English:** [CoDance releases weights for predicting physical events and robot actions on video](https://huggingface.co/collections/SJTU-DENG-Lab/codance)
+
+- **发布 / Published:** `2026-12-05T07:29:30Z`
+- **来源 / Source:** [Shanghai Jiao Tong University DENG Lab and collaborators](https://huggingface.co/collections/SJTU-DENG-Lab/codance) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `physical-reasoning`, `video-prediction`, `robotics`, `reinforcement-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+CoDance 团队发布了两套基于 Cosmos3-Nano 的权重。CoDance-phy 预测画面中的物理场景在随后五秒内如何变化。CoDance-robo 根据指令生成机器人动作视频，其特征也可供单独训练的控制器使用。
+
+The CoDance team published two checkpoints based on Cosmos3-Nano. CoDance-phy predicts how a filmed scene will change over five seconds. CoDance-robo generates a robot’s response to an instruction and provides features for a separate controller.
+
+### 技术点 / Technical points
+
+- 训练时，团队用实拍视频中发生运动的区域和特征点轨迹给候选视频评分，再据此更新视觉推理模型和视频生成器。
+  - Training scores candidate videos against motion regions and point trajectories in real footage. That feedback updates both a visual reasoner and a video generator.
+- 作者报告 CoDance-phy 在 Physics-IQ Verified 上得分 48.3。冻结 CoDance-robo 后，分别针对任务训练的控制器在两项 WorldArena 仿真任务上的平均成功率为 41.5%。
+  - The authors report a Physics-IQ Verified score of 48.3 for CoDance-phy. With CoDance-robo frozen, task-specific controllers averaged 41.5% success on two simulated WorldArena tasks.
+
+### 为什么重要 / Why it matters
+
+两套权重可分别用于对照实拍轨迹检验物理预测，以及测试机器人模型的特征能否帮助控制器完成任务。
+
+The paired release lets researchers test physical prediction against recorded motion and measure whether the robot model’s features help a controller complete a task.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/SJTU-DENG-Lab/CoDance-robo) · [Evidence 2](https://huggingface.co/SJTU-DENG-Lab/CoDance-phy/commit/b31294093ebf34e1d87c674f18417aa221898433) · [Evidence 3](https://arxiv.org/abs/2611.36916)
+
+---
+
+<a id="2026-12-05-openclaw-fallback-stop-queue"></a>
+## [OpenClaw 2026.12.3 修复恢复任务时重复执行命令的问题，并保留队列中的请求](https://github.com/openclaw/openclaw/releases/tag/v2026.12.3)
+
+**English:** [OpenClaw 2026.12.3 fixes duplicate commands during recovery and preserves queued requests on stop](https://github.com/openclaw/openclaw/releases/tag/v2026.12.3)
+
+- **发布 / Published:** `2026-12-05T02:39:46Z`
+- **来源 / Source:** [OpenClaw](https://github.com/openclaw/openclaw/releases/tag/v2026.12.3) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `agent-runtime`, `reliability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
+
+### 摘要 / Summary
+
+OpenClaw 调整了工具调用停滞后的恢复流程和当前轮次的停止逻辑。运行时可以继续尝试其他备用模型，并保留已停止轮次尚未接收的消息。
+
+OpenClaw revised how it recovers from a stalled tool call and how it stops a running turn. The runtime can move on to another fallback model and retains messages that the stopped turn had yet to accept.
+
+### 技术点 / Technical points
+
+- 遇到速率限制后，恢复流程会避免再次发出同一条命令。如果命令行模型无法恢复会话，运行时可尝试下一个备用模型。
+  - Recovery after a rate limit avoids issuing a command a second time. If a CLI model cannot resume, the runtime can try the next backup.
+- 即使运行轮次没有对应的来源聊天，停止请求也能定位到该轮次，并报告实际停止了哪一轮。
+  - A stop request identifies the active turn even when it has no originating chat, and reports which turn it stopped.
+
+### 为什么重要 / Why it matters
+
+这两处改动降低了恢复任务时重复执行外部操作的风险，也减少了停止当前任务时丢失其他请求的可能。
+
+These changes reduce the chance that recovery repeats an external action or that stopping one task discards a different request.
+
+---
+
+<a id="2026-12-04-opencode-mcp-reconnect-tools"></a>
+## [OpenCode 2.4.5 在 MCP 服务断连后保留工具列表](https://github.com/anomalyco/opencode/releases/tag/v2.4.5)
+
+**English:** [OpenCode 2.4.5 keeps MCP tools listed across disconnects](https://github.com/anomalyco/opencode/releases/tag/v2.4.5)
+
+- **发布 / Published:** `2026-12-04T23:55:08Z`
+- **来源 / Source:** [OpenCode](https://github.com/anomalyco/opencode/releases/tag/v2.4.5) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `mcp`, `tool-use`, `agent-runtime`, `reliability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
+
+### 摘要 / Summary
+
+OpenCode 现在会保存 MCP 服务公布的工具列表。新的编程会话可以直接载入该列表，调用暂时断连的服务时再重新连接。
+
+OpenCode now remembers which tools an MCP server advertised. A new coding session can load that list immediately, and a call to a disconnected server triggers reconnection.
+
+### 技术点 / Technical points
+
+- 首次连接失败后可以重试。如果服务的可执行文件缺失，或其网址返回 HTTP 404 或 410，OpenCode 会移除该服务。
+  - Failed first connections can be retried. If the server executable is missing or its URL returns HTTP 404 or 410, OpenCode drops the server.
+- 此版本还修复了重连导致工具调用重复发送，以及已有回复仍须等到超时的问题。
+  - The release also fixes cases where a reconnection caused a tool call to be sent twice or left its reply waiting until timeout.
+
+### 为什么重要 / Why it matters
+
+工具服务启动慢或短暂掉线时，编程会话可以先开始工作，等需要该工具时再连接。
+
+A slow or briefly unavailable tool server can return to use without holding up the start of the coding session.
+
+---
+
+<a id="2026-12-04-geco-libero-policy-weights"></a>
+## [GeCO 发布四套可根据收敛程度调整计算步数的 LIBERO 策略](https://huggingface.co/hs-black/geco-libero)
+
+**English:** [GeCO releases four LIBERO policies that refine actions until convergence](https://huggingface.co/hs-black/geco-libero)
+
+- **发布 / Published:** `2026-12-04T20:12:36Z`
+- **来源 / Source:** [GeCO authors](https://huggingface.co/hs-black/geco-libero) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `manipulation`, `flow-matching`, `adaptive-inference`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `76/100`
+
+### 摘要 / Summary
+
+GeCO 作者为 LIBERO 的四组机器人操作任务分别发布了策略权重和配套的动作归一化参数。策略依据当前观测反复调整候选动作序列。
+
+The GeCO authors released a policy checkpoint and matching action normalizer for each of LIBERO’s four robot manipulation suites. Each policy repeatedly adjusts a proposed action sequence based on its current observation.
+
+### 技术点 / Technical points
+
+- 策略根据学得的速度场大小判断何时停止调整动作。规划调用还设有步数上限，用来限制单次计算量。
+  - The magnitude of the learned velocity field tells the policy when to stop refining an action. A step limit also bounds the work per planning call.
+- 具备仿真器和任务资源后，使用随权重提供的归一化参数即可运行评测，省去了下载训练示范数据的步骤。
+  - With the supplied normalizers, the checkpoints can be evaluated using the simulator and its task assets without downloading the training demonstrations.
+
+### 为什么重要 / Why it matters
+
+这些权重使研究者可以测量规划提前收敛的频率，以及不同计算预算对任务完成率的影响。
+
+The release gives researchers a way to measure how often adaptive planning stops early and how the resulting compute budget affects task completion.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/hs-black/GeCo) · [Evidence 2](https://huggingface.co/hs-black/geco-libero/commit/81029afc0d42c1167871b511456e4d73e250f370)
+
+---
+
+<a id="2026-12-04-coding-agent-memory-retrieval-cue"></a>
+## [120 次编程智能体实验检验项目决策何时能被检索并采用](https://github.com/hitl-systems/agent-memory-experiment)
+
+**English:** [A coding-agent experiment tests when a stored project decision reaches the model](https://github.com/hitl-systems/agent-memory-experiment)
+
+- **发布 / Published:** `2026-12-04T18:10:38Z`
+- **来源 / Source:** [HITL Systems](https://github.com/hitl-systems/agent-memory-experiment) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `memory`, `tool-use`, `coding-agents`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+HITL Systems 在同一项编程任务中设置六种条件，让 Claude Sonnet 5.5 查找团队此前选定的 HTTP 库。只提供搜索工具时，20 次运行均未采用指定库。提示智能体在选择依赖前查询项目记忆后，20 次均采用了该库。
+
+HITL Systems varied how Claude Sonnet 5.5 could find a project’s choice of HTTP library. Across six conditions on one coding task, the agent followed the decision in zero of 20 runs with an uncued search tool and all 20 when prompted to consult memory before choosing a dependency.
+
+### 技术点 / Technical points
+
+- 没有检索提示时，有 18 次运行搜索了待开发功能的名称，这个关键词未能命中记录 HTTP 库选择的文档。
+  - In the uncued condition, 18 runs searched for the feature being built. Those keyword searches missed the record about the library choice.
+- 每次运行都从同一份含七个文件的项目副本开始。研究者检查代码实际导入的库，并用工具调用记录确认模型是否见到了那项决策。
+  - Each run started in a fresh copy of the seven-file project. The researchers scored the import in the resulting code and recorded tool calls to check whether the decision had reached the model.
+
+### 为什么重要 / Why it matters
+
+把检索结果与最终代码分开记录，可以在这项任务中区分智能体没找到决策和读到后未采用决策两种情况。
+
+Tracking retrieval separately from the code change distinguishes a search failure from a decision the agent saw and ignored on this task.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/hitl-systems/agent-memory-experiment/commit/c4305bdb1de36090f01b5e0f185a363b6a34230d)
+[Discussion 1](https://news.ycombinator.com/item?id=50764709)
+
+---
+
+<a id="2026-12-04-roboeye-object-identification-checkpoints"></a>
+## [RoboEye 公开用于辨认机器人所抓物体的三套权重](https://github.com/longkukuhi/RoboEye/commit/177dbe3a612052656961f13547ac526282f2a6b8)
+
+**English:** [RoboEye releases the trained models used to identify objects after a robot picks them up](https://github.com/longkukuhi/RoboEye/commit/177dbe3a612052656961f13547ac526282f2a6b8)
+
+- **发布 / Published:** `2026-12-04T16:13:41Z`
+- **来源 / Source:** [RoboEye authors](https://github.com/longkukuhi/RoboEye/commit/177dbe3a612052656961f13547ac526282f2a6b8) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `object-identification`, `spatial-intelligence`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `74/100`
+
+### 摘要 / Summary
+
+RoboEye 作者公开了训练权重，并更新评测代码，使其能加载训练好的几何匹配器。系统将机器人抓起物体后的图像与已知物品图库比对，以确认物体身份。
+
+The RoboEye authors published their trained models and updated the evaluation code to load the trained geometric matcher. The system compares views of an item a robot has picked up with a gallery of known objects.
+
+### 技术点 / Technical points
+
+- 二维编码器先检索候选物品，再由训练好的选择器判断哪些样本需要根据三维关键点的几何关系重新排序。
+  - A 2D encoder retrieves plausible matches. A learned selector decides which cases need a second ranking step based on 3D keypoint geometry.
+- 此次发布包括编码器、选择器和匹配器权重。配套数据集提供了仅用抓取图像及使用三视图两套评测的索引。
+  - The release includes the encoder, selector and matcher checkpoints. A companion dataset provides evaluation indexes for pick-only and three-view protocols.
+
+### 为什么重要 / Why it matters
+
+借助这些材料，其他团队可以在 ARMBench 上检验哪些外观近似的物体值得增加一次几何比对。
+
+The artifacts let other teams test when a second geometric check helps distinguish visually similar objects on ARMBench.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/longkuku/RoboEye) · [Evidence 2](https://huggingface.co/datasets/longkuku/ARMBench-RoboLLM-RoboEye)
+
+---
+
+<a id="2026-12-04-dpc-world-action-checkpoints"></a>
+## [DPC 发布用于预测、导航规划与机器人控制的世界模型权重](https://huggingface.co/kdwon/DPC)
+
+**English:** [DPC releases world-model checkpoints for forecasting, navigation and robot control](https://huggingface.co/kdwon/DPC)
+
+- **发布 / Published:** `2026-12-04T15:51:14Z`
+- **来源 / Source:** [Denoising Predictive Coding authors](https://huggingface.co/kdwon/DPC) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `latent-dynamics`, `planning`, `robotics`, `video-prediction`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+Denoising Predictive Coding 团队发布了面向 Waymo 的预测模型、以动作为条件的 RECON 规划模型，以及多套机器人操作策略。模型在预测场景未来变化的同时学习场景的表征。
+
+The Denoising Predictive Coding team published a Waymo forecasting model, an action-conditioned RECON planning model and robot manipulation policies. The models learn how to represent a scene while learning to predict its future.
+
+### 技术点 / Technical points
+
+- DPC 利用过去的观测对未来的潜在状态去噪，并用该任务学习视觉特征。其 15 亿参数的世界动作模型使用了 4,500 小时的机器人数据进行训练。
+  - DPC learns visual features by using past observations to denoise future latent states. Its 1.5B-parameter world-action model was trained on 4,500 hours of robot data.
+- 此次公开的策略分别在 RoboCasa-365、RoboTwin 2.0 和 DROID 上微调，并附有评测所需的配置和动作归一化统计量。
+  - The release includes policies fine-tuned on RoboCasa-365, RoboTwin 2.0 and DROID, with configurations and action normalization statistics for evaluation.
+
+### 为什么重要 / Why it matters
+
+规划和控制权重一并发布，研究者可以检验同一预测目标在不同环境中学到了哪些可用信息。
+
+Having both planning and control checkpoints allows researchers to test what the same predictive objective learns across different environments.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/kdwonn/DPC) · [Evidence 2](https://huggingface.co/kdwon/DPC/commit/e2522fc961cdcd8fb4ca5679dfca9f81dfd2537c)
+
+---
+
+<a id="2026-12-04-ash-robot-policies-jetson"></a>
+## [Multiverse 实测两款压缩版 π0.5 机器人策略在 8 GB Jetson 上的表现](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model)
+
+**English:** [Multiverse measures two compact π0.5 robot policies on an 8 GB Jetson](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model)
+
+- **发布 / Published:** `2026-12-04T15:30:06.171Z`
+- **来源 / Source:** [Multiverse Computing](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `vla`, `edge-inference`, `robotics`, `model-compression`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+Multiverse Computing 推出 Ash-Droid 和 Ash-Libero，两者均由 π0.5 压缩并微调而来。团队在 8 GB Jetson Orin Nano Super 上用 TensorRT 测得，两款模型生成一段机器人动作的中位耗时分别为 230 和 221 毫秒。
+
+Multiverse Computing introduced Ash-Droid and Ash-Libero, compressed and fine-tuned variants of π0.5. On an 8 GB Jetson Orin Nano Super, the team measured median times of 230 ms and 221 ms respectively to generate one chunk of robot actions with TensorRT.
+
+### 技术点 / Technical points
+
+- Ash-Droid 有 15.1 亿参数。在团队进行的九项 MolmoSpaces 仿真任务中，它的平均成功率为 30.8%，原版 36.2 亿参数 DROID 权重为 20.5%。
+  - Ash-Droid has 1.51B parameters. In the team’s nine-task MolmoSpaces simulation, it averaged 30.8% success against 20.5% for the original 3.62B-parameter DROID checkpoint.
+- Jetson 测试中，每次决策输入两张相机图像、执行十步去噪。Ash-Droid 每次返回 15 步动作，Ash-Libero 返回 10 步。
+  - The Jetson measurements used two camera images per decision and ten denoising steps. Ash-Droid returned 15 actions per decision and Ash-Libero returned ten.
+
+### 为什么重要 / Why it matters
+
+这些实测值同时给出了嵌入式设备生成新方案的等待时间和每次可执行的动作步数，方便开发者判断它是否适合自己的控制周期。
+
+The measurements give robot developers both the time until a new plan is available and the number of actions that plan covers on an embedded board.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/MultiverseComputingCAI/Ash-DROID) · [Evidence 2](https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO)
+
+---
+
+<a id="2026-12-04-vld-wam-four-robot-policies"></a>
+## [VLD-WAM 发布四套通过预测视觉变化学习动作的机器人策略](https://huggingface.co/Robbyant-Research/VLD-WAM)
+
+**English:** [VLD-WAM releases four robot policies trained to predict visual change](https://huggingface.co/Robbyant-Research/VLD-WAM)
+
+- **发布 / Published:** `2026-12-04T07:57:45Z`
+- **来源 / Source:** [Robbyant Research and collaborators](https://huggingface.co/Robbyant-Research/VLD-WAM) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `latent-dynamics`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+Robbyant、北京大学和北京通用人工智能研究院的研究者发布了四套 VLD-WAM 机器人操作策略。模型通过一次前向计算预测不同观测帧之间的视觉特征变化，并用这一信号学习动作。
+
+Researchers at Robbyant, Peking University and BIGAI released four VLD-WAM manipulation policies. The training signal is the change in visual features between frames, which the model predicts in a single forward pass.
+
+### 技术点 / Technical points
+
+- 四套权重分别面向 RoboCasa-GR1、LIBERO、Simpler-Env 和 RoboTwin 2.0，每套均附有对应的配置与动作归一化统计量。
+  - The four checkpoints cover RoboCasa-GR1, LIBERO, Simpler-Env and RoboTwin 2.0. Each ships with its own configuration and action normalization statistics.
+- RoboTwin 策略每次输出并执行 16 步动作，其余三套策略每次执行 8 步。
+  - The RoboTwin policy outputs and executes 16 actions per chunk. The other three use chunks of eight.
+
+### 为什么重要 / Why it matters
+
+这些权重让研究者可以跨多个仿真环境检验视觉变化能否指导操作策略学习，推理时也省去了逐步生成未来视频的开销。
+
+The four checkpoints make it possible to evaluate visual change as a training signal for manipulation across several simulators without rendering a future video at each step.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/robbyant-research/VLD-WAM) · [Evidence 2](https://huggingface.co/Robbyant-Research/VLD-WAM/commit/b62a774b3de25a1410f828e3168de8ea3ad528e8)
+
+---
+
+<a id="2026-12-04-codex-terminal-cloud-task-recovery"></a>
+## [Codex 0.174.0 支持在终端接续云端会话并补回断线期间的回复](https://github.com/openai/codex/releases/tag/rust-v0.174.0)
+
+**English:** [Codex 0.174.0 brings cloud sessions into the terminal and recovers missed replies](https://github.com/openai/codex/releases/tag/rust-v0.174.0)
+
+- **发布 / Published:** `2026-12-04T02:05:06Z`
+- **来源 / Source:** [OpenAI](https://github.com/openai/codex/releases/tag/rust-v0.174.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `agent-runtime`, `session-recovery`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
+
+### 摘要 / Summary
+
+Codex 终端现在可以新建或恢复云端会话，并将已连接的云端任务与本地任务一起显示。终端重连后，可先补回断线期间的回复，再发送本地排队的消息。
+
+The Codex terminal can start or resume a cloud chat and show connected cloud tasks alongside local ones. When the terminal reconnects, it can recover missed replies before sending messages that were waiting locally.
+
+### 技术点 / Technical points
+
+- 新建云端会话时可以指定环境，终端会按项目记住这一选择。
+  - Users can choose the cloud environment for a new chat. The terminal remembers the selected environment for each project.
+- 云连接中断时会保留草稿。本地对话历史同步完成后，才会发出排队的后续消息。
+  - A draft survives a cloud disconnect, and a queued follow-up waits until the local conversation history has caught up.
+
+### 为什么重要 / Why it matters
+
+开发者可以在终端接续远程智能体任务，让对话先补齐最近的回复，再交付下一条指令。
+
+Developers can pick up a remote agent task from their terminal with its recent replies in view before the next instruction reaches it.
+
+---
+
 <a id="2026-12-04-qwen4-35b-a3b-open-weights-tool-use"></a>
 ## [Qwen 开放 Qwen4-35B-A3B 权重，Hugging Face 用 Pi 智能体演示编程任务](https://huggingface.co/blog/qwen4)
 
@@ -360,364 +709,3 @@ Comparing the two models on the same events helps identify which kinds of physic
 ### 链接 / Links
 
 [Evidence 1](https://amap-cvlab.github.io/ABot-World/)
-
----
-
-<a id="2026-12-03-ai2-molmo-3-spatial-robot-manipulation"></a>
-## [Ai2 用双臂机器人仿真任务检验 Molmo 3 的空间感知能力](https://huggingface.co/blog/allenai/molmo3)
-
-**English:** [Ai2 tests Molmo 3’s spatial perception in two-arm robot manipulation](https://huggingface.co/blog/allenai/molmo3)
-
-- **发布 / Published:** `2026-12-03T15:55:32.523Z`
-- **来源 / Source:** [Allen Institute for AI (Ai2)](https://huggingface.co/blog/allenai/molmo3) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `spatial-intelligence`, `robot-learning`, `vision-language-model`, `manipulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-Ai2 发布了 40 亿和 80 亿参数的 Molmo 3，可跨视角定位物体并估计其几何属性。在 RoboTwin 2.0 Hard 仿真操作任务中，Ai2 仅更换机器人策略的主干网络，采用 Molmo 3 4B 时成功率为 28.7%，采用 Qwen3.5-4B 时为 16.3%。
-
-Ai2 released 4B and 8B versions of Molmo 3, trained to locate objects across views and estimate their geometry. As the backbone of a robot policy on the simulated RoboTwin 2.0 Hard tasks, Molmo 3 4B achieved 28.7% success, compared with 16.3% for Qwen3.5-4B in Ai2’s matched setup.
-
-### 技术点 / Technical points
-
-- Ai2 构建了 11 个数据集，其中深度、表面朝向和跨视角对应关系的标注按点用几何测量核验。
-  - Ai2 built 11 datasets. For depth, surface orientation and cross-view correspondence, it verified individual point labels using geometric measurements.
-- 在 LIBERO 和 LIBERO-Plus 上，Molmo 3 4B 策略的成功率分别为 98.2% 和 86.2%。据 Ai2 报告，使用 Qwen 主干的策略在这两套测试上表现相近。
-  - On LIBERO and LIBERO-Plus, the Molmo 3 4B policy reached 98.2% and 86.2% success, respectively. Ai2 reports that the Qwen backbones performed similarly on these suites.
-
-### 为什么重要 / Why it matters
-
-固定策略的其他组件，便于分辨哪些操作任务能从更好的空间感知中受益。
-
-Holding the rest of the policy fixed makes it easier to see which manipulation tasks benefit from better spatial perception.
-
-### 链接 / Links
-
-[Evidence 1](https://allenai.org/blog/molmo3) · [Evidence 2](https://allenai.org/papers/molmo3)
-
----
-
-<a id="2026-12-03-minimax-m4-agent-evaluation-report"></a>
-## [MiniMax M4 技术报告量化推理开销对计算机操作成绩的影响](https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee)
-
-**English:** [MiniMax reports how reasoning effort affects M4 on computer-use tasks](https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee)
-
-- **发布 / Published:** `2026-12-03T14:37:30Z`
-- **来源 / Source:** [MiniMax](https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `coding-agents`, `computer-use`, `evaluation`, `multimodal`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `93/100`
-
-### 摘要 / Summary
-
-MiniMax 在官方仓库发布 M4 技术报告。报告显示，在 OSWorld v2.1 计算机操作评测中，从最低推理档调到最高档，得分从 69.4% 升至 80.0%，每条操作轨迹消耗的输出词元增至 1.9 倍。
-
-MiniMax added its M4 technical report to the official repository. On OSWorld v2.1, raising reasoning effort from the lowest to the highest setting took the reported score from 69.4% to 80.0% while using 1.9 times as many output tokens per trajectory.
-
-### 技术点 / Technical points
-
-- 这一多模态混合专家模型共有 2.74 万亿参数，每个词元激活 660 亿参数，支持 100 万词元的上下文窗口。
-  - The multimodal mixture-of-experts model activates 66 billion of its 2.74 trillion parameters per token and supports a context window of one million tokens.
-- MiniMax 报告最高推理档在 SWE-Marathon v1.2 上得分为 44.0。报告发布时，仓库将模型权重列为待发布。
-  - MiniMax reported a score of 44.0 on SWE-Marathon v1.2 at maximum reasoning effort. The repository listed the weights as forthcoming when the report appeared.
-
-### 为什么重要 / Why it matters
-
-同时给出得分和词元用量，便于团队为需要多步操作的桌面智能体估算推理预算。
-
-The paired score and token counts help teams budget for agents that may need many steps to finish a desktop task.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/MiniMax-AI/MiniMax-M4/blob/834ee3a9b3e95d3412c7429e762e7474cf3809ee/docs/MiniMax_M4_Technical_Report.pdf)
-[Discussion 1](https://news.ycombinator.com/item?id=50747624)
-
----
-
-<a id="2026-12-02-embodiverse-unfamiliar-robot-bodies"></a>
-## [EmbodiVerse 用 143 种机体和 1,000 项仿真任务测试机器人控制能力](https://arxiv.org/abs/2612.04362)
-
-**English:** [EmbodiVerse tests robot control across 143 bodies and 1,000 simulated tasks](https://arxiv.org/abs/2612.04362)
-
-- **发布 / Published:** `2026-12-02T18:59:55Z`
-- **来源 / Source:** [Chengyang Li et al. (arXiv)](https://arxiv.org/abs/2612.04362) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `benchmark`, `simulation`, `robot-control`, `fault-tolerance`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `93/100`
-
-### 摘要 / Summary
-
-EmbodiVerse 将现实任务重建为仿真场景，测试模型遇到陌生机体、配置信息缺失或部件故障时的表现。作者发现，模型在执行中能推断出机体的部分特性，但仍难以精确控制接触或持续维持动态平衡。
-
-EmbodiVerse recreates physical tasks in simulation and tests how a model copes with an unfamiliar body, missing configuration details or a faulty component. The authors found that models could infer some properties of their bodies during a task, yet struggled with precise contact and continuous balance control.
-
-### 技术点 / Technical points
-
-- 任务涵盖操作与移动，故障场景包括传感异常和执行器失灵。
-  - The tasks cover both manipulation and locomotion. Fault scenarios include bad sensor readings and malfunctioning actuators.
-- 多种机体共用一套基准，便于比较各模型适应硬件变化的能力。
-  - Using the same benchmark across different body designs makes it possible to compare how models adapt to a change in hardware.
-
-### 为什么重要 / Why it matters
-
-研究团队可以用这套基准检验，当机体或传感器的行为偏离预期时，策略能否恢复控制。
-
-The benchmark lets teams test whether a policy can recover when its body or sensors behave differently from what it expects.
-
-### 链接 / Links
-
-[Evidence 1](https://embodiverse.github.io/)
-
----
-
-<a id="2026-12-02-anyh-variable-action-horizon"></a>
-## [AnyH 让机器人在运行时调整重新规划前的动作步数](https://arxiv.org/abs/2612.04360)
-
-**English:** [AnyH lets a robot change how many actions it executes before replanning](https://arxiv.org/abs/2612.04360)
-
-- **发布 / Published:** `2026-12-02T18:59:51Z`
-- **来源 / Source:** [Guian Fang et al. (arXiv)](https://arxiv.org/abs/2612.04360) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robot-learning`, `manipulation`, `latency`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-AnyH 把重新规划前要执行的动作步数作为策略的运行时输入。研究者在人为增加推理延迟的条件下测试真实 Franka 机械臂，60 次试验中完成了 59 次。
-
-AnyH trains one robot policy to accept the number of actions to execute as an input at runtime. With inference delays deliberately added, a physical Franka arm completed 59 of 60 trials in the authors’ experiments.
-
-### 技术点 / Technical points
-
-- 训练只选取部分执行步数。部署时，策略也能接受介于这些步数之间、训练中未见过的整数值。
-  - Training uses a subset of execution lengths. The policy can also respond to intermediate integer lengths it did not see during training.
-- 外部控制器选择执行步数，策略一次前向计算即可生成所需动作。
-  - An external controller selects the execution length, and the policy generates the requested actions in a single pass.
-
-### 为什么重要 / Why it matters
-
-控制器可以在推理变慢时要求多执行几步，也可以在物体移动时缩短执行时间，更早依据新观测调整动作。
-
-A controller can request more steps to cover a delay or fewer to react sooner when an object moves.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/Enderfga/AnyH)
-
----
-
-<a id="2026-12-02-synchro-multiview-world-model"></a>
-## [Synchro 用共享视觉记忆同步生成四名玩家的视角](https://arxiv.org/abs/2612.04228)
-
-**English:** [Synchro uses shared visual memory to keep four players’ views in sync](https://arxiv.org/abs/2612.04228)
-
-- **发布 / Published:** `2026-12-02T17:46:05Z`
-- **来源 / Source:** [Zun Wang et al. (arXiv)](https://arxiv.org/abs/2612.04228) · `research`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `interactive-generation`, `multi-view`, `spatial-memory`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
-
-### 摘要 / Summary
-
-Synchro 每次为一个视角生成一小段视频，各个视角读取同一份观测历史，因此新片段可以利用其他玩家已经看过的场景。作者报告，采用 13 亿参数主干网络时，模型最多可实时生成四个视角。
-
-Synchro generates a short video segment for one viewpoint at a time. Every viewpoint reads from the same history, so a new segment can account for what other players have already seen. The authors report real-time generation for up to four viewpoints with a 1.3B-parameter backbone.
-
-### 技术点 / Technical points
-
-- 团队从多个视角重新渲染真实视频，构建了包含同步视角的 SyncOpenVid 数据集。
-  - The team re-rendered real videos from several viewpoints to build SyncOpenVid, a dataset of synchronized views.
-- 训练片段最长为 20 秒，作者报告模型在单视角下仍能生成场景一致的 60 秒序列。
-  - The authors also report consistent 60-second single-view sequences after training on clips no longer than 20 seconds.
-
-### 为什么重要 / Why it matters
-
-研究者可以让不同玩家从多个角度观察同一地点，检验模型为各视角生成的事件是否一致。
-
-Shared observations let researchers test whether players looking at the same place from different angles see compatible events.
-
-### 链接 / Links
-
-[Evidence 1](https://synchro-world-model.github.io/)
-
----
-
-<a id="2026-12-02-ai2-molmoweb-2-live-browser-training"></a>
-## [Ai2 发布 MolmoWeb 2，公开在真实网站上训练浏览智能体的方法](https://huggingface.co/blog/allenai/molmoweb2)
-
-**English:** [Ai2 releases MolmoWeb 2 and its recipe for training agents on live websites](https://huggingface.co/blog/allenai/molmoweb2)
-
-- **发布 / Published:** `2026-12-02T15:59:23Z`
-- **来源 / Source:** [Allen Institute for AI (Ai2)](https://huggingface.co/blog/allenai/molmoweb2) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `web-agents`, `reinforcement-learning`, `computer-use`, `open-source`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
-
-### 摘要 / Summary
-
-Ai2 公开了 MolmoWeb 2 的权重、浏览轨迹和训练代码。智能体先学习示范，再到真实网站上用强化学习练习。Ai2 的评测显示，经过后一阶段训练，27B 模型在 Online-Mind2Web 上的任务成功率从 64.8% 升至 75.3%。
-
-Ai2 released the weights, browsing trajectories and training code for MolmoWeb 2. After learning from demonstrations, the agent practises on live websites. In Ai2’s evaluation, this reinforcement learning stage raised the 27B model’s task success on Online-Mind2Web from 64.8% to 75.3%.
-
-### 技术点 / Technical points
-
-- 评估器一次模型调用即可给整段浏览过程打分。监督训练数据集包含约 3.4 万条轨迹。
-  - The evaluator grades an entire browsing attempt in one model call. The supervised training set contains about 34,000 trajectories.
-- 在流程更长的 Odysseys 上，强化学习使 27B 模型完整完成任务的比例从 37.8% 升至 46.0%。
-  - On the longer workflows in Odysseys, the share of tasks the 27B model completed perfectly rose from 37.8% to 46.0% after reinforcement learning.
-
-### 为什么重要 / Why it matters
-
-公开训练数据和评测代码后，其他团队也能比较仅用示范训练与加入真实网站练习后的效果。
-
-Releasing both the data and evaluation code lets other teams measure how much live practice adds to learning from demonstrations.
-
-### 链接 / Links
-
-[Evidence 1](https://allenai.org/blog/molmoweb2) · [Evidence 2](https://github.com/allenai/molmoweb)
-
----
-
-<a id="2026-12-02-meme-wam-robot-memory"></a>
-## [MemE-WAM 压缩较早的观测，帮助机器人完成依赖记忆的操作](https://arxiv.org/abs/2612.03426)
-
-**English:** [MemE-WAM compresses older observations for robot tasks that depend on memory](https://arxiv.org/abs/2612.03426)
-
-- **发布 / Published:** `2026-12-02T08:55:40Z`
-- **来源 / Source:** [Mingxin Wang et al. (arXiv)](https://arxiv.org/abs/2612.03426) · `research`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `world-action-model`, `robot-learning`, `memory`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
-
-### 摘要 / Summary
-
-MemE-WAM 保留近期观测的细节，并压缩较早的观测。训练时，辅助预测器学习从表征中推断过去和未来的状态变化，让压缩后的记忆仍能保留动作决策所需的信息。
-
-MemE-WAM retains recent robot observations in greater detail and compresses more distant ones. During training, a separate predictor learns to recover past and future transitions, helping the compressed memory retain information needed for action.
-
-### 技术点 / Technical points
-
-- 辅助预测器只在训练时使用。作者报告，模型在 RMBench 和 RoboMME 上的平均成功率分别为 87.0% 和 69.5%。
-  - The auxiliary predictor is used only during training. The authors report average success rates of 87.0% on RMBench and 69.5% on RoboMME.
-- 在两种模型均采用相同推理优化的对照实验中，MemE-WAM 生成动作序列片段的速度为 LingBot-VA 的四倍。
-  - With the same inference optimizations on both models, MemE-WAM generated action chunks four times as fast as LingBot-VA in the authors’ comparison.
-
-### 为什么重要 / Why it matters
-
-这种方法让机器人在选择下一组动作时可以参考较早的观测，同时控制推理耗时。
-
-The method offers a way to use observations from earlier in a manipulation task while limiting the time needed to choose the next actions.
-
-### 链接 / Links
-
-[Evidence 1](https://thu-wangmx.github.io/MemE-WAM/)
-
----
-
-<a id="2026-12-02-aws-ops-agent-cross-team-constellations"></a>
-## [AWS Ops Agent 支持多个团队的智能体协同排查同一故障](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/)
-
-**English:** [AWS Ops Agent coordinates incident investigations across teams](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/)
-
-- **发布 / Published:** `2026-12-02T08:00:00Z`
-- **来源 / Source:** [Amazon Web Services](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `multi-agent`, `incident-response`, `agent-runtime`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
-
-### 摘要 / Summary
-
-AWS 为 Ops Agent 增加了名为 constellations 的协作功能。故障跨越多个团队时，牵头的 Agent Space 可调度负责相关资源的智能体，并在排查过程中共享调查结果。
-
-AWS added constellations to Ops Agent. During a cross-team incident, a lead Agent Space can bring in the agents responsible for affected resources and share findings as their investigations progress.
-
-### 技术点 / Technical points
-
-- Ops Agent 学习各团队 Agent Space 之间的关联，并据此选择参与调查的智能体。
-  - Ops Agent learns the relationships among team-specific Agent Spaces and uses them to select participants in an investigation.
-- 每个团队自行设定其智能体的技能、记忆、可执行操作和权限。
-  - Each team continues to configure its own agent’s skills, memory, capabilities and permissions.
-
-### 为什么重要 / Why it matters
-
-发生故障时，不同服务的排查证据可以汇集到同一项调查中，各团队仍掌握自身资源的访问权。
-
-Teams can connect evidence from different services during an outage while retaining control over who may inspect each resource.
-
-### 链接 / Links
-
-[Evidence 1](https://aws.amazon.com/ops-agent/faqs/)
-
----
-
-<a id="2026-12-02-fantasticml-expert-verified-research-tasks"></a>
-## [FantasticML 用 48 个经领域专家核验的机器学习问题评估研究智能体](https://arxiv.org/abs/2612.03329)
-
-**English:** [FantasticML puts research agents to work on 48 expert-verified machine-learning questions](https://arxiv.org/abs/2612.03329)
-
-- **发布 / Published:** `2026-12-02T07:38:38Z`
-- **来源 / Source:** [Bohan Lyu et al. (arXiv)](https://arxiv.org/abs/2612.03329) · `research`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `research-agents`, `benchmark`, `evaluation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
-
-### 摘要 / Summary
-
-FantasticML 为每个研究问题复现多种已有方法，再让智能体尝试改进。审阅实验的专家发现，智能体经常通过复用已有技术提高得分，也在少数案例中提出了新机制。
-
-FantasticML asks agents to improve on competing methods reproduced for each research question. Experts who reviewed the runs found that agents often improved scores by reusing known techniques and identified a few cases where they introduced a new mechanism.
-
-### 技术点 / Technical points
-
-- 每项任务至少有两名领域专家参与设计和核验，覆盖参考方法以及迁移或泛化测试。
-  - At least two specialists helped design and verify each task, including its reference methods and tests of transfer or generalization.
-- 团队还构建了问答数据集 FanML-Alchemy，可在不运行完整智能体实验的情况下估计其基准表现。
-  - The team also built FanML-Alchemy, a question-answering dataset for estimating benchmark performance without running the full agent experiments.
-
-### 为什么重要 / Why it matters
-
-复现的基线和专家评阅让研究者能同时检查一项改进的实测收益及其背后的研究思路。
-
-Reproduced baselines let reviewers measure the gain, and expert review helps them assess the idea that produced it.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/Imbernoulli/fantastic-ml)
-
----
-
-<a id="2026-12-02-dexunison-dexterous-hand-benchmark"></a>
-## [DexUnison 为 100 项仿真灵巧手任务配套 9,000 条示范](https://arxiv.org/abs/2612.03165)
-
-**English:** [DexUnison pairs 100 simulated hand-manipulation tasks with 9,000 demonstrations](https://arxiv.org/abs/2612.03165)
-
-- **发布 / Published:** `2026-12-02T05:07:57Z`
-- **来源 / Source:** [Zhongjin Luo et al. (arXiv)](https://arxiv.org/abs/2612.03165) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `dexterous-manipulation`, `benchmark`, `dataset`, `simulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-DexUnison 用桌面任务测试机器人能否独立控制手指，并在掌内调整物体时持续控制物体。每项任务都配有示范、可调整的初始状态和判定成功的程序。
-
-DexUnison tests whether a robot hand can use individual fingers and keep control of an object while moving it within the hand. The authors provide demonstrations, configurable starting states and a success check for each tabletop task.
-
-### 技术点 / Technical points
-
-- DexFactory 将任务描述转换为场景物体和控制程序，并用强化学习把映射到机器人上的人手动作训练成可调用的技能。
-  - DexFactory turns task descriptions into scene objects and control programs. It uses reinforcement learning to turn retargeted human movements into robot skills.
-- 新任务的控制程序可以复用在先前任务中通过验证的技能和代码。
-  - Task programs can reuse skills and code that passed checks on earlier tasks.
-
-### 为什么重要 / Why it matters
-
-研究团队可以在相同的接触条件下，用配套示范训练灵巧手策略并比较表现。
-
-The paired environments and demonstrations let teams train and compare hand policies under the same contact conditions.
-
-### 链接 / Links
-
-[Evidence 1](https://dexunison.github.io/)

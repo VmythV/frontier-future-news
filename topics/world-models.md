@@ -2,6 +2,114 @@
 
 # World models / 世界模型
 
+<a id="2026-12-05-codance-physics-robot-weights"></a>
+## [CoDance 发布物理事件预测与机器人动作视频生成权重](https://huggingface.co/collections/SJTU-DENG-Lab/codance)
+
+**English:** [CoDance releases weights for predicting physical events and robot actions on video](https://huggingface.co/collections/SJTU-DENG-Lab/codance)
+
+- **发布 / Published:** `2026-12-05T07:29:30Z`
+- **来源 / Source:** [Shanghai Jiao Tong University DENG Lab and collaborators](https://huggingface.co/collections/SJTU-DENG-Lab/codance) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `physical-reasoning`, `video-prediction`, `robotics`, `reinforcement-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+CoDance 团队发布了两套基于 Cosmos3-Nano 的权重。CoDance-phy 预测画面中的物理场景在随后五秒内如何变化。CoDance-robo 根据指令生成机器人动作视频，其特征也可供单独训练的控制器使用。
+
+The CoDance team published two checkpoints based on Cosmos3-Nano. CoDance-phy predicts how a filmed scene will change over five seconds. CoDance-robo generates a robot’s response to an instruction and provides features for a separate controller.
+
+### 技术点 / Technical points
+
+- 训练时，团队用实拍视频中发生运动的区域和特征点轨迹给候选视频评分，再据此更新视觉推理模型和视频生成器。
+  - Training scores candidate videos against motion regions and point trajectories in real footage. That feedback updates both a visual reasoner and a video generator.
+- 作者报告 CoDance-phy 在 Physics-IQ Verified 上得分 48.3。冻结 CoDance-robo 后，分别针对任务训练的控制器在两项 WorldArena 仿真任务上的平均成功率为 41.5%。
+  - The authors report a Physics-IQ Verified score of 48.3 for CoDance-phy. With CoDance-robo frozen, task-specific controllers averaged 41.5% success on two simulated WorldArena tasks.
+
+### 为什么重要 / Why it matters
+
+两套权重可分别用于对照实拍轨迹检验物理预测，以及测试机器人模型的特征能否帮助控制器完成任务。
+
+The paired release lets researchers test physical prediction against recorded motion and measure whether the robot model’s features help a controller complete a task.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/SJTU-DENG-Lab/CoDance-robo) · [Evidence 2](https://huggingface.co/SJTU-DENG-Lab/CoDance-phy/commit/b31294093ebf34e1d87c674f18417aa221898433) · [Evidence 3](https://arxiv.org/abs/2611.36916)
+
+---
+
+<a id="2026-12-04-dpc-world-action-checkpoints"></a>
+## [DPC 发布用于预测、导航规划与机器人控制的世界模型权重](https://huggingface.co/kdwon/DPC)
+
+**English:** [DPC releases world-model checkpoints for forecasting, navigation and robot control](https://huggingface.co/kdwon/DPC)
+
+- **发布 / Published:** `2026-12-04T15:51:14Z`
+- **来源 / Source:** [Denoising Predictive Coding authors](https://huggingface.co/kdwon/DPC) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `latent-dynamics`, `planning`, `robotics`, `video-prediction`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+Denoising Predictive Coding 团队发布了面向 Waymo 的预测模型、以动作为条件的 RECON 规划模型，以及多套机器人操作策略。模型在预测场景未来变化的同时学习场景的表征。
+
+The Denoising Predictive Coding team published a Waymo forecasting model, an action-conditioned RECON planning model and robot manipulation policies. The models learn how to represent a scene while learning to predict its future.
+
+### 技术点 / Technical points
+
+- DPC 利用过去的观测对未来的潜在状态去噪，并用该任务学习视觉特征。其 15 亿参数的世界动作模型使用了 4,500 小时的机器人数据进行训练。
+  - DPC learns visual features by using past observations to denoise future latent states. Its 1.5B-parameter world-action model was trained on 4,500 hours of robot data.
+- 此次公开的策略分别在 RoboCasa-365、RoboTwin 2.0 和 DROID 上微调，并附有评测所需的配置和动作归一化统计量。
+  - The release includes policies fine-tuned on RoboCasa-365, RoboTwin 2.0 and DROID, with configurations and action normalization statistics for evaluation.
+
+### 为什么重要 / Why it matters
+
+规划和控制权重一并发布，研究者可以检验同一预测目标在不同环境中学到了哪些可用信息。
+
+Having both planning and control checkpoints allows researchers to test what the same predictive objective learns across different environments.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/kdwonn/DPC) · [Evidence 2](https://huggingface.co/kdwon/DPC/commit/e2522fc961cdcd8fb4ca5679dfca9f81dfd2537c)
+
+---
+
+<a id="2026-12-04-vld-wam-four-robot-policies"></a>
+## [VLD-WAM 发布四套通过预测视觉变化学习动作的机器人策略](https://huggingface.co/Robbyant-Research/VLD-WAM)
+
+**English:** [VLD-WAM releases four robot policies trained to predict visual change](https://huggingface.co/Robbyant-Research/VLD-WAM)
+
+- **发布 / Published:** `2026-12-04T07:57:45Z`
+- **来源 / Source:** [Robbyant Research and collaborators](https://huggingface.co/Robbyant-Research/VLD-WAM) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `latent-dynamics`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+Robbyant、北京大学和北京通用人工智能研究院的研究者发布了四套 VLD-WAM 机器人操作策略。模型通过一次前向计算预测不同观测帧之间的视觉特征变化，并用这一信号学习动作。
+
+Researchers at Robbyant, Peking University and BIGAI released four VLD-WAM manipulation policies. The training signal is the change in visual features between frames, which the model predicts in a single forward pass.
+
+### 技术点 / Technical points
+
+- 四套权重分别面向 RoboCasa-GR1、LIBERO、Simpler-Env 和 RoboTwin 2.0，每套均附有对应的配置与动作归一化统计量。
+  - The four checkpoints cover RoboCasa-GR1, LIBERO, Simpler-Env and RoboTwin 2.0. Each ships with its own configuration and action normalization statistics.
+- RoboTwin 策略每次输出并执行 16 步动作，其余三套策略每次执行 8 步。
+  - The RoboTwin policy outputs and executes 16 actions per chunk. The other three use chunks of eight.
+
+### 为什么重要 / Why it matters
+
+这些权重让研究者可以跨多个仿真环境检验视觉变化能否指导操作策略学习，推理时也省去了逐步生成未来视频的开销。
+
+The four checkpoints make it possible to evaluate visual change as a training signal for manipulation across several simulators without rendering a future video at each step.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/robbyant-research/VLD-WAM) · [Evidence 2](https://huggingface.co/Robbyant-Research/VLD-WAM/commit/b62a774b3de25a1410f828e3168de8ea3ad528e8)
+
+---
+
 <a id="2026-12-03-wddq-minecraft-world-model-training"></a>
 ## [WDDQ 用单张 GH200 从头训练可响应玩家动作的 Minecraft 世界模型](https://arxiv.org/abs/2612.06312)
 

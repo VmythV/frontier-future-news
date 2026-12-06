@@ -2,6 +2,222 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-05-codance-physics-robot-weights"></a>
+## [CoDance 发布物理事件预测与机器人动作视频生成权重](https://huggingface.co/collections/SJTU-DENG-Lab/codance)
+
+**English:** [CoDance releases weights for predicting physical events and robot actions on video](https://huggingface.co/collections/SJTU-DENG-Lab/codance)
+
+- **发布 / Published:** `2026-12-05T07:29:30Z`
+- **来源 / Source:** [Shanghai Jiao Tong University DENG Lab and collaborators](https://huggingface.co/collections/SJTU-DENG-Lab/codance) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `physical-reasoning`, `video-prediction`, `robotics`, `reinforcement-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+CoDance 团队发布了两套基于 Cosmos3-Nano 的权重。CoDance-phy 预测画面中的物理场景在随后五秒内如何变化。CoDance-robo 根据指令生成机器人动作视频，其特征也可供单独训练的控制器使用。
+
+The CoDance team published two checkpoints based on Cosmos3-Nano. CoDance-phy predicts how a filmed scene will change over five seconds. CoDance-robo generates a robot’s response to an instruction and provides features for a separate controller.
+
+### 技术点 / Technical points
+
+- 训练时，团队用实拍视频中发生运动的区域和特征点轨迹给候选视频评分，再据此更新视觉推理模型和视频生成器。
+  - Training scores candidate videos against motion regions and point trajectories in real footage. That feedback updates both a visual reasoner and a video generator.
+- 作者报告 CoDance-phy 在 Physics-IQ Verified 上得分 48.3。冻结 CoDance-robo 后，分别针对任务训练的控制器在两项 WorldArena 仿真任务上的平均成功率为 41.5%。
+  - The authors report a Physics-IQ Verified score of 48.3 for CoDance-phy. With CoDance-robo frozen, task-specific controllers averaged 41.5% success on two simulated WorldArena tasks.
+
+### 为什么重要 / Why it matters
+
+两套权重可分别用于对照实拍轨迹检验物理预测，以及测试机器人模型的特征能否帮助控制器完成任务。
+
+The paired release lets researchers test physical prediction against recorded motion and measure whether the robot model’s features help a controller complete a task.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/SJTU-DENG-Lab/CoDance-robo) · [Evidence 2](https://huggingface.co/SJTU-DENG-Lab/CoDance-phy/commit/b31294093ebf34e1d87c674f18417aa221898433) · [Evidence 3](https://arxiv.org/abs/2611.36916)
+
+---
+
+<a id="2026-12-04-geco-libero-policy-weights"></a>
+## [GeCO 发布四套可根据收敛程度调整计算步数的 LIBERO 策略](https://huggingface.co/hs-black/geco-libero)
+
+**English:** [GeCO releases four LIBERO policies that refine actions until convergence](https://huggingface.co/hs-black/geco-libero)
+
+- **发布 / Published:** `2026-12-04T20:12:36Z`
+- **来源 / Source:** [GeCO authors](https://huggingface.co/hs-black/geco-libero) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `manipulation`, `flow-matching`, `adaptive-inference`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `76/100`
+
+### 摘要 / Summary
+
+GeCO 作者为 LIBERO 的四组机器人操作任务分别发布了策略权重和配套的动作归一化参数。策略依据当前观测反复调整候选动作序列。
+
+The GeCO authors released a policy checkpoint and matching action normalizer for each of LIBERO’s four robot manipulation suites. Each policy repeatedly adjusts a proposed action sequence based on its current observation.
+
+### 技术点 / Technical points
+
+- 策略根据学得的速度场大小判断何时停止调整动作。规划调用还设有步数上限，用来限制单次计算量。
+  - The magnitude of the learned velocity field tells the policy when to stop refining an action. A step limit also bounds the work per planning call.
+- 具备仿真器和任务资源后，使用随权重提供的归一化参数即可运行评测，省去了下载训练示范数据的步骤。
+  - With the supplied normalizers, the checkpoints can be evaluated using the simulator and its task assets without downloading the training demonstrations.
+
+### 为什么重要 / Why it matters
+
+这些权重使研究者可以测量规划提前收敛的频率，以及不同计算预算对任务完成率的影响。
+
+The release gives researchers a way to measure how often adaptive planning stops early and how the resulting compute budget affects task completion.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/hs-black/GeCo) · [Evidence 2](https://huggingface.co/hs-black/geco-libero/commit/81029afc0d42c1167871b511456e4d73e250f370)
+
+---
+
+<a id="2026-12-04-roboeye-object-identification-checkpoints"></a>
+## [RoboEye 公开用于辨认机器人所抓物体的三套权重](https://github.com/longkukuhi/RoboEye/commit/177dbe3a612052656961f13547ac526282f2a6b8)
+
+**English:** [RoboEye releases the trained models used to identify objects after a robot picks them up](https://github.com/longkukuhi/RoboEye/commit/177dbe3a612052656961f13547ac526282f2a6b8)
+
+- **发布 / Published:** `2026-12-04T16:13:41Z`
+- **来源 / Source:** [RoboEye authors](https://github.com/longkukuhi/RoboEye/commit/177dbe3a612052656961f13547ac526282f2a6b8) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `object-identification`, `spatial-intelligence`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `74/100`
+
+### 摘要 / Summary
+
+RoboEye 作者公开了训练权重，并更新评测代码，使其能加载训练好的几何匹配器。系统将机器人抓起物体后的图像与已知物品图库比对，以确认物体身份。
+
+The RoboEye authors published their trained models and updated the evaluation code to load the trained geometric matcher. The system compares views of an item a robot has picked up with a gallery of known objects.
+
+### 技术点 / Technical points
+
+- 二维编码器先检索候选物品，再由训练好的选择器判断哪些样本需要根据三维关键点的几何关系重新排序。
+  - A 2D encoder retrieves plausible matches. A learned selector decides which cases need a second ranking step based on 3D keypoint geometry.
+- 此次发布包括编码器、选择器和匹配器权重。配套数据集提供了仅用抓取图像及使用三视图两套评测的索引。
+  - The release includes the encoder, selector and matcher checkpoints. A companion dataset provides evaluation indexes for pick-only and three-view protocols.
+
+### 为什么重要 / Why it matters
+
+借助这些材料，其他团队可以在 ARMBench 上检验哪些外观近似的物体值得增加一次几何比对。
+
+The artifacts let other teams test when a second geometric check helps distinguish visually similar objects on ARMBench.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/longkuku/RoboEye) · [Evidence 2](https://huggingface.co/datasets/longkuku/ARMBench-RoboLLM-RoboEye)
+
+---
+
+<a id="2026-12-04-dpc-world-action-checkpoints"></a>
+## [DPC 发布用于预测、导航规划与机器人控制的世界模型权重](https://huggingface.co/kdwon/DPC)
+
+**English:** [DPC releases world-model checkpoints for forecasting, navigation and robot control](https://huggingface.co/kdwon/DPC)
+
+- **发布 / Published:** `2026-12-04T15:51:14Z`
+- **来源 / Source:** [Denoising Predictive Coding authors](https://huggingface.co/kdwon/DPC) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `latent-dynamics`, `planning`, `robotics`, `video-prediction`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+Denoising Predictive Coding 团队发布了面向 Waymo 的预测模型、以动作为条件的 RECON 规划模型，以及多套机器人操作策略。模型在预测场景未来变化的同时学习场景的表征。
+
+The Denoising Predictive Coding team published a Waymo forecasting model, an action-conditioned RECON planning model and robot manipulation policies. The models learn how to represent a scene while learning to predict its future.
+
+### 技术点 / Technical points
+
+- DPC 利用过去的观测对未来的潜在状态去噪，并用该任务学习视觉特征。其 15 亿参数的世界动作模型使用了 4,500 小时的机器人数据进行训练。
+  - DPC learns visual features by using past observations to denoise future latent states. Its 1.5B-parameter world-action model was trained on 4,500 hours of robot data.
+- 此次公开的策略分别在 RoboCasa-365、RoboTwin 2.0 和 DROID 上微调，并附有评测所需的配置和动作归一化统计量。
+  - The release includes policies fine-tuned on RoboCasa-365, RoboTwin 2.0 and DROID, with configurations and action normalization statistics for evaluation.
+
+### 为什么重要 / Why it matters
+
+规划和控制权重一并发布，研究者可以检验同一预测目标在不同环境中学到了哪些可用信息。
+
+Having both planning and control checkpoints allows researchers to test what the same predictive objective learns across different environments.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/kdwonn/DPC) · [Evidence 2](https://huggingface.co/kdwon/DPC/commit/e2522fc961cdcd8fb4ca5679dfca9f81dfd2537c)
+
+---
+
+<a id="2026-12-04-ash-robot-policies-jetson"></a>
+## [Multiverse 实测两款压缩版 π0.5 机器人策略在 8 GB Jetson 上的表现](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model)
+
+**English:** [Multiverse measures two compact π0.5 robot policies on an 8 GB Jetson](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model)
+
+- **发布 / Published:** `2026-12-04T15:30:06.171Z`
+- **来源 / Source:** [Multiverse Computing](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `vla`, `edge-inference`, `robotics`, `model-compression`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+Multiverse Computing 推出 Ash-Droid 和 Ash-Libero，两者均由 π0.5 压缩并微调而来。团队在 8 GB Jetson Orin Nano Super 上用 TensorRT 测得，两款模型生成一段机器人动作的中位耗时分别为 230 和 221 毫秒。
+
+Multiverse Computing introduced Ash-Droid and Ash-Libero, compressed and fine-tuned variants of π0.5. On an 8 GB Jetson Orin Nano Super, the team measured median times of 230 ms and 221 ms respectively to generate one chunk of robot actions with TensorRT.
+
+### 技术点 / Technical points
+
+- Ash-Droid 有 15.1 亿参数。在团队进行的九项 MolmoSpaces 仿真任务中，它的平均成功率为 30.8%，原版 36.2 亿参数 DROID 权重为 20.5%。
+  - Ash-Droid has 1.51B parameters. In the team’s nine-task MolmoSpaces simulation, it averaged 30.8% success against 20.5% for the original 3.62B-parameter DROID checkpoint.
+- Jetson 测试中，每次决策输入两张相机图像、执行十步去噪。Ash-Droid 每次返回 15 步动作，Ash-Libero 返回 10 步。
+  - The Jetson measurements used two camera images per decision and ten denoising steps. Ash-Droid returned 15 actions per decision and Ash-Libero returned ten.
+
+### 为什么重要 / Why it matters
+
+这些实测值同时给出了嵌入式设备生成新方案的等待时间和每次可执行的动作步数，方便开发者判断它是否适合自己的控制周期。
+
+The measurements give robot developers both the time until a new plan is available and the number of actions that plan covers on an embedded board.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/MultiverseComputingCAI/Ash-DROID) · [Evidence 2](https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO)
+
+---
+
+<a id="2026-12-04-vld-wam-four-robot-policies"></a>
+## [VLD-WAM 发布四套通过预测视觉变化学习动作的机器人策略](https://huggingface.co/Robbyant-Research/VLD-WAM)
+
+**English:** [VLD-WAM releases four robot policies trained to predict visual change](https://huggingface.co/Robbyant-Research/VLD-WAM)
+
+- **发布 / Published:** `2026-12-04T07:57:45Z`
+- **来源 / Source:** [Robbyant Research and collaborators](https://huggingface.co/Robbyant-Research/VLD-WAM) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `latent-dynamics`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+Robbyant、北京大学和北京通用人工智能研究院的研究者发布了四套 VLD-WAM 机器人操作策略。模型通过一次前向计算预测不同观测帧之间的视觉特征变化，并用这一信号学习动作。
+
+Researchers at Robbyant, Peking University and BIGAI released four VLD-WAM manipulation policies. The training signal is the change in visual features between frames, which the model predicts in a single forward pass.
+
+### 技术点 / Technical points
+
+- 四套权重分别面向 RoboCasa-GR1、LIBERO、Simpler-Env 和 RoboTwin 2.0，每套均附有对应的配置与动作归一化统计量。
+  - The four checkpoints cover RoboCasa-GR1, LIBERO, Simpler-Env and RoboTwin 2.0. Each ships with its own configuration and action normalization statistics.
+- RoboTwin 策略每次输出并执行 16 步动作，其余三套策略每次执行 8 步。
+  - The RoboTwin policy outputs and executes 16 actions per chunk. The other three use chunks of eight.
+
+### 为什么重要 / Why it matters
+
+这些权重让研究者可以跨多个仿真环境检验视觉变化能否指导操作策略学习，推理时也省去了逐步生成未来视频的开销。
+
+The four checkpoints make it possible to evaluate visual change as a training signal for manipulation across several simulators without rendering a future video at each step.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/robbyant-research/VLD-WAM) · [Evidence 2](https://huggingface.co/Robbyant-Research/VLD-WAM/commit/b62a774b3de25a1410f828e3168de8ea3ad528e8)
+
+---
+
 <a id="2026-12-03-roboline-navigation-active-speakers"></a>
 ## [RoboLINE 让仿真人形机器人在导航途中转向说话者](https://arxiv.org/abs/2612.06297)
 

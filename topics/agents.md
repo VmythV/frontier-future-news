@@ -2,6 +2,139 @@
 
 # Agents / 智能体
 
+<a id="2026-12-05-openclaw-fallback-stop-queue"></a>
+## [OpenClaw 2026.12.3 修复恢复任务时重复执行命令的问题，并保留队列中的请求](https://github.com/openclaw/openclaw/releases/tag/v2026.12.3)
+
+**English:** [OpenClaw 2026.12.3 fixes duplicate commands during recovery and preserves queued requests on stop](https://github.com/openclaw/openclaw/releases/tag/v2026.12.3)
+
+- **发布 / Published:** `2026-12-05T02:39:46Z`
+- **来源 / Source:** [OpenClaw](https://github.com/openclaw/openclaw/releases/tag/v2026.12.3) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `agent-runtime`, `reliability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
+
+### 摘要 / Summary
+
+OpenClaw 调整了工具调用停滞后的恢复流程和当前轮次的停止逻辑。运行时可以继续尝试其他备用模型，并保留已停止轮次尚未接收的消息。
+
+OpenClaw revised how it recovers from a stalled tool call and how it stops a running turn. The runtime can move on to another fallback model and retains messages that the stopped turn had yet to accept.
+
+### 技术点 / Technical points
+
+- 遇到速率限制后，恢复流程会避免再次发出同一条命令。如果命令行模型无法恢复会话，运行时可尝试下一个备用模型。
+  - Recovery after a rate limit avoids issuing a command a second time. If a CLI model cannot resume, the runtime can try the next backup.
+- 即使运行轮次没有对应的来源聊天，停止请求也能定位到该轮次，并报告实际停止了哪一轮。
+  - A stop request identifies the active turn even when it has no originating chat, and reports which turn it stopped.
+
+### 为什么重要 / Why it matters
+
+这两处改动降低了恢复任务时重复执行外部操作的风险，也减少了停止当前任务时丢失其他请求的可能。
+
+These changes reduce the chance that recovery repeats an external action or that stopping one task discards a different request.
+
+---
+
+<a id="2026-12-04-opencode-mcp-reconnect-tools"></a>
+## [OpenCode 2.4.5 在 MCP 服务断连后保留工具列表](https://github.com/anomalyco/opencode/releases/tag/v2.4.5)
+
+**English:** [OpenCode 2.4.5 keeps MCP tools listed across disconnects](https://github.com/anomalyco/opencode/releases/tag/v2.4.5)
+
+- **发布 / Published:** `2026-12-04T23:55:08Z`
+- **来源 / Source:** [OpenCode](https://github.com/anomalyco/opencode/releases/tag/v2.4.5) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `mcp`, `tool-use`, `agent-runtime`, `reliability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
+
+### 摘要 / Summary
+
+OpenCode 现在会保存 MCP 服务公布的工具列表。新的编程会话可以直接载入该列表，调用暂时断连的服务时再重新连接。
+
+OpenCode now remembers which tools an MCP server advertised. A new coding session can load that list immediately, and a call to a disconnected server triggers reconnection.
+
+### 技术点 / Technical points
+
+- 首次连接失败后可以重试。如果服务的可执行文件缺失，或其网址返回 HTTP 404 或 410，OpenCode 会移除该服务。
+  - Failed first connections can be retried. If the server executable is missing or its URL returns HTTP 404 or 410, OpenCode drops the server.
+- 此版本还修复了重连导致工具调用重复发送，以及已有回复仍须等到超时的问题。
+  - The release also fixes cases where a reconnection caused a tool call to be sent twice or left its reply waiting until timeout.
+
+### 为什么重要 / Why it matters
+
+工具服务启动慢或短暂掉线时，编程会话可以先开始工作，等需要该工具时再连接。
+
+A slow or briefly unavailable tool server can return to use without holding up the start of the coding session.
+
+---
+
+<a id="2026-12-04-coding-agent-memory-retrieval-cue"></a>
+## [120 次编程智能体实验检验项目决策何时能被检索并采用](https://github.com/hitl-systems/agent-memory-experiment)
+
+**English:** [A coding-agent experiment tests when a stored project decision reaches the model](https://github.com/hitl-systems/agent-memory-experiment)
+
+- **发布 / Published:** `2026-12-04T18:10:38Z`
+- **来源 / Source:** [HITL Systems](https://github.com/hitl-systems/agent-memory-experiment) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `memory`, `tool-use`, `coding-agents`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+HITL Systems 在同一项编程任务中设置六种条件，让 Claude Sonnet 5.5 查找团队此前选定的 HTTP 库。只提供搜索工具时，20 次运行均未采用指定库。提示智能体在选择依赖前查询项目记忆后，20 次均采用了该库。
+
+HITL Systems varied how Claude Sonnet 5.5 could find a project’s choice of HTTP library. Across six conditions on one coding task, the agent followed the decision in zero of 20 runs with an uncued search tool and all 20 when prompted to consult memory before choosing a dependency.
+
+### 技术点 / Technical points
+
+- 没有检索提示时，有 18 次运行搜索了待开发功能的名称，这个关键词未能命中记录 HTTP 库选择的文档。
+  - In the uncued condition, 18 runs searched for the feature being built. Those keyword searches missed the record about the library choice.
+- 每次运行都从同一份含七个文件的项目副本开始。研究者检查代码实际导入的库，并用工具调用记录确认模型是否见到了那项决策。
+  - Each run started in a fresh copy of the seven-file project. The researchers scored the import in the resulting code and recorded tool calls to check whether the decision had reached the model.
+
+### 为什么重要 / Why it matters
+
+把检索结果与最终代码分开记录，可以在这项任务中区分智能体没找到决策和读到后未采用决策两种情况。
+
+Tracking retrieval separately from the code change distinguishes a search failure from a decision the agent saw and ignored on this task.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/hitl-systems/agent-memory-experiment/commit/c4305bdb1de36090f01b5e0f185a363b6a34230d)
+[Discussion 1](https://news.ycombinator.com/item?id=50764709)
+
+---
+
+<a id="2026-12-04-codex-terminal-cloud-task-recovery"></a>
+## [Codex 0.174.0 支持在终端接续云端会话并补回断线期间的回复](https://github.com/openai/codex/releases/tag/rust-v0.174.0)
+
+**English:** [Codex 0.174.0 brings cloud sessions into the terminal and recovers missed replies](https://github.com/openai/codex/releases/tag/rust-v0.174.0)
+
+- **发布 / Published:** `2026-12-04T02:05:06Z`
+- **来源 / Source:** [OpenAI](https://github.com/openai/codex/releases/tag/rust-v0.174.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `agent-runtime`, `session-recovery`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
+
+### 摘要 / Summary
+
+Codex 终端现在可以新建或恢复云端会话，并将已连接的云端任务与本地任务一起显示。终端重连后，可先补回断线期间的回复，再发送本地排队的消息。
+
+The Codex terminal can start or resume a cloud chat and show connected cloud tasks alongside local ones. When the terminal reconnects, it can recover missed replies before sending messages that were waiting locally.
+
+### 技术点 / Technical points
+
+- 新建云端会话时可以指定环境，终端会按项目记住这一选择。
+  - Users can choose the cloud environment for a new chat. The terminal remembers the selected environment for each project.
+- 云连接中断时会保留草稿。本地对话历史同步完成后，才会发出排队的后续消息。
+  - A draft survives a cloud disconnect, and a queued follow-up waits until the local conversation history has caught up.
+
+### 为什么重要 / Why it matters
+
+开发者可以在终端接续远程智能体任务，让对话先补齐最近的回复，再交付下一条指令。
+
+Developers can pick up a remote agent task from their terminal with its recent replies in view before the next instruction reaches it.
+
+---
+
 <a id="2026-12-04-qwen4-35b-a3b-open-weights-tool-use"></a>
 ## [Qwen 开放 Qwen4-35B-A3B 权重，Hugging Face 用 Pi 智能体演示编程任务](https://huggingface.co/blog/qwen4)
 
