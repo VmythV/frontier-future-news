@@ -2,6 +2,114 @@
 
 # Agents / 智能体
 
+<a id="2026-12-06-qwen-code-session-javascript-runtime"></a>
+## [Qwen Code 0.29.5 支持在同一会话的多次工具调用间保留 JavaScript 状态](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5)
+
+**English:** [Qwen Code 0.29.5 keeps JavaScript tool state across calls in a live session](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5)
+
+- **发布 / Published:** `2026-12-06T15:11:43Z`
+- **来源 / Source:** [Qwen Code](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `tool-use`, `sandboxing`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `77/100`
+
+### 摘要 / Summary
+
+Qwen Code 新增 JavaScript REPL 模式，主对话中的多次工具调用可以共用一个 QuickJS 运行时。受支持的托管智能体会话还可启用独立的 Shell 隔离配置。
+
+Qwen Code added a JavaScript REPL mode that shares a QuickJS runtime across tool calls in the main conversation. A separate opt-in shell profile isolates commands in supported hosted agent sessions.
+
+### 技术点 / Technical points
+
+- 同一运行中会话内，变量在上下文压缩后仍然可用。从保存的对话恢复时会新建运行时。
+  - Variables survive context compaction within a live session. Reopening a saved conversation starts a fresh runtime.
+- 托管 Shell 使用只读系统镜像和独立的临时存储，并禁用网络。
+  - The hosted shell uses a read-only system image and private temporary storage, with networking disabled.
+
+### 为什么重要 / Why it matters
+
+编码智能体可以在多次调用间复用已经解析的数据，例如对同一文件连续尝试不同的筛选条件。
+
+A coding agent can reuse data it has already parsed across several tool calls, such as filtering one file in several ways.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/QwenLM/qwen-code/pull/18997) · [Evidence 2](https://github.com/QwenLM/qwen-code/pull/18155)
+
+---
+
+<a id="2026-12-06-deep-agents-selective-delegation"></a>
+## [Deep Agents 0.7.45 调整两款模型的任务委派策略，减少子智能体调用](https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.45)
+
+**English:** [Deep Agents 0.7.45 reduces unnecessary subagent calls for two models](https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.45)
+
+- **发布 / Published:** `2026-12-06T01:34:11Z`
+- **来源 / Source:** [LangChain](https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.45) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `evaluation`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `77/100`
+
+### 摘要 / Summary
+
+LangChain 更新了 GPT-6.1 Sol 和 Kimi K3.1 Pro 的任务委派指引。主智能体自行搜索、完成小幅修改并检查自己的工作，把工作量较大且可独立完成的任务交给子智能体。
+
+LangChain updated the delegation guidance for GPT-6.1 Sol and Kimi K3.1 Pro. Both models now receive instructions to handle searches, small edits and checks themselves and to delegate substantial work that can be completed independently.
+
+### 技术点 / Technical points
+
+- 在 36 项 Harvey LAB 任务上，团队报告 Sol 每次试验平均调用子智能体的次数从 1.74 降至 0.04，成本中位数从 0.69 美元降至 0.41 美元。
+  - On 36 Harvey LAB tasks, the team reports that Sol went from 1.74 to 0.04 subagent calls per trial. Median cost fell from $0.69 to $0.41.
+- 在 33 项 Harvey LAB 任务上，Kimi 每次试验的平均调用次数从 1.54 降至 0.08。作者认为两款模型的得分变化均处于测量噪声范围内。
+  - On 33 Harvey LAB tasks, Kimi went from 1.54 to 0.08 calls per trial. The authors describe both models’ score changes as within measurement noise.
+
+### 为什么重要 / Why it matters
+
+这些测量给出了让子智能体重复读取上下文或复查主智能体工作所带来的开销。
+
+The measurements put a cost on asking subagents to re-read context or review steps the main agent can check itself.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/langchain-ai/deepagents/pull/8165)
+
+---
+
+<a id="2026-12-05-pear-distilled-libero-4b"></a>
+## [PEAR 的 4B 蒸馏智能体在 LIBERO 留出回合中取得 69.8% 成功率](https://huggingface.co/max-rl/Qwen3.5-4B-PEAR-Distilled)
+
+**English:** [Distilled 4B PEAR agent completes 69.8% of held-out LIBERO episodes](https://huggingface.co/max-rl/Qwen3.5-4B-PEAR-Distilled)
+
+- **发布 / Published:** `2026-12-05T17:54:08Z`
+- **来源 / Source:** [max-rl](https://huggingface.co/max-rl/Qwen3.5-4B-PEAR-Distilled) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `distillation`, `manipulation`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+max-rl 发布了基于 Qwen3.5-4B 的机器人智能体权重，用 27B 教师模型生成的 3,010 个回合进行蒸馏。团队报告，在 400 个仿真测试回合中，学生与教师的平均成功率分别为 69.8% 和 75.5%。
+
+max-rl published a Qwen3.5-4B checkpoint trained on 3,010 episodes from a 27B teacher. The team reports 69.8% average success for the student and 75.5% for the teacher on 400 simulated episodes.
+
+### 技术点 / Technical points
+
+- 每轮读取外部视角、腕部图像和机器人状态，输出一条结构化运动指令。
+  - Each turn uses a third-person view, a wrist image and the robot state to produce a structured motion command.
+- 评测沿用训练中的 40 项任务，换用留出的初始状态。学生模型在 LIBERO-Object 上成功率为 95%，在 LIBERO-Long 上为 46%。
+  - Evaluation used unseen initial states for the same 40 tasks used in training. The student scored 95% on LIBERO-Object and 46% on LIBERO-Long.
+
+### 为什么重要 / Why it matters
+
+分项结果显示，在沿用教师动作协议的情况下，小模型能保留哪些操作能力，以及长任务还存在哪些困难。
+
+The suite-level results show where a smaller controller retains the teacher’s behavior and where longer tasks still pose difficulty.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/max-rl/Qwen3.5-4B-PEAR-Distilled/tree/cb427dd1f0a22c1e3afb6394e1a125e7defdc58d)
+
+---
+
 <a id="2026-12-05-openclaw-fallback-stop-queue"></a>
 ## [OpenClaw 2026.12.3 修复恢复任务时重复执行命令的问题，并保留队列中的请求](https://github.com/openclaw/openclaw/releases/tag/v2026.12.3)
 

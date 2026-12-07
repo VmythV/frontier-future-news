@@ -2,6 +2,366 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-06-evovla2-go2-navigation-checkpoint"></a>
+## [EvoVLA-2 发布宇树 Go2 导航策略权重，支持离线回放](https://huggingface.co/AIGeeksGroup/EvoVLA-2)
+
+**English:** [EvoVLA-2 releases its Unitree Go2 navigation policy and offline replay workflow](https://huggingface.co/AIGeeksGroup/EvoVLA-2)
+
+- **发布 / Published:** `2026-12-06T20:09:07Z`
+- **来源 / Source:** [EvoVLA-2 team](https://huggingface.co/AIGeeksGroup/EvoVLA-2) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `vla`, `navigation`, `quadruped`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `77/100`
+
+### 摘要 / Summary
+
+EvoVLA-2 团队公开了无人机、四足机器人与机械臂协作系统中的四足导航权重。Go2 策略根据一条语言指令和八帧相机图像预测下一步导航动作。
+
+The EvoVLA-2 team published the quadruped navigation checkpoint from its drone, quadruped and arm research system. The Go2 policy predicts its next navigation action from a language instruction and eight camera frames.
+
+### 技术点 / Technical points
+
+- 这版权重以 NaVILA-Llama3-8B-8F 为起点，经过 9,154 步微调。
+  - The released checkpoint was fine-tuned for 9,154 steps starting from NaVILA-Llama3-8B-8F.
+- 项目提供了观测记录和离线回放流程，也发布了将空中观测转化为地面导航子目标的代码。
+  - The project provides recorded observations and an offline replay procedure alongside code for translating aerial observations into ground subgoals.
+
+### 为什么重要 / Why it matters
+
+借助离线回放，研究者可以先在记录的场景中检查四足机器人的决策，再进行上机测试。
+
+Offline replay lets researchers inspect the quadruped’s decisions on recorded scenes before testing the policy on a robot.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/AIGeeksGroup/EvoVLA-2) · [Evidence 2](https://huggingface.co/AIGeeksGroup/EvoVLA-2/tree/76776d74b9a6cb5780147d3b5dcf1ea58bf6c1be)
+
+---
+
+<a id="2026-12-06-motion-world-models-calvin-checkpoints"></a>
+## [Motion World Models 发布用于视频预测和机器人控制的 CALVIN 权重](https://huggingface.co/variante/MWMs-CALVIN)
+
+**English:** [Motion World Models releases CALVIN checkpoints for video prediction and robot control](https://huggingface.co/variante/MWMs-CALVIN)
+
+- **发布 / Published:** `2026-12-06T18:59:18Z`
+- **来源 / Source:** [Stony Brook University / MWMs](https://huggingface.co/variante/MWMs-CALVIN) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `latent-dynamics`, `manipulation`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+石溪大学团队发布了 Motion Dreamer 适配器及 MWMs、MWMs-Plus 两个控制策略。适配器从相机图像预测后续画面、光流和相对深度，控制策略再读取内部特征来选择机器人动作。
+
+The Stony Brook team released its Motion Dreamer adapter and two control policies, MWMs and MWMs-Plus. The adapter learns to predict appearance, optical flow and relative depth from camera images. The policies use its internal features to choose robot actions.
+
+### 技术点 / Technical points
+
+- 控制时，扩散 Transformer 一次前向计算就能为动作序列提供特征，可省去视频解码。
+  - During control, one forward pass through the diffusion transformer supplies the features for an action sequence, skipping video decoding.
+- 作者在 RTX A5000 上测试 1,000 条 CALVIN ABC→D 任务链，报告 MWMs 和 MWMs-Plus 平均分别完成 4.625 和 4.743 个连续子任务。
+  - On 1,000 CALVIN ABC→D task chains, the authors report mean completed sequence lengths of 4.625 for MWMs and 4.743 for MWMs-Plus on an RTX A5000.
+
+### 为什么重要 / Why it matters
+
+同时发布两个阶段的权重，便于研究者对照模型学到的视觉动态与控制策略能从中提取的动作信息。
+
+Releasing both stages lets researchers compare the visual dynamics a model learns with the actions a policy can extract from it.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/LostXine/MWMs) · [Evidence 2](https://huggingface.co/variante/MWMs-CALVIN/tree/dd57ec0208aee58217071b8f445a9a25801800e7)
+
+---
+
+<a id="2026-12-06-qwen-code-session-javascript-runtime"></a>
+## [Qwen Code 0.29.5 支持在同一会话的多次工具调用间保留 JavaScript 状态](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5)
+
+**English:** [Qwen Code 0.29.5 keeps JavaScript tool state across calls in a live session](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5)
+
+- **发布 / Published:** `2026-12-06T15:11:43Z`
+- **来源 / Source:** [Qwen Code](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `tool-use`, `sandboxing`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `77/100`
+
+### 摘要 / Summary
+
+Qwen Code 新增 JavaScript REPL 模式，主对话中的多次工具调用可以共用一个 QuickJS 运行时。受支持的托管智能体会话还可启用独立的 Shell 隔离配置。
+
+Qwen Code added a JavaScript REPL mode that shares a QuickJS runtime across tool calls in the main conversation. A separate opt-in shell profile isolates commands in supported hosted agent sessions.
+
+### 技术点 / Technical points
+
+- 同一运行中会话内，变量在上下文压缩后仍然可用。从保存的对话恢复时会新建运行时。
+  - Variables survive context compaction within a live session. Reopening a saved conversation starts a fresh runtime.
+- 托管 Shell 使用只读系统镜像和独立的临时存储，并禁用网络。
+  - The hosted shell uses a read-only system image and private temporary storage, with networking disabled.
+
+### 为什么重要 / Why it matters
+
+编码智能体可以在多次调用间复用已经解析的数据，例如对同一文件连续尝试不同的筛选条件。
+
+A coding agent can reuse data it has already parsed across several tool calls, such as filtering one file in several ways.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/QwenLM/qwen-code/pull/18997) · [Evidence 2](https://github.com/QwenLM/qwen-code/pull/18155)
+
+---
+
+<a id="2026-12-06-nat-vla-1-6b-streaming-action-chunks"></a>
+## [NAT VLA 1.6B 发布权重，生成四个 token 即可输出前八步机器人动作](https://huggingface.co/ahad-j/nat-vla-1.6b)
+
+**English:** [NAT VLA 1.6B checkpoint can stream the first eight robot actions after four tokens](https://huggingface.co/ahad-j/nat-vla-1.6b)
+
+- **发布 / Published:** `2026-12-06T14:11:42Z`
+- **来源 / Source:** [Ahad Jawaid](https://huggingface.co/ahad-j/nat-vla-1.6b) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `vla`, `action-tokenization`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+Ahad Jawaid 发布了基于 LFM2-VL-1.6B 的机器人策略权重，预训练数据来自多种机器人平台。其因果动作分词器允许控制器先执行一段动作，同时由模型继续生成后续部分。
+
+Ahad Jawaid released a robot policy based on LFM2-VL-1.6B and pretrained on data from several robot platforms. Its causal action tokenizer lets the controller begin executing a movement while the model generates the rest of the sequence.
+
+### 技术点 / Technical points
+
+- 对于最多七维的动作，14 个 token 表示 32 步，前四个 token 即可解码出前八步。
+  - For actions with up to seven dimensions, 14 tokens encode 32 steps. The first four tokens decode to the first eight steps.
+- 模型读取相机图像、机器人状态、任务指令和控制模式，发布包附带 LeRobot 微调配置。
+  - The model takes camera images, robot state, an instruction and the control mode. The release includes a LeRobot fine-tuning configuration.
+
+### 为什么重要 / Why it matters
+
+研究者可以用这版权重测量分段解码动作对机器人起动延迟的影响。
+
+The checkpoint lets researchers test how quickly a policy can start moving when it can decode actions in short increments.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/ahad-j/nat-vla-1.6b/tree/6846c1b09ef50c361edaad8de0d5fc3bf8e80b01) · [Evidence 2](https://arxiv.org/abs/2611.28873)
+
+---
+
+<a id="2026-12-06-rldx-gr1-tensix-quantized-weights"></a>
+## [Xylolabs 发布用于 Tensix 仿真的两种 GR-1 机器人策略量化权重](https://huggingface.co/Xylolabs/RLDX-1.1-FT-GR1-Tenstorrent-Tensix)
+
+**English:** [Xylolabs packages a GR-1 robot policy in two quantized formats for Tensix simulation](https://huggingface.co/Xylolabs/RLDX-1.1-FT-GR1-Tenstorrent-Tensix)
+
+- **发布 / Published:** `2026-12-06T12:28:57Z`
+- **来源 / Source:** [Xylolabs](https://huggingface.co/Xylolabs/RLDX-1.1-FT-GR1-Tenstorrent-Tensix) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `humanoid`, `quantization`, `hardware`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
+
+### 摘要 / Summary
+
+Xylolabs 发布了 GR-1 人形机器人 RLDX-1.1 策略的 BFP8 和 BFP4/BFP8 混合量化权重，并附整包校验清单。团队用 GPU 模拟检验两种格式，又在 Blackhole 模拟器中为每种格式各跑通一个从观测到动作的完整样例。
+
+Xylolabs published BFP8 and mixed BFP4/BFP8 exports of the RLDX-1.1 policy for the GR-1 humanoid, with a checksum manifest for the bundle. The team tested both formats with GPU emulation and ran one full observation-to-action case per format in the Blackhole simulator.
+
+### 技术点 / Technical points
+
+- 策略读取四帧相机图像、关节状态和指令，预测 29 个关节未来 40 步的目标值。
+  - The policy takes four camera frames, a joint state and an instruction, and predicts 40 steps for 29 joints.
+- 两种格式在 GPU 模拟的 16 个样例上都满足作者设定的误差阈值。团队也用这批样例选择了量化设置。
+  - Both exports met the authors’ error thresholds on 16 GPU-emulated examples. The team also used these examples to choose quantization settings.
+
+### 为什么重要 / Why it matters
+
+开发者可以在上机测试前，用这些权重和参考输出检查量化对关节轨迹的影响。
+
+The exports and reference outputs give developers a way to check how quantization affects joint trajectories before testing on physical hardware.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/XylolabsInc/tensix-runner/commit/3331cce38d5f976fc308b3a9e4ec93d07b1c67df) · [Evidence 2](https://huggingface.co/Xylolabs/RLDX-1.1-FT-GR1-Tenstorrent-Tensix/tree/07fb38a60b80b66f217b5e37810c35fd6bcd0bc7)
+
+---
+
+<a id="2026-12-06-kata-tea-ceremony-skill-weights"></a>
+## [KATA 发布机器人茶道任务的抓取与轨迹修正权重](https://huggingface.co/Hidemitsu-Nishioka/KATA-robotics-weights)
+
+**English:** [KATA publishes learned grasp and correction models for a robot tea ceremony](https://huggingface.co/Hidemitsu-Nishioka/KATA-robotics-weights)
+
+- **发布 / Published:** `2026-12-06T07:25:47Z`
+- **来源 / Source:** [Hidemitsu Nishioka / KATA](https://huggingface.co/Hidemitsu-Nishioka/KATA-robotics-weights) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `imitation-learning`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `72/100`
+
+### 摘要 / Summary
+
+KATA 发布了 12 个权重文件和 6 个配置文件，用于在 Jetson 上按示教轨迹执行茶道任务。发布包覆盖腕部视觉、抓取轨迹和回放过程中的动作修正。
+
+KATA released 12 weight files and six configuration files for a Jetson-based robot that follows a demonstrated tea ceremony. The bundle covers wrist-camera perception, grasp trajectories and corrections during replay.
+
+### 技术点 / Technical points
+
+- 两侧腕部相机共用一个编码器，茶碗、水壶和茶巾的抓取则分别使用相应的手掌轨迹模型。
+  - A shared encoder processes the two wrist views. Separate models represent the palm paths for grasping the bowl, kettle and tea cloth.
+- 发布包标明了配套代码版本，并为权重和配置文件提供校验和。
+  - The release identifies the matching code revision and includes checksums for the weights and configurations.
+
+### 为什么重要 / Why it matters
+
+研究者可以检查，一段较长的示教流程如何由针对不同器具的抓取动作和视觉修正组成。
+
+The files let researchers inspect how a long demonstrated routine is assembled from object-specific grasps and visual corrections.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/KAINAproject/KATA-robotics/commit/06fd8ada19a979173121d34bf0cbcec706ba7151)
+
+---
+
+<a id="2026-12-06-robojepa-abc-real-50k"></a>
+## [RoboJEPA 300M 新权重用 ABC-130K 真机数据微调动力学预测器](https://huggingface.co/theSOL1/roboJEPA-300m-abc-real)
+
+**English:** [RoboJEPA 300M checkpoint adapts the dynamics predictor to ABC-130K real-robot data](https://huggingface.co/theSOL1/roboJEPA-300m-abc-real)
+
+- **发布 / Published:** `2026-12-06T05:52:17Z`
+- **来源 / Source:** [theSOL1](https://huggingface.co/theSOL1/roboJEPA-300m-abc-real) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `latent-dynamics`, `dataset`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `73/100`
+
+### 摘要 / Summary
+
+theSOL1 发布了在三视角真机记录上微调 5 万步的 RoboJEPA 权重。训练固定视觉编码器，更新动力学预测器，学习场景表示如何随机器人动作变化。
+
+theSOL1 published a RoboJEPA checkpoint after 50,000 fine-tuning steps on three-view robot recordings. The visual encoder stays frozen while the dynamics predictor learns how the scene representation changes with the robot’s actions.
+
+### 技术点 / Technical points
+
+- 每次状态转移按顺序接收 15 个动作。训练结合单步预测与两步推演，推演时使用由动作得到的关节指令。
+  - Each transition takes 15 actions in sequence. Training combines single-step prediction with a two-step rollout that uses joint commands derived from actions.
+- 发布者在 32 个留出回合的 943 个窗口上报告，单步损失为 0.1854，两步推演损失为 0.1992。
+  - The release reports one-step loss of 0.1854 and two-step rollout loss of 0.1992 across 943 windows from 32 held-out episodes.
+
+### 为什么重要 / Why it matters
+
+研究者可以用这版权重和训练元数据，在真机序列上比较不同方法的多步预测误差。
+
+The checkpoint and training metadata give researchers a reference for testing multi-step prediction on real robot sequences.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/theSOL1/roboJEPA-300m-abc-real/tree/ee7911e764f2794b8d2fbb039d39be4cf44f4b35)
+
+---
+
+<a id="2026-12-06-deep-agents-selective-delegation"></a>
+## [Deep Agents 0.7.45 调整两款模型的任务委派策略，减少子智能体调用](https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.45)
+
+**English:** [Deep Agents 0.7.45 reduces unnecessary subagent calls for two models](https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.45)
+
+- **发布 / Published:** `2026-12-06T01:34:11Z`
+- **来源 / Source:** [LangChain](https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.45) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `evaluation`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `77/100`
+
+### 摘要 / Summary
+
+LangChain 更新了 GPT-6.1 Sol 和 Kimi K3.1 Pro 的任务委派指引。主智能体自行搜索、完成小幅修改并检查自己的工作，把工作量较大且可独立完成的任务交给子智能体。
+
+LangChain updated the delegation guidance for GPT-6.1 Sol and Kimi K3.1 Pro. Both models now receive instructions to handle searches, small edits and checks themselves and to delegate substantial work that can be completed independently.
+
+### 技术点 / Technical points
+
+- 在 36 项 Harvey LAB 任务上，团队报告 Sol 每次试验平均调用子智能体的次数从 1.74 降至 0.04，成本中位数从 0.69 美元降至 0.41 美元。
+  - On 36 Harvey LAB tasks, the team reports that Sol went from 1.74 to 0.04 subagent calls per trial. Median cost fell from $0.69 to $0.41.
+- 在 33 项 Harvey LAB 任务上，Kimi 每次试验的平均调用次数从 1.54 降至 0.08。作者认为两款模型的得分变化均处于测量噪声范围内。
+  - On 33 Harvey LAB tasks, Kimi went from 1.54 to 0.08 calls per trial. The authors describe both models’ score changes as within measurement noise.
+
+### 为什么重要 / Why it matters
+
+这些测量给出了让子智能体重复读取上下文或复查主智能体工作所带来的开销。
+
+The measurements put a cost on asking subagents to re-read context or review steps the main agent can check itself.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/langchain-ai/deepagents/pull/8165)
+
+---
+
+<a id="2026-12-05-robotum-cross-embodiment-evaluation"></a>
+## [RoboTUM 测量操作策略在两种仿真机器人之间的迁移效果](https://github.com/muayad-chalabi/robotum-embodiment-free-sim/commit/700a6728d344853011df61417469c5e5b04e5263)
+
+**English:** [RoboTUM measures how well manipulation policies transfer between two simulated robots](https://github.com/muayad-chalabi/robotum-embodiment-free-sim/commit/700a6728d344853011df61417469c5e5b04e5263)
+
+- **发布 / Published:** `2026-12-05T23:00:56Z`
+- **来源 / Source:** [RoboTUM Embodiment-Free Sim](https://github.com/muayad-chalabi/robotum-embodiment-free-sim/commit/700a6728d344853011df61417469c5e5b04e5263) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `simulation`, `manipulation`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `78/100`
+
+### 摘要 / Summary
+
+RoboTUM 公布了 DK-1 和 SO-101 在抬杆、插销和叠方块三项仿真任务上的闭环迁移结果。策略在训练所用机型上的平均成功率为 23%，直接换用另一机型后为 7%。
+
+RoboTUM published closed-loop transfer results for DK-1 and SO-101 across bar lifting, peg insertion and cube stacking. Success averaged 23% on the training robot and 7% when a policy ran on the other robot without further training.
+
+### 技术点 / Technical points
+
+- 系统把画面中的机器人替换为统一的夹爪图像，再用各机型的逆运动学把共用的末端指令转换成关节动作。
+  - The system replaces the visible robot with a common gripper image and maps shared end-effector commands through each robot’s inverse kinematics.
+- 每种条件测试十个留出场景。其中，在 SO-101 上训练的抬杆策略转到 DK-1 后成功四次。
+  - Each condition used ten held-out scenes. The SO-101 bar-lifting policy succeeded in four of ten trials on DK-1.
+
+### 为什么重要 / Why it matters
+
+两种机型共用视觉表示和动作空间后，逐任务结果仍能揭示哪些技能更容易迁移。
+
+The per-task results show how much transfer varies even after the robots share a visual representation and an action space.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/muacha/robotum-act-so101-stack-cubes)
+
+---
+
+<a id="2026-12-05-pear-distilled-libero-4b"></a>
+## [PEAR 的 4B 蒸馏智能体在 LIBERO 留出回合中取得 69.8% 成功率](https://huggingface.co/max-rl/Qwen3.5-4B-PEAR-Distilled)
+
+**English:** [Distilled 4B PEAR agent completes 69.8% of held-out LIBERO episodes](https://huggingface.co/max-rl/Qwen3.5-4B-PEAR-Distilled)
+
+- **发布 / Published:** `2026-12-05T17:54:08Z`
+- **来源 / Source:** [max-rl](https://huggingface.co/max-rl/Qwen3.5-4B-PEAR-Distilled) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `distillation`, `manipulation`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+max-rl 发布了基于 Qwen3.5-4B 的机器人智能体权重，用 27B 教师模型生成的 3,010 个回合进行蒸馏。团队报告，在 400 个仿真测试回合中，学生与教师的平均成功率分别为 69.8% 和 75.5%。
+
+max-rl published a Qwen3.5-4B checkpoint trained on 3,010 episodes from a 27B teacher. The team reports 69.8% average success for the student and 75.5% for the teacher on 400 simulated episodes.
+
+### 技术点 / Technical points
+
+- 每轮读取外部视角、腕部图像和机器人状态，输出一条结构化运动指令。
+  - Each turn uses a third-person view, a wrist image and the robot state to produce a structured motion command.
+- 评测沿用训练中的 40 项任务，换用留出的初始状态。学生模型在 LIBERO-Object 上成功率为 95%，在 LIBERO-Long 上为 46%。
+  - Evaluation used unseen initial states for the same 40 tasks used in training. The student scored 95% on LIBERO-Object and 46% on LIBERO-Long.
+
+### 为什么重要 / Why it matters
+
+分项结果显示，在沿用教师动作协议的情况下，小模型能保留哪些操作能力，以及长任务还存在哪些困难。
+
+The suite-level results show where a smaller controller retains the teacher’s behavior and where longer tasks still pose difficulty.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/max-rl/Qwen3.5-4B-PEAR-Distilled/tree/cb427dd1f0a22c1e3afb6394e1a125e7defdc58d)
+
+---
+
 <a id="2026-12-05-codance-physics-robot-weights"></a>
 ## [CoDance 发布物理事件预测与机器人动作视频生成权重](https://huggingface.co/collections/SJTU-DENG-Lab/codance)
 
@@ -348,364 +708,3 @@ The Codex terminal can start or resume a cloud chat and show connected cloud tas
 开发者可以在终端接续远程智能体任务，让对话先补齐最近的回复，再交付下一条指令。
 
 Developers can pick up a remote agent task from their terminal with its recent replies in view before the next instruction reaches it.
-
----
-
-<a id="2026-12-04-qwen4-35b-a3b-open-weights-tool-use"></a>
-## [Qwen 开放 Qwen4-35B-A3B 权重，Hugging Face 用 Pi 智能体演示编程任务](https://huggingface.co/blog/qwen4)
-
-**English:** [Qwen releases Qwen4-35B-A3B weights with tool calling and a Pi coding-agent demo](https://huggingface.co/blog/qwen4)
-
-- **发布 / Published:** `2026-12-04T00:00:00.782Z`
-- **来源 / Source:** [Hugging Face](https://huggingface.co/blog/qwen4) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `tool-use`, `coding-agents`, `open-weights`, `long-context`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `91/100`
-
-### 摘要 / Summary
-
-Qwen 以 Apache 2.0 许可发布 Qwen4-35B-A3B。Hugging Face 将模型接入 Pi 编程智能体，让它调用前端设计和动画技能制作介绍视频，并公开了产出文件和工具调用示例。
-
-Qwen released Qwen4-35B-A3B under Apache 2.0. Hugging Face demonstrated the model inside the Pi coding agent, where it used frontend and animation skills to make an introductory video, and published the resulting files alongside a tool-calling example.
-
-### 技术点 / Technical points
-
-- 模型可接收文本、图像和视频，原生上下文长度为 1,048,576 个词元。
-  - The checkpoint accepts text, images and video, and supports a native context of 1,048,576 tokens.
-- 据 Hugging Face 介绍，模型每个词元约激活 38 亿参数。主模型约有 350 亿参数，另有约 205 亿参数用于各层的 n-gram 嵌入。
-  - Hugging Face reports about 3.8 billion active parameters per token. The model has roughly 35 billion main parameters plus 20.5 billion in per-layer n-gram embeddings.
-
-### 为什么重要 / Why it matters
-
-开放权重和示例产物提供了可复现的编程智能体任务，方便开发者在自己的硬件上检验模型表现。
-
-The weights and example outputs give developers a concrete coding-agent workflow to reproduce when evaluating the model on their own hardware.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/Qwen/Qwen4-35B-A3B)
-[Discussion 1](https://news.ycombinator.com/item?id=50755448)
-
----
-
-<a id="2026-12-03-wddq-minecraft-world-model-training"></a>
-## [WDDQ 用单张 GH200 从头训练可响应玩家动作的 Minecraft 世界模型](https://arxiv.org/abs/2612.06312)
-
-**English:** [WDDQ trains an action-conditioned Minecraft world model on one GH200](https://arxiv.org/abs/2612.06312)
-
-- **发布 / Published:** `2026-12-03T18:59:23Z`
-- **来源 / Source:** [WDDQ authors (arXiv)](https://arxiv.org/abs/2612.06312) · `research`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `interactive-video`, `action-conditioning`, `simulation`, `efficient-training`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
-
-### 摘要 / Summary
-
-WDDQ 根据玩家动作生成后续 Minecraft 画面。作者使用游戏录像的一个子集，在一张 GH200 上从头训练视频自编码器，用时不到 16 小时，随后训练世界模型又用了不到 24 小时。
-
-WDDQ learns to generate Minecraft video in response to player actions. The authors report training its video autoencoder in under 16 hours and its world model in under 24 more on a single GH200, using a subset of recorded gameplay.
-
-### 技术点 / Technical points
-
-- 模型先压缩画面，在压缩表示中预测动作造成的变化，再通过扩散生成下一帧的表示，由因果解码器还原成像素。
-  - The model compresses frames, predicts their evolution in response to actions and uses diffusion to generate the next latent frame. A causal decoder maps the result back to pixels.
-- 在作者的地点重访测试中，WDDQ 生成画面与参考帧之间的感知差异 LPIPS 为 0.4619，低于 MineWorld 的 0.4849 和 Oasis 的 0.5548。
-  - When revisiting locations, WDDQ recorded a lower perceptual discrepancy from the reference frames (LPIPS 0.4619) than MineWorld (0.4849) or Oasis (0.5548) in the authors' test.
-
-### 为什么重要 / Why it matters
-
-这项训练预算使研究者有条件重跑两个阶段，检验改动会怎样影响模型对动作的响应或场景的一致性。
-
-The reported training budget makes it practical to rerun both stages when testing how a change affects action response or scene consistency.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.06312v1)
-
----
-
-<a id="2026-12-03-roboline-navigation-active-speakers"></a>
-## [RoboLINE 让仿真人形机器人在导航途中转向说话者](https://arxiv.org/abs/2612.06297)
-
-**English:** [RoboLINE teaches a simulated humanoid to face a speaker while walking to a goal](https://arxiv.org/abs/2612.06297)
-
-- **发布 / Published:** `2026-12-03T18:57:03Z`
-- **来源 / Source:** [RoboLINE authors (arXiv)](https://arxiv.org/abs/2612.06297) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `humanoid`, `navigation`, `multimodal`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
-
-### 摘要 / Summary
-
-英伟达和华盛顿大学研究人员利用人类第一视角视频与空间音频训练 RoboLINE。在未见过的 Nymeria 场景中，开启视线预测后，说话期间机器人面朝方向与说话者相差不超过 15° 的比例从 38.18% 升至 64.32%。
-
-NVIDIA and University of Washington researchers trained RoboLINE from first-person human video and spatial audio. In unseen Nymeria scenes during active speech, enabling its gaze predictor raised the share of observations facing within 15° of the speaker from 38.18% to 64.32%.
-
-### 技术点 / Technical points
-
-- 系统将转头看向说话者的时机单独建模，导航策略可以同时朝另一个目的地行进。
-  - A timed gaze command can point toward the person speaking while the navigation policy continues toward a separate destination.
-- 在 Nymeria 的 429 次仿真导航中，启用转头指令时到达目标的比例为 59.03%，关闭时为 58.97%。
-  - In 429 simulated Nymeria navigation episodes, goal arrival was 59.03% with the gaze commands enabled and 58.97% with them disabled.
-
-### 为什么重要 / Why it matters
-
-同时记录朝向说话者的准确度和到达率，可以判断机器人回应身旁的人时能否继续前往目的地。
-
-Measuring speaker orientation and arrival separately shows whether a robot can attend to someone without giving up progress toward its destination.
-
-### 链接 / Links
-
-[Evidence 1](https://research.nvidia.com/labs/amri/projects/RoboLINE/)
-
----
-
-<a id="2026-12-03-agentic-data-curation-robot-demonstrations"></a>
-## [编程智能体根据机器人策略的失败表现改写示范程序](https://arxiv.org/abs/2612.06252)
-
-**English:** [Coding agents revise robot demonstrations using failed policy trials](https://arxiv.org/abs/2612.06252)
-
-- **发布 / Published:** `2026-12-03T18:43:37Z`
-- **来源 / Source:** [Agentic Data Curation authors (arXiv)](https://arxiv.org/abs/2612.06252) · `research`
-- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
-- **标签 / Tags:** `coding-agents`, `imitation-learning`, `simulation`, `robot-learning`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
-
-### 摘要 / Summary
-
-Agentic Data Curation 让编程智能体修改仿真示范的生成程序。在论文分别训练的 11 项任务上，策略的平均成功率为 98.0%，使用基准原有数据和训练方法时为 34.5%。
-
-Agentic Data Curation uses a coding agent to revise the simulator code that generates training demonstrations. On the study's 11 individually trained tasks, mean policy success reached 98.0%, compared with 34.5% using the benchmarks' published data and training recipes.
-
-### 技术点 / Technical points
-
-- 智能体生成示范、训练策略、分析失败试验并修改代码。它在教学数据中识别出过长停顿和相互矛盾的操作策略。
-  - The agent generates demonstrations, trains a policy, analyzes failed trials and revises the code. It identified pauses and inconsistent strategies in the teaching data.
-- 完整评测跨九套基准、共 25 项任务，涵盖读取状态的策略和视觉语言动作模型。
-  - The full evaluation covers 25 tasks across nine benchmarks and includes both state-based policies and vision-language-action models.
-
-### 为什么重要 / Why it matters
-
-评估学得的策略，能让智能体发现那些容易完成演示却难以模仿的训练样本。
-
-Evaluating the student policy gives the agent a way to detect demonstrations that succeed in simulation but are hard for another policy to imitate.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.06252v1)
-
----
-
-<a id="2026-12-03-toccata-world-model-gradients-hand-object-tracking"></a>
-## [Toccata 用世界模型梯度训练灵巧手跟踪手与物体的运动](https://arxiv.org/abs/2612.06199)
-
-**English:** [Toccata uses world-model gradients to train dexterous hand tracking](https://arxiv.org/abs/2612.06199)
-
-- **发布 / Published:** `2026-12-03T18:17:04Z`
-- **来源 / Source:** [Toccata authors (arXiv)](https://arxiv.org/abs/2612.06199) · `research`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `simulation`, `learned-physics`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
-
-### 摘要 / Summary
-
-Toccata 借助学习到的接触模型提供梯度，训练仿真灵巧手复现人手与物体的协同运动。在作者使用同一世界模型的对照实验中，将策略优化方法换成 PPO 后，跟踪成功率下降了 19 个百分点。
-
-Toccata trains a simulated robot hand to reproduce human hand-object motion using gradients from a learned contact model. In the authors' comparison using the same world model, switching the policy optimizer to PPO lowered tracking success by 19 percentage points.
-
-### 技术点 / Technical points
-
-- 接触前，模型用有符号距离引导手靠近物体。接触后，预测的力与力矩决定物体如何运动。
-  - Before contact the model uses signed distance to guide the hand. Once contact occurs, predicted forces and torques determine how the object moves.
-- 随机化动力学条件下的仿真评测覆盖 107 个物体、1,944 条参考轨迹。
-  - The randomized simulation evaluation covered 1,944 reference trajectories across 107 objects.
-
-### 为什么重要 / Why it matters
-
-在同一模拟环境中比较两种优化方法，可以检验穿过接触过程反传梯度对学习跟踪策略的贡献。
-
-The comparison holds the simulated environment fixed, isolating the benefit of differentiating through contact when learning a tracking policy.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.06199v1)
-
----
-
-<a id="2026-12-03-sip-successful-imagined-futures"></a>
-## [SIP 用成功动作对应的预测画面训练机器人世界模型](https://arxiv.org/abs/2612.06153)
-
-**English:** [SIP trains robot world models on futures that led to successful actions](https://arxiv.org/abs/2612.06153)
-
-- **发布 / Published:** `2026-12-03T17:43:30Z`
-- **来源 / Source:** [SIP authors (arXiv)](https://arxiv.org/abs/2612.06153) · `research`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `world-action-model`, `robot-learning`, `post-training`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
-
-### 摘要 / Summary
-
-SIP 在机器人完成任务后，保留模型执行时自己预测的未来画面，把这些画面用作后训练目标。在作者的标准真机评测中，Long-WAM 的任务成功率从 63.75% 升至 85.00%。
-
-Self-Imagination Post-Training (SIP) saves the futures a robot model predicted during successful trials and uses them as training targets. In the authors' standard real-robot evaluation, Long-WAM's success rate increased from 63.75% to 85.00%.
-
-### 技术点 / Technical points
-
-- 每次试验只需一个成败标签。SIP 通过流匹配损失更新世界模型，负责把预测转换为动作的网络保持固定。
-  - Each trial needs one success or failure label. SIP updates the world model with its flow-matching loss and keeps the network that converts predictions into actions fixed.
-- 团队还在 LIBERO 和 RoboTwin 2.0 仿真基准上评估了七个基础模型，报告七者经后训练后均有改善。
-  - The team also evaluated seven starting models on the LIBERO and RoboTwin 2.0 simulation benchmarks and reports improvements for all seven.
-
-### 为什么重要 / Why it matters
-
-一次成功试验就能指出现有控制器可以付诸行动的预测，为世界模型提供关于机器人执行能力的反馈。
-
-A successful trial identifies a predicted future the existing controller could turn into useful actions. That gives the predictor feedback about what the robot can execute.
-
-### 链接 / Links
-
-[Evidence 1](https://bofangjia.github.io/SIP/)
-
----
-
-<a id="2026-12-03-sagevla-a2-zero-shot-robot-instructions"></a>
-## [SageVLA-A2 在预训练用过的机器人上执行新指令](https://arxiv.org/abs/2612.06090)
-
-**English:** [SageVLA-A2 follows new instructions on robots seen in pretraining](https://arxiv.org/abs/2612.06090)
-
-- **发布 / Published:** `2026-12-03T17:15:28Z`
-- **来源 / Source:** [SageVLA-A2 authors (arXiv)](https://arxiv.org/abs/2612.06090) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `vla`, `robot-learning`, `manipulation`, `reasoning`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-上海人工智能实验室用同一份 SageVLA-A2 权重，在预训练用过的两种机器人平台上测试新的操作指令。在 ARX-LIFT2 的四项任务中，团队报告开启推理时平均成功率为 80.7%，关闭推理时为 54.3%。
-
-Shanghai AI Laboratory tested a single SageVLA-A2 checkpoint on new manipulation tasks using two robot platforms it had seen in pretraining. Across four ARX-LIFT2 tasks, the team reports 80.7% average success with reasoning enabled and 54.3% with reasoning disabled.
-
-### 技术点 / Technical points
-
-- 主干网络在同一套词元表示中处理历史画面、推理文本与离散动作，再由流匹配解码器生成连续控制指令。
-  - The backbone processes earlier video frames, reasoning text and discrete actions in a common token space. A flow-matching decoder produces continuous controls.
-- 预训练使用约 1.8 万小时机器人示范和 300 万组多模态问答。测试这些新任务时没有进行任务专用后训练。
-  - Pretraining used roughly 18,000 hours of robot demonstrations and three million multimodal question-answer pairs. The new tasks required no task-specific post-training.
-
-### 为什么重要 / Why it matters
-
-在相同机器人和任务上开关推理，可以直接估计中间推理步骤对操作成功率的贡献。
-
-The reasoning ablation measures how much intermediate reasoning contributed on a fixed robot and task set.
-
-### 链接 / Links
-
-[Evidence 1](https://sage-physicalai.github.io/sagevla-a2/)
-
----
-
-<a id="2026-12-03-seeingtouch-gripper-displays-tactile-feedback"></a>
-## [SeeingTouch 把触觉画在夹爪上，让机器人摄像头直接读取](https://arxiv.org/abs/2612.06044)
-
-**English:** [SeeingTouch lets a robot camera read touch from a display on the gripper](https://arxiv.org/abs/2612.06044)
-
-- **发布 / Published:** `2026-12-03T16:43:45Z`
-- **来源 / Source:** [SeeingTouch authors (arXiv)](https://arxiv.org/abs/2612.06044) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `tactile-sensing`, `manipulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-SeeingTouch 把触觉读数转换成接触图，显示在夹爪的小屏幕上，供摄像头读取。在六项真实操作任务中，团队报告使用显示屏的方案平均成功率为 52.5%，加入预测训练后升至 68.3%。对照组中最好的触觉编码器方案为 49.2%。
-
-SeeingTouch converts tactile readings into a contact map shown on a small display fixed to the gripper. On six real manipulation tasks, the authors report 52.5% average success with the display, rising to 68.3% after adding predictive training. Their strongest tactile-encoder baseline reached 49.2%.
-
-### 技术点 / Technical points
-
-- 不同传感器的读数都映射到同一种接触图。训练时，策略还学习根据动作预测随后的触觉反馈。
-  - Different sensors feed the same contact-map format. During training the policy also learns to anticipate tactile feedback from an action.
-- 换上两种训练中未见的触觉传感器后，经预测训练的系统未经微调便取得 65.0% 的平均成功率，触觉编码器对照组为 7.5% 至 21.3%。
-  - With two previously unseen tactile sensors and no policy fine-tuning, the predictively trained system averaged 65.0% success. The tactile-encoder baselines ranged from 7.5% to 21.3%.
-
-### 为什么重要 / Why it matters
-
-把读数映射成统一的视觉信号，为更换触觉传感器后继续使用原操作策略提供了办法。
-
-A shared visual representation offers a way to replace a touch sensor while keeping the manipulation policy in service.
-
-### 链接 / Links
-
-[Evidence 1](https://seeingtouch.github.io/)
-
----
-
-<a id="2026-12-03-cadagentbench-mechanical-design-agents"></a>
-## [CADAgentBench 检验智能体能否按图重建零件并通过隐藏载荷测试](https://arxiv.org/abs/2612.06015)
-
-**English:** [CADAgentBench tests whether agents can reconstruct parts and design for unseen loads](https://arxiv.org/abs/2612.06015)
-
-- **发布 / Published:** `2026-12-03T16:26:33Z`
-- **来源 / Source:** [CADAgentBench authors (arXiv)](https://arxiv.org/abs/2612.06015) · `research`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `benchmark`, `tool-use`, `computer-aided-design`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
-
-### 摘要 / Summary
-
-CADAgentBench 设置了 100 道按图重建题和 100 道结构设计题。11 个受测智能体中，最高总体解题率为 75.0%。有些设计通过了开发时能看到的求解器测试，却未能承受最终评测中的隐藏载荷。
-
-CADAgentBench gives agents 100 drawing reconstruction tasks and 100 structural design tasks. Across 11 agents the best overall solve rate was 75.0%. The authors found designs that passed the solver checks available during development but failed under held-out loads.
-
-### 技术点 / Technical points
-
-- 智能体在任务中可渲染三维零件并调用物理求解器。独立验证程序核对实际尺寸，并施加智能体未见过的载荷。
-  - Agents can render parts in 3D and call a physics solver during a task. A separate verifier checks dimensions and evaluates loads the agent has not seen.
-- 作者改变了零件尺寸并核验题目可解性。重建与设计两个赛道的领先者来自不同模型家族。
-  - The authors varied part dimensions and checked that tasks were solvable. Different model families led the reconstruction and design tracks.
-
-### 为什么重要 / Why it matters
-
-隐藏载荷能揭示工程智能体的一类失误。零件通过了它试过的检查，却仍可能达不到设计要求。
-
-The held-out loads expose a practical failure mode in engineering work. A part can satisfy the checks an agent tried and still fail the design requirements.
-
-### 链接 / Links
-
-[Evidence 1](https://cadagentbench.github.io/)
-
----
-
-<a id="2026-12-03-abot-world-05-interaction-data-scaling"></a>
-## [ABot-World-0.5 检验交互数据规模对模拟物理过程的影响](https://arxiv.org/abs/2612.05986)
-
-**English:** [ABot-World-0.5 measures how interaction data changes simulated physics](https://arxiv.org/abs/2612.05986)
-
-- **发布 / Published:** `2026-12-03T16:04:50Z`
-- **来源 / Source:** [ABot-World-0.5 authors (arXiv)](https://arxiv.org/abs/2612.05986) · `research`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `interactive-video`, `learned-physics`, `benchmark`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-ABot-World 团队逐步扩大交互样本集，观察两个模拟器能否持续呈现动作的物理后果。在 319 个留出视频案例上，训练样本从 15 万增至 120 万时，Iris 的物理一致性评分由 32.43 升至 68.07，Halo 由 41.50 升至 84.32。
-
-The ABot-World team trained two simulators on progressively larger sets of interactions. On 319 held-out video cases, increasing the training set from 150,000 to 1.2 million examples raised the team's physical-consistency score from 32.43 to 68.07 for Iris and from 41.50 to 84.32 for Halo.
-
-### 技术点 / Technical points
-
-- Iris 有 50 亿参数，根据动作生成视频。Halo 有 300 亿参数，可同步生成画面和声音。
-  - Iris has 5 billion parameters and predicts video conditioned on actions. Halo has 30 billion parameters and generates synchronized video and audio.
-- 团队用 Qwen3.8-27B 评估每段生成序列的物理与因果一致性。数据规模最大时，两者在局部接触上的表现趋近，Halo 在需要长期记忆的情形中仍占优势。
-  - The team used Qwen3.8-27B to score the physical and causal consistency of each rollout. The two models converged on local contact at the largest data scale, while Halo retained an advantage on longer-term memory.
-
-### 为什么重要 / Why it matters
-
-在同一组事件上比较两种模型，有助于分辨哪些交互现象可通过增加样本改善，哪些仍受益于更大的模型。
-
-Comparing the two models on the same events helps identify which kinds of physical interaction improve with more examples and which still benefit from a larger model.
-
-### 链接 / Links
-
-[Evidence 1](https://amap-cvlab.github.io/ABot-World/)

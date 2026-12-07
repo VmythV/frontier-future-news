@@ -2,6 +2,78 @@
 
 # World models / 世界模型
 
+<a id="2026-12-06-motion-world-models-calvin-checkpoints"></a>
+## [Motion World Models 发布用于视频预测和机器人控制的 CALVIN 权重](https://huggingface.co/variante/MWMs-CALVIN)
+
+**English:** [Motion World Models releases CALVIN checkpoints for video prediction and robot control](https://huggingface.co/variante/MWMs-CALVIN)
+
+- **发布 / Published:** `2026-12-06T18:59:18Z`
+- **来源 / Source:** [Stony Brook University / MWMs](https://huggingface.co/variante/MWMs-CALVIN) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `latent-dynamics`, `manipulation`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+石溪大学团队发布了 Motion Dreamer 适配器及 MWMs、MWMs-Plus 两个控制策略。适配器从相机图像预测后续画面、光流和相对深度，控制策略再读取内部特征来选择机器人动作。
+
+The Stony Brook team released its Motion Dreamer adapter and two control policies, MWMs and MWMs-Plus. The adapter learns to predict appearance, optical flow and relative depth from camera images. The policies use its internal features to choose robot actions.
+
+### 技术点 / Technical points
+
+- 控制时，扩散 Transformer 一次前向计算就能为动作序列提供特征，可省去视频解码。
+  - During control, one forward pass through the diffusion transformer supplies the features for an action sequence, skipping video decoding.
+- 作者在 RTX A5000 上测试 1,000 条 CALVIN ABC→D 任务链，报告 MWMs 和 MWMs-Plus 平均分别完成 4.625 和 4.743 个连续子任务。
+  - On 1,000 CALVIN ABC→D task chains, the authors report mean completed sequence lengths of 4.625 for MWMs and 4.743 for MWMs-Plus on an RTX A5000.
+
+### 为什么重要 / Why it matters
+
+同时发布两个阶段的权重，便于研究者对照模型学到的视觉动态与控制策略能从中提取的动作信息。
+
+Releasing both stages lets researchers compare the visual dynamics a model learns with the actions a policy can extract from it.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/LostXine/MWMs) · [Evidence 2](https://huggingface.co/variante/MWMs-CALVIN/tree/dd57ec0208aee58217071b8f445a9a25801800e7)
+
+---
+
+<a id="2026-12-06-robojepa-abc-real-50k"></a>
+## [RoboJEPA 300M 新权重用 ABC-130K 真机数据微调动力学预测器](https://huggingface.co/theSOL1/roboJEPA-300m-abc-real)
+
+**English:** [RoboJEPA 300M checkpoint adapts the dynamics predictor to ABC-130K real-robot data](https://huggingface.co/theSOL1/roboJEPA-300m-abc-real)
+
+- **发布 / Published:** `2026-12-06T05:52:17Z`
+- **来源 / Source:** [theSOL1](https://huggingface.co/theSOL1/roboJEPA-300m-abc-real) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `latent-dynamics`, `dataset`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `73/100`
+
+### 摘要 / Summary
+
+theSOL1 发布了在三视角真机记录上微调 5 万步的 RoboJEPA 权重。训练固定视觉编码器，更新动力学预测器，学习场景表示如何随机器人动作变化。
+
+theSOL1 published a RoboJEPA checkpoint after 50,000 fine-tuning steps on three-view robot recordings. The visual encoder stays frozen while the dynamics predictor learns how the scene representation changes with the robot’s actions.
+
+### 技术点 / Technical points
+
+- 每次状态转移按顺序接收 15 个动作。训练结合单步预测与两步推演，推演时使用由动作得到的关节指令。
+  - Each transition takes 15 actions in sequence. Training combines single-step prediction with a two-step rollout that uses joint commands derived from actions.
+- 发布者在 32 个留出回合的 943 个窗口上报告，单步损失为 0.1854，两步推演损失为 0.1992。
+  - The release reports one-step loss of 0.1854 and two-step rollout loss of 0.1992 across 943 windows from 32 held-out episodes.
+
+### 为什么重要 / Why it matters
+
+研究者可以用这版权重和训练元数据，在真机序列上比较不同方法的多步预测误差。
+
+The checkpoint and training metadata give researchers a reference for testing multi-step prediction on real robot sequences.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/theSOL1/roboJEPA-300m-abc-real/tree/ee7911e764f2794b8d2fbb039d39be4cf44f4b35)
+
+---
+
 <a id="2026-12-05-codance-physics-robot-weights"></a>
 ## [CoDance 发布物理事件预测与机器人动作视频生成权重](https://huggingface.co/collections/SJTU-DENG-Lab/codance)
 
