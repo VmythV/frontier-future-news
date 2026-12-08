@@ -34236,6 +34236,489 @@
         "technical_depth": 12,
         "traction": 0
       }
+    },
+    {
+      "id": "2026-12-06-preplaywm-planning-stress-tests",
+      "published_at": "2026-12-06T01:43:49Z",
+      "collected_at": "2026-12-08T00:06:47Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "benchmark",
+        "planning",
+        "simulation",
+        "inverse-dynamics"
+      ],
+      "title_en": "PreplayWM releases 650 tests of planning with frozen visual world models",
+      "title_zh": "PreplayWM 发布 650 个测试任务，检验冻结视觉世界模型的规划能力",
+      "summary_en": "PreplayWM released 13 test suites and four small inverse-dynamics checkpoints for planning in simulated environments. The tests change reachability or dynamics, including cases where the change is invisible to the camera.",
+      "summary_zh": "PreplayWM 发布了 13 组模拟规划测试和 4 个小型逆动力学模型权重。测试会改变目标的可达性或环境动力学，部分变化从相机画面中看不出来。",
+      "tech_points_en": [
+        "Each suite specifies 50 initial states and goals. Cases include a transparent barrier, a heavier object to push and a robot arm with increased joint damping.",
+        "The four inverse-dynamics checkpoints total about 6 MB and can be used with frozen LeWM or INTACT-JEPA weights."
+      ],
+      "tech_points_zh": [
+        "每组给出 50 对初始状态与目标。测试包括透明障碍、更重的待推动物体和关节阻尼增大的机械臂。",
+        "4 个逆动力学模型权重合计约 6 MB，可配合冻结的 LeWM 或 INTACT-JEPA 权重使用。"
+      ],
+      "why_it_matters_en": "Identical start and goal states let researchers compare how planners handle particular changes in contact or motion.",
+      "why_it_matters_zh": "研究者可以固定起点和目标，比较不同规划器如何应对特定的接触条件或运动变化。",
+      "source": {
+        "name": "PreplayWM",
+        "type": "primary",
+        "url": "https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/Zihan-Zoe/preplaywm-v1",
+        "https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD/commit/dd4c3d19d9a33dc5fcebed370d2339347c8b804e"
+      ],
+      "confidence": "high",
+      "score": 83,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-06-mini-frontier-lab-agent-training-benchmark",
+      "published_at": "2026-12-06T03:13:06Z",
+      "collected_at": "2026-12-08T00:06:47Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "benchmark",
+        "model-training",
+        "long-horizon"
+      ],
+      "title_en": "Mini-Frontier-Lab tests whether agents can train and improve language models",
+      "title_zh": "Mini-Frontier-Lab 用 29 项任务检验智能体训练和改进语言模型的能力",
+      "summary_en": "Meta FAIR and collaborators opened a benchmark covering 29 language-model research tasks, from pretraining to serving. Across eight models tested, Fable 5.2 reached the expert reference level most often, in 2 of 58 trials (3.4%).",
+      "summary_zh": "Meta FAIR 与合作者公开了 29 项语言模型研发任务，覆盖预训练到推理服务。在受测的 8 个模型中，Fable 5.2 达到专家参考水平的比例最高，58 次试验中有 2 次达标（3.4%）。",
+      "tech_points_en": [
+        "Each task has a compute budget and a reference result that the grader uses to assess what the agent actually produced.",
+        "In a five-stage evaluation, the model produced by one stage becomes the starting point for the next, from random initialization through alignment."
+      ],
+      "tech_points_zh": [
+        "每项任务设有算力预算，评分程序根据参考结果评估智能体实际交付的产物。",
+        "五阶段评测从随机初始化开始，把每一阶段产出的模型交给下一阶段，直至完成对齐。"
+      ],
+      "why_it_matters_en": "The linked stages expose the downstream cost of an early training decision that would be invisible in a single-task score.",
+      "why_it_matters_zh": "多个训练阶段串联后，可以观察早期决策对后续阶段的影响，补充单项任务评分。",
+      "source": {
+        "name": "Meta FAIR and collaborators",
+        "type": "primary",
+        "url": "https://github.com/facebookresearch/Mini-Frontier-Lab",
+        "language": "en"
+      },
+      "discussion_urls": [
+        "https://news.ycombinator.com/item?id=50788424"
+      ],
+      "evidence_urls": [
+        "https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf",
+        "https://api.github.com/repos/facebookresearch/Mini-Frontier-Lab"
+      ],
+      "confidence": "high",
+      "score": 92,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 19,
+        "technical_depth": 15,
+        "traction": 3
+      }
+    },
+    {
+      "id": "2026-12-06-kyutai-state-centric-game-world-models",
+      "published_at": "2026-12-06T22:40:53Z",
+      "collected_at": "2026-12-08T00:06:47Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "simulation",
+        "game-environments",
+        "latent-dynamics",
+        "reinforcement-learning"
+      ],
+      "title_en": "Kyutai releases game world models that predict explicit state alongside video",
+      "title_zh": "Kyutai 发布游戏世界模型，用显式状态预测场景演化",
+      "summary_en": "Kyutai released checkpoints for three approaches to modeling Rocket League and ViZDoom. Researchers can compare a video-only predictor with models that track game state, including a simulator used to train a policy.",
+      "summary_zh": "Kyutai 发布了三种建模方案的权重，覆盖《火箭联盟》和 ViZDoom。研究者可以比较只预测画面与同时追踪游戏状态的模型，其中一个状态模拟器还可用于训练策略。",
+      "tech_points_en": [
+        "SCWM predicts the next state from player actions and renders frames separately. The team reports over 100 times fewer operations per step for the transition model alone than for the video-only baseline.",
+        "DSWM links separate state and video streams. With state labels paired to just 10% of the clips, its gFID was within 0.4 of the fully paired model."
+      ],
+      "tech_points_zh": [
+        "SCWM 根据玩家动作预测下一状态，再单独渲染画面。团队报告，仅计算状态转移时，单步运算量低于纯视频基线的百分之一。",
+        "DSWM 将状态和视频分成相互连接的两路。只有 10% 的片段配有状态标注时，其 gFID 与全部配对训练的模型相差不超过 0.4。"
+      ],
+      "why_it_matters_en": "The checkpoints make it possible to test a rollout against object positions as well as the appearance of its frames.",
+      "why_it_matters_zh": "这些权重让研究者既能检查模拟画面，也能用物体位置检验预测轨迹。",
+      "source": {
+        "name": "Kyutai",
+        "type": "primary",
+        "url": "https://huggingface.co/kyutai/SCWM",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/abs/2612.07837",
+        "https://huggingface.co/kyutai/DSWM",
+        "https://huggingface.co/kyutai/VWM",
+        "https://huggingface.co/kyutai/SCWM/commit/92975d39c5d090ef6c2207c6bc0722539e54d1d6"
+      ],
+      "confidence": "high",
+      "score": 88,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-07-worldst-branched-control-trajectories",
+      "published_at": "2026-12-07T08:25:47Z",
+      "collected_at": "2026-12-08T00:06:47Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "dataset",
+        "simulation",
+        "counterfactuals",
+        "dynamics-prediction"
+      ],
+      "title_en": "WorldST releases matched simulation trajectories for traffic, power and water networks",
+      "title_zh": "WorldST 发布交通、电网和供水网络在不同控制方案下的模拟轨迹",
+      "summary_en": "WorldST released six datasets for evaluating how well a model predicts the consequences of a control decision. They pair logged trajectories with simulated futures that branch from the same starting state.",
+      "summary_zh": "WorldST 发布 6 个数据子集，供研究者评估模型预测控制决策后果的能力。数据包括多种策略下的运行轨迹，以及从同一状态出发、改用不同控制方案后得到的模拟结果。",
+      "tech_points_en": [
+        "The six subsets cover two network sizes in each domain. Interventions vary signal timing, power-line availability or pipe closure.",
+        "The branch data include a reference plan and alternative plans, so their subsequent trajectories can be compared from a common decision point."
+      ],
+      "tech_points_zh": [
+        "三个领域各有两种网络规模，干预分别涉及信号灯配时、输电线路通断和管道关闭。",
+        "每组分支包含参考方案和备选方案，便于从同一决策点逐步比较后续轨迹。"
+      ],
+      "why_it_matters_en": "Matched futures allow a researcher to test whether a predictor distinguishes the effects of different actions under otherwise identical simulated conditions.",
+      "why_it_matters_zh": "在其他模拟条件相同的情况下，这些配对轨迹可用于检验预测模型能否区分不同动作带来的影响。",
+      "source": {
+        "name": "WorldST",
+        "type": "primary",
+        "url": "https://huggingface.co/datasets/yutongxia/WorldST",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/datasets/yutongxia/WorldST/commit/4225e38a64db27512d73c8dd824c97b2af4991a4"
+      ],
+      "confidence": "high",
+      "score": 82,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 24,
+        "novelty": 17,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-07-livin-navigation-benchmark",
+      "published_at": "2026-12-07T09:28:17Z",
+      "collected_at": "2026-12-08T00:06:47Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "benchmark",
+        "navigation",
+        "simulation",
+        "isaac-sim"
+      ],
+      "title_en": "LIVIN releases 690 navigation tasks across 30 Isaac Sim scenes",
+      "title_zh": "LIVIN 在 30 个 Isaac Sim 场景中发布 690 项导航任务",
+      "summary_en": "The LIVIN Navigation Benchmark packages simulated scenes with four ways to specify where a robot should go. Each task includes its starting layout and the goals or references used by that task type.",
+      "summary_zh": "LIVIN 导航基准在模拟场景中用四种方式向机器人指定目的地。每项任务都附有初始布局，以及该类任务所用的目标或参考文件。",
+      "tech_points_en": [
+        "The package contains 300 coordinate-navigation tasks, 150 instruction-following tasks, 150 object-navigation tasks and 90 ordered multi-object tasks.",
+        "The release includes scene geometry and its USD dependencies, so the task definitions can be paired with their corresponding environments."
+      ],
+      "tech_points_zh": [
+        "数据包包含 300 项坐标导航、150 项指令跟随、150 项物体导航，以及 90 项按顺序寻找多个物体的任务。",
+        "发布包同时提供场景几何及其依赖的 USD 资源，可以将任务定义与对应环境配套使用。"
+      ],
+      "why_it_matters_en": "One collection lets researchers compare navigation to a coordinate with finding an object or following a sequence of goals.",
+      "why_it_matters_zh": "研究者可以在同一套场景资源上比较按坐标行进、寻找物体与依次完成多个目标的表现。",
+      "source": {
+        "name": "LIVIN Benchmark",
+        "type": "primary",
+        "url": "https://huggingface.co/datasets/livin-benchmark/Livin_navigation_benchmark",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/api/datasets/livin-benchmark/Livin_navigation_benchmark/commits/a70040e6549b28cebff84431e22dacfa93bdda2d"
+      ],
+      "confidence": "high",
+      "score": 81,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 24,
+        "novelty": 15,
+        "technical_depth": 13,
+        "traction": 1
+      }
+    },
+    {
+      "id": "2026-12-07-ellsa-bench-complete-scenario-assets",
+      "published_at": "2026-12-07T12:30:31Z",
+      "collected_at": "2026-12-08T00:06:47Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "benchmark",
+        "human-robot-interaction",
+        "simulation",
+        "multimodal"
+      ],
+      "title_en": "ELLSA-Bench bundles the assets for 160 spoken human–robot interaction scenarios",
+      "title_zh": "ELLSA-Bench 补齐 160 个场景的仿真资源，用于评估人机对话与动作配合",
+      "summary_en": "ELLSA-Bench added its full material library to its closed-loop simulation benchmark. Robots can process what they see and hear while speaking and acting in scenarios that involve a person.",
+      "summary_zh": "ELLSA-Bench 为闭环仿真基准补齐了场景素材。机器人可以在与人互动时同时处理视觉和语音输入、说话并执行动作。",
+      "tech_points_en": [
+        "The benchmark has 120 single-story scenarios and 40 composed scenarios. Its evaluators cover task completion, social coordination and speech.",
+        "The archive includes object meshes, collision geometry, robot descriptions and the human motion and speech assets used by the scenarios."
+      ],
+      "tech_points_zh": [
+        "基准包含 120 个单剧情场景和 40 个组合场景，分别从任务完成、社交协调和语音交互等方面评分。",
+        "发布包汇集场景所需的物体网格、碰撞几何、机器人描述，以及人的动作和语音素材。"
+      ],
+      "why_it_matters_en": "The scenarios let researchers test whether a robot can coordinate its words and actions as the interaction unfolds.",
+      "why_it_matters_zh": "研究者可以借这些场景检验机器人能否随着互动推进，协调说话时机与实际动作。",
+      "source": {
+        "name": "ELLSA-Bench",
+        "type": "primary",
+        "url": "https://huggingface.co/datasets/ZhangRR227/ELLSA-Bench",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/datasets/ZhangRR227/ELLSA-Bench/commit/336037e9f697fec9a3054f6300319c565c050e7b"
+      ],
+      "confidence": "high",
+      "score": 82,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 16,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-07-stanford-live-imitation-robot-learning",
+      "published_at": "2026-12-07T15:41:29Z",
+      "collected_at": "2026-12-08T00:06:47Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "imitation-learning",
+        "manipulation",
+        "human-in-the-loop"
+      ],
+      "title_en": "Stanford’s Live Imitation updates a bimanual robot policy during human corrections",
+      "title_zh": "斯坦福 Live Imitation 让双臂机器人在人工纠正动作时持续学习",
+      "summary_en": "Stanford researchers published Live Imitation, a system that updates a diffusion policy while a person demonstrates and corrects a task on a real robot. On seven of nine bimanual tasks, the team reports 88–100% success after 17–40 minutes measured from power-on, with reinforcement learning optional.",
+      "summary_zh": "斯坦福研究团队公开了 Live Imitation。操作者在真实机器人上示范和纠错时，系统同步更新扩散策略。团队报告，在 9 项双臂任务中的 7 项上，从开机算起 17 至 40 分钟后，成功率达到 88% 至 100%。部分实验还使用了强化学习。",
+      "tech_points_en": [
+        "An operator can take over a moving arm and finish a task by hand. The imitation learner uses the human-controlled steps from successful episodes.",
+        "On two GPUs, the median policy-query latency was 11.8 milliseconds. At takeover, the deployed weights were a median of 115 milliseconds old."
+      ],
+      "tech_points_zh": [
+        "操作者可在机器人执行时接管机械臂，以手动方式完成任务。模仿学习使用成功回合中由人控制的步骤。",
+        "使用两张 GPU 时，策略查询延迟中位数为 11.8 毫秒。人工接管时，所用权重距上次更新的时间中位数为 115 毫秒。"
+      ],
+      "why_it_matters_en": "Timing the entire session captures the time an operator spends waiting for corrections to change robot behavior.",
+      "why_it_matters_zh": "从开机开始计时，可以把操作者等待纠错生效的时间也纳入不同学习方法的比较。",
+      "source": {
+        "name": "Stanford IRIS Lab",
+        "type": "primary",
+        "url": "https://aneeshers.github.io/live-imitation/",
+        "language": "en"
+      },
+      "discussion_urls": [
+        "https://news.ycombinator.com/item?id=50801750"
+      ],
+      "evidence_urls": [
+        "https://github.com/Aneeshers/live-imitation",
+        "https://aneeshers.github.io/live-imitation/assets/live_imitation.pdf",
+        "https://api.github.com/repos/Aneeshers/live-imitation/deployments/8352705321/statuses"
+      ],
+      "confidence": "high",
+      "score": 90,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 2
+      }
+    },
+    {
+      "id": "2026-12-07-qwen-code-extension-subagent-round-limits",
+      "published_at": "2026-12-07T16:11:35Z",
+      "collected_at": "2026-12-08T00:06:47Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "coding-agents",
+        "multi-agent",
+        "reliability"
+      ],
+      "title_en": "Qwen Code 0.29.6 enforces model-round limits for extension subagents",
+      "title_zh": "Qwen Code 0.29.6 支持限制扩展子智能体在单个回合内调用模型的轮数",
+      "summary_en": "Qwen Code 0.29.6 lets an extension declare a per-turn model-round limit for its subagent. The runtime retains the limit when a session is recovered or taken over by another worker.",
+      "summary_zh": "Qwen Code 0.29.6 允许扩展为其子智能体设置单个回合内的模型调用轮数上限。会话恢复或由其他工作进程接管后，该上限仍然有效。",
+      "tech_points_en": [
+        "The extension compiler validates maxTurns. If the runtime also sets a limit, the subagent uses the tighter bound and the parent keeps its own budget.",
+        "A recovered turn waiting for a worker now occupies a slot, so the scheduler cannot hand out the same capacity twice."
+      ],
+      "tech_points_zh": [
+        "扩展编译器会校验 maxTurns。运行时也设有上限时，子智能体取更严格的值，父会话仍使用自己的预算。",
+        "等待工作进程接手的已恢复回合也会占用名额，避免调度器把同一份容量分配两次。"
+      ],
+      "why_it_matters_en": "Developers can bound the work delegated to an extension and preserve that constraint when a worker restarts.",
+      "why_it_matters_zh": "开发者可以限制扩展接手的工作量，并在工作进程重启后继续执行同一约束。",
+      "source": {
+        "name": "Qwen Code",
+        "type": "primary",
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/QwenLM/qwen-code/pull/19280",
+        "https://github.com/QwenLM/qwen-code/pull/19313"
+      ],
+      "confidence": "high",
+      "score": 76,
+      "score_breakdown": {
+        "relevance": 26,
+        "evidence": 25,
+        "novelty": 12,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-07-sage-wam-egocentric-motion-forecast",
+      "published_at": "2026-12-07T16:45:36Z",
+      "collected_at": "2026-12-08T00:06:47Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "egocentric-video",
+        "motion-prediction",
+        "world-action-model"
+      ],
+      "title_en": "Sage WAM predicts stereo video and hand motion from a first-person view",
+      "title_zh": "Sage WAM 从第一人称视角联合预测双目视频和手部运动",
+      "summary_en": "Nirvana AI released a six-billion-parameter FastWAM checkpoint pretrained on human activity. Given stereo images, recent hand and head motion and a task description, it predicts roughly one second of future video and movement.",
+      "summary_zh": "Nirvana AI 发布了用人类活动数据预训练的 60 亿参数 FastWAM 权重。模型接收双目图像、近期手部和头部运动及任务描述，预测随后约一秒的视频与动作。",
+      "tech_points_en": [
+        "The outputs span nine stereo frames and 32 motion steps. The motion representation includes wrists, fingertips and planar body movement.",
+        "On unseen EgoPro tasks, the authors report a mean wrist-position error at one second of 8.86 cm, compared with 11.40 cm when the wrist is assumed to stay still."
+      ],
+      "tech_points_zh": [
+        "输出包括 9 帧双目画面和 32 步动作，动作表示涵盖腕部、指尖和身体在平面内的移动。",
+        "作者报告，在 EgoPro 未见任务上，提前一秒预测腕部位置的平均误差为 8.86 厘米，假设腕部静止时为 11.40 厘米。"
+      ],
+      "why_it_matters_en": "The checkpoint gives robotics teams a starting point for adapting human motion forecasts to robot data. The published error measures human motion.",
+      "why_it_matters_zh": "机器人团队可以从该权重出发，用机器人数据做后续适配。已公布的误差衡量的是人体运动预测。",
+      "source": {
+        "name": "Nirvana AI",
+        "type": "primary",
+        "url": "https://huggingface.co/Nirvana-AI/sage-wam",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/Nirvana-AI/sage-wam/commit/0d347391852f5a1c3c22c6b36f0eb771a90398d7"
+      ],
+      "confidence": "high",
+      "score": 83,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-07-myodyssey-musculoskeletal-policy-release",
+      "published_at": "2026-12-07T18:44:57Z",
+      "collected_at": "2026-12-08T00:06:47Z",
+      "categories": [
+        "embodied-ai",
+        "world-models"
+      ],
+      "tags": [
+        "simulation",
+        "motion-tracking",
+        "locomotion",
+        "model-based-learning"
+      ],
+      "title_en": "Myodyssey releases policies that drive 354 simulated muscles to track human motion",
+      "title_zh": "Myodyssey 发布动作跟踪策略，用 354 块模拟肌肉复现人体运动",
+      "summary_en": "The Myodyssey v0.1.0 release includes code and checkpoints for whole-body motion tracking on flat ground and varied terrain. A learned world model and an explicit model of muscle mechanics are used together to train the simulated body.",
+      "summary_zh": "Myodyssey v0.1.0 发布全身动作跟踪的代码和权重，覆盖平地与多种地形。训练时，系统结合学习得到的世界模型与显式肌肉力学模型来控制模拟人体。",
+      "tech_points_en": [
+        "The world model computes muscle forces and joint torques analytically, then learns how the skeleton and contacts respond.",
+        "The release provides separate policies for the flat-ground and terrain training stages, plus training checkpoints and example motion data for stairs and ramps."
+      ],
+      "tech_points_zh": [
+        "世界模型以解析方式计算肌肉力和关节力矩，再学习骨骼运动及接触响应。",
+        "发布内容包括平地与地形两个训练阶段的策略、可续训的检查点，以及楼梯和坡道的动作样例。"
+      ],
+      "why_it_matters_en": "Access to both training stages makes it possible to test what terrain training adds to the same simulated body's ability to reproduce motion.",
+      "why_it_matters_zh": "有了两个阶段的权重，研究者就能在同一模拟人体上比较地形训练给动作复现能力带来的变化。",
+      "source": {
+        "name": "NJIT BioDynamics Lab",
+        "type": "primary",
+        "url": "https://github.com/NJITBioDynamics/myodyssey/releases/tag/v0.1.0",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/BioDynamicsLab-NJIT/myodyssey-fullbody",
+        "https://arxiv.org/abs/2611.40448"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 15,
+        "traction": 0
+      }
     }
   ]
 }

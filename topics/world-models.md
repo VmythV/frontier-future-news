@@ -2,6 +2,150 @@
 
 # World models / 世界模型
 
+<a id="2026-12-07-myodyssey-musculoskeletal-policy-release"></a>
+## [Myodyssey 发布动作跟踪策略，用 354 块模拟肌肉复现人体运动](https://github.com/NJITBioDynamics/myodyssey/releases/tag/v0.1.0)
+
+**English:** [Myodyssey releases policies that drive 354 simulated muscles to track human motion](https://github.com/NJITBioDynamics/myodyssey/releases/tag/v0.1.0)
+
+- **发布 / Published:** `2026-12-07T18:44:57Z`
+- **来源 / Source:** [NJIT BioDynamics Lab](https://github.com/NJITBioDynamics/myodyssey/releases/tag/v0.1.0) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `simulation`, `motion-tracking`, `locomotion`, `model-based-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+Myodyssey v0.1.0 发布全身动作跟踪的代码和权重，覆盖平地与多种地形。训练时，系统结合学习得到的世界模型与显式肌肉力学模型来控制模拟人体。
+
+The Myodyssey v0.1.0 release includes code and checkpoints for whole-body motion tracking on flat ground and varied terrain. A learned world model and an explicit model of muscle mechanics are used together to train the simulated body.
+
+### 技术点 / Technical points
+
+- 世界模型以解析方式计算肌肉力和关节力矩，再学习骨骼运动及接触响应。
+  - The world model computes muscle forces and joint torques analytically, then learns how the skeleton and contacts respond.
+- 发布内容包括平地与地形两个训练阶段的策略、可续训的检查点，以及楼梯和坡道的动作样例。
+  - The release provides separate policies for the flat-ground and terrain training stages, plus training checkpoints and example motion data for stairs and ramps.
+
+### 为什么重要 / Why it matters
+
+有了两个阶段的权重，研究者就能在同一模拟人体上比较地形训练给动作复现能力带来的变化。
+
+Access to both training stages makes it possible to test what terrain training adds to the same simulated body's ability to reproduce motion.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/BioDynamicsLab-NJIT/myodyssey-fullbody) · [Evidence 2](https://arxiv.org/abs/2611.40448)
+
+---
+
+<a id="2026-12-07-sage-wam-egocentric-motion-forecast"></a>
+## [Sage WAM 从第一人称视角联合预测双目视频和手部运动](https://huggingface.co/Nirvana-AI/sage-wam)
+
+**English:** [Sage WAM predicts stereo video and hand motion from a first-person view](https://huggingface.co/Nirvana-AI/sage-wam)
+
+- **发布 / Published:** `2026-12-07T16:45:36Z`
+- **来源 / Source:** [Nirvana AI](https://huggingface.co/Nirvana-AI/sage-wam) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `egocentric-video`, `motion-prediction`, `world-action-model`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+Nirvana AI 发布了用人类活动数据预训练的 60 亿参数 FastWAM 权重。模型接收双目图像、近期手部和头部运动及任务描述，预测随后约一秒的视频与动作。
+
+Nirvana AI released a six-billion-parameter FastWAM checkpoint pretrained on human activity. Given stereo images, recent hand and head motion and a task description, it predicts roughly one second of future video and movement.
+
+### 技术点 / Technical points
+
+- 输出包括 9 帧双目画面和 32 步动作，动作表示涵盖腕部、指尖和身体在平面内的移动。
+  - The outputs span nine stereo frames and 32 motion steps. The motion representation includes wrists, fingertips and planar body movement.
+- 作者报告，在 EgoPro 未见任务上，提前一秒预测腕部位置的平均误差为 8.86 厘米，假设腕部静止时为 11.40 厘米。
+  - On unseen EgoPro tasks, the authors report a mean wrist-position error at one second of 8.86 cm, compared with 11.40 cm when the wrist is assumed to stay still.
+
+### 为什么重要 / Why it matters
+
+机器人团队可以从该权重出发，用机器人数据做后续适配。已公布的误差衡量的是人体运动预测。
+
+The checkpoint gives robotics teams a starting point for adapting human motion forecasts to robot data. The published error measures human motion.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/Nirvana-AI/sage-wam/commit/0d347391852f5a1c3c22c6b36f0eb771a90398d7)
+
+---
+
+<a id="2026-12-07-worldst-branched-control-trajectories"></a>
+## [WorldST 发布交通、电网和供水网络在不同控制方案下的模拟轨迹](https://huggingface.co/datasets/yutongxia/WorldST)
+
+**English:** [WorldST releases matched simulation trajectories for traffic, power and water networks](https://huggingface.co/datasets/yutongxia/WorldST)
+
+- **发布 / Published:** `2026-12-07T08:25:47Z`
+- **来源 / Source:** [WorldST](https://huggingface.co/datasets/yutongxia/WorldST) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `dataset`, `simulation`, `counterfactuals`, `dynamics-prediction`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+WorldST 发布 6 个数据子集，供研究者评估模型预测控制决策后果的能力。数据包括多种策略下的运行轨迹，以及从同一状态出发、改用不同控制方案后得到的模拟结果。
+
+WorldST released six datasets for evaluating how well a model predicts the consequences of a control decision. They pair logged trajectories with simulated futures that branch from the same starting state.
+
+### 技术点 / Technical points
+
+- 三个领域各有两种网络规模，干预分别涉及信号灯配时、输电线路通断和管道关闭。
+  - The six subsets cover two network sizes in each domain. Interventions vary signal timing, power-line availability or pipe closure.
+- 每组分支包含参考方案和备选方案，便于从同一决策点逐步比较后续轨迹。
+  - The branch data include a reference plan and alternative plans, so their subsequent trajectories can be compared from a common decision point.
+
+### 为什么重要 / Why it matters
+
+在其他模拟条件相同的情况下，这些配对轨迹可用于检验预测模型能否区分不同动作带来的影响。
+
+Matched futures allow a researcher to test whether a predictor distinguishes the effects of different actions under otherwise identical simulated conditions.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/yutongxia/WorldST/commit/4225e38a64db27512d73c8dd824c97b2af4991a4)
+
+---
+
+<a id="2026-12-06-kyutai-state-centric-game-world-models"></a>
+## [Kyutai 发布游戏世界模型，用显式状态预测场景演化](https://huggingface.co/kyutai/SCWM)
+
+**English:** [Kyutai releases game world models that predict explicit state alongside video](https://huggingface.co/kyutai/SCWM)
+
+- **发布 / Published:** `2026-12-06T22:40:53Z`
+- **来源 / Source:** [Kyutai](https://huggingface.co/kyutai/SCWM) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `simulation`, `game-environments`, `latent-dynamics`, `reinforcement-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+Kyutai 发布了三种建模方案的权重，覆盖《火箭联盟》和 ViZDoom。研究者可以比较只预测画面与同时追踪游戏状态的模型，其中一个状态模拟器还可用于训练策略。
+
+Kyutai released checkpoints for three approaches to modeling Rocket League and ViZDoom. Researchers can compare a video-only predictor with models that track game state, including a simulator used to train a policy.
+
+### 技术点 / Technical points
+
+- SCWM 根据玩家动作预测下一状态，再单独渲染画面。团队报告，仅计算状态转移时，单步运算量低于纯视频基线的百分之一。
+  - SCWM predicts the next state from player actions and renders frames separately. The team reports over 100 times fewer operations per step for the transition model alone than for the video-only baseline.
+- DSWM 将状态和视频分成相互连接的两路。只有 10% 的片段配有状态标注时，其 gFID 与全部配对训练的模型相差不超过 0.4。
+  - DSWM links separate state and video streams. With state labels paired to just 10% of the clips, its gFID was within 0.4 of the fully paired model.
+
+### 为什么重要 / Why it matters
+
+这些权重让研究者既能检查模拟画面，也能用物体位置检验预测轨迹。
+
+The checkpoints make it possible to test a rollout against object positions as well as the appearance of its frames.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/abs/2612.07837) · [Evidence 2](https://huggingface.co/kyutai/DSWM) · [Evidence 3](https://huggingface.co/kyutai/VWM) · [Evidence 4](https://huggingface.co/kyutai/SCWM/commit/92975d39c5d090ef6c2207c6bc0722539e54d1d6)
+
+---
+
 <a id="2026-12-06-motion-world-models-calvin-checkpoints"></a>
 ## [Motion World Models 发布用于视频预测和机器人控制的 CALVIN 权重](https://huggingface.co/variante/MWMs-CALVIN)
 
@@ -71,6 +215,42 @@ The checkpoint and training metadata give researchers a reference for testing mu
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/theSOL1/roboJEPA-300m-abc-real/tree/ee7911e764f2794b8d2fbb039d39be4cf44f4b35)
+
+---
+
+<a id="2026-12-06-preplaywm-planning-stress-tests"></a>
+## [PreplayWM 发布 650 个测试任务，检验冻结视觉世界模型的规划能力](https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD)
+
+**English:** [PreplayWM releases 650 tests of planning with frozen visual world models](https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD)
+
+- **发布 / Published:** `2026-12-06T01:43:49Z`
+- **来源 / Source:** [PreplayWM](https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `benchmark`, `planning`, `simulation`, `inverse-dynamics`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+PreplayWM 发布了 13 组模拟规划测试和 4 个小型逆动力学模型权重。测试会改变目标的可达性或环境动力学，部分变化从相机画面中看不出来。
+
+PreplayWM released 13 test suites and four small inverse-dynamics checkpoints for planning in simulated environments. The tests change reachability or dynamics, including cases where the change is invisible to the camera.
+
+### 技术点 / Technical points
+
+- 每组给出 50 对初始状态与目标。测试包括透明障碍、更重的待推动物体和关节阻尼增大的机械臂。
+  - Each suite specifies 50 initial states and goals. Cases include a transparent barrier, a heavier object to push and a robot arm with increased joint damping.
+- 4 个逆动力学模型权重合计约 6 MB，可配合冻结的 LeWM 或 INTACT-JEPA 权重使用。
+  - The four inverse-dynamics checkpoints total about 6 MB and can be used with frozen LeWM or INTACT-JEPA weights.
+
+### 为什么重要 / Why it matters
+
+研究者可以固定起点和目标，比较不同规划器如何应对特定的接触条件或运动变化。
+
+Identical start and goal states let researchers compare how planners handle particular changes in contact or motion.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/Zihan-Zoe/preplaywm-v1) · [Evidence 2](https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD/commit/dd4c3d19d9a33dc5fcebed370d2339347c8b804e)
 
 ---
 

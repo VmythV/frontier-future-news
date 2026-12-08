@@ -2,6 +2,295 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-07-myodyssey-musculoskeletal-policy-release"></a>
+## [Myodyssey 发布动作跟踪策略，用 354 块模拟肌肉复现人体运动](https://github.com/NJITBioDynamics/myodyssey/releases/tag/v0.1.0)
+
+**English:** [Myodyssey releases policies that drive 354 simulated muscles to track human motion](https://github.com/NJITBioDynamics/myodyssey/releases/tag/v0.1.0)
+
+- **发布 / Published:** `2026-12-07T18:44:57Z`
+- **来源 / Source:** [NJIT BioDynamics Lab](https://github.com/NJITBioDynamics/myodyssey/releases/tag/v0.1.0) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `simulation`, `motion-tracking`, `locomotion`, `model-based-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+Myodyssey v0.1.0 发布全身动作跟踪的代码和权重，覆盖平地与多种地形。训练时，系统结合学习得到的世界模型与显式肌肉力学模型来控制模拟人体。
+
+The Myodyssey v0.1.0 release includes code and checkpoints for whole-body motion tracking on flat ground and varied terrain. A learned world model and an explicit model of muscle mechanics are used together to train the simulated body.
+
+### 技术点 / Technical points
+
+- 世界模型以解析方式计算肌肉力和关节力矩，再学习骨骼运动及接触响应。
+  - The world model computes muscle forces and joint torques analytically, then learns how the skeleton and contacts respond.
+- 发布内容包括平地与地形两个训练阶段的策略、可续训的检查点，以及楼梯和坡道的动作样例。
+  - The release provides separate policies for the flat-ground and terrain training stages, plus training checkpoints and example motion data for stairs and ramps.
+
+### 为什么重要 / Why it matters
+
+有了两个阶段的权重，研究者就能在同一模拟人体上比较地形训练给动作复现能力带来的变化。
+
+Access to both training stages makes it possible to test what terrain training adds to the same simulated body's ability to reproduce motion.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/BioDynamicsLab-NJIT/myodyssey-fullbody) · [Evidence 2](https://arxiv.org/abs/2611.40448)
+
+---
+
+<a id="2026-12-07-sage-wam-egocentric-motion-forecast"></a>
+## [Sage WAM 从第一人称视角联合预测双目视频和手部运动](https://huggingface.co/Nirvana-AI/sage-wam)
+
+**English:** [Sage WAM predicts stereo video and hand motion from a first-person view](https://huggingface.co/Nirvana-AI/sage-wam)
+
+- **发布 / Published:** `2026-12-07T16:45:36Z`
+- **来源 / Source:** [Nirvana AI](https://huggingface.co/Nirvana-AI/sage-wam) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `egocentric-video`, `motion-prediction`, `world-action-model`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+Nirvana AI 发布了用人类活动数据预训练的 60 亿参数 FastWAM 权重。模型接收双目图像、近期手部和头部运动及任务描述，预测随后约一秒的视频与动作。
+
+Nirvana AI released a six-billion-parameter FastWAM checkpoint pretrained on human activity. Given stereo images, recent hand and head motion and a task description, it predicts roughly one second of future video and movement.
+
+### 技术点 / Technical points
+
+- 输出包括 9 帧双目画面和 32 步动作，动作表示涵盖腕部、指尖和身体在平面内的移动。
+  - The outputs span nine stereo frames and 32 motion steps. The motion representation includes wrists, fingertips and planar body movement.
+- 作者报告，在 EgoPro 未见任务上，提前一秒预测腕部位置的平均误差为 8.86 厘米，假设腕部静止时为 11.40 厘米。
+  - On unseen EgoPro tasks, the authors report a mean wrist-position error at one second of 8.86 cm, compared with 11.40 cm when the wrist is assumed to stay still.
+
+### 为什么重要 / Why it matters
+
+机器人团队可以从该权重出发，用机器人数据做后续适配。已公布的误差衡量的是人体运动预测。
+
+The checkpoint gives robotics teams a starting point for adapting human motion forecasts to robot data. The published error measures human motion.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/Nirvana-AI/sage-wam/commit/0d347391852f5a1c3c22c6b36f0eb771a90398d7)
+
+---
+
+<a id="2026-12-07-qwen-code-extension-subagent-round-limits"></a>
+## [Qwen Code 0.29.6 支持限制扩展子智能体在单个回合内调用模型的轮数](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6)
+
+**English:** [Qwen Code 0.29.6 enforces model-round limits for extension subagents](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6)
+
+- **发布 / Published:** `2026-12-07T16:11:35Z`
+- **来源 / Source:** [Qwen Code](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `multi-agent`, `reliability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `76/100`
+
+### 摘要 / Summary
+
+Qwen Code 0.29.6 允许扩展为其子智能体设置单个回合内的模型调用轮数上限。会话恢复或由其他工作进程接管后，该上限仍然有效。
+
+Qwen Code 0.29.6 lets an extension declare a per-turn model-round limit for its subagent. The runtime retains the limit when a session is recovered or taken over by another worker.
+
+### 技术点 / Technical points
+
+- 扩展编译器会校验 maxTurns。运行时也设有上限时，子智能体取更严格的值，父会话仍使用自己的预算。
+  - The extension compiler validates maxTurns. If the runtime also sets a limit, the subagent uses the tighter bound and the parent keeps its own budget.
+- 等待工作进程接手的已恢复回合也会占用名额，避免调度器把同一份容量分配两次。
+  - A recovered turn waiting for a worker now occupies a slot, so the scheduler cannot hand out the same capacity twice.
+
+### 为什么重要 / Why it matters
+
+开发者可以限制扩展接手的工作量，并在工作进程重启后继续执行同一约束。
+
+Developers can bound the work delegated to an extension and preserve that constraint when a worker restarts.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/QwenLM/qwen-code/pull/19280) · [Evidence 2](https://github.com/QwenLM/qwen-code/pull/19313)
+
+---
+
+<a id="2026-12-07-stanford-live-imitation-robot-learning"></a>
+## [斯坦福 Live Imitation 让双臂机器人在人工纠正动作时持续学习](https://aneeshers.github.io/live-imitation/)
+
+**English:** [Stanford’s Live Imitation updates a bimanual robot policy during human corrections](https://aneeshers.github.io/live-imitation/)
+
+- **发布 / Published:** `2026-12-07T15:41:29Z`
+- **来源 / Source:** [Stanford IRIS Lab](https://aneeshers.github.io/live-imitation/) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `imitation-learning`, `manipulation`, `human-in-the-loop`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
+
+### 摘要 / Summary
+
+斯坦福研究团队公开了 Live Imitation。操作者在真实机器人上示范和纠错时，系统同步更新扩散策略。团队报告，在 9 项双臂任务中的 7 项上，从开机算起 17 至 40 分钟后，成功率达到 88% 至 100%。部分实验还使用了强化学习。
+
+Stanford researchers published Live Imitation, a system that updates a diffusion policy while a person demonstrates and corrects a task on a real robot. On seven of nine bimanual tasks, the team reports 88–100% success after 17–40 minutes measured from power-on, with reinforcement learning optional.
+
+### 技术点 / Technical points
+
+- 操作者可在机器人执行时接管机械臂，以手动方式完成任务。模仿学习使用成功回合中由人控制的步骤。
+  - An operator can take over a moving arm and finish a task by hand. The imitation learner uses the human-controlled steps from successful episodes.
+- 使用两张 GPU 时，策略查询延迟中位数为 11.8 毫秒。人工接管时，所用权重距上次更新的时间中位数为 115 毫秒。
+  - On two GPUs, the median policy-query latency was 11.8 milliseconds. At takeover, the deployed weights were a median of 115 milliseconds old.
+
+### 为什么重要 / Why it matters
+
+从开机开始计时，可以把操作者等待纠错生效的时间也纳入不同学习方法的比较。
+
+Timing the entire session captures the time an operator spends waiting for corrections to change robot behavior.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/Aneeshers/live-imitation) · [Evidence 2](https://aneeshers.github.io/live-imitation/assets/live_imitation.pdf) · [Evidence 3](https://api.github.com/repos/Aneeshers/live-imitation/deployments/8352705321/statuses)
+[Discussion 1](https://news.ycombinator.com/item?id=50801750)
+
+---
+
+<a id="2026-12-07-ellsa-bench-complete-scenario-assets"></a>
+## [ELLSA-Bench 补齐 160 个场景的仿真资源，用于评估人机对话与动作配合](https://huggingface.co/datasets/ZhangRR227/ELLSA-Bench)
+
+**English:** [ELLSA-Bench bundles the assets for 160 spoken human–robot interaction scenarios](https://huggingface.co/datasets/ZhangRR227/ELLSA-Bench)
+
+- **发布 / Published:** `2026-12-07T12:30:31Z`
+- **来源 / Source:** [ELLSA-Bench](https://huggingface.co/datasets/ZhangRR227/ELLSA-Bench) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `benchmark`, `human-robot-interaction`, `simulation`, `multimodal`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+ELLSA-Bench 为闭环仿真基准补齐了场景素材。机器人可以在与人互动时同时处理视觉和语音输入、说话并执行动作。
+
+ELLSA-Bench added its full material library to its closed-loop simulation benchmark. Robots can process what they see and hear while speaking and acting in scenarios that involve a person.
+
+### 技术点 / Technical points
+
+- 基准包含 120 个单剧情场景和 40 个组合场景，分别从任务完成、社交协调和语音交互等方面评分。
+  - The benchmark has 120 single-story scenarios and 40 composed scenarios. Its evaluators cover task completion, social coordination and speech.
+- 发布包汇集场景所需的物体网格、碰撞几何、机器人描述，以及人的动作和语音素材。
+  - The archive includes object meshes, collision geometry, robot descriptions and the human motion and speech assets used by the scenarios.
+
+### 为什么重要 / Why it matters
+
+研究者可以借这些场景检验机器人能否随着互动推进，协调说话时机与实际动作。
+
+The scenarios let researchers test whether a robot can coordinate its words and actions as the interaction unfolds.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/ZhangRR227/ELLSA-Bench/commit/336037e9f697fec9a3054f6300319c565c050e7b)
+
+---
+
+<a id="2026-12-07-livin-navigation-benchmark"></a>
+## [LIVIN 在 30 个 Isaac Sim 场景中发布 690 项导航任务](https://huggingface.co/datasets/livin-benchmark/Livin_navigation_benchmark)
+
+**English:** [LIVIN releases 690 navigation tasks across 30 Isaac Sim scenes](https://huggingface.co/datasets/livin-benchmark/Livin_navigation_benchmark)
+
+- **发布 / Published:** `2026-12-07T09:28:17Z`
+- **来源 / Source:** [LIVIN Benchmark](https://huggingface.co/datasets/livin-benchmark/Livin_navigation_benchmark) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `benchmark`, `navigation`, `simulation`, `isaac-sim`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
+
+### 摘要 / Summary
+
+LIVIN 导航基准在模拟场景中用四种方式向机器人指定目的地。每项任务都附有初始布局，以及该类任务所用的目标或参考文件。
+
+The LIVIN Navigation Benchmark packages simulated scenes with four ways to specify where a robot should go. Each task includes its starting layout and the goals or references used by that task type.
+
+### 技术点 / Technical points
+
+- 数据包包含 300 项坐标导航、150 项指令跟随、150 项物体导航，以及 90 项按顺序寻找多个物体的任务。
+  - The package contains 300 coordinate-navigation tasks, 150 instruction-following tasks, 150 object-navigation tasks and 90 ordered multi-object tasks.
+- 发布包同时提供场景几何及其依赖的 USD 资源，可以将任务定义与对应环境配套使用。
+  - The release includes scene geometry and its USD dependencies, so the task definitions can be paired with their corresponding environments.
+
+### 为什么重要 / Why it matters
+
+研究者可以在同一套场景资源上比较按坐标行进、寻找物体与依次完成多个目标的表现。
+
+One collection lets researchers compare navigation to a coordinate with finding an object or following a sequence of goals.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/api/datasets/livin-benchmark/Livin_navigation_benchmark/commits/a70040e6549b28cebff84431e22dacfa93bdda2d)
+
+---
+
+<a id="2026-12-07-worldst-branched-control-trajectories"></a>
+## [WorldST 发布交通、电网和供水网络在不同控制方案下的模拟轨迹](https://huggingface.co/datasets/yutongxia/WorldST)
+
+**English:** [WorldST releases matched simulation trajectories for traffic, power and water networks](https://huggingface.co/datasets/yutongxia/WorldST)
+
+- **发布 / Published:** `2026-12-07T08:25:47Z`
+- **来源 / Source:** [WorldST](https://huggingface.co/datasets/yutongxia/WorldST) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `dataset`, `simulation`, `counterfactuals`, `dynamics-prediction`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+WorldST 发布 6 个数据子集，供研究者评估模型预测控制决策后果的能力。数据包括多种策略下的运行轨迹，以及从同一状态出发、改用不同控制方案后得到的模拟结果。
+
+WorldST released six datasets for evaluating how well a model predicts the consequences of a control decision. They pair logged trajectories with simulated futures that branch from the same starting state.
+
+### 技术点 / Technical points
+
+- 三个领域各有两种网络规模，干预分别涉及信号灯配时、输电线路通断和管道关闭。
+  - The six subsets cover two network sizes in each domain. Interventions vary signal timing, power-line availability or pipe closure.
+- 每组分支包含参考方案和备选方案，便于从同一决策点逐步比较后续轨迹。
+  - The branch data include a reference plan and alternative plans, so their subsequent trajectories can be compared from a common decision point.
+
+### 为什么重要 / Why it matters
+
+在其他模拟条件相同的情况下，这些配对轨迹可用于检验预测模型能否区分不同动作带来的影响。
+
+Matched futures allow a researcher to test whether a predictor distinguishes the effects of different actions under otherwise identical simulated conditions.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/yutongxia/WorldST/commit/4225e38a64db27512d73c8dd824c97b2af4991a4)
+
+---
+
+<a id="2026-12-06-kyutai-state-centric-game-world-models"></a>
+## [Kyutai 发布游戏世界模型，用显式状态预测场景演化](https://huggingface.co/kyutai/SCWM)
+
+**English:** [Kyutai releases game world models that predict explicit state alongside video](https://huggingface.co/kyutai/SCWM)
+
+- **发布 / Published:** `2026-12-06T22:40:53Z`
+- **来源 / Source:** [Kyutai](https://huggingface.co/kyutai/SCWM) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `simulation`, `game-environments`, `latent-dynamics`, `reinforcement-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+Kyutai 发布了三种建模方案的权重，覆盖《火箭联盟》和 ViZDoom。研究者可以比较只预测画面与同时追踪游戏状态的模型，其中一个状态模拟器还可用于训练策略。
+
+Kyutai released checkpoints for three approaches to modeling Rocket League and ViZDoom. Researchers can compare a video-only predictor with models that track game state, including a simulator used to train a policy.
+
+### 技术点 / Technical points
+
+- SCWM 根据玩家动作预测下一状态，再单独渲染画面。团队报告，仅计算状态转移时，单步运算量低于纯视频基线的百分之一。
+  - SCWM predicts the next state from player actions and renders frames separately. The team reports over 100 times fewer operations per step for the transition model alone than for the video-only baseline.
+- DSWM 将状态和视频分成相互连接的两路。只有 10% 的片段配有状态标注时，其 gFID 与全部配对训练的模型相差不超过 0.4。
+  - DSWM links separate state and video streams. With state labels paired to just 10% of the clips, its gFID was within 0.4 of the fully paired model.
+
+### 为什么重要 / Why it matters
+
+这些权重让研究者既能检查模拟画面，也能用物体位置检验预测轨迹。
+
+The checkpoints make it possible to test a rollout against object positions as well as the appearance of its frames.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/abs/2612.07837) · [Evidence 2](https://huggingface.co/kyutai/DSWM) · [Evidence 3](https://huggingface.co/kyutai/VWM) · [Evidence 4](https://huggingface.co/kyutai/SCWM/commit/92975d39c5d090ef6c2207c6bc0722539e54d1d6)
+
+---
+
 <a id="2026-12-06-evovla2-go2-navigation-checkpoint"></a>
 ## [EvoVLA-2 发布宇树 Go2 导航策略权重，支持离线回放](https://huggingface.co/AIGeeksGroup/EvoVLA-2)
 
@@ -254,6 +543,79 @@ The checkpoint and training metadata give researchers a reference for testing mu
 
 ---
 
+<a id="2026-12-06-mini-frontier-lab-agent-training-benchmark"></a>
+## [Mini-Frontier-Lab 用 29 项任务检验智能体训练和改进语言模型的能力](https://github.com/facebookresearch/Mini-Frontier-Lab)
+
+**English:** [Mini-Frontier-Lab tests whether agents can train and improve language models](https://github.com/facebookresearch/Mini-Frontier-Lab)
+
+- **发布 / Published:** `2026-12-06T03:13:06Z`
+- **来源 / Source:** [Meta FAIR and collaborators](https://github.com/facebookresearch/Mini-Frontier-Lab) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `model-training`, `long-horizon`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `92/100`
+
+### 摘要 / Summary
+
+Meta FAIR 与合作者公开了 29 项语言模型研发任务，覆盖预训练到推理服务。在受测的 8 个模型中，Fable 5.2 达到专家参考水平的比例最高，58 次试验中有 2 次达标（3.4%）。
+
+Meta FAIR and collaborators opened a benchmark covering 29 language-model research tasks, from pretraining to serving. Across eight models tested, Fable 5.2 reached the expert reference level most often, in 2 of 58 trials (3.4%).
+
+### 技术点 / Technical points
+
+- 每项任务设有算力预算，评分程序根据参考结果评估智能体实际交付的产物。
+  - Each task has a compute budget and a reference result that the grader uses to assess what the agent actually produced.
+- 五阶段评测从随机初始化开始，把每一阶段产出的模型交给下一阶段，直至完成对齐。
+  - In a five-stage evaluation, the model produced by one stage becomes the starting point for the next, from random initialization through alignment.
+
+### 为什么重要 / Why it matters
+
+多个训练阶段串联后，可以观察早期决策对后续阶段的影响，补充单项任务评分。
+
+The linked stages expose the downstream cost of an early training decision that would be invisible in a single-task score.
+
+### 链接 / Links
+
+[Evidence 1](https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf) · [Evidence 2](https://api.github.com/repos/facebookresearch/Mini-Frontier-Lab)
+[Discussion 1](https://news.ycombinator.com/item?id=50788424)
+
+---
+
+<a id="2026-12-06-preplaywm-planning-stress-tests"></a>
+## [PreplayWM 发布 650 个测试任务，检验冻结视觉世界模型的规划能力](https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD)
+
+**English:** [PreplayWM releases 650 tests of planning with frozen visual world models](https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD)
+
+- **发布 / Published:** `2026-12-06T01:43:49Z`
+- **来源 / Source:** [PreplayWM](https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `benchmark`, `planning`, `simulation`, `inverse-dynamics`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+PreplayWM 发布了 13 组模拟规划测试和 4 个小型逆动力学模型权重。测试会改变目标的可达性或环境动力学，部分变化从相机画面中看不出来。
+
+PreplayWM released 13 test suites and four small inverse-dynamics checkpoints for planning in simulated environments. The tests change reachability or dynamics, including cases where the change is invisible to the camera.
+
+### 技术点 / Technical points
+
+- 每组给出 50 对初始状态与目标。测试包括透明障碍、更重的待推动物体和关节阻尼增大的机械臂。
+  - Each suite specifies 50 initial states and goals. Cases include a transparent barrier, a heavier object to push and a robot arm with increased joint damping.
+- 4 个逆动力学模型权重合计约 6 MB，可配合冻结的 LeWM 或 INTACT-JEPA 权重使用。
+  - The four inverse-dynamics checkpoints total about 6 MB and can be used with frozen LeWM or INTACT-JEPA weights.
+
+### 为什么重要 / Why it matters
+
+研究者可以固定起点和目标，比较不同规划器如何应对特定的接触条件或运动变化。
+
+Identical start and goal states let researchers compare how planners handle particular changes in contact or motion.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/Zihan-Zoe/preplaywm-v1) · [Evidence 2](https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD/commit/dd4c3d19d9a33dc5fcebed370d2339347c8b804e)
+
+---
+
 <a id="2026-12-06-deep-agents-selective-delegation"></a>
 ## [Deep Agents 0.7.45 调整两款模型的任务委派策略，减少子智能体调用](https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.45)
 
@@ -359,352 +721,3 @@ The suite-level results show where a smaller controller retains the teacher’s 
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/max-rl/Qwen3.5-4B-PEAR-Distilled/tree/cb427dd1f0a22c1e3afb6394e1a125e7defdc58d)
-
----
-
-<a id="2026-12-05-codance-physics-robot-weights"></a>
-## [CoDance 发布物理事件预测与机器人动作视频生成权重](https://huggingface.co/collections/SJTU-DENG-Lab/codance)
-
-**English:** [CoDance releases weights for predicting physical events and robot actions on video](https://huggingface.co/collections/SJTU-DENG-Lab/codance)
-
-- **发布 / Published:** `2026-12-05T07:29:30Z`
-- **来源 / Source:** [Shanghai Jiao Tong University DENG Lab and collaborators](https://huggingface.co/collections/SJTU-DENG-Lab/codance) · `primary`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `physical-reasoning`, `video-prediction`, `robotics`, `reinforcement-learning`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
-
-### 摘要 / Summary
-
-CoDance 团队发布了两套基于 Cosmos3-Nano 的权重。CoDance-phy 预测画面中的物理场景在随后五秒内如何变化。CoDance-robo 根据指令生成机器人动作视频，其特征也可供单独训练的控制器使用。
-
-The CoDance team published two checkpoints based on Cosmos3-Nano. CoDance-phy predicts how a filmed scene will change over five seconds. CoDance-robo generates a robot’s response to an instruction and provides features for a separate controller.
-
-### 技术点 / Technical points
-
-- 训练时，团队用实拍视频中发生运动的区域和特征点轨迹给候选视频评分，再据此更新视觉推理模型和视频生成器。
-  - Training scores candidate videos against motion regions and point trajectories in real footage. That feedback updates both a visual reasoner and a video generator.
-- 作者报告 CoDance-phy 在 Physics-IQ Verified 上得分 48.3。冻结 CoDance-robo 后，分别针对任务训练的控制器在两项 WorldArena 仿真任务上的平均成功率为 41.5%。
-  - The authors report a Physics-IQ Verified score of 48.3 for CoDance-phy. With CoDance-robo frozen, task-specific controllers averaged 41.5% success on two simulated WorldArena tasks.
-
-### 为什么重要 / Why it matters
-
-两套权重可分别用于对照实拍轨迹检验物理预测，以及测试机器人模型的特征能否帮助控制器完成任务。
-
-The paired release lets researchers test physical prediction against recorded motion and measure whether the robot model’s features help a controller complete a task.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/SJTU-DENG-Lab/CoDance-robo) · [Evidence 2](https://huggingface.co/SJTU-DENG-Lab/CoDance-phy/commit/b31294093ebf34e1d87c674f18417aa221898433) · [Evidence 3](https://arxiv.org/abs/2611.36916)
-
----
-
-<a id="2026-12-05-openclaw-fallback-stop-queue"></a>
-## [OpenClaw 2026.12.3 修复恢复任务时重复执行命令的问题，并保留队列中的请求](https://github.com/openclaw/openclaw/releases/tag/v2026.12.3)
-
-**English:** [OpenClaw 2026.12.3 fixes duplicate commands during recovery and preserves queued requests on stop](https://github.com/openclaw/openclaw/releases/tag/v2026.12.3)
-
-- **发布 / Published:** `2026-12-05T02:39:46Z`
-- **来源 / Source:** [OpenClaw](https://github.com/openclaw/openclaw/releases/tag/v2026.12.3) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `tool-use`, `agent-runtime`, `reliability`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
-
-### 摘要 / Summary
-
-OpenClaw 调整了工具调用停滞后的恢复流程和当前轮次的停止逻辑。运行时可以继续尝试其他备用模型，并保留已停止轮次尚未接收的消息。
-
-OpenClaw revised how it recovers from a stalled tool call and how it stops a running turn. The runtime can move on to another fallback model and retains messages that the stopped turn had yet to accept.
-
-### 技术点 / Technical points
-
-- 遇到速率限制后，恢复流程会避免再次发出同一条命令。如果命令行模型无法恢复会话，运行时可尝试下一个备用模型。
-  - Recovery after a rate limit avoids issuing a command a second time. If a CLI model cannot resume, the runtime can try the next backup.
-- 即使运行轮次没有对应的来源聊天，停止请求也能定位到该轮次，并报告实际停止了哪一轮。
-  - A stop request identifies the active turn even when it has no originating chat, and reports which turn it stopped.
-
-### 为什么重要 / Why it matters
-
-这两处改动降低了恢复任务时重复执行外部操作的风险，也减少了停止当前任务时丢失其他请求的可能。
-
-These changes reduce the chance that recovery repeats an external action or that stopping one task discards a different request.
-
----
-
-<a id="2026-12-04-opencode-mcp-reconnect-tools"></a>
-## [OpenCode 2.4.5 在 MCP 服务断连后保留工具列表](https://github.com/anomalyco/opencode/releases/tag/v2.4.5)
-
-**English:** [OpenCode 2.4.5 keeps MCP tools listed across disconnects](https://github.com/anomalyco/opencode/releases/tag/v2.4.5)
-
-- **发布 / Published:** `2026-12-04T23:55:08Z`
-- **来源 / Source:** [OpenCode](https://github.com/anomalyco/opencode/releases/tag/v2.4.5) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `mcp`, `tool-use`, `agent-runtime`, `reliability`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
-
-### 摘要 / Summary
-
-OpenCode 现在会保存 MCP 服务公布的工具列表。新的编程会话可以直接载入该列表，调用暂时断连的服务时再重新连接。
-
-OpenCode now remembers which tools an MCP server advertised. A new coding session can load that list immediately, and a call to a disconnected server triggers reconnection.
-
-### 技术点 / Technical points
-
-- 首次连接失败后可以重试。如果服务的可执行文件缺失，或其网址返回 HTTP 404 或 410，OpenCode 会移除该服务。
-  - Failed first connections can be retried. If the server executable is missing or its URL returns HTTP 404 or 410, OpenCode drops the server.
-- 此版本还修复了重连导致工具调用重复发送，以及已有回复仍须等到超时的问题。
-  - The release also fixes cases where a reconnection caused a tool call to be sent twice or left its reply waiting until timeout.
-
-### 为什么重要 / Why it matters
-
-工具服务启动慢或短暂掉线时，编程会话可以先开始工作，等需要该工具时再连接。
-
-A slow or briefly unavailable tool server can return to use without holding up the start of the coding session.
-
----
-
-<a id="2026-12-04-geco-libero-policy-weights"></a>
-## [GeCO 发布四套可根据收敛程度调整计算步数的 LIBERO 策略](https://huggingface.co/hs-black/geco-libero)
-
-**English:** [GeCO releases four LIBERO policies that refine actions until convergence](https://huggingface.co/hs-black/geco-libero)
-
-- **发布 / Published:** `2026-12-04T20:12:36Z`
-- **来源 / Source:** [GeCO authors](https://huggingface.co/hs-black/geco-libero) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `manipulation`, `flow-matching`, `adaptive-inference`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `76/100`
-
-### 摘要 / Summary
-
-GeCO 作者为 LIBERO 的四组机器人操作任务分别发布了策略权重和配套的动作归一化参数。策略依据当前观测反复调整候选动作序列。
-
-The GeCO authors released a policy checkpoint and matching action normalizer for each of LIBERO’s four robot manipulation suites. Each policy repeatedly adjusts a proposed action sequence based on its current observation.
-
-### 技术点 / Technical points
-
-- 策略根据学得的速度场大小判断何时停止调整动作。规划调用还设有步数上限，用来限制单次计算量。
-  - The magnitude of the learned velocity field tells the policy when to stop refining an action. A step limit also bounds the work per planning call.
-- 具备仿真器和任务资源后，使用随权重提供的归一化参数即可运行评测，省去了下载训练示范数据的步骤。
-  - With the supplied normalizers, the checkpoints can be evaluated using the simulator and its task assets without downloading the training demonstrations.
-
-### 为什么重要 / Why it matters
-
-这些权重使研究者可以测量规划提前收敛的频率，以及不同计算预算对任务完成率的影响。
-
-The release gives researchers a way to measure how often adaptive planning stops early and how the resulting compute budget affects task completion.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/hs-black/GeCo) · [Evidence 2](https://huggingface.co/hs-black/geco-libero/commit/81029afc0d42c1167871b511456e4d73e250f370)
-
----
-
-<a id="2026-12-04-coding-agent-memory-retrieval-cue"></a>
-## [120 次编程智能体实验检验项目决策何时能被检索并采用](https://github.com/hitl-systems/agent-memory-experiment)
-
-**English:** [A coding-agent experiment tests when a stored project decision reaches the model](https://github.com/hitl-systems/agent-memory-experiment)
-
-- **发布 / Published:** `2026-12-04T18:10:38Z`
-- **来源 / Source:** [HITL Systems](https://github.com/hitl-systems/agent-memory-experiment) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `memory`, `tool-use`, `coding-agents`, `evaluation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
-
-### 摘要 / Summary
-
-HITL Systems 在同一项编程任务中设置六种条件，让 Claude Sonnet 5.5 查找团队此前选定的 HTTP 库。只提供搜索工具时，20 次运行均未采用指定库。提示智能体在选择依赖前查询项目记忆后，20 次均采用了该库。
-
-HITL Systems varied how Claude Sonnet 5.5 could find a project’s choice of HTTP library. Across six conditions on one coding task, the agent followed the decision in zero of 20 runs with an uncued search tool and all 20 when prompted to consult memory before choosing a dependency.
-
-### 技术点 / Technical points
-
-- 没有检索提示时，有 18 次运行搜索了待开发功能的名称，这个关键词未能命中记录 HTTP 库选择的文档。
-  - In the uncued condition, 18 runs searched for the feature being built. Those keyword searches missed the record about the library choice.
-- 每次运行都从同一份含七个文件的项目副本开始。研究者检查代码实际导入的库，并用工具调用记录确认模型是否见到了那项决策。
-  - Each run started in a fresh copy of the seven-file project. The researchers scored the import in the resulting code and recorded tool calls to check whether the decision had reached the model.
-
-### 为什么重要 / Why it matters
-
-把检索结果与最终代码分开记录，可以在这项任务中区分智能体没找到决策和读到后未采用决策两种情况。
-
-Tracking retrieval separately from the code change distinguishes a search failure from a decision the agent saw and ignored on this task.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/hitl-systems/agent-memory-experiment/commit/c4305bdb1de36090f01b5e0f185a363b6a34230d)
-[Discussion 1](https://news.ycombinator.com/item?id=50764709)
-
----
-
-<a id="2026-12-04-roboeye-object-identification-checkpoints"></a>
-## [RoboEye 公开用于辨认机器人所抓物体的三套权重](https://github.com/longkukuhi/RoboEye/commit/177dbe3a612052656961f13547ac526282f2a6b8)
-
-**English:** [RoboEye releases the trained models used to identify objects after a robot picks them up](https://github.com/longkukuhi/RoboEye/commit/177dbe3a612052656961f13547ac526282f2a6b8)
-
-- **发布 / Published:** `2026-12-04T16:13:41Z`
-- **来源 / Source:** [RoboEye authors](https://github.com/longkukuhi/RoboEye/commit/177dbe3a612052656961f13547ac526282f2a6b8) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `object-identification`, `spatial-intelligence`, `evaluation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `74/100`
-
-### 摘要 / Summary
-
-RoboEye 作者公开了训练权重，并更新评测代码，使其能加载训练好的几何匹配器。系统将机器人抓起物体后的图像与已知物品图库比对，以确认物体身份。
-
-The RoboEye authors published their trained models and updated the evaluation code to load the trained geometric matcher. The system compares views of an item a robot has picked up with a gallery of known objects.
-
-### 技术点 / Technical points
-
-- 二维编码器先检索候选物品，再由训练好的选择器判断哪些样本需要根据三维关键点的几何关系重新排序。
-  - A 2D encoder retrieves plausible matches. A learned selector decides which cases need a second ranking step based on 3D keypoint geometry.
-- 此次发布包括编码器、选择器和匹配器权重。配套数据集提供了仅用抓取图像及使用三视图两套评测的索引。
-  - The release includes the encoder, selector and matcher checkpoints. A companion dataset provides evaluation indexes for pick-only and three-view protocols.
-
-### 为什么重要 / Why it matters
-
-借助这些材料，其他团队可以在 ARMBench 上检验哪些外观近似的物体值得增加一次几何比对。
-
-The artifacts let other teams test when a second geometric check helps distinguish visually similar objects on ARMBench.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/longkuku/RoboEye) · [Evidence 2](https://huggingface.co/datasets/longkuku/ARMBench-RoboLLM-RoboEye)
-
----
-
-<a id="2026-12-04-dpc-world-action-checkpoints"></a>
-## [DPC 发布用于预测、导航规划与机器人控制的世界模型权重](https://huggingface.co/kdwon/DPC)
-
-**English:** [DPC releases world-model checkpoints for forecasting, navigation and robot control](https://huggingface.co/kdwon/DPC)
-
-- **发布 / Published:** `2026-12-04T15:51:14Z`
-- **来源 / Source:** [Denoising Predictive Coding authors](https://huggingface.co/kdwon/DPC) · `primary`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `latent-dynamics`, `planning`, `robotics`, `video-prediction`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-Denoising Predictive Coding 团队发布了面向 Waymo 的预测模型、以动作为条件的 RECON 规划模型，以及多套机器人操作策略。模型在预测场景未来变化的同时学习场景的表征。
-
-The Denoising Predictive Coding team published a Waymo forecasting model, an action-conditioned RECON planning model and robot manipulation policies. The models learn how to represent a scene while learning to predict its future.
-
-### 技术点 / Technical points
-
-- DPC 利用过去的观测对未来的潜在状态去噪，并用该任务学习视觉特征。其 15 亿参数的世界动作模型使用了 4,500 小时的机器人数据进行训练。
-  - DPC learns visual features by using past observations to denoise future latent states. Its 1.5B-parameter world-action model was trained on 4,500 hours of robot data.
-- 此次公开的策略分别在 RoboCasa-365、RoboTwin 2.0 和 DROID 上微调，并附有评测所需的配置和动作归一化统计量。
-  - The release includes policies fine-tuned on RoboCasa-365, RoboTwin 2.0 and DROID, with configurations and action normalization statistics for evaluation.
-
-### 为什么重要 / Why it matters
-
-规划和控制权重一并发布，研究者可以检验同一预测目标在不同环境中学到了哪些可用信息。
-
-Having both planning and control checkpoints allows researchers to test what the same predictive objective learns across different environments.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/kdwonn/DPC) · [Evidence 2](https://huggingface.co/kdwon/DPC/commit/e2522fc961cdcd8fb4ca5679dfca9f81dfd2537c)
-
----
-
-<a id="2026-12-04-ash-robot-policies-jetson"></a>
-## [Multiverse 实测两款压缩版 π0.5 机器人策略在 8 GB Jetson 上的表现](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model)
-
-**English:** [Multiverse measures two compact π0.5 robot policies on an 8 GB Jetson](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model)
-
-- **发布 / Published:** `2026-12-04T15:30:06.171Z`
-- **来源 / Source:** [Multiverse Computing](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `vla`, `edge-inference`, `robotics`, `model-compression`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
-
-### 摘要 / Summary
-
-Multiverse Computing 推出 Ash-Droid 和 Ash-Libero，两者均由 π0.5 压缩并微调而来。团队在 8 GB Jetson Orin Nano Super 上用 TensorRT 测得，两款模型生成一段机器人动作的中位耗时分别为 230 和 221 毫秒。
-
-Multiverse Computing introduced Ash-Droid and Ash-Libero, compressed and fine-tuned variants of π0.5. On an 8 GB Jetson Orin Nano Super, the team measured median times of 230 ms and 221 ms respectively to generate one chunk of robot actions with TensorRT.
-
-### 技术点 / Technical points
-
-- Ash-Droid 有 15.1 亿参数。在团队进行的九项 MolmoSpaces 仿真任务中，它的平均成功率为 30.8%，原版 36.2 亿参数 DROID 权重为 20.5%。
-  - Ash-Droid has 1.51B parameters. In the team’s nine-task MolmoSpaces simulation, it averaged 30.8% success against 20.5% for the original 3.62B-parameter DROID checkpoint.
-- Jetson 测试中，每次决策输入两张相机图像、执行十步去噪。Ash-Droid 每次返回 15 步动作，Ash-Libero 返回 10 步。
-  - The Jetson measurements used two camera images per decision and ten denoising steps. Ash-Droid returned 15 actions per decision and Ash-Libero returned ten.
-
-### 为什么重要 / Why it matters
-
-这些实测值同时给出了嵌入式设备生成新方案的等待时间和每次可执行的动作步数，方便开发者判断它是否适合自己的控制周期。
-
-The measurements give robot developers both the time until a new plan is available and the number of actions that plan covers on an embedded board.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/MultiverseComputingCAI/Ash-DROID) · [Evidence 2](https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO)
-
----
-
-<a id="2026-12-04-vld-wam-four-robot-policies"></a>
-## [VLD-WAM 发布四套通过预测视觉变化学习动作的机器人策略](https://huggingface.co/Robbyant-Research/VLD-WAM)
-
-**English:** [VLD-WAM releases four robot policies trained to predict visual change](https://huggingface.co/Robbyant-Research/VLD-WAM)
-
-- **发布 / Published:** `2026-12-04T07:57:45Z`
-- **来源 / Source:** [Robbyant Research and collaborators](https://huggingface.co/Robbyant-Research/VLD-WAM) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
-- **标签 / Tags:** `robotics`, `latent-dynamics`, `manipulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
-
-### 摘要 / Summary
-
-Robbyant、北京大学和北京通用人工智能研究院的研究者发布了四套 VLD-WAM 机器人操作策略。模型通过一次前向计算预测不同观测帧之间的视觉特征变化，并用这一信号学习动作。
-
-Researchers at Robbyant, Peking University and BIGAI released four VLD-WAM manipulation policies. The training signal is the change in visual features between frames, which the model predicts in a single forward pass.
-
-### 技术点 / Technical points
-
-- 四套权重分别面向 RoboCasa-GR1、LIBERO、Simpler-Env 和 RoboTwin 2.0，每套均附有对应的配置与动作归一化统计量。
-  - The four checkpoints cover RoboCasa-GR1, LIBERO, Simpler-Env and RoboTwin 2.0. Each ships with its own configuration and action normalization statistics.
-- RoboTwin 策略每次输出并执行 16 步动作，其余三套策略每次执行 8 步。
-  - The RoboTwin policy outputs and executes 16 actions per chunk. The other three use chunks of eight.
-
-### 为什么重要 / Why it matters
-
-这些权重让研究者可以跨多个仿真环境检验视觉变化能否指导操作策略学习，推理时也省去了逐步生成未来视频的开销。
-
-The four checkpoints make it possible to evaluate visual change as a training signal for manipulation across several simulators without rendering a future video at each step.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/robbyant-research/VLD-WAM) · [Evidence 2](https://huggingface.co/Robbyant-Research/VLD-WAM/commit/b62a774b3de25a1410f828e3168de8ea3ad528e8)
-
----
-
-<a id="2026-12-04-codex-terminal-cloud-task-recovery"></a>
-## [Codex 0.174.0 支持在终端接续云端会话并补回断线期间的回复](https://github.com/openai/codex/releases/tag/rust-v0.174.0)
-
-**English:** [Codex 0.174.0 brings cloud sessions into the terminal and recovers missed replies](https://github.com/openai/codex/releases/tag/rust-v0.174.0)
-
-- **发布 / Published:** `2026-12-04T02:05:06Z`
-- **来源 / Source:** [OpenAI](https://github.com/openai/codex/releases/tag/rust-v0.174.0) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `coding-agents`, `agent-runtime`, `session-recovery`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
-
-### 摘要 / Summary
-
-Codex 终端现在可以新建或恢复云端会话，并将已连接的云端任务与本地任务一起显示。终端重连后，可先补回断线期间的回复，再发送本地排队的消息。
-
-The Codex terminal can start or resume a cloud chat and show connected cloud tasks alongside local ones. When the terminal reconnects, it can recover missed replies before sending messages that were waiting locally.
-
-### 技术点 / Technical points
-
-- 新建云端会话时可以指定环境，终端会按项目记住这一选择。
-  - Users can choose the cloud environment for a new chat. The terminal remembers the selected environment for each project.
-- 云连接中断时会保留草稿。本地对话历史同步完成后，才会发出排队的后续消息。
-  - A draft survives a cloud disconnect, and a queued follow-up waits until the local conversation history has caught up.
-
-### 为什么重要 / Why it matters
-
-开发者可以在终端接续远程智能体任务，让对话先补齐最近的回复，再交付下一条指令。
-
-Developers can pick up a remote agent task from their terminal with its recent replies in view before the next instruction reaches it.

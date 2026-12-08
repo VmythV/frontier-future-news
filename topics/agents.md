@@ -2,6 +2,42 @@
 
 # Agents / 智能体
 
+<a id="2026-12-07-qwen-code-extension-subagent-round-limits"></a>
+## [Qwen Code 0.29.6 支持限制扩展子智能体在单个回合内调用模型的轮数](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6)
+
+**English:** [Qwen Code 0.29.6 enforces model-round limits for extension subagents](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6)
+
+- **发布 / Published:** `2026-12-07T16:11:35Z`
+- **来源 / Source:** [Qwen Code](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `multi-agent`, `reliability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `76/100`
+
+### 摘要 / Summary
+
+Qwen Code 0.29.6 允许扩展为其子智能体设置单个回合内的模型调用轮数上限。会话恢复或由其他工作进程接管后，该上限仍然有效。
+
+Qwen Code 0.29.6 lets an extension declare a per-turn model-round limit for its subagent. The runtime retains the limit when a session is recovered or taken over by another worker.
+
+### 技术点 / Technical points
+
+- 扩展编译器会校验 maxTurns。运行时也设有上限时，子智能体取更严格的值，父会话仍使用自己的预算。
+  - The extension compiler validates maxTurns. If the runtime also sets a limit, the subagent uses the tighter bound and the parent keeps its own budget.
+- 等待工作进程接手的已恢复回合也会占用名额，避免调度器把同一份容量分配两次。
+  - A recovered turn waiting for a worker now occupies a slot, so the scheduler cannot hand out the same capacity twice.
+
+### 为什么重要 / Why it matters
+
+开发者可以限制扩展接手的工作量，并在工作进程重启后继续执行同一约束。
+
+Developers can bound the work delegated to an extension and preserve that constraint when a worker restarts.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/QwenLM/qwen-code/pull/19280) · [Evidence 2](https://github.com/QwenLM/qwen-code/pull/19313)
+
+---
+
 <a id="2026-12-06-qwen-code-session-javascript-runtime"></a>
 ## [Qwen Code 0.29.5 支持在同一会话的多次工具调用间保留 JavaScript 状态](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5)
 
@@ -35,6 +71,43 @@ A coding agent can reuse data it has already parsed across several tool calls, s
 ### 链接 / Links
 
 [Evidence 1](https://github.com/QwenLM/qwen-code/pull/18997) · [Evidence 2](https://github.com/QwenLM/qwen-code/pull/18155)
+
+---
+
+<a id="2026-12-06-mini-frontier-lab-agent-training-benchmark"></a>
+## [Mini-Frontier-Lab 用 29 项任务检验智能体训练和改进语言模型的能力](https://github.com/facebookresearch/Mini-Frontier-Lab)
+
+**English:** [Mini-Frontier-Lab tests whether agents can train and improve language models](https://github.com/facebookresearch/Mini-Frontier-Lab)
+
+- **发布 / Published:** `2026-12-06T03:13:06Z`
+- **来源 / Source:** [Meta FAIR and collaborators](https://github.com/facebookresearch/Mini-Frontier-Lab) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `model-training`, `long-horizon`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `92/100`
+
+### 摘要 / Summary
+
+Meta FAIR 与合作者公开了 29 项语言模型研发任务，覆盖预训练到推理服务。在受测的 8 个模型中，Fable 5.2 达到专家参考水平的比例最高，58 次试验中有 2 次达标（3.4%）。
+
+Meta FAIR and collaborators opened a benchmark covering 29 language-model research tasks, from pretraining to serving. Across eight models tested, Fable 5.2 reached the expert reference level most often, in 2 of 58 trials (3.4%).
+
+### 技术点 / Technical points
+
+- 每项任务设有算力预算，评分程序根据参考结果评估智能体实际交付的产物。
+  - Each task has a compute budget and a reference result that the grader uses to assess what the agent actually produced.
+- 五阶段评测从随机初始化开始，把每一阶段产出的模型交给下一阶段，直至完成对齐。
+  - In a five-stage evaluation, the model produced by one stage becomes the starting point for the next, from random initialization through alignment.
+
+### 为什么重要 / Why it matters
+
+多个训练阶段串联后，可以观察早期决策对后续阶段的影响，补充单项任务评分。
+
+The linked stages expose the downstream cost of an early training decision that would be invisible in a single-task score.
+
+### 链接 / Links
+
+[Evidence 1](https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf) · [Evidence 2](https://api.github.com/repos/facebookresearch/Mini-Frontier-Lab)
+[Discussion 1](https://news.ycombinator.com/item?id=50788424)
 
 ---
 
