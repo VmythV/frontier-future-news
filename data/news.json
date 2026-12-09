@@ -34719,6 +34719,473 @@
         "technical_depth": 15,
         "traction": 0
       }
+    },
+    {
+      "id": "2026-12-07-paraomniagent-parallel-video-analysis",
+      "published_at": "2026-12-07T06:26:46Z",
+      "collected_at": "2026-12-09T00:05:22Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "multi-agent",
+        "tool-use",
+        "video-understanding"
+      ],
+      "title_en": "ParaOmniAgent delegates parts of a video question to parallel agents",
+      "title_zh": "ParaOmniAgent 让多个子智能体并行查找长视频中的证据",
+      "summary_en": "ParaOmniAgent chooses which images and audio segments to inspect and delegates independent questions to other agents. The authors report a 16.2 percentage point average gain over their end-to-end baseline on temporal grounding, alongside lower overall token use across the four task families.",
+      "summary_zh": "ParaOmniAgent 根据问题决定看哪些画面、听哪些片段，并把可独立回答的子问题交给其他智能体。作者报告，相比端到端基线，系统在时间定位任务上平均提高 16.2 个百分点，四类任务的总 token 用量也更少。",
+      "tech_points_en": [
+        "Each delegate works in a separate context and reports in text. The main agent can retain the raw media it inspected for later reasoning.",
+        "During training, feedback on the main agent’s full trajectory also guides how work is delegated and how subagents inspect the media."
+      ],
+      "tech_points_zh": [
+        "子智能体各自处理音视频片段并返回文字结论，主智能体可保留自己读取的原始音视频，供后续推理使用。",
+        "训练时，主智能体整次任务的反馈同时用于改进任务分配和子智能体的观察策略。"
+      ],
+      "why_it_matters_en": "Evidence in a long recording can last only seconds. These tests measure how well an agent spends its context budget on the relevant moments.",
+      "why_it_matters_zh": "长视频里的关键证据可能只出现几秒。这项评测衡量智能体能否把有限的上下文用在相关片段上。",
+      "source": {
+        "name": "ParaOmniAgent authors (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.10424",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://kd-tao.github.io/ParaOmniAgent/"
+      ],
+      "confidence": "high",
+      "score": 85,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 24,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 2
+      }
+    },
+    {
+      "id": "2026-12-07-robodeliberator-humanoid-task-benchmark",
+      "published_at": "2026-12-07T07:58:36Z",
+      "collected_at": "2026-12-09T00:05:22Z",
+      "categories": [
+        "embodied-ai",
+        "agents"
+      ],
+      "tags": [
+        "benchmark",
+        "humanoid",
+        "simulation",
+        "reasoning",
+        "memory"
+      ],
+      "title_en": "RoboDeliberator tests observation, memory and recovery across 240 simulated robot tasks",
+      "title_zh": "RoboDeliberator 用 240 个仿真任务测试机器人如何观察、记忆和纠错",
+      "summary_en": "The authors evaluated 24 agent configurations through a common interface for a simulated humanoid. GPT-6 Astra with Codex matched the human average of 85.0% on tasks isolating one capability. On the 20 tasks that required combining capabilities, it succeeded 60.0% of the time, compared with 93.3% for people.",
+      "summary_zh": "作者让 24 种智能体配置通过同一套动作接口控制仿真人形机器人。表现最好的 GPT-6 Astra 搭配 Codex 在单项能力任务上达到人类平均成绩 85.0%，但在需要协调多项能力的 20 个任务上，成功率为 60.0%，人类为 93.3%。",
+      "tech_points_en": [
+        "The three tiers test basic interactions, individual capabilities and coordination across dependent steps.",
+        "Agents act on first-person views and execution feedback. Traces revealed repeated attempts at blocked actions and missed completion checks."
+      ],
+      "tech_points_zh": [
+        "任务分三级，分别测试基本交互、单项能力，以及多个步骤之间的协调。",
+        "智能体根据第一人称画面和动作反馈作答。轨迹分析发现了重复受阻动作和漏检任务结果等错误。"
+      ],
+      "why_it_matters_en": "Using the same interface across tiers helps distinguish a weak individual capability from difficulty combining several during a task.",
+      "why_it_matters_zh": "同一接口下的分层成绩有助于区分机器人是缺少某项能力，还是无法在连续操作中把几项能力配合起来。",
+      "source": {
+        "name": "RoboDeliberator authors (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.10561",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [],
+      "confidence": "high",
+      "score": 83,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 23,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-07-dejavubench-agent-memory",
+      "published_at": "2026-12-07T11:44:52Z",
+      "collected_at": "2026-12-09T00:05:22Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "benchmark",
+        "memory",
+        "continual-learning"
+      ],
+      "title_en": "DejaVuBench finds that external memory cuts exploration without consistent gains in task success",
+      "title_zh": "DejaVuBench 发现，外部记忆可减少重复探索，但未稳定提高任务成功率",
+      "summary_en": "Across six task suites and nine models, the researchers tested whether agents could reuse earlier experience. External memory reduced the cost of exploration, but runs retained different lessons and their success rates diverged.",
+      "summary_zh": "研究团队用六组工作任务和九个模型测试智能体能否复用经验。外部记忆减少了重新探索的开销，但不同运行所保留的经验差异很大，任务成功率也随之分化。",
+      "tech_points_en": [
+        "Continual-learning runs processed 6 million to 35 million new tokens and included rule changes and unrelated interruptions.",
+        "On repeated attempts at one task, memory did not consistently beat independent trials. The outcome depended on the model and on how detailed and frequent the verifier feedback was."
+      ],
+      "tech_points_zh": [
+        "连续任务每次运行会处理 600 万至 3500 万个新 token，期间会引入规则变更和无关任务。",
+        "同一任务反复执行时，带记忆的重试也未稳定超过多次独立尝试。结果取决于模型，以及验证反馈的详尽程度和频率。"
+      ],
+      "why_it_matters_en": "For long-running agents, the benchmark lets developers measure saved exploration and completed tasks separately.",
+      "why_it_matters_zh": "部署长期运行的智能体时，减少重复工作和提高最终完成率是两个可以分别检验的目标。",
+      "source": {
+        "name": "DejaVuBench authors (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.10884",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 23,
+        "novelty": 18,
+        "technical_depth": 14,
+        "traction": 2
+      }
+    },
+    {
+      "id": "2026-12-07-reembody-cross-robot-demonstrations",
+      "published_at": "2026-12-07T13:01:45Z",
+      "collected_at": "2026-12-09T00:05:22Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "manipulation",
+        "sim-to-real",
+        "imitation-learning"
+      ],
+      "title_en": "ReEmbody transfers demonstrations to two real robots with 78.3% and 85.0% mean success",
+      "title_zh": "ReEmbody 将已有演示转给新机器人，在两台真机上取得 78.3% 和 85.0% 的平均成功率",
+      "summary_en": "The Peking University team converted demonstrations from a source robot into camera observations and actions for a different robot, then fine-tuned policies on the generated data. Across three physical tasks, the Astribot S1 averaged 78.3% success and the dual-arm Franka 85.0%, without task demonstrations from either target robot.",
+      "summary_zh": "北京大学团队把源机器人的演示转换成适合另一台机器人的相机画面和动作，用生成的数据微调策略。三项实物操作测试中，Astribot S1 和双臂 Franka 分别达到 78.3% 和 85.0% 的平均成功率，训练无需采集目标机器人的任务演示。",
+      "tech_points_en": [
+        "Replaying the source demonstrations supplies contact and timing cues. Physical feedback guides revisions to grasps and motions for the target robot.",
+        "Each robot had 20 trials per task on the cup, block and drawer tasks."
+      ],
+      "tech_points_zh": [
+        "系统重放源演示，提取接触顺序和时机，再根据物理反馈调整适合目标机器人的抓取和运动。",
+        "每台真机在杯子、积木和抽屉三项任务上分别测试 20 次。"
+      ],
+      "why_it_matters_en": "The results show how existing demonstrations can train a policy even after the robot mechanics or camera views change.",
+      "why_it_matters_zh": "这项实验证明，机械结构和相机视角不同的机器人也能复用已有演示，并给出了两台真机上的成功率。",
+      "source": {
+        "name": "ReEmbody authors (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.11007",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://dagroup-pku.github.io/ReEmbody.github.io/"
+      ],
+      "confidence": "high",
+      "score": 91,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 3
+      }
+    },
+    {
+      "id": "2026-12-07-seoul-drive-model-programmable-traffic",
+      "published_at": "2026-12-07T14:49:11Z",
+      "collected_at": "2026-12-09T00:05:22Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "simulation",
+        "video-generation",
+        "multi-agent",
+        "traffic"
+      ],
+      "title_en": "Seoul Drive Model renders one simulated traffic scenario from different vehicles",
+      "title_zh": "Seoul Drive Model 将首尔交通仿真与多车视角视频生成相结合",
+      "summary_en": "Researchers from KAIST, NAVER and partner institutions coupled Seoul lane maps, signals and traffic measurements to a simulator and rendered driving video using street imagery. A natural-language request can change a scenario, which can then be viewed from different vehicles and starting times.",
+      "summary_zh": "KAIST、NAVER 等机构的研究者把首尔的车道地图、信号和交通流量接入仿真，再根据街景图像生成驾驶视频。用户可以用自然语言改变一个场景，从不同车辆和时间点查看同一次仿真。",
+      "tech_points_en": [
+        "One agent writes and revises the scenario program using the simulated outcome. Agents driving surrounding vehicles respond to their own observations.",
+        "The renderer shares cached vehicle and scene appearance across separately generated views of the same event."
+      ],
+      "tech_points_zh": [
+        "一个智能体把请求写成可执行的场景程序，并依据仿真结果修正它。周围车辆各自根据可见信息驾驶。",
+        "不同视角共用车辆和场景的外观缓存，使同一辆车在分别生成的镜头中保持一致。"
+      ],
+      "why_it_matters_en": "Researchers can vary traffic conditions and inspect how vehicles respond to the same event from multiple viewpoints.",
+      "why_it_matters_zh": "研究者可以改变交通条件，再从多个视角检查车辆对同一事件的反应。",
+      "source": {
+        "name": "Seoul Drive Model authors (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.11222",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://seoul-drive-model.github.io/"
+      ],
+      "confidence": "high",
+      "score": 90,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 14,
+        "traction": 4
+      }
+    },
+    {
+      "id": "2026-12-07-jepa-short-hop-planning",
+      "published_at": "2026-12-07T18:11:55Z",
+      "collected_at": "2026-12-09T00:05:22Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "planning",
+        "latent-dynamics",
+        "model-based-rl",
+        "benchmark"
+      ],
+      "title_en": "Short waypoints improve long-horizon JEPA planning on PushT",
+      "title_zh": "把远目标拆成短程路点，提高了 JEPA 在 PushT 上的规划成功率",
+      "summary_en": "Tal Oved and Lior Wolf built a waypoint graph from offline trajectories and asked an existing JEPA world model to plan only as far as the next waypoint. In paired PushT simulations with the goal 75 steps away, HamJEPA’s success rate rose from 15% to 63% without retraining.",
+      "summary_zh": "Tal Oved 和 Lior Wolf 用离线轨迹建立路点图，让已有的 JEPA 世界模型每次只规划到下一个路点。在配对的 PushT 仿真测试中，目标距离为 75 步时，HamJEPA 的成功率由 15% 升至 63%，全程无需重新训练模型。",
+      "tech_points_en": [
+        "The graph keeps recorded transitions and uses the learned representation to identify connections between trajectories.",
+        "The authors compared planners on 200 paired episodes. For goals 50 steps away, success rose from 29% to 70%."
+      ],
+      "tech_points_zh": [
+        "图中保留数据里实际发生的状态转移，并用潜在表示识别不同轨迹中可相连的状态。",
+        "作者在 200 个配对回合上比较规划方法，在 50 步目标条件下，成功率从 29% 提高到 70%。"
+      ],
+      "why_it_matters_en": "The comparison tests how much long-range planning can improve while holding the learned dynamics fixed.",
+      "why_it_matters_zh": "这些对照实验可以用来判断，远距离任务中的错误有多少能通过更换规划方式解决。",
+      "source": {
+        "name": "Tal Oved and Lior Wolf (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.11606",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [],
+      "confidence": "high",
+      "score": 84,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 23,
+        "novelty": 17,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-07-r-hdlo-learned-hose-routing",
+      "published_at": "2026-12-07T18:29:10Z",
+      "collected_at": "2026-12-09T00:05:22Z",
+      "categories": [
+        "embodied-ai",
+        "world-models"
+      ],
+      "tags": [
+        "robotics",
+        "manipulation",
+        "model-predictive-control",
+        "sim-to-real"
+      ],
+      "title_en": "R-HDLO learns hose dynamics across four simulators for physical routing",
+      "title_zh": "R-HDLO 用四种仿真器学习软管动力学，并在实物布管时重新规划",
+      "summary_en": "The team trained a graph model on four physics simulators to predict hose deformation, then inferred the properties of an unfamiliar hose through interaction. Across two physical routing goals, the authors report 62.5% mean success and about 1.07 seconds per replanning step.",
+      "summary_zh": "研究团队用四种物理仿真器的数据训练图模型预测软管形变，再让机器人通过实际交互估计新软管的力学特性。在两个实物布管目标上，团队报告平均成功率为 62.5%，每步重新规划约需 1.07 秒。",
+      "tech_points_en": [
+        "The controller samples candidate actions, predicts the hose motion with the adapted dynamics model and selects the next action.",
+        "In simulated routing, the model trained across simulators succeeded in 81.3% of trials, against 25.0% for the best single-source learned model."
+      ],
+      "tech_points_zh": [
+        "控制器用调整后的动力学模型预估候选动作会把软管推向哪里，再选择下一步动作。",
+        "在仿真布管测试中，四种来源联合训练的模型成功率为 81.3%，表现最好的单一来源模型为 25.0%。"
+      ],
+      "why_it_matters_en": "Hoses of different stiffness can respond differently to the same motion. The physical trials test how well a controller adapts when the material changes.",
+      "why_it_matters_zh": "软管刚度和弯曲方式会影响同一动作的结果，实物试验衡量了控制器在遇到新材料时的适应能力。",
+      "source": {
+        "name": "R-HDLO authors (arXiv)",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.11634",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://routing-hose.github.io/"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-08-aptmem-world-model-memory-weights",
+      "published_at": "2026-12-08T11:16:49Z",
+      "collected_at": "2026-12-09T00:05:22Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "memory",
+        "video-generation",
+        "benchmark"
+      ],
+      "title_en": "AptMem releases memory compression weights for revisiting scenes in generated video",
+      "title_zh": "AptMem 发布世界模型记忆压缩权重，可在镜头重访时还原场景",
+      "summary_en": "AptMem released four memory codec weights for LingBot-World v2 that allow part of the visual history to be stored as learned summaries. On Navigation158, the authors report an overall score of 78.30 with AptMem and 78.13 with the full history, using the same seed.",
+      "summary_zh": "AptMem 发布了用于 LingBot-World v2 的四份记忆编解码权重，可将部分历史画面压缩为学习得到的摘要。在作者的 Navigation158 测试中，AptMem 的综合得分为 78.30，保留全部历史缓存时为 78.13，两组使用相同的随机种子。",
+      "tech_points_en": [
+        "Attention heads can draw on original visual examples or learned summaries to recover scene details when the camera returns.",
+        "For a 381-frame generation run on one B200, the retained key-value cache fell from 110.45 GiB to 27.34 GiB."
+      ],
+      "tech_points_zh": [
+        "不同注意力头可以使用原始视觉样本或学习得到的摘要，以便镜头返回时恢复场景细节。",
+        "在单张 B200 生成 381 帧的测试中，保留的键值缓存从 110.45 GiB 降至 27.34 GiB。"
+      ],
+      "why_it_matters_en": "With the released weights, other teams can measure how compressing history affects consistency on their own camera paths.",
+      "why_it_matters_zh": "公开权重让其他团队可以直接测量，在各自的相机轨迹上压缩历史缓存会损失多少场景一致性。",
+      "source": {
+        "name": "AptMem (Hugging Face)",
+        "type": "primary",
+        "url": "https://huggingface.co/mxuang/AptMem",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/mxuang/AptMem/commit/15c52d51f363a2e1defe4d000bb3220e1e9a43c8",
+        "https://aswhalefall.github.io/AptMem/"
+      ],
+      "confidence": "high",
+      "score": 83,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-08-foretargeting-object-forecast-checkpoints",
+      "published_at": "2026-12-08T20:42:05Z",
+      "collected_at": "2026-12-09T00:05:22Z",
+      "categories": [
+        "embodied-ai",
+        "world-models"
+      ],
+      "tags": [
+        "robotics",
+        "dexterous-manipulation",
+        "imitation-learning",
+        "model-predictive-control"
+      ],
+      "title_en": "Foretargeting releases weights for forecasting object motion from human hand actions",
+      "title_zh": "Foretargeting 发布从人手动作预测物体运动的模型权重",
+      "summary_en": "The Foretargeting team released its object-motion forecaster and behavior-cloning policies for two tasks. The method predicts how human hand actions would translate and rotate an object, then uses the forecast as a target for the robot hand’s controller.",
+      "summary_zh": "Foretargeting 团队发布了物体运动预测器和两项任务的行为克隆策略。系统先预测人的手部动作会让物体如何平移和旋转，再以这条预测轨迹为目标，通过控制器求出机器人手部的动作。",
+      "tech_points_en": [
+        "The main forecaster has 11.5 million parameters and runs at 10 Hz. The release also includes forecasters from the paper’s ablations.",
+        "The model repository includes policy weights and configurations for sweeping with a brush and pouring an apple into a bowl."
+      ],
+      "tech_points_zh": [
+        "主预测器有 1150 万个参数，工作频率为 10 Hz。发布内容还包括论文中用于比较不同设计的预测器。",
+        "模型库提供用刷子清扫、将苹果倒入碗中两项任务的策略权重和配套配置文件。"
+      ],
+      "why_it_matters_en": "Researchers can test the motion forecast and the robot controller separately to see where errors enter the transfer from human demonstrations.",
+      "why_it_matters_zh": "这些权重让研究者可以分别测试物体运动预测和机器人动作控制，定位从人手演示迁移时误差出现在哪个环节。",
+      "source": {
+        "name": "Foretargeting (Hugging Face)",
+        "type": "primary",
+        "url": "https://huggingface.co/irmakguzey/foretargeting-model",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/irmakguzey/foretargeting-model/commit/d73664ddc655f9c3bc44ffb3ef9c0bf8677d55f5",
+        "https://foretargeting.github.io/"
+      ],
+      "confidence": "high",
+      "score": 84,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-08-hoiworld-hand-object-video-weights",
+      "published_at": "2026-12-08T22:18:04Z",
+      "collected_at": "2026-12-09T00:05:22Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "hand-object-interaction",
+        "video-generation",
+        "action-conditioning"
+      ],
+      "title_en": "HOIWorld releases two adapters for controlling first-person video with hand or object trajectories",
+      "title_zh": "HOIWorld 发布可用手部或物体轨迹控制第一人称视频的两组权重",
+      "summary_en": "The HOIWorld team released adapters for the high- and low-noise stages of its video diffusion model. Given a reference image and camera motion, the model generates 49 frames of first-person interaction under a specified hand trajectory, an object trajectory or both.",
+      "summary_zh": "HOIWorld 团队发布了视频扩散模型高噪声和低噪声阶段的两组适配器。给定参考画面、相机运动以及手部或物体轨迹，模型可生成 49 帧第一人称交互视频，也支持同时指定手和物体的运动。",
+      "tech_points_en": [
+        "The control signal records multiple surfaces along each camera ray, allowing hidden parts of the fingers or object to influence video generation.",
+        "The adapters were trained on HOT3D and support video generation at 832 × 480."
+      ],
+      "tech_points_zh": [
+        "控制信号记录同一相机射线穿过的多层表面，使被遮挡的手指或物体部分仍能影响视频生成。",
+        "两组适配器在 HOT3D 数据上训练，输出视频分辨率为 832 × 480。"
+      ],
+      "why_it_matters_en": "Conditioning on object motion lets researchers inspect the hand movements the model predicts for a given manipulation outcome.",
+      "why_it_matters_zh": "给定物体运动时，模型会补出与之对应的手部动作，方便研究者比较哪些抓取方式可能产生相同的结果。",
+      "source": {
+        "name": "HOIWorld (Hugging Face)",
+        "type": "primary",
+        "url": "https://huggingface.co/adirik/HOIWorld",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/adirik/HOIWorld/commit/b78cc9ffa4c86ec76612b45de3632e7c1033aa52",
+        "https://alaradirik.github.io/hoiworld/"
+      ],
+      "confidence": "high",
+      "score": 83,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
     }
   ]
 }

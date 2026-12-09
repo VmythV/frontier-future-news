@@ -38,6 +38,106 @@ Developers can bound the work delegated to an extension and preserve that constr
 
 ---
 
+<a id="2026-12-07-dejavubench-agent-memory"></a>
+## [DejaVuBench 发现，外部记忆可减少重复探索，但未稳定提高任务成功率](https://arxiv.org/abs/2612.10884)
+
+**English:** [DejaVuBench finds that external memory cuts exploration without consistent gains in task success](https://arxiv.org/abs/2612.10884)
+
+- **发布 / Published:** `2026-12-07T11:44:52Z`
+- **来源 / Source:** [DejaVuBench authors (arXiv)](https://arxiv.org/abs/2612.10884) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `memory`, `continual-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+研究团队用六组工作任务和九个模型测试智能体能否复用经验。外部记忆减少了重新探索的开销，但不同运行所保留的经验差异很大，任务成功率也随之分化。
+
+Across six task suites and nine models, the researchers tested whether agents could reuse earlier experience. External memory reduced the cost of exploration, but runs retained different lessons and their success rates diverged.
+
+### 技术点 / Technical points
+
+- 连续任务每次运行会处理 600 万至 3500 万个新 token，期间会引入规则变更和无关任务。
+  - Continual-learning runs processed 6 million to 35 million new tokens and included rule changes and unrelated interruptions.
+- 同一任务反复执行时，带记忆的重试也未稳定超过多次独立尝试。结果取决于模型，以及验证反馈的详尽程度和频率。
+  - On repeated attempts at one task, memory did not consistently beat independent trials. The outcome depended on the model and on how detailed and frequent the verifier feedback was.
+
+### 为什么重要 / Why it matters
+
+部署长期运行的智能体时，减少重复工作和提高最终完成率是两个可以分别检验的目标。
+
+For long-running agents, the benchmark lets developers measure saved exploration and completed tasks separately.
+
+---
+
+<a id="2026-12-07-robodeliberator-humanoid-task-benchmark"></a>
+## [RoboDeliberator 用 240 个仿真任务测试机器人如何观察、记忆和纠错](https://arxiv.org/abs/2612.10561)
+
+**English:** [RoboDeliberator tests observation, memory and recovery across 240 simulated robot tasks](https://arxiv.org/abs/2612.10561)
+
+- **发布 / Published:** `2026-12-07T07:58:36Z`
+- **来源 / Source:** [RoboDeliberator authors (arXiv)](https://arxiv.org/abs/2612.10561) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `benchmark`, `humanoid`, `simulation`, `reasoning`, `memory`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+作者让 24 种智能体配置通过同一套动作接口控制仿真人形机器人。表现最好的 GPT-6 Astra 搭配 Codex 在单项能力任务上达到人类平均成绩 85.0%，但在需要协调多项能力的 20 个任务上，成功率为 60.0%，人类为 93.3%。
+
+The authors evaluated 24 agent configurations through a common interface for a simulated humanoid. GPT-6 Astra with Codex matched the human average of 85.0% on tasks isolating one capability. On the 20 tasks that required combining capabilities, it succeeded 60.0% of the time, compared with 93.3% for people.
+
+### 技术点 / Technical points
+
+- 任务分三级，分别测试基本交互、单项能力，以及多个步骤之间的协调。
+  - The three tiers test basic interactions, individual capabilities and coordination across dependent steps.
+- 智能体根据第一人称画面和动作反馈作答。轨迹分析发现了重复受阻动作和漏检任务结果等错误。
+  - Agents act on first-person views and execution feedback. Traces revealed repeated attempts at blocked actions and missed completion checks.
+
+### 为什么重要 / Why it matters
+
+同一接口下的分层成绩有助于区分机器人是缺少某项能力，还是无法在连续操作中把几项能力配合起来。
+
+Using the same interface across tiers helps distinguish a weak individual capability from difficulty combining several during a task.
+
+---
+
+<a id="2026-12-07-paraomniagent-parallel-video-analysis"></a>
+## [ParaOmniAgent 让多个子智能体并行查找长视频中的证据](https://arxiv.org/abs/2612.10424)
+
+**English:** [ParaOmniAgent delegates parts of a video question to parallel agents](https://arxiv.org/abs/2612.10424)
+
+- **发布 / Published:** `2026-12-07T06:26:46Z`
+- **来源 / Source:** [ParaOmniAgent authors (arXiv)](https://arxiv.org/abs/2612.10424) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `tool-use`, `video-understanding`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+ParaOmniAgent 根据问题决定看哪些画面、听哪些片段，并把可独立回答的子问题交给其他智能体。作者报告，相比端到端基线，系统在时间定位任务上平均提高 16.2 个百分点，四类任务的总 token 用量也更少。
+
+ParaOmniAgent chooses which images and audio segments to inspect and delegates independent questions to other agents. The authors report a 16.2 percentage point average gain over their end-to-end baseline on temporal grounding, alongside lower overall token use across the four task families.
+
+### 技术点 / Technical points
+
+- 子智能体各自处理音视频片段并返回文字结论，主智能体可保留自己读取的原始音视频，供后续推理使用。
+  - Each delegate works in a separate context and reports in text. The main agent can retain the raw media it inspected for later reasoning.
+- 训练时，主智能体整次任务的反馈同时用于改进任务分配和子智能体的观察策略。
+  - During training, feedback on the main agent’s full trajectory also guides how work is delegated and how subagents inspect the media.
+
+### 为什么重要 / Why it matters
+
+长视频里的关键证据可能只出现几秒。这项评测衡量智能体能否把有限的上下文用在相关片段上。
+
+Evidence in a long recording can last only seconds. These tests measure how well an agent spends its context budget on the relevant moments.
+
+### 链接 / Links
+
+[Evidence 1](https://kd-tao.github.io/ParaOmniAgent/)
+
+---
+
 <a id="2026-12-06-qwen-code-session-javascript-runtime"></a>
 ## [Qwen Code 0.29.5 支持在同一会话的多次工具调用间保留 JavaScript 状态](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5)
 

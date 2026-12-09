@@ -2,6 +2,42 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-08-foretargeting-object-forecast-checkpoints"></a>
+## [Foretargeting 发布从人手动作预测物体运动的模型权重](https://huggingface.co/irmakguzey/foretargeting-model)
+
+**English:** [Foretargeting releases weights for forecasting object motion from human hand actions](https://huggingface.co/irmakguzey/foretargeting-model)
+
+- **发布 / Published:** `2026-12-08T20:42:05Z`
+- **来源 / Source:** [Foretargeting (Hugging Face)](https://huggingface.co/irmakguzey/foretargeting-model) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `imitation-learning`, `model-predictive-control`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+Foretargeting 团队发布了物体运动预测器和两项任务的行为克隆策略。系统先预测人的手部动作会让物体如何平移和旋转，再以这条预测轨迹为目标，通过控制器求出机器人手部的动作。
+
+The Foretargeting team released its object-motion forecaster and behavior-cloning policies for two tasks. The method predicts how human hand actions would translate and rotate an object, then uses the forecast as a target for the robot hand’s controller.
+
+### 技术点 / Technical points
+
+- 主预测器有 1150 万个参数，工作频率为 10 Hz。发布内容还包括论文中用于比较不同设计的预测器。
+  - The main forecaster has 11.5 million parameters and runs at 10 Hz. The release also includes forecasters from the paper’s ablations.
+- 模型库提供用刷子清扫、将苹果倒入碗中两项任务的策略权重和配套配置文件。
+  - The model repository includes policy weights and configurations for sweeping with a brush and pouring an apple into a bowl.
+
+### 为什么重要 / Why it matters
+
+这些权重让研究者可以分别测试物体运动预测和机器人动作控制，定位从人手演示迁移时误差出现在哪个环节。
+
+Researchers can test the motion forecast and the robot controller separately to see where errors enter the transfer from human demonstrations.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/irmakguzey/foretargeting-model/commit/d73664ddc655f9c3bc44ffb3ef9c0bf8677d55f5) · [Evidence 2](https://foretargeting.github.io/)
+
+---
+
 <a id="2026-12-07-myodyssey-musculoskeletal-policy-release"></a>
 ## [Myodyssey 发布动作跟踪策略，用 354 块模拟肌肉复现人体运动](https://github.com/NJITBioDynamics/myodyssey/releases/tag/v0.1.0)
 
@@ -35,6 +71,42 @@ Access to both training stages makes it possible to test what terrain training a
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/BioDynamicsLab-NJIT/myodyssey-fullbody) · [Evidence 2](https://arxiv.org/abs/2611.40448)
+
+---
+
+<a id="2026-12-07-r-hdlo-learned-hose-routing"></a>
+## [R-HDLO 用四种仿真器学习软管动力学，并在实物布管时重新规划](https://arxiv.org/abs/2612.11634)
+
+**English:** [R-HDLO learns hose dynamics across four simulators for physical routing](https://arxiv.org/abs/2612.11634)
+
+- **发布 / Published:** `2026-12-07T18:29:10Z`
+- **来源 / Source:** [R-HDLO authors (arXiv)](https://arxiv.org/abs/2612.11634) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `model-predictive-control`, `sim-to-real`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+研究团队用四种物理仿真器的数据训练图模型预测软管形变，再让机器人通过实际交互估计新软管的力学特性。在两个实物布管目标上，团队报告平均成功率为 62.5%，每步重新规划约需 1.07 秒。
+
+The team trained a graph model on four physics simulators to predict hose deformation, then inferred the properties of an unfamiliar hose through interaction. Across two physical routing goals, the authors report 62.5% mean success and about 1.07 seconds per replanning step.
+
+### 技术点 / Technical points
+
+- 控制器用调整后的动力学模型预估候选动作会把软管推向哪里，再选择下一步动作。
+  - The controller samples candidate actions, predicts the hose motion with the adapted dynamics model and selects the next action.
+- 在仿真布管测试中，四种来源联合训练的模型成功率为 81.3%，表现最好的单一来源模型为 25.0%。
+  - In simulated routing, the model trained across simulators succeeded in 81.3% of trials, against 25.0% for the best single-source learned model.
+
+### 为什么重要 / Why it matters
+
+软管刚度和弯曲方式会影响同一动作的结果，实物试验衡量了控制器在遇到新材料时的适应能力。
+
+Hoses of different stiffness can respond differently to the same motion. The physical trials test how well a controller adapts when the material changes.
+
+### 链接 / Links
+
+[Evidence 1](https://routing-hose.github.io/)
 
 ---
 
@@ -111,6 +183,42 @@ Timing the entire session captures the time an operator spends waiting for corre
 
 ---
 
+<a id="2026-12-07-reembody-cross-robot-demonstrations"></a>
+## [ReEmbody 将已有演示转给新机器人，在两台真机上取得 78.3% 和 85.0% 的平均成功率](https://arxiv.org/abs/2612.11007)
+
+**English:** [ReEmbody transfers demonstrations to two real robots with 78.3% and 85.0% mean success](https://arxiv.org/abs/2612.11007)
+
+- **发布 / Published:** `2026-12-07T13:01:45Z`
+- **来源 / Source:** [ReEmbody authors (arXiv)](https://arxiv.org/abs/2612.11007) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `manipulation`, `sim-to-real`, `imitation-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `91/100`
+
+### 摘要 / Summary
+
+北京大学团队把源机器人的演示转换成适合另一台机器人的相机画面和动作，用生成的数据微调策略。三项实物操作测试中，Astribot S1 和双臂 Franka 分别达到 78.3% 和 85.0% 的平均成功率，训练无需采集目标机器人的任务演示。
+
+The Peking University team converted demonstrations from a source robot into camera observations and actions for a different robot, then fine-tuned policies on the generated data. Across three physical tasks, the Astribot S1 averaged 78.3% success and the dual-arm Franka 85.0%, without task demonstrations from either target robot.
+
+### 技术点 / Technical points
+
+- 系统重放源演示，提取接触顺序和时机，再根据物理反馈调整适合目标机器人的抓取和运动。
+  - Replaying the source demonstrations supplies contact and timing cues. Physical feedback guides revisions to grasps and motions for the target robot.
+- 每台真机在杯子、积木和抽屉三项任务上分别测试 20 次。
+  - Each robot had 20 trials per task on the cup, block and drawer tasks.
+
+### 为什么重要 / Why it matters
+
+这项实验证明，机械结构和相机视角不同的机器人也能复用已有演示，并给出了两台真机上的成功率。
+
+The results show how existing demonstrations can train a policy even after the robot mechanics or camera views change.
+
+### 链接 / Links
+
+[Evidence 1](https://dagroup-pku.github.io/ReEmbody.github.io/)
+
+---
+
 <a id="2026-12-07-ellsa-bench-complete-scenario-assets"></a>
 ## [ELLSA-Bench 补齐 160 个场景的仿真资源，用于评估人机对话与动作配合](https://huggingface.co/datasets/ZhangRR227/ELLSA-Bench)
 
@@ -180,6 +288,38 @@ One collection lets researchers compare navigation to a coordinate with finding 
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/api/datasets/livin-benchmark/Livin_navigation_benchmark/commits/a70040e6549b28cebff84431e22dacfa93bdda2d)
+
+---
+
+<a id="2026-12-07-robodeliberator-humanoid-task-benchmark"></a>
+## [RoboDeliberator 用 240 个仿真任务测试机器人如何观察、记忆和纠错](https://arxiv.org/abs/2612.10561)
+
+**English:** [RoboDeliberator tests observation, memory and recovery across 240 simulated robot tasks](https://arxiv.org/abs/2612.10561)
+
+- **发布 / Published:** `2026-12-07T07:58:36Z`
+- **来源 / Source:** [RoboDeliberator authors (arXiv)](https://arxiv.org/abs/2612.10561) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `benchmark`, `humanoid`, `simulation`, `reasoning`, `memory`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+作者让 24 种智能体配置通过同一套动作接口控制仿真人形机器人。表现最好的 GPT-6 Astra 搭配 Codex 在单项能力任务上达到人类平均成绩 85.0%，但在需要协调多项能力的 20 个任务上，成功率为 60.0%，人类为 93.3%。
+
+The authors evaluated 24 agent configurations through a common interface for a simulated humanoid. GPT-6 Astra with Codex matched the human average of 85.0% on tasks isolating one capability. On the 20 tasks that required combining capabilities, it succeeded 60.0% of the time, compared with 93.3% for people.
+
+### 技术点 / Technical points
+
+- 任务分三级，分别测试基本交互、单项能力，以及多个步骤之间的协调。
+  - The three tiers test basic interactions, individual capabilities and coordination across dependent steps.
+- 智能体根据第一人称画面和动作反馈作答。轨迹分析发现了重复受阻动作和漏检任务结果等错误。
+  - Agents act on first-person views and execution feedback. Traces revealed repeated attempts at blocked actions and missed completion checks.
+
+### 为什么重要 / Why it matters
+
+同一接口下的分层成绩有助于区分机器人是缺少某项能力，还是无法在连续操作中把几项能力配合起来。
+
+Using the same interface across tiers helps distinguish a weak individual capability from difficulty combining several during a task.
 
 ---
 

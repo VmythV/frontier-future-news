@@ -2,6 +2,114 @@
 
 # World models / 世界模型
 
+<a id="2026-12-08-hoiworld-hand-object-video-weights"></a>
+## [HOIWorld 发布可用手部或物体轨迹控制第一人称视频的两组权重](https://huggingface.co/adirik/HOIWorld)
+
+**English:** [HOIWorld releases two adapters for controlling first-person video with hand or object trajectories](https://huggingface.co/adirik/HOIWorld)
+
+- **发布 / Published:** `2026-12-08T22:18:04Z`
+- **来源 / Source:** [HOIWorld (Hugging Face)](https://huggingface.co/adirik/HOIWorld) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `hand-object-interaction`, `video-generation`, `action-conditioning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+HOIWorld 团队发布了视频扩散模型高噪声和低噪声阶段的两组适配器。给定参考画面、相机运动以及手部或物体轨迹，模型可生成 49 帧第一人称交互视频，也支持同时指定手和物体的运动。
+
+The HOIWorld team released adapters for the high- and low-noise stages of its video diffusion model. Given a reference image and camera motion, the model generates 49 frames of first-person interaction under a specified hand trajectory, an object trajectory or both.
+
+### 技术点 / Technical points
+
+- 控制信号记录同一相机射线穿过的多层表面，使被遮挡的手指或物体部分仍能影响视频生成。
+  - The control signal records multiple surfaces along each camera ray, allowing hidden parts of the fingers or object to influence video generation.
+- 两组适配器在 HOT3D 数据上训练，输出视频分辨率为 832 × 480。
+  - The adapters were trained on HOT3D and support video generation at 832 × 480.
+
+### 为什么重要 / Why it matters
+
+给定物体运动时，模型会补出与之对应的手部动作，方便研究者比较哪些抓取方式可能产生相同的结果。
+
+Conditioning on object motion lets researchers inspect the hand movements the model predicts for a given manipulation outcome.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/adirik/HOIWorld/commit/b78cc9ffa4c86ec76612b45de3632e7c1033aa52) · [Evidence 2](https://alaradirik.github.io/hoiworld/)
+
+---
+
+<a id="2026-12-08-foretargeting-object-forecast-checkpoints"></a>
+## [Foretargeting 发布从人手动作预测物体运动的模型权重](https://huggingface.co/irmakguzey/foretargeting-model)
+
+**English:** [Foretargeting releases weights for forecasting object motion from human hand actions](https://huggingface.co/irmakguzey/foretargeting-model)
+
+- **发布 / Published:** `2026-12-08T20:42:05Z`
+- **来源 / Source:** [Foretargeting (Hugging Face)](https://huggingface.co/irmakguzey/foretargeting-model) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `imitation-learning`, `model-predictive-control`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+Foretargeting 团队发布了物体运动预测器和两项任务的行为克隆策略。系统先预测人的手部动作会让物体如何平移和旋转，再以这条预测轨迹为目标，通过控制器求出机器人手部的动作。
+
+The Foretargeting team released its object-motion forecaster and behavior-cloning policies for two tasks. The method predicts how human hand actions would translate and rotate an object, then uses the forecast as a target for the robot hand’s controller.
+
+### 技术点 / Technical points
+
+- 主预测器有 1150 万个参数，工作频率为 10 Hz。发布内容还包括论文中用于比较不同设计的预测器。
+  - The main forecaster has 11.5 million parameters and runs at 10 Hz. The release also includes forecasters from the paper’s ablations.
+- 模型库提供用刷子清扫、将苹果倒入碗中两项任务的策略权重和配套配置文件。
+  - The model repository includes policy weights and configurations for sweeping with a brush and pouring an apple into a bowl.
+
+### 为什么重要 / Why it matters
+
+这些权重让研究者可以分别测试物体运动预测和机器人动作控制，定位从人手演示迁移时误差出现在哪个环节。
+
+Researchers can test the motion forecast and the robot controller separately to see where errors enter the transfer from human demonstrations.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/irmakguzey/foretargeting-model/commit/d73664ddc655f9c3bc44ffb3ef9c0bf8677d55f5) · [Evidence 2](https://foretargeting.github.io/)
+
+---
+
+<a id="2026-12-08-aptmem-world-model-memory-weights"></a>
+## [AptMem 发布世界模型记忆压缩权重，可在镜头重访时还原场景](https://huggingface.co/mxuang/AptMem)
+
+**English:** [AptMem releases memory compression weights for revisiting scenes in generated video](https://huggingface.co/mxuang/AptMem)
+
+- **发布 / Published:** `2026-12-08T11:16:49Z`
+- **来源 / Source:** [AptMem (Hugging Face)](https://huggingface.co/mxuang/AptMem) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `memory`, `video-generation`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+AptMem 发布了用于 LingBot-World v2 的四份记忆编解码权重，可将部分历史画面压缩为学习得到的摘要。在作者的 Navigation158 测试中，AptMem 的综合得分为 78.30，保留全部历史缓存时为 78.13，两组使用相同的随机种子。
+
+AptMem released four memory codec weights for LingBot-World v2 that allow part of the visual history to be stored as learned summaries. On Navigation158, the authors report an overall score of 78.30 with AptMem and 78.13 with the full history, using the same seed.
+
+### 技术点 / Technical points
+
+- 不同注意力头可以使用原始视觉样本或学习得到的摘要，以便镜头返回时恢复场景细节。
+  - Attention heads can draw on original visual examples or learned summaries to recover scene details when the camera returns.
+- 在单张 B200 生成 381 帧的测试中，保留的键值缓存从 110.45 GiB 降至 27.34 GiB。
+  - For a 381-frame generation run on one B200, the retained key-value cache fell from 110.45 GiB to 27.34 GiB.
+
+### 为什么重要 / Why it matters
+
+公开权重让其他团队可以直接测量，在各自的相机轨迹上压缩历史缓存会损失多少场景一致性。
+
+With the released weights, other teams can measure how compressing history affects consistency on their own camera paths.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/mxuang/AptMem/commit/15c52d51f363a2e1defe4d000bb3220e1e9a43c8) · [Evidence 2](https://aswhalefall.github.io/AptMem/)
+
+---
+
 <a id="2026-12-07-myodyssey-musculoskeletal-policy-release"></a>
 ## [Myodyssey 发布动作跟踪策略，用 354 块模拟肌肉复现人体运动](https://github.com/NJITBioDynamics/myodyssey/releases/tag/v0.1.0)
 
@@ -38,6 +146,74 @@ Access to both training stages makes it possible to test what terrain training a
 
 ---
 
+<a id="2026-12-07-r-hdlo-learned-hose-routing"></a>
+## [R-HDLO 用四种仿真器学习软管动力学，并在实物布管时重新规划](https://arxiv.org/abs/2612.11634)
+
+**English:** [R-HDLO learns hose dynamics across four simulators for physical routing](https://arxiv.org/abs/2612.11634)
+
+- **发布 / Published:** `2026-12-07T18:29:10Z`
+- **来源 / Source:** [R-HDLO authors (arXiv)](https://arxiv.org/abs/2612.11634) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `model-predictive-control`, `sim-to-real`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+研究团队用四种物理仿真器的数据训练图模型预测软管形变，再让机器人通过实际交互估计新软管的力学特性。在两个实物布管目标上，团队报告平均成功率为 62.5%，每步重新规划约需 1.07 秒。
+
+The team trained a graph model on four physics simulators to predict hose deformation, then inferred the properties of an unfamiliar hose through interaction. Across two physical routing goals, the authors report 62.5% mean success and about 1.07 seconds per replanning step.
+
+### 技术点 / Technical points
+
+- 控制器用调整后的动力学模型预估候选动作会把软管推向哪里，再选择下一步动作。
+  - The controller samples candidate actions, predicts the hose motion with the adapted dynamics model and selects the next action.
+- 在仿真布管测试中，四种来源联合训练的模型成功率为 81.3%，表现最好的单一来源模型为 25.0%。
+  - In simulated routing, the model trained across simulators succeeded in 81.3% of trials, against 25.0% for the best single-source learned model.
+
+### 为什么重要 / Why it matters
+
+软管刚度和弯曲方式会影响同一动作的结果，实物试验衡量了控制器在遇到新材料时的适应能力。
+
+Hoses of different stiffness can respond differently to the same motion. The physical trials test how well a controller adapts when the material changes.
+
+### 链接 / Links
+
+[Evidence 1](https://routing-hose.github.io/)
+
+---
+
+<a id="2026-12-07-jepa-short-hop-planning"></a>
+## [把远目标拆成短程路点，提高了 JEPA 在 PushT 上的规划成功率](https://arxiv.org/abs/2612.11606)
+
+**English:** [Short waypoints improve long-horizon JEPA planning on PushT](https://arxiv.org/abs/2612.11606)
+
+- **发布 / Published:** `2026-12-07T18:11:55Z`
+- **来源 / Source:** [Tal Oved and Lior Wolf (arXiv)](https://arxiv.org/abs/2612.11606) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `planning`, `latent-dynamics`, `model-based-rl`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+Tal Oved 和 Lior Wolf 用离线轨迹建立路点图，让已有的 JEPA 世界模型每次只规划到下一个路点。在配对的 PushT 仿真测试中，目标距离为 75 步时，HamJEPA 的成功率由 15% 升至 63%，全程无需重新训练模型。
+
+Tal Oved and Lior Wolf built a waypoint graph from offline trajectories and asked an existing JEPA world model to plan only as far as the next waypoint. In paired PushT simulations with the goal 75 steps away, HamJEPA’s success rate rose from 15% to 63% without retraining.
+
+### 技术点 / Technical points
+
+- 图中保留数据里实际发生的状态转移，并用潜在表示识别不同轨迹中可相连的状态。
+  - The graph keeps recorded transitions and uses the learned representation to identify connections between trajectories.
+- 作者在 200 个配对回合上比较规划方法，在 50 步目标条件下，成功率从 29% 提高到 70%。
+  - The authors compared planners on 200 paired episodes. For goals 50 steps away, success rose from 29% to 70%.
+
+### 为什么重要 / Why it matters
+
+这些对照实验可以用来判断，远距离任务中的错误有多少能通过更换规划方式解决。
+
+The comparison tests how much long-range planning can improve while holding the learned dynamics fixed.
+
+---
+
 <a id="2026-12-07-sage-wam-egocentric-motion-forecast"></a>
 ## [Sage WAM 从第一人称视角联合预测双目视频和手部运动](https://huggingface.co/Nirvana-AI/sage-wam)
 
@@ -71,6 +247,42 @@ The checkpoint gives robotics teams a starting point for adapting human motion f
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/Nirvana-AI/sage-wam/commit/0d347391852f5a1c3c22c6b36f0eb771a90398d7)
+
+---
+
+<a id="2026-12-07-seoul-drive-model-programmable-traffic"></a>
+## [Seoul Drive Model 将首尔交通仿真与多车视角视频生成相结合](https://arxiv.org/abs/2612.11222)
+
+**English:** [Seoul Drive Model renders one simulated traffic scenario from different vehicles](https://arxiv.org/abs/2612.11222)
+
+- **发布 / Published:** `2026-12-07T14:49:11Z`
+- **来源 / Source:** [Seoul Drive Model authors (arXiv)](https://arxiv.org/abs/2612.11222) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `simulation`, `video-generation`, `multi-agent`, `traffic`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
+
+### 摘要 / Summary
+
+KAIST、NAVER 等机构的研究者把首尔的车道地图、信号和交通流量接入仿真，再根据街景图像生成驾驶视频。用户可以用自然语言改变一个场景，从不同车辆和时间点查看同一次仿真。
+
+Researchers from KAIST, NAVER and partner institutions coupled Seoul lane maps, signals and traffic measurements to a simulator and rendered driving video using street imagery. A natural-language request can change a scenario, which can then be viewed from different vehicles and starting times.
+
+### 技术点 / Technical points
+
+- 一个智能体把请求写成可执行的场景程序，并依据仿真结果修正它。周围车辆各自根据可见信息驾驶。
+  - One agent writes and revises the scenario program using the simulated outcome. Agents driving surrounding vehicles respond to their own observations.
+- 不同视角共用车辆和场景的外观缓存，使同一辆车在分别生成的镜头中保持一致。
+  - The renderer shares cached vehicle and scene appearance across separately generated views of the same event.
+
+### 为什么重要 / Why it matters
+
+研究者可以改变交通条件，再从多个视角检查车辆对同一事件的反应。
+
+Researchers can vary traffic conditions and inspect how vehicles respond to the same event from multiple viewpoints.
+
+### 链接 / Links
+
+[Evidence 1](https://seoul-drive-model.github.io/)
 
 ---
 
