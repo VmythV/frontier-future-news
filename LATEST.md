@@ -2,6 +2,78 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-09-retone-humanoid-impedance-demo-weights"></a>
+## [ReTone 发布适配器，可在模拟宇树 G1 上测试关节阻抗调节](https://huggingface.co/SorenShi/ReTone)
+
+**English:** [ReTone releases adapters for testing joint impedance on a simulated Unitree G1](https://huggingface.co/SorenShi/ReTone)
+
+- **发布 / Published:** `2026-12-09T14:58:47Z`
+- **来源 / Source:** [ReTone (Hugging Face)](https://huggingface.co/SorenShi/ReTone) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `humanoid`, `motion-tracking`, `simulation`, `robot-control`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+ReTone 发布浏览器演示所用的 ONNX 模型，可让模拟宇树 G1 跟踪目标动作。适配器每 20 毫秒调节一次关节刚度、阻尼和前馈力矩，动作跟踪器的权重保持固定。
+
+ReTone published ONNX models for a browser demo in which a simulated G1 follows motion targets. A learned adapter changes joint stiffness, damping and feedforward torque every 20 milliseconds while the motion tracker stays frozen.
+
+### 技术点 / Technical points
+
+- 发布包分别为 GEAR-SONIC 和独立复现版 SuperMimic 配备了适配器。
+  - The release pairs separate adapters with GEAR-SONIC and an independent reproduction of SuperMimic.
+- 浏览器内由 MuJoCo 运行物理仿真，由 ONNX Runtime Web 执行模型推理。
+  - MuJoCo runs the physics simulation in the browser, and ONNX Runtime Web runs the models.
+
+### 为什么重要 / Why it matters
+
+研究者可以改变执行器强度或指令延迟，观察关节控制器自适应调节后，同一个跟踪器会怎样执行动作。
+
+The demo lets researchers vary actuator strength or command delay and observe how a fixed tracker responds when the joint controller adapts.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/SorenShi/ReTone/commit/570c9ecf977af6d7ea9a7d340350b20f1500e808) · [Evidence 2](https://sorenshi.github.io/retone/)
+
+---
+
+<a id="2026-12-09-gemini-workspace-minis-preview"></a>
+## [Google 开始在 Workspace 中分批开放 Gemini 企业智能体，并推出团队 minis 预览](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)
+
+**English:** [Google begins rolling out Gemini in Workspace and previews team agents called minis](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)
+
+- **发布 / Published:** `2026-12-09T14:30:00Z`
+- **来源 / Source:** [Google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `workspace`, `tool-use`, `enterprise`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+Google 开始向更多企业开放 Gemini 智能体。用户可从 Gmail 发起多步任务。团队还可在预览中为 mini 配备独立的 Workspace 账号，让它定期整理销售周报等。
+
+Google is extending its Gemini business agent beyond the early-access group. Users can start multi-step work from Gmail. The preview also lets teams give a mini its own Workspace account and assign it recurring work such as preparing a weekly sales report.
+
+### 技术点 / Technical points
+
+- 个人 mini 处理用户自己的工作流程。团队 mini 有独立身份，可跨成员和已连接的应用协作。
+  - Personal minis handle an individual's workflows. Team minis have a separate identity and can work across teammates and connected applications.
+- 管理员可启用 Claude Opus 5.5 和 Sonnet 5.5。Google 将 OpenAI 模型预览安排在次周。
+  - Administrators can enable Claude Opus 5.5 and Sonnet 5.5. Google scheduled the OpenAI model preview for the following week.
+
+### 为什么重要 / Why it matters
+
+团队可以把周期性任务交给一个有独立身份的智能体，并指定它可使用哪些共享资源。
+
+A team can give a recurring assignment to an identifiable agent and choose which shared resources it can use.
+
+### 链接 / Links
+
+[Evidence 1](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)
+
+---
+
 <a id="2026-12-08-hoiworld-hand-object-video-weights"></a>
 ## [HOIWorld 发布可用手部或物体轨迹控制第一人称视频的两组权重](https://huggingface.co/adirik/HOIWorld)
 
@@ -74,6 +146,186 @@ Researchers can test the motion forecast and the robot controller separately to 
 
 ---
 
+<a id="2026-12-08-touchcompass-touchatlas-contact-manipulation"></a>
+## [TouchCompass 用实时触觉修正机器人动作，并预测下一段操作](https://arxiv.org/abs/2612.13532)
+
+**English:** [TouchCompass uses live touch to correct robot motion and predict the next action](https://arxiv.org/abs/2612.13532)
+
+- **发布 / Published:** `2026-12-08T17:13:06Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.13532) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `tactile-sensing`, `manipulation`, `dataset`, `world-action-model`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+TouchCompass 在操作过程中用触觉测量修正正在执行的动作，同时将反馈用于预测下一段动作序列。团队同时介绍了 TouchAtlas 数据集，含 105 项任务的 32,081 条轨迹。
+
+TouchCompass uses tactile measurements twice during manipulation. They correct the motion underway and inform the model's prediction of the next action sequence. The authors also describe TouchAtlas, a dataset of 32,081 trajectories across 105 tasks.
+
+### 技术点 / Technical points
+
+- 较慢的模型联合预测未来画面、触觉信号和动作，较快的控制器用新到达的触觉信号即时修正动作。
+  - A slower model predicts future images, touch and actions together. A faster controller uses incoming touch to make immediate corrections.
+- 作者报告，实机任务平均得分为 73.75。加入 TouchAtlas 预训练后升至 79.75。
+  - On real robots, the authors report a mean task score of 73.75, rising to 79.75 with additional TouchAtlas pretraining.
+
+### 为什么重要 / Why it matters
+
+接触状态变化时，机器人既能即时调整，也能修订后续动作。这有助于处理物体滑动或未完全抓稳的情况。
+
+A change in contact can influence both the robot's immediate response and what it does next, which matters when an object slips or a grasp only partly succeeds.
+
+### 链接 / Links
+
+[Evidence 1](https://bl9cksheep.github.io/touch-in-the-loop/)
+
+---
+
+<a id="2026-12-08-coevodagger-reversible-robot-corrections"></a>
+## [CoEvoDAgger 让仿真教师在纠正失误后交还控制权，训练机器人自行完成操作](https://arxiv.org/abs/2612.13474)
+
+**English:** [CoEvoDAgger trains a robot policy with a simulated teacher that hands back control after a repair](https://arxiv.org/abs/2612.13474)
+
+- **发布 / Published:** `2026-12-08T16:33:14Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.13474) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `imitation-learning`, `manipulation`, `simulation`, `error-recovery`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+CoEvoDAgger 让教师智能体从同一仿真状态尝试不同的纠错动作，修正后将控制权交回机器人。两轮训练后，独立运行的 π0.5 策略在八项 RoboCasa365 任务的分布外测试中平均成功率为 45.3%，基础策略为 34.5%。
+
+CoEvoDAgger trains a robot policy with a teacher agent that can try several corrections from the same simulated state. Once a correction works, the robot resumes the task. After two rounds, the standalone π0.5 policy averaged 45.3% success on the out-of-distribution splits of eight RoboCasa365 tasks, up from 34.5% for the base policy.
+
+### 技术点 / Technical points
+
+- 教师对比成功和失败的修复过程，改进后续介入时采用的策略。
+  - The teacher uses pairs of successful and unsuccessful repairs to refine its guidance for later interventions.
+- 每项任务的每个测试划分各运行 50 次，测试时由学生策略独立执行。
+  - The evaluation used 50 trials per task and split, with the teacher absent during testing.
+
+### 为什么重要 / Why it matters
+
+交还控制权后，可以检验机器人能否接着完成余下步骤，以及训练后能否在没有教师介入时独立完成任务。
+
+Handing control back makes it possible to test whether the robot can finish a task after a local correction and eventually perform it on its own.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.13474v1)
+
+---
+
+<a id="2026-12-08-prototypebench-robot-simulation-physical-trials"></a>
+## [PrototypeBench 用 135 次实机和 675 次仿真试验对比五种机器人策略](https://arxiv.org/abs/2612.13404)
+
+**English:** [PrototypeBench compares five robot policies in 135 physical and 675 simulated trials](https://arxiv.org/abs/2612.13404)
+
+- **发布 / Published:** `2026-12-08T15:52:05Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.13404) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `benchmark`, `manipulation`, `sim-to-real`, `vla`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+PrototypeBench 用可自动更换的托盘重复布置机器人操作任务。五种策略在九项任务上的仿真与实机得分相关系数为 0.81，但两种环境下的部分名次发生了变化。
+
+PrototypeBench uses interchangeable trays to present robots with repeatable manipulation tasks. Across nine tasks, the authors found a correlation of 0.81 between simulation and physical scores for the evaluated policies, although some rankings changed.
+
+### 技术点 / Technical points
+
+- 九项任务涵盖四类场景，使用模块化 3D 打印夹具。装置连续完成了 180 次托盘交换。
+  - Nine tasks cover four families of scenes built with modular 3D-printed fixtures. The apparatus completed 180 consecutive tray exchanges without interruption.
+- 评测按任务进度给予部分分数，并检查策略是否遵守操作规则，包括是否满足后续步骤的前置条件。
+  - The benchmark gives partial credit for progress and checks whether a policy follows procedural constraints, including prerequisites for later steps.
+
+### 为什么重要 / Why it matters
+
+在成对的仿真和实机场景中，研究者可以查明哪些策略的排名会变化，为选择部署策略提供依据。
+
+Matched trials let researchers inspect where simulation changes the ranking of policies before choosing one for a physical robot.
+
+### 链接 / Links
+
+[Evidence 1](https://pbench-team.github.io/PrototypeBench/)
+
+---
+
+<a id="2026-12-08-spark-world-action-model-skills"></a>
+## [SPARK 从世界动作模型预测的未来画面中找回已学的操作技能](https://arxiv.org/abs/2612.13298)
+
+**English:** [SPARK recovers earlier robot skills from a world action model’s predicted futures](https://arxiv.org/abs/2612.13298)
+
+- **发布 / Published:** `2026-12-08T14:42:34Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.13298) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `continual-learning`, `world-action-model`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+在三组 LIBERO 仿真任务中，世界动作模型连续学习新任务后，虽然直接输出动作的能力下降，却仍能预测旧任务的后续画面。SPARK-Decoder 从这些画面还原动作，无需保存原始示范。
+
+In three LIBERO simulation suites, a world action model trained on successive tasks could still imagine earlier tasks after its own action predictions had deteriorated. SPARK-Decoder used those predictions of future scenes to recover actions without storing the original demonstrations.
+
+### 技术点 / Technical points
+
+- SPARK-Decoder 使用主干固定的逆动力学模型，将预测中的场景变化转换为动作。
+  - SPARK-Decoder uses an inverse dynamics model with a frozen backbone to translate imagined changes into actions.
+- 作者报告，在三组评测中，SPARK-Decoder 的成功率为 84.6% 至 97.4%。用生成样本回放训练后，原模型直接输出动作的成功率为 9.6% 至 37.0%。
+  - Across the three suites, the authors report 84.6% to 97.4% success for SPARK-Decoder. Direct action output after generative replay achieved 9.6% to 37.0%.
+
+### 为什么重要 / Why it matters
+
+同时测试画面预测与动作输出，有助于判断模型是否还记得旧任务应怎样发展，以及它能否将预测转化为正确指令。
+
+Testing both outputs helps researchers distinguish a failure to produce the right commands from a failure to predict what a familiar task should look like.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.13298v1)
+
+---
+
+<a id="2026-12-08-actrefiner-world-model-action-following"></a>
+## [ActRefiner 提高九个世界模型对输入动作的跟随精度](https://arxiv.org/abs/2612.13170)
+
+**English:** [ActRefiner improves how closely nine world models follow input actions](https://arxiv.org/abs/2612.13170)
+
+- **发布 / Published:** `2026-12-08T13:28:38Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.13170) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `action-conditioning`, `benchmark`, `video-prediction`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+ActRefiner 在指令会影响的画面区域加强动作信号。作者训练了一个可复用的模块，将其应用于九个世界模型，报告综合动作跟随得分相对提升 21%。
+
+ActRefiner strengthens a world model's action signal in the image regions affected by the command. The authors trained one module and applied it to nine models, reporting a 21% improvement in their aggregate action-following score.
+
+### 技术点 / Technical points
+
+- 配套基准 ActBench 比较生成视频与模拟器中关键点的运动轨迹。
+  - The accompanying ActBench benchmark measures the difference between keypoint paths in generated video and the paths produced by a simulator.
+- 评测会对输入动作施加小幅改动，检查模型预测的运动是否随之发生相应变化。
+  - Changing an input action by a small amount tests whether the model also predicts the corresponding change in movement.
+
+### 为什么重要 / Why it matters
+
+即使视频画面看起来自然，轨迹对比也能识别其中的运动是否偏离了机器人指令。
+
+The trajectory comparison reveals when a plausible-looking video shows the wrong response to a robot command.
+
+### 链接 / Links
+
+[Evidence 1](https://actrefiner.github.io/)
+
+---
+
 <a id="2026-12-08-aptmem-world-model-memory-weights"></a>
 ## [AptMem 发布世界模型记忆压缩权重，可在镜头重访时还原场景](https://huggingface.co/mxuang/AptMem)
 
@@ -107,6 +359,110 @@ With the released weights, other teams can measure how compressing history affec
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/mxuang/AptMem/commit/15c52d51f363a2e1defe4d000bb3220e1e9a43c8) · [Evidence 2](https://aswhalefall.github.io/AptMem/)
+
+---
+
+<a id="2026-12-08-anytool-agent-execution-feedback"></a>
+## [AnyTool-Agent 用可重放的 API 调用训练智能体使用陌生工具](https://arxiv.org/abs/2612.12533)
+
+**English:** [AnyTool-Agent uses replayed API calls to train agents on unfamiliar tools](https://arxiv.org/abs/2612.12533)
+
+- **发布 / Published:** `2026-12-08T06:11:56Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.12533) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `reinforcement-learning`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+AnyTool-Agent 围绕多种 API 的组合构造训练任务，并在新的沙箱中重放成功的调用序列。在 AppWorld 上，两种方法各保留 800 项任务时，该方法覆盖的不同 API 数量是随机探索的 2.4 倍。
+
+AnyTool-Agent constructs training tasks around combinations of APIs and replays successful call sequences in fresh sandboxes. In AppWorld, with 800 retained tasks per method, this approach covered 2.4 times as many distinct APIs as random exploration.
+
+### 技术点 / Technical points
+
+- 在强化学习阶段，系统结合执行反馈和已验证的调用序列，为单次工具调用分配训练信号。
+  - During reinforcement learning, execution feedback and verified call sequences help assign credit to individual tool calls.
+- 在与 GRPO 基线使用相同监督微调初始策略时，每项任务运行四次的平均成功率在 AppWorld 上提高 2.53 至 6.60 个百分点，在 BFCL 多轮任务上提高 3.81 至 7.38 个百分点。
+  - Given the same supervised starting policies as the GRPO baseline, average success over four runs per task rose by 2.53–6.60 percentage points on AppWorld and 3.81–7.38 points on multi-turn BFCL.
+
+### 为什么重要 / Why it matters
+
+当新 API 缺少使用示范时，这种方法既能构造训练样本，也能判断一串调用中哪些步骤有帮助。
+
+The method gives developers a way to build training examples and diagnose individual calls when demonstrations for a new API are scarce.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.12533v1)
+
+---
+
+<a id="2026-12-08-videofs-searchable-video-workspace"></a>
+## [VideoFS 让智能体先检索文字时间线，再回看原始画面回答长视频问题](https://arxiv.org/abs/2612.12509)
+
+**English:** [VideoFS agents search a text timeline and revisit source frames to answer video questions](https://arxiv.org/abs/2612.12509)
+
+- **发布 / Published:** `2026-12-08T05:37:24Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.12509) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `video-understanding`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+VideoFS 将长视频整理成可按时间检索的文本文件。智能体先定位相关片段，需要辨别画面细节时再回看对应的原始帧。作者报告，在 LVBench 上，其得分比所测最强基线高 8.4 分。
+
+VideoFS converts a long video into searchable text files indexed by time. An agent can locate a relevant passage and inspect the corresponding frames when it needs visual detail. The authors report an 8.4-point lead over the strongest baseline they tested on LVBench.
+
+### 技术点 / Technical points
+
+- 文本中的时间标记帮助智能体在相距很远的事件之间跳转。
+  - Time references in the text let the agent move between events that occur far apart in the video.
+- 在每组对比中，作者为不同系统配备了相同的主干模型和辅助工具模型。
+  - In each comparison, the authors matched the backbone and the auxiliary tool models across systems.
+
+### 为什么重要 / Why it matters
+
+回答画面细节问题时，智能体可以只重看证据所在的时刻，省去再次处理整段视频的开销。
+
+A question about a small visual detail can send the agent back to a specific moment without making it process the whole video again.
+
+---
+
+<a id="2026-12-08-sunnypilot-driving-world-model-four-steps"></a>
+## [sunnypilot 将 comma 驾驶世界模型的采样步数从 15 步减至 4 步](https://huggingface.co/sunnypilot/worldmodel-4B-4step)
+
+**English:** [sunnypilot distills comma’s driving world model from 15 steps to four](https://huggingface.co/sunnypilot/worldmodel-4B-4step)
+
+- **发布 / Published:** `2026-12-08T01:23:04Z`
+- **来源 / Source:** [sunnypilot (Hugging Face)](https://huggingface.co/sunnypilot/worldmodel-4B-4step) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `driving`, `distillation`, `video-prediction`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `77/100`
+
+### 摘要 / Summary
+
+sunnypilot 发布从 comma 的 40 亿参数驾驶世界模型蒸馏而来的四步权重。在 24 段留出视频上，发布方测得四步模型在 0.2 秒和 2 秒处的图像保真度高于原版，在 5 秒处则低于原版。
+
+sunnypilot released a four-step checkpoint distilled from comma’s 4B driving world model. Across 24 held-out clips, the publisher measured higher image fidelity at 0.2 and 2 seconds than with the 15-step model, and lower fidelity at 5 seconds.
+
+### 技术点 / Technical points
+
+- 以实拍画面为参考，四步模型在 2 秒处的峰值信噪比为 25.37 dB，十五步基线为 24.49 dB。
+  - At 2 seconds, the four-step model scored 25.37 dB in peak signal-to-noise ratio against recorded footage, compared with 24.49 dB for the 15-step baseline.
+- 在 5 秒处，四步模型的峰值信噪比降至 21.22 dB，基线为 21.97 dB。
+  - At 5 seconds the same metric fell to 21.22 dB for the distilled model, compared with 21.97 dB for the baseline.
+
+### 为什么重要 / Why it matters
+
+开发者可用这组权重检验，随着预测时间延长，减少采样步数会怎样影响画面质量。
+
+The released weights let developers test how the quality cost of fewer sampling steps changes with the prediction horizon.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/sunnypilot/worldmodel-4B-4step/commit/1bdb3dc00725c8d6f5e4ccee695e789b35ca5c24) · [Evidence 2](https://huggingface.co/commaai/worldmodel-4B)
 
 ---
 
@@ -356,355 +712,3 @@ Researchers can vary traffic conditions and inspect how vehicles respond to the 
 ### 链接 / Links
 
 [Evidence 1](https://seoul-drive-model.github.io/)
-
----
-
-<a id="2026-12-07-reembody-cross-robot-demonstrations"></a>
-## [ReEmbody 将已有演示转给新机器人，在两台真机上取得 78.3% 和 85.0% 的平均成功率](https://arxiv.org/abs/2612.11007)
-
-**English:** [ReEmbody transfers demonstrations to two real robots with 78.3% and 85.0% mean success](https://arxiv.org/abs/2612.11007)
-
-- **发布 / Published:** `2026-12-07T13:01:45Z`
-- **来源 / Source:** [ReEmbody authors (arXiv)](https://arxiv.org/abs/2612.11007) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `manipulation`, `sim-to-real`, `imitation-learning`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `91/100`
-
-### 摘要 / Summary
-
-北京大学团队把源机器人的演示转换成适合另一台机器人的相机画面和动作，用生成的数据微调策略。三项实物操作测试中，Astribot S1 和双臂 Franka 分别达到 78.3% 和 85.0% 的平均成功率，训练无需采集目标机器人的任务演示。
-
-The Peking University team converted demonstrations from a source robot into camera observations and actions for a different robot, then fine-tuned policies on the generated data. Across three physical tasks, the Astribot S1 averaged 78.3% success and the dual-arm Franka 85.0%, without task demonstrations from either target robot.
-
-### 技术点 / Technical points
-
-- 系统重放源演示，提取接触顺序和时机，再根据物理反馈调整适合目标机器人的抓取和运动。
-  - Replaying the source demonstrations supplies contact and timing cues. Physical feedback guides revisions to grasps and motions for the target robot.
-- 每台真机在杯子、积木和抽屉三项任务上分别测试 20 次。
-  - Each robot had 20 trials per task on the cup, block and drawer tasks.
-
-### 为什么重要 / Why it matters
-
-这项实验证明，机械结构和相机视角不同的机器人也能复用已有演示，并给出了两台真机上的成功率。
-
-The results show how existing demonstrations can train a policy even after the robot mechanics or camera views change.
-
-### 链接 / Links
-
-[Evidence 1](https://dagroup-pku.github.io/ReEmbody.github.io/)
-
----
-
-<a id="2026-12-07-ellsa-bench-complete-scenario-assets"></a>
-## [ELLSA-Bench 补齐 160 个场景的仿真资源，用于评估人机对话与动作配合](https://huggingface.co/datasets/ZhangRR227/ELLSA-Bench)
-
-**English:** [ELLSA-Bench bundles the assets for 160 spoken human–robot interaction scenarios](https://huggingface.co/datasets/ZhangRR227/ELLSA-Bench)
-
-- **发布 / Published:** `2026-12-07T12:30:31Z`
-- **来源 / Source:** [ELLSA-Bench](https://huggingface.co/datasets/ZhangRR227/ELLSA-Bench) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `benchmark`, `human-robot-interaction`, `simulation`, `multimodal`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
-
-### 摘要 / Summary
-
-ELLSA-Bench 为闭环仿真基准补齐了场景素材。机器人可以在与人互动时同时处理视觉和语音输入、说话并执行动作。
-
-ELLSA-Bench added its full material library to its closed-loop simulation benchmark. Robots can process what they see and hear while speaking and acting in scenarios that involve a person.
-
-### 技术点 / Technical points
-
-- 基准包含 120 个单剧情场景和 40 个组合场景，分别从任务完成、社交协调和语音交互等方面评分。
-  - The benchmark has 120 single-story scenarios and 40 composed scenarios. Its evaluators cover task completion, social coordination and speech.
-- 发布包汇集场景所需的物体网格、碰撞几何、机器人描述，以及人的动作和语音素材。
-  - The archive includes object meshes, collision geometry, robot descriptions and the human motion and speech assets used by the scenarios.
-
-### 为什么重要 / Why it matters
-
-研究者可以借这些场景检验机器人能否随着互动推进，协调说话时机与实际动作。
-
-The scenarios let researchers test whether a robot can coordinate its words and actions as the interaction unfolds.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/ZhangRR227/ELLSA-Bench/commit/336037e9f697fec9a3054f6300319c565c050e7b)
-
----
-
-<a id="2026-12-07-dejavubench-agent-memory"></a>
-## [DejaVuBench 发现，外部记忆可减少重复探索，但未稳定提高任务成功率](https://arxiv.org/abs/2612.10884)
-
-**English:** [DejaVuBench finds that external memory cuts exploration without consistent gains in task success](https://arxiv.org/abs/2612.10884)
-
-- **发布 / Published:** `2026-12-07T11:44:52Z`
-- **来源 / Source:** [DejaVuBench authors (arXiv)](https://arxiv.org/abs/2612.10884) · `research`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `benchmark`, `memory`, `continual-learning`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
-
-### 摘要 / Summary
-
-研究团队用六组工作任务和九个模型测试智能体能否复用经验。外部记忆减少了重新探索的开销，但不同运行所保留的经验差异很大，任务成功率也随之分化。
-
-Across six task suites and nine models, the researchers tested whether agents could reuse earlier experience. External memory reduced the cost of exploration, but runs retained different lessons and their success rates diverged.
-
-### 技术点 / Technical points
-
-- 连续任务每次运行会处理 600 万至 3500 万个新 token，期间会引入规则变更和无关任务。
-  - Continual-learning runs processed 6 million to 35 million new tokens and included rule changes and unrelated interruptions.
-- 同一任务反复执行时，带记忆的重试也未稳定超过多次独立尝试。结果取决于模型，以及验证反馈的详尽程度和频率。
-  - On repeated attempts at one task, memory did not consistently beat independent trials. The outcome depended on the model and on how detailed and frequent the verifier feedback was.
-
-### 为什么重要 / Why it matters
-
-部署长期运行的智能体时，减少重复工作和提高最终完成率是两个可以分别检验的目标。
-
-For long-running agents, the benchmark lets developers measure saved exploration and completed tasks separately.
-
----
-
-<a id="2026-12-07-livin-navigation-benchmark"></a>
-## [LIVIN 在 30 个 Isaac Sim 场景中发布 690 项导航任务](https://huggingface.co/datasets/livin-benchmark/Livin_navigation_benchmark)
-
-**English:** [LIVIN releases 690 navigation tasks across 30 Isaac Sim scenes](https://huggingface.co/datasets/livin-benchmark/Livin_navigation_benchmark)
-
-- **发布 / Published:** `2026-12-07T09:28:17Z`
-- **来源 / Source:** [LIVIN Benchmark](https://huggingface.co/datasets/livin-benchmark/Livin_navigation_benchmark) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `benchmark`, `navigation`, `simulation`, `isaac-sim`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
-
-### 摘要 / Summary
-
-LIVIN 导航基准在模拟场景中用四种方式向机器人指定目的地。每项任务都附有初始布局，以及该类任务所用的目标或参考文件。
-
-The LIVIN Navigation Benchmark packages simulated scenes with four ways to specify where a robot should go. Each task includes its starting layout and the goals or references used by that task type.
-
-### 技术点 / Technical points
-
-- 数据包包含 300 项坐标导航、150 项指令跟随、150 项物体导航，以及 90 项按顺序寻找多个物体的任务。
-  - The package contains 300 coordinate-navigation tasks, 150 instruction-following tasks, 150 object-navigation tasks and 90 ordered multi-object tasks.
-- 发布包同时提供场景几何及其依赖的 USD 资源，可以将任务定义与对应环境配套使用。
-  - The release includes scene geometry and its USD dependencies, so the task definitions can be paired with their corresponding environments.
-
-### 为什么重要 / Why it matters
-
-研究者可以在同一套场景资源上比较按坐标行进、寻找物体与依次完成多个目标的表现。
-
-One collection lets researchers compare navigation to a coordinate with finding an object or following a sequence of goals.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/api/datasets/livin-benchmark/Livin_navigation_benchmark/commits/a70040e6549b28cebff84431e22dacfa93bdda2d)
-
----
-
-<a id="2026-12-07-worldst-branched-control-trajectories"></a>
-## [WorldST 发布交通、电网和供水网络在不同控制方案下的模拟轨迹](https://huggingface.co/datasets/yutongxia/WorldST)
-
-**English:** [WorldST releases matched simulation trajectories for traffic, power and water networks](https://huggingface.co/datasets/yutongxia/WorldST)
-
-- **发布 / Published:** `2026-12-07T08:25:47Z`
-- **来源 / Source:** [WorldST](https://huggingface.co/datasets/yutongxia/WorldST) · `primary`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `dataset`, `simulation`, `counterfactuals`, `dynamics-prediction`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
-
-### 摘要 / Summary
-
-WorldST 发布 6 个数据子集，供研究者评估模型预测控制决策后果的能力。数据包括多种策略下的运行轨迹，以及从同一状态出发、改用不同控制方案后得到的模拟结果。
-
-WorldST released six datasets for evaluating how well a model predicts the consequences of a control decision. They pair logged trajectories with simulated futures that branch from the same starting state.
-
-### 技术点 / Technical points
-
-- 三个领域各有两种网络规模，干预分别涉及信号灯配时、输电线路通断和管道关闭。
-  - The six subsets cover two network sizes in each domain. Interventions vary signal timing, power-line availability or pipe closure.
-- 每组分支包含参考方案和备选方案，便于从同一决策点逐步比较后续轨迹。
-  - The branch data include a reference plan and alternative plans, so their subsequent trajectories can be compared from a common decision point.
-
-### 为什么重要 / Why it matters
-
-在其他模拟条件相同的情况下，这些配对轨迹可用于检验预测模型能否区分不同动作带来的影响。
-
-Matched futures allow a researcher to test whether a predictor distinguishes the effects of different actions under otherwise identical simulated conditions.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/yutongxia/WorldST/commit/4225e38a64db27512d73c8dd824c97b2af4991a4)
-
----
-
-<a id="2026-12-07-robodeliberator-humanoid-task-benchmark"></a>
-## [RoboDeliberator 用 240 个仿真任务测试机器人如何观察、记忆和纠错](https://arxiv.org/abs/2612.10561)
-
-**English:** [RoboDeliberator tests observation, memory and recovery across 240 simulated robot tasks](https://arxiv.org/abs/2612.10561)
-
-- **发布 / Published:** `2026-12-07T07:58:36Z`
-- **来源 / Source:** [RoboDeliberator authors (arXiv)](https://arxiv.org/abs/2612.10561) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
-- **标签 / Tags:** `benchmark`, `humanoid`, `simulation`, `reasoning`, `memory`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
-
-### 摘要 / Summary
-
-作者让 24 种智能体配置通过同一套动作接口控制仿真人形机器人。表现最好的 GPT-6 Astra 搭配 Codex 在单项能力任务上达到人类平均成绩 85.0%，但在需要协调多项能力的 20 个任务上，成功率为 60.0%，人类为 93.3%。
-
-The authors evaluated 24 agent configurations through a common interface for a simulated humanoid. GPT-6 Astra with Codex matched the human average of 85.0% on tasks isolating one capability. On the 20 tasks that required combining capabilities, it succeeded 60.0% of the time, compared with 93.3% for people.
-
-### 技术点 / Technical points
-
-- 任务分三级，分别测试基本交互、单项能力，以及多个步骤之间的协调。
-  - The three tiers test basic interactions, individual capabilities and coordination across dependent steps.
-- 智能体根据第一人称画面和动作反馈作答。轨迹分析发现了重复受阻动作和漏检任务结果等错误。
-  - Agents act on first-person views and execution feedback. Traces revealed repeated attempts at blocked actions and missed completion checks.
-
-### 为什么重要 / Why it matters
-
-同一接口下的分层成绩有助于区分机器人是缺少某项能力，还是无法在连续操作中把几项能力配合起来。
-
-Using the same interface across tiers helps distinguish a weak individual capability from difficulty combining several during a task.
-
----
-
-<a id="2026-12-07-paraomniagent-parallel-video-analysis"></a>
-## [ParaOmniAgent 让多个子智能体并行查找长视频中的证据](https://arxiv.org/abs/2612.10424)
-
-**English:** [ParaOmniAgent delegates parts of a video question to parallel agents](https://arxiv.org/abs/2612.10424)
-
-- **发布 / Published:** `2026-12-07T06:26:46Z`
-- **来源 / Source:** [ParaOmniAgent authors (arXiv)](https://arxiv.org/abs/2612.10424) · `research`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `multi-agent`, `tool-use`, `video-understanding`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
-
-### 摘要 / Summary
-
-ParaOmniAgent 根据问题决定看哪些画面、听哪些片段，并把可独立回答的子问题交给其他智能体。作者报告，相比端到端基线，系统在时间定位任务上平均提高 16.2 个百分点，四类任务的总 token 用量也更少。
-
-ParaOmniAgent chooses which images and audio segments to inspect and delegates independent questions to other agents. The authors report a 16.2 percentage point average gain over their end-to-end baseline on temporal grounding, alongside lower overall token use across the four task families.
-
-### 技术点 / Technical points
-
-- 子智能体各自处理音视频片段并返回文字结论，主智能体可保留自己读取的原始音视频，供后续推理使用。
-  - Each delegate works in a separate context and reports in text. The main agent can retain the raw media it inspected for later reasoning.
-- 训练时，主智能体整次任务的反馈同时用于改进任务分配和子智能体的观察策略。
-  - During training, feedback on the main agent’s full trajectory also guides how work is delegated and how subagents inspect the media.
-
-### 为什么重要 / Why it matters
-
-长视频里的关键证据可能只出现几秒。这项评测衡量智能体能否把有限的上下文用在相关片段上。
-
-Evidence in a long recording can last only seconds. These tests measure how well an agent spends its context budget on the relevant moments.
-
-### 链接 / Links
-
-[Evidence 1](https://kd-tao.github.io/ParaOmniAgent/)
-
----
-
-<a id="2026-12-06-kyutai-state-centric-game-world-models"></a>
-## [Kyutai 发布游戏世界模型，用显式状态预测场景演化](https://huggingface.co/kyutai/SCWM)
-
-**English:** [Kyutai releases game world models that predict explicit state alongside video](https://huggingface.co/kyutai/SCWM)
-
-- **发布 / Published:** `2026-12-06T22:40:53Z`
-- **来源 / Source:** [Kyutai](https://huggingface.co/kyutai/SCWM) · `primary`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `simulation`, `game-environments`, `latent-dynamics`, `reinforcement-learning`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
-
-### 摘要 / Summary
-
-Kyutai 发布了三种建模方案的权重，覆盖《火箭联盟》和 ViZDoom。研究者可以比较只预测画面与同时追踪游戏状态的模型，其中一个状态模拟器还可用于训练策略。
-
-Kyutai released checkpoints for three approaches to modeling Rocket League and ViZDoom. Researchers can compare a video-only predictor with models that track game state, including a simulator used to train a policy.
-
-### 技术点 / Technical points
-
-- SCWM 根据玩家动作预测下一状态，再单独渲染画面。团队报告，仅计算状态转移时，单步运算量低于纯视频基线的百分之一。
-  - SCWM predicts the next state from player actions and renders frames separately. The team reports over 100 times fewer operations per step for the transition model alone than for the video-only baseline.
-- DSWM 将状态和视频分成相互连接的两路。只有 10% 的片段配有状态标注时，其 gFID 与全部配对训练的模型相差不超过 0.4。
-  - DSWM links separate state and video streams. With state labels paired to just 10% of the clips, its gFID was within 0.4 of the fully paired model.
-
-### 为什么重要 / Why it matters
-
-这些权重让研究者既能检查模拟画面，也能用物体位置检验预测轨迹。
-
-The checkpoints make it possible to test a rollout against object positions as well as the appearance of its frames.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/abs/2612.07837) · [Evidence 2](https://huggingface.co/kyutai/DSWM) · [Evidence 3](https://huggingface.co/kyutai/VWM) · [Evidence 4](https://huggingface.co/kyutai/SCWM/commit/92975d39c5d090ef6c2207c6bc0722539e54d1d6)
-
----
-
-<a id="2026-12-06-evovla2-go2-navigation-checkpoint"></a>
-## [EvoVLA-2 发布宇树 Go2 导航策略权重，支持离线回放](https://huggingface.co/AIGeeksGroup/EvoVLA-2)
-
-**English:** [EvoVLA-2 releases its Unitree Go2 navigation policy and offline replay workflow](https://huggingface.co/AIGeeksGroup/EvoVLA-2)
-
-- **发布 / Published:** `2026-12-06T20:09:07Z`
-- **来源 / Source:** [EvoVLA-2 team](https://huggingface.co/AIGeeksGroup/EvoVLA-2) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `vla`, `navigation`, `quadruped`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `77/100`
-
-### 摘要 / Summary
-
-EvoVLA-2 团队公开了无人机、四足机器人与机械臂协作系统中的四足导航权重。Go2 策略根据一条语言指令和八帧相机图像预测下一步导航动作。
-
-The EvoVLA-2 team published the quadruped navigation checkpoint from its drone, quadruped and arm research system. The Go2 policy predicts its next navigation action from a language instruction and eight camera frames.
-
-### 技术点 / Technical points
-
-- 这版权重以 NaVILA-Llama3-8B-8F 为起点，经过 9,154 步微调。
-  - The released checkpoint was fine-tuned for 9,154 steps starting from NaVILA-Llama3-8B-8F.
-- 项目提供了观测记录和离线回放流程，也发布了将空中观测转化为地面导航子目标的代码。
-  - The project provides recorded observations and an offline replay procedure alongside code for translating aerial observations into ground subgoals.
-
-### 为什么重要 / Why it matters
-
-借助离线回放，研究者可以先在记录的场景中检查四足机器人的决策，再进行上机测试。
-
-Offline replay lets researchers inspect the quadruped’s decisions on recorded scenes before testing the policy on a robot.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/AIGeeksGroup/EvoVLA-2) · [Evidence 2](https://huggingface.co/AIGeeksGroup/EvoVLA-2/tree/76776d74b9a6cb5780147d3b5dcf1ea58bf6c1be)
-
----
-
-<a id="2026-12-06-motion-world-models-calvin-checkpoints"></a>
-## [Motion World Models 发布用于视频预测和机器人控制的 CALVIN 权重](https://huggingface.co/variante/MWMs-CALVIN)
-
-**English:** [Motion World Models releases CALVIN checkpoints for video prediction and robot control](https://huggingface.co/variante/MWMs-CALVIN)
-
-- **发布 / Published:** `2026-12-06T18:59:18Z`
-- **来源 / Source:** [Stony Brook University / MWMs](https://huggingface.co/variante/MWMs-CALVIN) · `primary`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `latent-dynamics`, `manipulation`, `benchmark`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
-
-### 摘要 / Summary
-
-石溪大学团队发布了 Motion Dreamer 适配器及 MWMs、MWMs-Plus 两个控制策略。适配器从相机图像预测后续画面、光流和相对深度，控制策略再读取内部特征来选择机器人动作。
-
-The Stony Brook team released its Motion Dreamer adapter and two control policies, MWMs and MWMs-Plus. The adapter learns to predict appearance, optical flow and relative depth from camera images. The policies use its internal features to choose robot actions.
-
-### 技术点 / Technical points
-
-- 控制时，扩散 Transformer 一次前向计算就能为动作序列提供特征，可省去视频解码。
-  - During control, one forward pass through the diffusion transformer supplies the features for an action sequence, skipping video decoding.
-- 作者在 RTX A5000 上测试 1,000 条 CALVIN ABC→D 任务链，报告 MWMs 和 MWMs-Plus 平均分别完成 4.625 和 4.743 个连续子任务。
-  - On 1,000 CALVIN ABC→D task chains, the authors report mean completed sequence lengths of 4.625 for MWMs and 4.743 for MWMs-Plus on an RTX A5000.
-
-### 为什么重要 / Why it matters
-
-同时发布两个阶段的权重，便于研究者对照模型学到的视觉动态与控制策略能从中提取的动作信息。
-
-Releasing both stages lets researchers compare the visual dynamics a model learns with the actions a policy can extract from it.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/LostXine/MWMs) · [Evidence 2](https://huggingface.co/variante/MWMs-CALVIN/tree/dd57ec0208aee58217071b8f445a9a25801800e7)

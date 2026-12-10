@@ -35186,6 +35186,474 @@
         "technical_depth": 14,
         "traction": 0
       }
+    },
+    {
+      "id": "2026-12-08-sunnypilot-driving-world-model-four-steps",
+      "published_at": "2026-12-08T01:23:04Z",
+      "collected_at": "2026-12-10T00:05:37Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "driving",
+        "distillation",
+        "video-prediction"
+      ],
+      "title_en": "sunnypilot distills comma’s driving world model from 15 steps to four",
+      "title_zh": "sunnypilot 将 comma 驾驶世界模型的采样步数从 15 步减至 4 步",
+      "summary_en": "sunnypilot released a four-step checkpoint distilled from comma’s 4B driving world model. Across 24 held-out clips, the publisher measured higher image fidelity at 0.2 and 2 seconds than with the 15-step model, and lower fidelity at 5 seconds.",
+      "summary_zh": "sunnypilot 发布从 comma 的 40 亿参数驾驶世界模型蒸馏而来的四步权重。在 24 段留出视频上，发布方测得四步模型在 0.2 秒和 2 秒处的图像保真度高于原版，在 5 秒处则低于原版。",
+      "tech_points_en": [
+        "At 2 seconds, the four-step model scored 25.37 dB in peak signal-to-noise ratio against recorded footage, compared with 24.49 dB for the 15-step baseline.",
+        "At 5 seconds the same metric fell to 21.22 dB for the distilled model, compared with 21.97 dB for the baseline."
+      ],
+      "tech_points_zh": [
+        "以实拍画面为参考，四步模型在 2 秒处的峰值信噪比为 25.37 dB，十五步基线为 24.49 dB。",
+        "在 5 秒处，四步模型的峰值信噪比降至 21.22 dB，基线为 21.97 dB。"
+      ],
+      "why_it_matters_en": "The released weights let developers test how the quality cost of fewer sampling steps changes with the prediction horizon.",
+      "why_it_matters_zh": "开发者可用这组权重检验，随着预测时间延长，减少采样步数会怎样影响画面质量。",
+      "source": {
+        "name": "sunnypilot (Hugging Face)",
+        "type": "primary",
+        "url": "https://huggingface.co/sunnypilot/worldmodel-4B-4step",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/sunnypilot/worldmodel-4B-4step/commit/1bdb3dc00725c8d6f5e4ccee695e789b35ca5c24",
+        "https://huggingface.co/commaai/worldmodel-4B"
+      ],
+      "confidence": "high",
+      "score": 77,
+      "score_breakdown": {
+        "relevance": 27,
+        "evidence": 24,
+        "novelty": 14,
+        "technical_depth": 12,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-08-videofs-searchable-video-workspace",
+      "published_at": "2026-12-08T05:37:24Z",
+      "collected_at": "2026-12-10T00:05:37Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "tool-use",
+        "video-understanding",
+        "benchmark"
+      ],
+      "title_en": "VideoFS agents search a text timeline and revisit source frames to answer video questions",
+      "title_zh": "VideoFS 让智能体先检索文字时间线，再回看原始画面回答长视频问题",
+      "summary_en": "VideoFS converts a long video into searchable text files indexed by time. An agent can locate a relevant passage and inspect the corresponding frames when it needs visual detail. The authors report an 8.4-point lead over the strongest baseline they tested on LVBench.",
+      "summary_zh": "VideoFS 将长视频整理成可按时间检索的文本文件。智能体先定位相关片段，需要辨别画面细节时再回看对应的原始帧。作者报告，在 LVBench 上，其得分比所测最强基线高 8.4 分。",
+      "tech_points_en": [
+        "Time references in the text let the agent move between events that occur far apart in the video.",
+        "In each comparison, the authors matched the backbone and the auxiliary tool models across systems."
+      ],
+      "tech_points_zh": [
+        "文本中的时间标记帮助智能体在相距很远的事件之间跳转。",
+        "在每组对比中，作者为不同系统配备了相同的主干模型和辅助工具模型。"
+      ],
+      "why_it_matters_en": "A question about a small visual detail can send the agent back to a specific moment without making it process the whole video again.",
+      "why_it_matters_zh": "回答画面细节问题时，智能体可以只重看证据所在的时刻，省去再次处理整段视频的开销。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.12509",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [],
+      "confidence": "high",
+      "score": 80,
+      "score_breakdown": {
+        "relevance": 27,
+        "evidence": 24,
+        "novelty": 16,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-08-anytool-agent-execution-feedback",
+      "published_at": "2026-12-08T06:11:56Z",
+      "collected_at": "2026-12-10T00:05:37Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "tool-use",
+        "reinforcement-learning",
+        "benchmark"
+      ],
+      "title_en": "AnyTool-Agent uses replayed API calls to train agents on unfamiliar tools",
+      "title_zh": "AnyTool-Agent 用可重放的 API 调用训练智能体使用陌生工具",
+      "summary_en": "AnyTool-Agent constructs training tasks around combinations of APIs and replays successful call sequences in fresh sandboxes. In AppWorld, with 800 retained tasks per method, this approach covered 2.4 times as many distinct APIs as random exploration.",
+      "summary_zh": "AnyTool-Agent 围绕多种 API 的组合构造训练任务，并在新的沙箱中重放成功的调用序列。在 AppWorld 上，两种方法各保留 800 项任务时，该方法覆盖的不同 API 数量是随机探索的 2.4 倍。",
+      "tech_points_en": [
+        "During reinforcement learning, execution feedback and verified call sequences help assign credit to individual tool calls.",
+        "Given the same supervised starting policies as the GRPO baseline, average success over four runs per task rose by 2.53–6.60 percentage points on AppWorld and 3.81–7.38 points on multi-turn BFCL."
+      ],
+      "tech_points_zh": [
+        "在强化学习阶段，系统结合执行反馈和已验证的调用序列，为单次工具调用分配训练信号。",
+        "在与 GRPO 基线使用相同监督微调初始策略时，每项任务运行四次的平均成功率在 AppWorld 上提高 2.53 至 6.60 个百分点，在 BFCL 多轮任务上提高 3.81 至 7.38 个百分点。"
+      ],
+      "why_it_matters_en": "The method gives developers a way to build training examples and diagnose individual calls when demonstrations for a new API are scarce.",
+      "why_it_matters_zh": "当新 API 缺少使用示范时，这种方法既能构造训练样本，也能判断一串调用中哪些步骤有帮助。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.12533",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.12533v1"
+      ],
+      "confidence": "high",
+      "score": 82,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 24,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-08-actrefiner-world-model-action-following",
+      "published_at": "2026-12-08T13:28:38Z",
+      "collected_at": "2026-12-10T00:05:37Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "action-conditioning",
+        "benchmark",
+        "video-prediction"
+      ],
+      "title_en": "ActRefiner improves how closely nine world models follow input actions",
+      "title_zh": "ActRefiner 提高九个世界模型对输入动作的跟随精度",
+      "summary_en": "ActRefiner strengthens a world model's action signal in the image regions affected by the command. The authors trained one module and applied it to nine models, reporting a 21% improvement in their aggregate action-following score.",
+      "summary_zh": "ActRefiner 在指令会影响的画面区域加强动作信号。作者训练了一个可复用的模块，将其应用于九个世界模型，报告综合动作跟随得分相对提升 21%。",
+      "tech_points_en": [
+        "The accompanying ActBench benchmark measures the difference between keypoint paths in generated video and the paths produced by a simulator.",
+        "Changing an input action by a small amount tests whether the model also predicts the corresponding change in movement."
+      ],
+      "tech_points_zh": [
+        "配套基准 ActBench 比较生成视频与模拟器中关键点的运动轨迹。",
+        "评测会对输入动作施加小幅改动，检查模型预测的运动是否随之发生相应变化。"
+      ],
+      "why_it_matters_en": "The trajectory comparison reveals when a plausible-looking video shows the wrong response to a robot command.",
+      "why_it_matters_zh": "即使视频画面看起来自然，轨迹对比也能识别其中的运动是否偏离了机器人指令。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.13170",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://actrefiner.github.io/"
+      ],
+      "confidence": "high",
+      "score": 85,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-08-spark-world-action-model-skills",
+      "published_at": "2026-12-08T14:42:34Z",
+      "collected_at": "2026-12-10T00:05:37Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "continual-learning",
+        "world-action-model",
+        "manipulation"
+      ],
+      "title_en": "SPARK recovers earlier robot skills from a world action model’s predicted futures",
+      "title_zh": "SPARK 从世界动作模型预测的未来画面中找回已学的操作技能",
+      "summary_en": "In three LIBERO simulation suites, a world action model trained on successive tasks could still imagine earlier tasks after its own action predictions had deteriorated. SPARK-Decoder used those predictions of future scenes to recover actions without storing the original demonstrations.",
+      "summary_zh": "在三组 LIBERO 仿真任务中，世界动作模型连续学习新任务后，虽然直接输出动作的能力下降，却仍能预测旧任务的后续画面。SPARK-Decoder 从这些画面还原动作，无需保存原始示范。",
+      "tech_points_en": [
+        "SPARK-Decoder uses an inverse dynamics model with a frozen backbone to translate imagined changes into actions.",
+        "Across the three suites, the authors report 84.6% to 97.4% success for SPARK-Decoder. Direct action output after generative replay achieved 9.6% to 37.0%."
+      ],
+      "tech_points_zh": [
+        "SPARK-Decoder 使用主干固定的逆动力学模型，将预测中的场景变化转换为动作。",
+        "作者报告，在三组评测中，SPARK-Decoder 的成功率为 84.6% 至 97.4%。用生成样本回放训练后，原模型直接输出动作的成功率为 9.6% 至 37.0%。"
+      ],
+      "why_it_matters_en": "Testing both outputs helps researchers distinguish a failure to produce the right commands from a failure to predict what a familiar task should look like.",
+      "why_it_matters_zh": "同时测试画面预测与动作输出，有助于判断模型是否还记得旧任务应怎样发展，以及它能否将预测转化为正确指令。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.13298",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.13298v1"
+      ],
+      "confidence": "high",
+      "score": 84,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-08-prototypebench-robot-simulation-physical-trials",
+      "published_at": "2026-12-08T15:52:05Z",
+      "collected_at": "2026-12-10T00:05:37Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "benchmark",
+        "manipulation",
+        "sim-to-real",
+        "vla"
+      ],
+      "title_en": "PrototypeBench compares five robot policies in 135 physical and 675 simulated trials",
+      "title_zh": "PrototypeBench 用 135 次实机和 675 次仿真试验对比五种机器人策略",
+      "summary_en": "PrototypeBench uses interchangeable trays to present robots with repeatable manipulation tasks. Across nine tasks, the authors found a correlation of 0.81 between simulation and physical scores for the evaluated policies, although some rankings changed.",
+      "summary_zh": "PrototypeBench 用可自动更换的托盘重复布置机器人操作任务。五种策略在九项任务上的仿真与实机得分相关系数为 0.81，但两种环境下的部分名次发生了变化。",
+      "tech_points_en": [
+        "Nine tasks cover four families of scenes built with modular 3D-printed fixtures. The apparatus completed 180 consecutive tray exchanges without interruption.",
+        "The benchmark gives partial credit for progress and checks whether a policy follows procedural constraints, including prerequisites for later steps."
+      ],
+      "tech_points_zh": [
+        "九项任务涵盖四类场景，使用模块化 3D 打印夹具。装置连续完成了 180 次托盘交换。",
+        "评测按任务进度给予部分分数，并检查策略是否遵守操作规则，包括是否满足后续步骤的前置条件。"
+      ],
+      "why_it_matters_en": "Matched trials let researchers inspect where simulation changes the ranking of policies before choosing one for a physical robot.",
+      "why_it_matters_zh": "在成对的仿真和实机场景中，研究者可以查明哪些策略的排名会变化，为选择部署策略提供依据。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.13404",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://pbench-team.github.io/PrototypeBench/"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-08-coevodagger-reversible-robot-corrections",
+      "published_at": "2026-12-08T16:33:14Z",
+      "collected_at": "2026-12-10T00:05:37Z",
+      "categories": [
+        "embodied-ai",
+        "agents"
+      ],
+      "tags": [
+        "imitation-learning",
+        "manipulation",
+        "simulation",
+        "error-recovery"
+      ],
+      "title_en": "CoEvoDAgger trains a robot policy with a simulated teacher that hands back control after a repair",
+      "title_zh": "CoEvoDAgger 让仿真教师在纠正失误后交还控制权，训练机器人自行完成操作",
+      "summary_en": "CoEvoDAgger trains a robot policy with a teacher agent that can try several corrections from the same simulated state. Once a correction works, the robot resumes the task. After two rounds, the standalone π0.5 policy averaged 45.3% success on the out-of-distribution splits of eight RoboCasa365 tasks, up from 34.5% for the base policy.",
+      "summary_zh": "CoEvoDAgger 让教师智能体从同一仿真状态尝试不同的纠错动作，修正后将控制权交回机器人。两轮训练后，独立运行的 π0.5 策略在八项 RoboCasa365 任务的分布外测试中平均成功率为 45.3%，基础策略为 34.5%。",
+      "tech_points_en": [
+        "The teacher uses pairs of successful and unsuccessful repairs to refine its guidance for later interventions.",
+        "The evaluation used 50 trials per task and split, with the teacher absent during testing."
+      ],
+      "tech_points_zh": [
+        "教师对比成功和失败的修复过程，改进后续介入时采用的策略。",
+        "每项任务的每个测试划分各运行 50 次，测试时由学生策略独立执行。"
+      ],
+      "why_it_matters_en": "Handing control back makes it possible to test whether the robot can finish a task after a local correction and eventually perform it on its own.",
+      "why_it_matters_zh": "交还控制权后，可以检验机器人能否接着完成余下步骤，以及训练后能否在没有教师介入时独立完成任务。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.13474",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.13474v1"
+      ],
+      "confidence": "high",
+      "score": 84,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-08-touchcompass-touchatlas-contact-manipulation",
+      "published_at": "2026-12-08T17:13:06Z",
+      "collected_at": "2026-12-10T00:05:37Z",
+      "categories": [
+        "embodied-ai",
+        "world-models"
+      ],
+      "tags": [
+        "tactile-sensing",
+        "manipulation",
+        "dataset",
+        "world-action-model"
+      ],
+      "title_en": "TouchCompass uses live touch to correct robot motion and predict the next action",
+      "title_zh": "TouchCompass 用实时触觉修正机器人动作，并预测下一段操作",
+      "summary_en": "TouchCompass uses tactile measurements twice during manipulation. They correct the motion underway and inform the model's prediction of the next action sequence. The authors also describe TouchAtlas, a dataset of 32,081 trajectories across 105 tasks.",
+      "summary_zh": "TouchCompass 在操作过程中用触觉测量修正正在执行的动作，同时将反馈用于预测下一段动作序列。团队同时介绍了 TouchAtlas 数据集，含 105 项任务的 32,081 条轨迹。",
+      "tech_points_en": [
+        "A slower model predicts future images, touch and actions together. A faster controller uses incoming touch to make immediate corrections.",
+        "On real robots, the authors report a mean task score of 73.75, rising to 79.75 with additional TouchAtlas pretraining."
+      ],
+      "tech_points_zh": [
+        "较慢的模型联合预测未来画面、触觉信号和动作，较快的控制器用新到达的触觉信号即时修正动作。",
+        "作者报告，实机任务平均得分为 73.75。加入 TouchAtlas 预训练后升至 79.75。"
+      ],
+      "why_it_matters_en": "A change in contact can influence both the robot's immediate response and what it does next, which matters when an object slips or a grasp only partly succeeds.",
+      "why_it_matters_zh": "接触状态变化时，机器人既能即时调整，也能修订后续动作。这有助于处理物体滑动或未完全抓稳的情况。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.13532",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://bl9cksheep.github.io/touch-in-the-loop/"
+      ],
+      "confidence": "high",
+      "score": 88,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-09-gemini-workspace-minis-preview",
+      "published_at": "2026-12-09T14:30:00Z",
+      "collected_at": "2026-12-10T00:05:37Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "multi-agent",
+        "workspace",
+        "tool-use",
+        "enterprise"
+      ],
+      "title_en": "Google begins rolling out Gemini in Workspace and previews team agents called minis",
+      "title_zh": "Google 开始在 Workspace 中分批开放 Gemini 企业智能体，并推出团队 minis 预览",
+      "summary_en": "Google is extending its Gemini business agent beyond the early-access group. Users can start multi-step work from Gmail. The preview also lets teams give a mini its own Workspace account and assign it recurring work such as preparing a weekly sales report.",
+      "summary_zh": "Google 开始向更多企业开放 Gemini 智能体。用户可从 Gmail 发起多步任务。团队还可在预览中为 mini 配备独立的 Workspace 账号，让它定期整理销售周报等。",
+      "tech_points_en": [
+        "Personal minis handle an individual's workflows. Team minis have a separate identity and can work across teammates and connected applications.",
+        "Administrators can enable Claude Opus 5.5 and Sonnet 5.5. Google scheduled the OpenAI model preview for the following week."
+      ],
+      "tech_points_zh": [
+        "个人 mini 处理用户自己的工作流程。团队 mini 有独立身份，可跨成员和已连接的应用协作。",
+        "管理员可启用 Claude Opus 5.5 和 Sonnet 5.5。Google 将 OpenAI 模型预览安排在次周。"
+      ],
+      "why_it_matters_en": "A team can give a recurring assignment to an identifiable agent and choose which shared resources it can use.",
+      "why_it_matters_zh": "团队可以把周期性任务交给一个有独立身份的智能体，并指定它可使用哪些共享资源。",
+      "source": {
+        "name": "Google",
+        "type": "primary",
+        "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"
+      ],
+      "confidence": "high",
+      "score": 84,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 11,
+        "traction": 3
+      }
+    },
+    {
+      "id": "2026-12-09-retone-humanoid-impedance-demo-weights",
+      "published_at": "2026-12-09T14:58:47Z",
+      "collected_at": "2026-12-10T00:05:37Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "humanoid",
+        "motion-tracking",
+        "simulation",
+        "robot-control"
+      ],
+      "title_en": "ReTone releases adapters for testing joint impedance on a simulated Unitree G1",
+      "title_zh": "ReTone 发布适配器，可在模拟宇树 G1 上测试关节阻抗调节",
+      "summary_en": "ReTone published ONNX models for a browser demo in which a simulated G1 follows motion targets. A learned adapter changes joint stiffness, damping and feedforward torque every 20 milliseconds while the motion tracker stays frozen.",
+      "summary_zh": "ReTone 发布浏览器演示所用的 ONNX 模型，可让模拟宇树 G1 跟踪目标动作。适配器每 20 毫秒调节一次关节刚度、阻尼和前馈力矩，动作跟踪器的权重保持固定。",
+      "tech_points_en": [
+        "The release pairs separate adapters with GEAR-SONIC and an independent reproduction of SuperMimic.",
+        "MuJoCo runs the physics simulation in the browser, and ONNX Runtime Web runs the models."
+      ],
+      "tech_points_zh": [
+        "发布包分别为 GEAR-SONIC 和独立复现版 SuperMimic 配备了适配器。",
+        "浏览器内由 MuJoCo 运行物理仿真，由 ONNX Runtime Web 执行模型推理。"
+      ],
+      "why_it_matters_en": "The demo lets researchers vary actuator strength or command delay and observe how a fixed tracker responds when the joint controller adapts.",
+      "why_it_matters_zh": "研究者可以改变执行器强度或指令延迟，观察关节控制器自适应调节后，同一个跟踪器会怎样执行动作。",
+      "source": {
+        "name": "ReTone (Hugging Face)",
+        "type": "primary",
+        "url": "https://huggingface.co/SorenShi/ReTone",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/SorenShi/ReTone/commit/570c9ecf977af6d7ea9a7d340350b20f1500e808",
+        "https://sorenshi.github.io/retone/"
+      ],
+      "confidence": "high",
+      "score": 80,
+      "score_breakdown": {
+        "relevance": 27,
+        "evidence": 25,
+        "novelty": 15,
+        "technical_depth": 13,
+        "traction": 0
+      }
     }
   ]
 }

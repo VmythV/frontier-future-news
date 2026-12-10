@@ -2,6 +2,42 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-09-retone-humanoid-impedance-demo-weights"></a>
+## [ReTone 发布适配器，可在模拟宇树 G1 上测试关节阻抗调节](https://huggingface.co/SorenShi/ReTone)
+
+**English:** [ReTone releases adapters for testing joint impedance on a simulated Unitree G1](https://huggingface.co/SorenShi/ReTone)
+
+- **发布 / Published:** `2026-12-09T14:58:47Z`
+- **来源 / Source:** [ReTone (Hugging Face)](https://huggingface.co/SorenShi/ReTone) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `humanoid`, `motion-tracking`, `simulation`, `robot-control`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+ReTone 发布浏览器演示所用的 ONNX 模型，可让模拟宇树 G1 跟踪目标动作。适配器每 20 毫秒调节一次关节刚度、阻尼和前馈力矩，动作跟踪器的权重保持固定。
+
+ReTone published ONNX models for a browser demo in which a simulated G1 follows motion targets. A learned adapter changes joint stiffness, damping and feedforward torque every 20 milliseconds while the motion tracker stays frozen.
+
+### 技术点 / Technical points
+
+- 发布包分别为 GEAR-SONIC 和独立复现版 SuperMimic 配备了适配器。
+  - The release pairs separate adapters with GEAR-SONIC and an independent reproduction of SuperMimic.
+- 浏览器内由 MuJoCo 运行物理仿真，由 ONNX Runtime Web 执行模型推理。
+  - MuJoCo runs the physics simulation in the browser, and ONNX Runtime Web runs the models.
+
+### 为什么重要 / Why it matters
+
+研究者可以改变执行器强度或指令延迟，观察关节控制器自适应调节后，同一个跟踪器会怎样执行动作。
+
+The demo lets researchers vary actuator strength or command delay and observe how a fixed tracker responds when the joint controller adapts.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/SorenShi/ReTone/commit/570c9ecf977af6d7ea9a7d340350b20f1500e808) · [Evidence 2](https://sorenshi.github.io/retone/)
+
+---
+
 <a id="2026-12-08-foretargeting-object-forecast-checkpoints"></a>
 ## [Foretargeting 发布从人手动作预测物体运动的模型权重](https://huggingface.co/irmakguzey/foretargeting-model)
 
@@ -35,6 +71,150 @@ Researchers can test the motion forecast and the robot controller separately to 
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/irmakguzey/foretargeting-model/commit/d73664ddc655f9c3bc44ffb3ef9c0bf8677d55f5) · [Evidence 2](https://foretargeting.github.io/)
+
+---
+
+<a id="2026-12-08-touchcompass-touchatlas-contact-manipulation"></a>
+## [TouchCompass 用实时触觉修正机器人动作，并预测下一段操作](https://arxiv.org/abs/2612.13532)
+
+**English:** [TouchCompass uses live touch to correct robot motion and predict the next action](https://arxiv.org/abs/2612.13532)
+
+- **发布 / Published:** `2026-12-08T17:13:06Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.13532) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `tactile-sensing`, `manipulation`, `dataset`, `world-action-model`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+TouchCompass 在操作过程中用触觉测量修正正在执行的动作，同时将反馈用于预测下一段动作序列。团队同时介绍了 TouchAtlas 数据集，含 105 项任务的 32,081 条轨迹。
+
+TouchCompass uses tactile measurements twice during manipulation. They correct the motion underway and inform the model's prediction of the next action sequence. The authors also describe TouchAtlas, a dataset of 32,081 trajectories across 105 tasks.
+
+### 技术点 / Technical points
+
+- 较慢的模型联合预测未来画面、触觉信号和动作，较快的控制器用新到达的触觉信号即时修正动作。
+  - A slower model predicts future images, touch and actions together. A faster controller uses incoming touch to make immediate corrections.
+- 作者报告，实机任务平均得分为 73.75。加入 TouchAtlas 预训练后升至 79.75。
+  - On real robots, the authors report a mean task score of 73.75, rising to 79.75 with additional TouchAtlas pretraining.
+
+### 为什么重要 / Why it matters
+
+接触状态变化时，机器人既能即时调整，也能修订后续动作。这有助于处理物体滑动或未完全抓稳的情况。
+
+A change in contact can influence both the robot's immediate response and what it does next, which matters when an object slips or a grasp only partly succeeds.
+
+### 链接 / Links
+
+[Evidence 1](https://bl9cksheep.github.io/touch-in-the-loop/)
+
+---
+
+<a id="2026-12-08-coevodagger-reversible-robot-corrections"></a>
+## [CoEvoDAgger 让仿真教师在纠正失误后交还控制权，训练机器人自行完成操作](https://arxiv.org/abs/2612.13474)
+
+**English:** [CoEvoDAgger trains a robot policy with a simulated teacher that hands back control after a repair](https://arxiv.org/abs/2612.13474)
+
+- **发布 / Published:** `2026-12-08T16:33:14Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.13474) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `imitation-learning`, `manipulation`, `simulation`, `error-recovery`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+CoEvoDAgger 让教师智能体从同一仿真状态尝试不同的纠错动作，修正后将控制权交回机器人。两轮训练后，独立运行的 π0.5 策略在八项 RoboCasa365 任务的分布外测试中平均成功率为 45.3%，基础策略为 34.5%。
+
+CoEvoDAgger trains a robot policy with a teacher agent that can try several corrections from the same simulated state. Once a correction works, the robot resumes the task. After two rounds, the standalone π0.5 policy averaged 45.3% success on the out-of-distribution splits of eight RoboCasa365 tasks, up from 34.5% for the base policy.
+
+### 技术点 / Technical points
+
+- 教师对比成功和失败的修复过程，改进后续介入时采用的策略。
+  - The teacher uses pairs of successful and unsuccessful repairs to refine its guidance for later interventions.
+- 每项任务的每个测试划分各运行 50 次，测试时由学生策略独立执行。
+  - The evaluation used 50 trials per task and split, with the teacher absent during testing.
+
+### 为什么重要 / Why it matters
+
+交还控制权后，可以检验机器人能否接着完成余下步骤，以及训练后能否在没有教师介入时独立完成任务。
+
+Handing control back makes it possible to test whether the robot can finish a task after a local correction and eventually perform it on its own.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.13474v1)
+
+---
+
+<a id="2026-12-08-prototypebench-robot-simulation-physical-trials"></a>
+## [PrototypeBench 用 135 次实机和 675 次仿真试验对比五种机器人策略](https://arxiv.org/abs/2612.13404)
+
+**English:** [PrototypeBench compares five robot policies in 135 physical and 675 simulated trials](https://arxiv.org/abs/2612.13404)
+
+- **发布 / Published:** `2026-12-08T15:52:05Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.13404) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `benchmark`, `manipulation`, `sim-to-real`, `vla`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+PrototypeBench 用可自动更换的托盘重复布置机器人操作任务。五种策略在九项任务上的仿真与实机得分相关系数为 0.81，但两种环境下的部分名次发生了变化。
+
+PrototypeBench uses interchangeable trays to present robots with repeatable manipulation tasks. Across nine tasks, the authors found a correlation of 0.81 between simulation and physical scores for the evaluated policies, although some rankings changed.
+
+### 技术点 / Technical points
+
+- 九项任务涵盖四类场景，使用模块化 3D 打印夹具。装置连续完成了 180 次托盘交换。
+  - Nine tasks cover four families of scenes built with modular 3D-printed fixtures. The apparatus completed 180 consecutive tray exchanges without interruption.
+- 评测按任务进度给予部分分数，并检查策略是否遵守操作规则，包括是否满足后续步骤的前置条件。
+  - The benchmark gives partial credit for progress and checks whether a policy follows procedural constraints, including prerequisites for later steps.
+
+### 为什么重要 / Why it matters
+
+在成对的仿真和实机场景中，研究者可以查明哪些策略的排名会变化，为选择部署策略提供依据。
+
+Matched trials let researchers inspect where simulation changes the ranking of policies before choosing one for a physical robot.
+
+### 链接 / Links
+
+[Evidence 1](https://pbench-team.github.io/PrototypeBench/)
+
+---
+
+<a id="2026-12-08-spark-world-action-model-skills"></a>
+## [SPARK 从世界动作模型预测的未来画面中找回已学的操作技能](https://arxiv.org/abs/2612.13298)
+
+**English:** [SPARK recovers earlier robot skills from a world action model’s predicted futures](https://arxiv.org/abs/2612.13298)
+
+- **发布 / Published:** `2026-12-08T14:42:34Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.13298) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `continual-learning`, `world-action-model`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+在三组 LIBERO 仿真任务中，世界动作模型连续学习新任务后，虽然直接输出动作的能力下降，却仍能预测旧任务的后续画面。SPARK-Decoder 从这些画面还原动作，无需保存原始示范。
+
+In three LIBERO simulation suites, a world action model trained on successive tasks could still imagine earlier tasks after its own action predictions had deteriorated. SPARK-Decoder used those predictions of future scenes to recover actions without storing the original demonstrations.
+
+### 技术点 / Technical points
+
+- SPARK-Decoder 使用主干固定的逆动力学模型，将预测中的场景变化转换为动作。
+  - SPARK-Decoder uses an inverse dynamics model with a frozen backbone to translate imagined changes into actions.
+- 作者报告，在三组评测中，SPARK-Decoder 的成功率为 84.6% 至 97.4%。用生成样本回放训练后，原模型直接输出动作的成功率为 9.6% 至 37.0%。
+  - Across the three suites, the authors report 84.6% to 97.4% success for SPARK-Decoder. Direct action output after generative replay achieved 9.6% to 37.0%.
+
+### 为什么重要 / Why it matters
+
+同时测试画面预测与动作输出，有助于判断模型是否还记得旧任务应怎样发展，以及它能否将预测转化为正确指令。
+
+Testing both outputs helps researchers distinguish a failure to produce the right commands from a failure to predict what a familiar task should look like.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.13298v1)
 
 ---
 

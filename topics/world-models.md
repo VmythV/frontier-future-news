@@ -74,6 +74,114 @@ Researchers can test the motion forecast and the robot controller separately to 
 
 ---
 
+<a id="2026-12-08-touchcompass-touchatlas-contact-manipulation"></a>
+## [TouchCompass 用实时触觉修正机器人动作，并预测下一段操作](https://arxiv.org/abs/2612.13532)
+
+**English:** [TouchCompass uses live touch to correct robot motion and predict the next action](https://arxiv.org/abs/2612.13532)
+
+- **发布 / Published:** `2026-12-08T17:13:06Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.13532) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `tactile-sensing`, `manipulation`, `dataset`, `world-action-model`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+TouchCompass 在操作过程中用触觉测量修正正在执行的动作，同时将反馈用于预测下一段动作序列。团队同时介绍了 TouchAtlas 数据集，含 105 项任务的 32,081 条轨迹。
+
+TouchCompass uses tactile measurements twice during manipulation. They correct the motion underway and inform the model's prediction of the next action sequence. The authors also describe TouchAtlas, a dataset of 32,081 trajectories across 105 tasks.
+
+### 技术点 / Technical points
+
+- 较慢的模型联合预测未来画面、触觉信号和动作，较快的控制器用新到达的触觉信号即时修正动作。
+  - A slower model predicts future images, touch and actions together. A faster controller uses incoming touch to make immediate corrections.
+- 作者报告，实机任务平均得分为 73.75。加入 TouchAtlas 预训练后升至 79.75。
+  - On real robots, the authors report a mean task score of 73.75, rising to 79.75 with additional TouchAtlas pretraining.
+
+### 为什么重要 / Why it matters
+
+接触状态变化时，机器人既能即时调整，也能修订后续动作。这有助于处理物体滑动或未完全抓稳的情况。
+
+A change in contact can influence both the robot's immediate response and what it does next, which matters when an object slips or a grasp only partly succeeds.
+
+### 链接 / Links
+
+[Evidence 1](https://bl9cksheep.github.io/touch-in-the-loop/)
+
+---
+
+<a id="2026-12-08-spark-world-action-model-skills"></a>
+## [SPARK 从世界动作模型预测的未来画面中找回已学的操作技能](https://arxiv.org/abs/2612.13298)
+
+**English:** [SPARK recovers earlier robot skills from a world action model’s predicted futures](https://arxiv.org/abs/2612.13298)
+
+- **发布 / Published:** `2026-12-08T14:42:34Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.13298) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `continual-learning`, `world-action-model`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+在三组 LIBERO 仿真任务中，世界动作模型连续学习新任务后，虽然直接输出动作的能力下降，却仍能预测旧任务的后续画面。SPARK-Decoder 从这些画面还原动作，无需保存原始示范。
+
+In three LIBERO simulation suites, a world action model trained on successive tasks could still imagine earlier tasks after its own action predictions had deteriorated. SPARK-Decoder used those predictions of future scenes to recover actions without storing the original demonstrations.
+
+### 技术点 / Technical points
+
+- SPARK-Decoder 使用主干固定的逆动力学模型，将预测中的场景变化转换为动作。
+  - SPARK-Decoder uses an inverse dynamics model with a frozen backbone to translate imagined changes into actions.
+- 作者报告，在三组评测中，SPARK-Decoder 的成功率为 84.6% 至 97.4%。用生成样本回放训练后，原模型直接输出动作的成功率为 9.6% 至 37.0%。
+  - Across the three suites, the authors report 84.6% to 97.4% success for SPARK-Decoder. Direct action output after generative replay achieved 9.6% to 37.0%.
+
+### 为什么重要 / Why it matters
+
+同时测试画面预测与动作输出，有助于判断模型是否还记得旧任务应怎样发展，以及它能否将预测转化为正确指令。
+
+Testing both outputs helps researchers distinguish a failure to produce the right commands from a failure to predict what a familiar task should look like.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.13298v1)
+
+---
+
+<a id="2026-12-08-actrefiner-world-model-action-following"></a>
+## [ActRefiner 提高九个世界模型对输入动作的跟随精度](https://arxiv.org/abs/2612.13170)
+
+**English:** [ActRefiner improves how closely nine world models follow input actions](https://arxiv.org/abs/2612.13170)
+
+- **发布 / Published:** `2026-12-08T13:28:38Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.13170) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `action-conditioning`, `benchmark`, `video-prediction`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+ActRefiner 在指令会影响的画面区域加强动作信号。作者训练了一个可复用的模块，将其应用于九个世界模型，报告综合动作跟随得分相对提升 21%。
+
+ActRefiner strengthens a world model's action signal in the image regions affected by the command. The authors trained one module and applied it to nine models, reporting a 21% improvement in their aggregate action-following score.
+
+### 技术点 / Technical points
+
+- 配套基准 ActBench 比较生成视频与模拟器中关键点的运动轨迹。
+  - The accompanying ActBench benchmark measures the difference between keypoint paths in generated video and the paths produced by a simulator.
+- 评测会对输入动作施加小幅改动，检查模型预测的运动是否随之发生相应变化。
+  - Changing an input action by a small amount tests whether the model also predicts the corresponding change in movement.
+
+### 为什么重要 / Why it matters
+
+即使视频画面看起来自然，轨迹对比也能识别其中的运动是否偏离了机器人指令。
+
+The trajectory comparison reveals when a plausible-looking video shows the wrong response to a robot command.
+
+### 链接 / Links
+
+[Evidence 1](https://actrefiner.github.io/)
+
+---
+
 <a id="2026-12-08-aptmem-world-model-memory-weights"></a>
 ## [AptMem 发布世界模型记忆压缩权重，可在镜头重访时还原场景](https://huggingface.co/mxuang/AptMem)
 
@@ -107,6 +215,42 @@ With the released weights, other teams can measure how compressing history affec
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/mxuang/AptMem/commit/15c52d51f363a2e1defe4d000bb3220e1e9a43c8) · [Evidence 2](https://aswhalefall.github.io/AptMem/)
+
+---
+
+<a id="2026-12-08-sunnypilot-driving-world-model-four-steps"></a>
+## [sunnypilot 将 comma 驾驶世界模型的采样步数从 15 步减至 4 步](https://huggingface.co/sunnypilot/worldmodel-4B-4step)
+
+**English:** [sunnypilot distills comma’s driving world model from 15 steps to four](https://huggingface.co/sunnypilot/worldmodel-4B-4step)
+
+- **发布 / Published:** `2026-12-08T01:23:04Z`
+- **来源 / Source:** [sunnypilot (Hugging Face)](https://huggingface.co/sunnypilot/worldmodel-4B-4step) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `driving`, `distillation`, `video-prediction`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `77/100`
+
+### 摘要 / Summary
+
+sunnypilot 发布从 comma 的 40 亿参数驾驶世界模型蒸馏而来的四步权重。在 24 段留出视频上，发布方测得四步模型在 0.2 秒和 2 秒处的图像保真度高于原版，在 5 秒处则低于原版。
+
+sunnypilot released a four-step checkpoint distilled from comma’s 4B driving world model. Across 24 held-out clips, the publisher measured higher image fidelity at 0.2 and 2 seconds than with the 15-step model, and lower fidelity at 5 seconds.
+
+### 技术点 / Technical points
+
+- 以实拍画面为参考，四步模型在 2 秒处的峰值信噪比为 25.37 dB，十五步基线为 24.49 dB。
+  - At 2 seconds, the four-step model scored 25.37 dB in peak signal-to-noise ratio against recorded footage, compared with 24.49 dB for the 15-step baseline.
+- 在 5 秒处，四步模型的峰值信噪比降至 21.22 dB，基线为 21.97 dB。
+  - At 5 seconds the same metric fell to 21.22 dB for the distilled model, compared with 21.97 dB for the baseline.
+
+### 为什么重要 / Why it matters
+
+开发者可用这组权重检验，随着预测时间延长，减少采样步数会怎样影响画面质量。
+
+The released weights let developers test how the quality cost of fewer sampling steps changes with the prediction horizon.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/sunnypilot/worldmodel-4B-4step/commit/1bdb3dc00725c8d6f5e4ccee695e789b35ca5c24) · [Evidence 2](https://huggingface.co/commaai/worldmodel-4B)
 
 ---
 

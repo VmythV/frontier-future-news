@@ -2,6 +2,146 @@
 
 # Agents / 智能体
 
+<a id="2026-12-09-gemini-workspace-minis-preview"></a>
+## [Google 开始在 Workspace 中分批开放 Gemini 企业智能体，并推出团队 minis 预览](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)
+
+**English:** [Google begins rolling out Gemini in Workspace and previews team agents called minis](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)
+
+- **发布 / Published:** `2026-12-09T14:30:00Z`
+- **来源 / Source:** [Google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `workspace`, `tool-use`, `enterprise`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+Google 开始向更多企业开放 Gemini 智能体。用户可从 Gmail 发起多步任务。团队还可在预览中为 mini 配备独立的 Workspace 账号，让它定期整理销售周报等。
+
+Google is extending its Gemini business agent beyond the early-access group. Users can start multi-step work from Gmail. The preview also lets teams give a mini its own Workspace account and assign it recurring work such as preparing a weekly sales report.
+
+### 技术点 / Technical points
+
+- 个人 mini 处理用户自己的工作流程。团队 mini 有独立身份，可跨成员和已连接的应用协作。
+  - Personal minis handle an individual's workflows. Team minis have a separate identity and can work across teammates and connected applications.
+- 管理员可启用 Claude Opus 5.5 和 Sonnet 5.5。Google 将 OpenAI 模型预览安排在次周。
+  - Administrators can enable Claude Opus 5.5 and Sonnet 5.5. Google scheduled the OpenAI model preview for the following week.
+
+### 为什么重要 / Why it matters
+
+团队可以把周期性任务交给一个有独立身份的智能体，并指定它可使用哪些共享资源。
+
+A team can give a recurring assignment to an identifiable agent and choose which shared resources it can use.
+
+### 链接 / Links
+
+[Evidence 1](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)
+
+---
+
+<a id="2026-12-08-coevodagger-reversible-robot-corrections"></a>
+## [CoEvoDAgger 让仿真教师在纠正失误后交还控制权，训练机器人自行完成操作](https://arxiv.org/abs/2612.13474)
+
+**English:** [CoEvoDAgger trains a robot policy with a simulated teacher that hands back control after a repair](https://arxiv.org/abs/2612.13474)
+
+- **发布 / Published:** `2026-12-08T16:33:14Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.13474) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `imitation-learning`, `manipulation`, `simulation`, `error-recovery`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+CoEvoDAgger 让教师智能体从同一仿真状态尝试不同的纠错动作，修正后将控制权交回机器人。两轮训练后，独立运行的 π0.5 策略在八项 RoboCasa365 任务的分布外测试中平均成功率为 45.3%，基础策略为 34.5%。
+
+CoEvoDAgger trains a robot policy with a teacher agent that can try several corrections from the same simulated state. Once a correction works, the robot resumes the task. After two rounds, the standalone π0.5 policy averaged 45.3% success on the out-of-distribution splits of eight RoboCasa365 tasks, up from 34.5% for the base policy.
+
+### 技术点 / Technical points
+
+- 教师对比成功和失败的修复过程，改进后续介入时采用的策略。
+  - The teacher uses pairs of successful and unsuccessful repairs to refine its guidance for later interventions.
+- 每项任务的每个测试划分各运行 50 次，测试时由学生策略独立执行。
+  - The evaluation used 50 trials per task and split, with the teacher absent during testing.
+
+### 为什么重要 / Why it matters
+
+交还控制权后，可以检验机器人能否接着完成余下步骤，以及训练后能否在没有教师介入时独立完成任务。
+
+Handing control back makes it possible to test whether the robot can finish a task after a local correction and eventually perform it on its own.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.13474v1)
+
+---
+
+<a id="2026-12-08-anytool-agent-execution-feedback"></a>
+## [AnyTool-Agent 用可重放的 API 调用训练智能体使用陌生工具](https://arxiv.org/abs/2612.12533)
+
+**English:** [AnyTool-Agent uses replayed API calls to train agents on unfamiliar tools](https://arxiv.org/abs/2612.12533)
+
+- **发布 / Published:** `2026-12-08T06:11:56Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.12533) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `reinforcement-learning`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+AnyTool-Agent 围绕多种 API 的组合构造训练任务，并在新的沙箱中重放成功的调用序列。在 AppWorld 上，两种方法各保留 800 项任务时，该方法覆盖的不同 API 数量是随机探索的 2.4 倍。
+
+AnyTool-Agent constructs training tasks around combinations of APIs and replays successful call sequences in fresh sandboxes. In AppWorld, with 800 retained tasks per method, this approach covered 2.4 times as many distinct APIs as random exploration.
+
+### 技术点 / Technical points
+
+- 在强化学习阶段，系统结合执行反馈和已验证的调用序列，为单次工具调用分配训练信号。
+  - During reinforcement learning, execution feedback and verified call sequences help assign credit to individual tool calls.
+- 在与 GRPO 基线使用相同监督微调初始策略时，每项任务运行四次的平均成功率在 AppWorld 上提高 2.53 至 6.60 个百分点，在 BFCL 多轮任务上提高 3.81 至 7.38 个百分点。
+  - Given the same supervised starting policies as the GRPO baseline, average success over four runs per task rose by 2.53–6.60 percentage points on AppWorld and 3.81–7.38 points on multi-turn BFCL.
+
+### 为什么重要 / Why it matters
+
+当新 API 缺少使用示范时，这种方法既能构造训练样本，也能判断一串调用中哪些步骤有帮助。
+
+The method gives developers a way to build training examples and diagnose individual calls when demonstrations for a new API are scarce.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.12533v1)
+
+---
+
+<a id="2026-12-08-videofs-searchable-video-workspace"></a>
+## [VideoFS 让智能体先检索文字时间线，再回看原始画面回答长视频问题](https://arxiv.org/abs/2612.12509)
+
+**English:** [VideoFS agents search a text timeline and revisit source frames to answer video questions](https://arxiv.org/abs/2612.12509)
+
+- **发布 / Published:** `2026-12-08T05:37:24Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.12509) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `video-understanding`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+VideoFS 将长视频整理成可按时间检索的文本文件。智能体先定位相关片段，需要辨别画面细节时再回看对应的原始帧。作者报告，在 LVBench 上，其得分比所测最强基线高 8.4 分。
+
+VideoFS converts a long video into searchable text files indexed by time. An agent can locate a relevant passage and inspect the corresponding frames when it needs visual detail. The authors report an 8.4-point lead over the strongest baseline they tested on LVBench.
+
+### 技术点 / Technical points
+
+- 文本中的时间标记帮助智能体在相距很远的事件之间跳转。
+  - Time references in the text let the agent move between events that occur far apart in the video.
+- 在每组对比中，作者为不同系统配备了相同的主干模型和辅助工具模型。
+  - In each comparison, the authors matched the backbone and the auxiliary tool models across systems.
+
+### 为什么重要 / Why it matters
+
+回答画面细节问题时，智能体可以只重看证据所在的时刻，省去再次处理整段视频的开销。
+
+A question about a small visual detail can send the agent back to a specific moment without making it process the whole video again.
+
+---
+
 <a id="2026-12-07-qwen-code-extension-subagent-round-limits"></a>
 ## [Qwen Code 0.29.6 支持限制扩展子智能体在单个回合内调用模型的轮数](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6)
 
