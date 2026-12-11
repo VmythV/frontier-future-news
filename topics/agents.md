@@ -2,6 +2,246 @@
 
 # Agents / 智能体
 
+<a id="2026-12-10-dexter-1-browser-cursor-model"></a>
+## [Steelman 发布 Dexter-1 0.8B，根据屏幕画面执行鼠标操作](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B)
+
+**English:** [Steelman releases Dexter-1 0.8B to operate a mouse from screen images](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B)
+
+- **发布 / Published:** `2026-12-10T13:38:56Z`
+- **来源 / Source:** [Steelman Labs (Hugging Face)](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `computer-use`, `gui-agent`, `open-source`, `vision-language-action`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+Dexter-1 接收简短指令，根据最近的屏幕画面和鼠标轨迹控制指针。Steelman 以 Apache 2.0 许可发布权重。在团队测试中，GPT-6.2 Sol 负责规划，Dexter 负责鼠标操作，这套组合在 HardBench 和 ComponentBench 上分别取得 92.1% 和 98.9% 的成绩。
+
+Dexter-1 takes a short instruction and controls the pointer using recent screen images and mouse history. Steelman released the weights under Apache 2.0. In the team’s tests, GPT-6.2 Sol handled planning and Dexter handled the mouse, scoring 92.1% on HardBench and 98.9% on ComponentBench.
+
+### 技术点 / Technical points
+
+- 每次预测读取相隔 200 毫秒的两帧画面、光标附近的局部放大图，以及过去两秒的鼠标状态。
+  - Each prediction uses two frames taken 200 milliseconds apart, a close-up around the cursor and two seconds of mouse history.
+- 模型分别输出目标位置和手势类型，另由状态分类器判断指令何时完成或无法执行。
+  - Separate outputs specify where to move and which gesture to perform. A status classifier signals when the instruction is complete or cannot be carried out.
+
+### 为什么重要 / Why it matters
+
+有了公开权重，研究者可以固定鼠标执行模型，单独更换并比较上层规划器。
+
+The released weights make it possible to test a different planner while keeping the component that executes mouse actions fixed.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B/commit/8a1a2f24827258a93e460ddcf5634c47949065ae) · [Evidence 2](https://steelmanlabs.com/blog/dexter-1-08b)
+
+---
+
+<a id="2026-12-10-sola-enterprise-browser-workflow-simulator"></a>
+## [Sola 从企业业务操作记录生成可交互的浏览器仿真环境](https://www.sola.ai/articles/world-model-generator)
+
+**English:** [Sola builds browser simulators from recorded enterprise workflows](https://www.sola.ai/articles/world-model-generator)
+
+- **发布 / Published:** `2026-12-10T00:00:00Z`
+- **来源 / Source:** [Sola Research](https://www.sola.ai/articles/world-model-generator) · `primary`
+- **分类 / Categories:** Agents / 智能体, World models / 世界模型
+- **标签 / Tags:** `computer-use`, `simulation`, `benchmark`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+Sola 的生成器把浏览器操作记录转成可运行的应用副本，重现流程涉及的界面和数据。团队用 150 个参照企业业务设计的流程评测环境生成能力。Gemini 4 Neon（High）生成的副本有 68% 通过核验。
+
+Sola’s generator turns recorded browser sessions into working replicas of the screens and data involved in a workflow. The team tested environment builders on 150 enterprise-inspired workflows. Gemini 4 Neon (High) produced replicas that passed verification in 68% of cases.
+
+### 技术点 / Technical points
+
+- 回放从相同初始状态出发，核对界面元素、数值、动作顺序和最终结果，全部匹配才算通过。
+  - A replay passes when it reproduces the recorded elements, values, sequence of actions and final result from the same initial state.
+- 副本遇到未覆盖的状态变化时，由语言模型预测下一状态及观测结果。系统会保存部分预测，供以后复现。
+  - If the replica lacks a transition, a language model predicts the next state and observation. Selected predictions are saved so later runs can reproduce them.
+
+### 为什么重要 / Why it matters
+
+团队可以在副本里核验智能体能否完成发票流程，避免为了测试而在生产系统再提交一张发票。
+
+A team can test whether a computer-use agent completes an invoice workflow without having to submit another invoice in its live system.
+
+### 链接 / Links
+
+[Discussion 1](https://news.ycombinator.com/item?id=50846370)
+
+---
+
+<a id="2026-12-09-robotarena-360-simulation-progress-scoring"></a>
+## [RobotArena∞ 360 从单张照片重建机器人任务场景，并为中间进展打分](https://arxiv.org/abs/2612.15479)
+
+**English:** [RobotArena∞ 360 scores robot task progress in scenes reconstructed from single photos](https://arxiv.org/abs/2612.15479)
+
+- **发布 / Published:** `2026-12-09T18:55:23Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15479) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `benchmark`, `simulation`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+团队从 DROID 的 20 个操控场景各取一张图像，重建场景后测试了六种机器人策略。编码智能体编写评分程序，直接读取仿真中的物体状态。即使最后一步失败，也能记录机器人此前完成了哪些步骤。
+
+The team reconstructed 20 DROID manipulation scenes from one image each and tested six robot policies. A coding agent writes scoring programs that read object states in the simulator, so an evaluation can record how far a robot got even when it failed the final step.
+
+### 技术点 / Technical points
+
+- 程序在执行过程中检查任务的物理条件，可以重复使用，每次打分无需再调用模型。
+  - The generated programs check physical milestones during a rollout and can be reused without running a model for each score.
+- 进度评分与人工评分的皮尔逊相关系数为 0.88，视频评分基线 GVL 为 0.81。
+  - Progress scores had a Pearson correlation of 0.88 with human ratings, compared with 0.81 for the GVL video-scoring baseline.
+
+### 为什么重要 / Why it matters
+
+最终成功率相同的两种策略，可能在不同步骤失手。逐步检查物理状态可以找出这种差别。
+
+Two policies can have the same final success rate yet fail at different stages. The physical checks make those differences visible.
+
+### 链接 / Links
+
+[Evidence 1](https://robotarena360.github.io/)
+
+---
+
+<a id="2026-12-09-phycoder-simulation-rewards-robot-control"></a>
+## [Phycoder 从仿真任务的成败反馈中学习机器人运动指令](https://arxiv.org/abs/2612.15470)
+
+**English:** [Phycoder learns robot motion commands from success or failure in simulation](https://arxiv.org/abs/2612.15470)
+
+- **发布 / Published:** `2026-12-09T18:51:44Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15470) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `reinforcement-learning`, `manipulation`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+Phycoder 根据相机画面生成短段六自由度运动指令。团队在 LIBERO 的 40 个操控任务上用成败两种反馈训练模型，无需演示数据。作者报告其在 LIBERO 上的成功率为 75.0%，直接迁移到 LIBERO-Plus 后为 72.5%。
+
+Phycoder generates short sequences of six-degree-of-freedom movements from camera images. The team trained it across all 40 LIBERO manipulation tasks using binary rewards and no demonstrations. It reports 75.0% success on LIBERO and 72.5% on LIBERO-Plus without additional training.
+
+### 技术点 / Technical points
+
+- 每次决策都读取当前 RGB 画面和已核验的动作反馈，使长时间交互的单次输入大小保持有界。
+  - Each decision uses current RGB views and verified feedback on earlier actions. This keeps the input size bounded across a long interaction.
+- 作者报告训练用量为 3,100 个 H100 GPU 小时。对照方法 PEAR 在 LIBERO 上的成功率为 74.4%，训练算力用量超过前者的十倍。
+  - The authors report 3,100 H100 GPU-hours of training. The PEAR comparison achieved 74.4% on LIBERO with more than ten times that compute.
+
+### 为什么重要 / Why it matters
+
+这项对照量化了视觉语言控制器在仿真中通过试错学习操控动作所需的训练算力。
+
+The comparison quantifies how much training compute a vision-language controller needs to learn manipulation from trial and error in simulation.
+
+---
+
+<a id="2026-12-09-catch-agent-memory-delayed-requests"></a>
+## [CATCH 测试智能体在得知下一项请求之前保留了哪些信息](https://arxiv.org/abs/2612.15367)
+
+**English:** [CATCH tests what an agent remembers before it knows the next request](https://arxiv.org/abs/2612.15367)
+
+- **发布 / Published:** `2026-12-09T17:45:27Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15367) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `memory`, `benchmark`, `long-context`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+CATCH 要求智能体先决定保留哪些交互信息，再揭示下一项任务。每道题有两段仅在一个关键事件上不同的历史。智能体必须在两种情况下都还原正确状态并选对动作，才能得分。
+
+CATCH asks an agent to retain information from an interaction before revealing what it must do next. Each test has two histories that differ in one decisive event. To earn credit, the agent must recover the relevant state and choose the right action in both versions.
+
+### 技术点 / Technical points
+
+- 作者在长度为 3.2 万至 12.8 万个词元的交互轨迹上比较了 14 种上下文处理方法。
+  - The authors compared 14 ways to handle histories ranging from 32,000 to 128,000 tokens.
+- 在论文的 source-native 测试划分中，只能使用请求揭示前所选上下文的方法得分为 0–26.3%。揭示后可检索原始历史的方法为 81.3–98.8%。
+  - On the source-native split, methods limited to active context selected before the request scored 0–26.3%. Methods allowed to search the original history afterward reached 81.3–98.8%.
+
+### 为什么重要 / Why it matters
+
+两段历史配对出题，可以找出那些能回忆相关事实、却无法据此选对动作的情况。
+
+The paired cases expose memory systems that recall a relevant fact but lose the rule needed to act on it.
+
+---
+
+<a id="2026-12-09-robot-daily-exam-cross-day-work"></a>
+## [Robot Daily Exam 测试机器人智能体能否从同一工作场所的十天经验中学习](https://arxiv.org/abs/2612.15352)
+
+**English:** [Robot Daily Exam tests whether robot agents learn from ten days in the same workplace](https://arxiv.org/abs/2612.15352)
+
+- **发布 / Published:** `2026-12-09T17:36:59Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15352) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `benchmark`, `memory`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+Robot Daily Exam 让智能体在医院、超市等六种 MuJoCo 仿真场所分别连续工作十天。智能体可以保存笔记和控制代码，供次日使用。作者发现，对照物理状态核验时，模拟用户会系统性高估子任务完成率。
+
+Robot Daily Exam gives an agent ten consecutive workdays in each of six MuJoCo settings, including a hospital and a supermarket. Agents retain notes and control code between days. The authors found that simulated users systematically overestimated subtask completion when compared with checks on the physical state.
+
+### 技术点 / Technical points
+
+- 六种场所共有 24 名模拟用户。每天结束后，独立验证器会按各场所的评分标准核对仿真状态。
+  - The six settings contain 24 simulated users. At the end of the day an independent verifier scores the world state against criteria specific to the workplace.
+- 在仅提供底层电机控制的条件下，GPT-6.2 Astra 和 GPT-6.2 Sol 在同一 Codex 运行框架内的得分分别为 31.7% 和 31.5%。
+  - In the motor-only setting, the authors report completion scores of 31.7% for GPT-6.2 Astra and 31.5% for GPT-6.2 Sol under the same Codex harness.
+
+### 为什么重要 / Why it matters
+
+评测可以分别检查模拟用户是否认可结果，以及机器人是否真的把工作场所整理到了指定状态。
+
+The benchmark can distinguish a user saying a job is done from a robot leaving the workplace in the requested state.
+
+### 链接 / Links
+
+[Evidence 1](https://www.robot-daily-exam.com/)
+
+---
+
+<a id="2026-12-09-worldscape-3-interactive-scene-state"></a>
+## [WorldScape 3.0 让多个视角同步呈现智能体对仿真场景的修改](https://arxiv.org/abs/2612.15307)
+
+**English:** [WorldScape 3.0 keeps multiple views in sync as agents edit a simulated world](https://arxiv.org/abs/2612.15307)
+
+- **发布 / Published:** `2026-12-09T17:04:13Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15307) · `research`
+- **分类 / Categories:** World models / 世界模型, Agents / 智能体
+- **标签 / Tags:** `interactive-simulation`, `neural-rendering`, `multi-agent`, `spatial-intelligence`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+WorldScape 3.0 可从照片、视频或文字生成可编辑的三维场景。参与者共用同一份物理仿真状态，神经渲染器依据当前几何结构生成各自的画面。作者报告渲染速度超过每秒 30 帧。
+
+WorldScape 3.0 converts a photo, video or prompt into an editable 3D scene. Participants share one physics simulation, while a learned renderer generates each view from the current geometry. The authors report rendering above 30 frames per second.
+
+### 技术点 / Technical points
+
+- 智能体使用几何工具搭建场景。仿真运行期间，它可以对照保留版本记录的场景表示检查修改。
+  - An agent uses geometry tools to build the scene and checks its edits against a versioned representation while the simulation runs.
+- 各视角分别渲染。物体在共享仿真中发生变化后，其他参与者也能从自己的视角看到变化。
+  - Each viewpoint is rendered separately, so changes to objects in the shared simulation propagate to the other participants’ views.
+
+### 为什么重要 / Why it matters
+
+研究者可以让另一名参与者从不同方向靠近，检验修改后的物体是否仍然可见、物理状态是否一致。
+
+A shared scene lets researchers test whether an edit remains visible and physically consistent when another participant approaches from a different angle.
+
+---
+
 <a id="2026-12-09-gemini-workspace-minis-preview"></a>
 ## [Google 开始在 Workspace 中分批开放 Gemini 企业智能体，并推出团队 minis 预览](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)
 

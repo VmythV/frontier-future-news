@@ -2,6 +2,214 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-10-pairs-world-model-action-adapters"></a>
+## [PAIRS 发布 24 份动作适配器权重，用于应对仿真控制条件变化](https://huggingface.co/OpenCausaLab/PAIRS)
+
+**English:** [PAIRS publishes 24 action adapters for changes in simulated control dynamics](https://huggingface.co/OpenCausaLab/PAIRS)
+
+- **发布 / Published:** `2026-12-10T04:47:56Z`
+- **来源 / Source:** [OpenCausaLab (Hugging Face)](https://huggingface.co/OpenCausaLab/PAIRS) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `world-model`, `continuous-control`, `test-time-adaptation`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+OpenCausaLab 为八项连续控制任务各发布了三份训练好的适配器。团队固定世界模型和规划器后，在控制条件发生变化时，平均成功率从 43.5% 升至 69.6%。在原始条件下则下降了 0.9 个百分点。
+
+OpenCausaLab released three trained adapters for each of eight continuous-control tasks. With the world model and planner held fixed, the team reports that average success under altered dynamics rose from 43.5% to 69.6%. Under the original conditions, it fell by 0.9 percentage points.
+
+### 技术点 / Technical points
+
+- 该方法从同一初始状态尝试不同动作，比较各自的结果，据此调整动作计划。
+  - The method compares outcomes of alternative actions from the same starting state and uses those differences to adapt the action plan.
+- 在动作幅度减半的 PushT 中，成功率从 10.0% 升至 66.7%。在引入两步延迟的 PushCube 中，成功率维持在 93.3%。
+  - On PushT with action magnitude halved, success rose from 10.0% to 66.7%. On PushCube with a two-step delay it held at 93.3%.
+
+### 为什么重要 / Why it matters
+
+这些权重让研究者能够检查小型适配器可以校正哪些变化，以及这种调整会给原始条件下的性能带来多大代价。
+
+The checkpoints let researchers examine which changes a small adapter can correct and how much that adaptation costs under the original dynamics.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/OpenCausaLab/PAIRS/commit/2a09838e5b2bcf3079389d708c6b77f4686673ba) · [Evidence 2](https://github.com/OpenCausaLab/PAIRS)
+
+---
+
+<a id="2026-12-09-robotarena-360-simulation-progress-scoring"></a>
+## [RobotArena∞ 360 从单张照片重建机器人任务场景，并为中间进展打分](https://arxiv.org/abs/2612.15479)
+
+**English:** [RobotArena∞ 360 scores robot task progress in scenes reconstructed from single photos](https://arxiv.org/abs/2612.15479)
+
+- **发布 / Published:** `2026-12-09T18:55:23Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15479) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `benchmark`, `simulation`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+团队从 DROID 的 20 个操控场景各取一张图像，重建场景后测试了六种机器人策略。编码智能体编写评分程序，直接读取仿真中的物体状态。即使最后一步失败，也能记录机器人此前完成了哪些步骤。
+
+The team reconstructed 20 DROID manipulation scenes from one image each and tested six robot policies. A coding agent writes scoring programs that read object states in the simulator, so an evaluation can record how far a robot got even when it failed the final step.
+
+### 技术点 / Technical points
+
+- 程序在执行过程中检查任务的物理条件，可以重复使用，每次打分无需再调用模型。
+  - The generated programs check physical milestones during a rollout and can be reused without running a model for each score.
+- 进度评分与人工评分的皮尔逊相关系数为 0.88，视频评分基线 GVL 为 0.81。
+  - Progress scores had a Pearson correlation of 0.88 with human ratings, compared with 0.81 for the GVL video-scoring baseline.
+
+### 为什么重要 / Why it matters
+
+最终成功率相同的两种策略，可能在不同步骤失手。逐步检查物理状态可以找出这种差别。
+
+Two policies can have the same final success rate yet fail at different stages. The physical checks make those differences visible.
+
+### 链接 / Links
+
+[Evidence 1](https://robotarena360.github.io/)
+
+---
+
+<a id="2026-12-09-phycoder-simulation-rewards-robot-control"></a>
+## [Phycoder 从仿真任务的成败反馈中学习机器人运动指令](https://arxiv.org/abs/2612.15470)
+
+**English:** [Phycoder learns robot motion commands from success or failure in simulation](https://arxiv.org/abs/2612.15470)
+
+- **发布 / Published:** `2026-12-09T18:51:44Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15470) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `reinforcement-learning`, `manipulation`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+Phycoder 根据相机画面生成短段六自由度运动指令。团队在 LIBERO 的 40 个操控任务上用成败两种反馈训练模型，无需演示数据。作者报告其在 LIBERO 上的成功率为 75.0%，直接迁移到 LIBERO-Plus 后为 72.5%。
+
+Phycoder generates short sequences of six-degree-of-freedom movements from camera images. The team trained it across all 40 LIBERO manipulation tasks using binary rewards and no demonstrations. It reports 75.0% success on LIBERO and 72.5% on LIBERO-Plus without additional training.
+
+### 技术点 / Technical points
+
+- 每次决策都读取当前 RGB 画面和已核验的动作反馈，使长时间交互的单次输入大小保持有界。
+  - Each decision uses current RGB views and verified feedback on earlier actions. This keeps the input size bounded across a long interaction.
+- 作者报告训练用量为 3,100 个 H100 GPU 小时。对照方法 PEAR 在 LIBERO 上的成功率为 74.4%，训练算力用量超过前者的十倍。
+  - The authors report 3,100 H100 GPU-hours of training. The PEAR comparison achieved 74.4% on LIBERO with more than ten times that compute.
+
+### 为什么重要 / Why it matters
+
+这项对照量化了视觉语言控制器在仿真中通过试错学习操控动作所需的训练算力。
+
+The comparison quantifies how much training compute a vision-language controller needs to learn manipulation from trial and error in simulation.
+
+---
+
+<a id="2026-12-09-robot-daily-exam-cross-day-work"></a>
+## [Robot Daily Exam 测试机器人智能体能否从同一工作场所的十天经验中学习](https://arxiv.org/abs/2612.15352)
+
+**English:** [Robot Daily Exam tests whether robot agents learn from ten days in the same workplace](https://arxiv.org/abs/2612.15352)
+
+- **发布 / Published:** `2026-12-09T17:36:59Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15352) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `benchmark`, `memory`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+Robot Daily Exam 让智能体在医院、超市等六种 MuJoCo 仿真场所分别连续工作十天。智能体可以保存笔记和控制代码，供次日使用。作者发现，对照物理状态核验时，模拟用户会系统性高估子任务完成率。
+
+Robot Daily Exam gives an agent ten consecutive workdays in each of six MuJoCo settings, including a hospital and a supermarket. Agents retain notes and control code between days. The authors found that simulated users systematically overestimated subtask completion when compared with checks on the physical state.
+
+### 技术点 / Technical points
+
+- 六种场所共有 24 名模拟用户。每天结束后，独立验证器会按各场所的评分标准核对仿真状态。
+  - The six settings contain 24 simulated users. At the end of the day an independent verifier scores the world state against criteria specific to the workplace.
+- 在仅提供底层电机控制的条件下，GPT-6.2 Astra 和 GPT-6.2 Sol 在同一 Codex 运行框架内的得分分别为 31.7% 和 31.5%。
+  - In the motor-only setting, the authors report completion scores of 31.7% for GPT-6.2 Astra and 31.5% for GPT-6.2 Sol under the same Codex harness.
+
+### 为什么重要 / Why it matters
+
+评测可以分别检查模拟用户是否认可结果，以及机器人是否真的把工作场所整理到了指定状态。
+
+The benchmark can distinguish a user saying a job is done from a robot leaving the workplace in the requested state.
+
+### 链接 / Links
+
+[Evidence 1](https://www.robot-daily-exam.com/)
+
+---
+
+<a id="2026-12-09-steer-s1-guided-world-action-model"></a>
+## [Steer-S1 将物体框和夹爪轨迹转化为机器人动作](https://arxiv.org/abs/2612.15277)
+
+**English:** [Steer-S1 turns object boxes and gripper paths into robot actions](https://arxiv.org/abs/2612.15277)
+
+- **发布 / Published:** `2026-12-09T16:40:52Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15277) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `world-action-model`, `pretraining`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+视觉语言模型可以指定目标物体并画出夹爪路径，Steer-S1 据此同时预测控制动作和接下来的场景。作者报告，该方法在 RoboTwin 2.0 仿真基准上的总体成功率为 80.1%。
+
+A vision-language model can tell Steer-S1 which object to move and sketch a path for the gripper. Steer-S1 predicts the controls and the future scene together. The authors report 80.1% overall success on the RoboTwin 2.0 simulation benchmark.
+
+### 技术点 / Technical points
+
+- 团队为 6,500 小时演示数据对齐了子任务描述、物体框和二维末端执行器轨迹。
+  - The team aligned 6,500 hours of demonstrations with subtask descriptions, object boxes and two-dimensional end-effector paths.
+- 在 RoboTwin 2.0 的随机化场景中，加入视觉语言模型的引导后，成功率提高了 13.8 个百分点。
+  - In randomized RoboTwin 2.0 scenes, adding guidance from the vision-language model improved success by 13.8 percentage points.
+
+### 为什么重要 / Why it matters
+
+规划器可以调整目标物体或路径，把精细动作交给学得的控制策略。
+
+A planner can revise an object or a path while the learned controller handles fine movements.
+
+### 链接 / Links
+
+[Evidence 1](https://hanyangyu1021.github.io/Steer-S1/)
+
+---
+
+<a id="2026-12-09-long-humanoid-navigation-gaze"></a>
+## [LoNG 让人形机器人在走向目的地时学会把视线投向哪里](https://arxiv.org/abs/2612.15247)
+
+**English:** [LoNG learns where a humanoid should look while walking toward a goal](https://arxiv.org/abs/2612.15247)
+
+- **发布 / Published:** `2026-12-09T16:25:49Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15247) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `humanoid`, `locomotion`, `navigation`, `reinforcement-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+LoNG 用同一套策略控制人形机器人的步态和深度相机朝向。在真机测试中，机器人用这套策略上楼梯、绕开障碍，并抵达超过 20 米外的目的地。
+
+LoNG trains one policy to move a humanoid’s legs and aim its depth camera. In hardware tests the same policy climbed stairs, went around obstacles and reached destinations more than 20 metres away.
+
+### 技术点 / Technical points
+
+- 训练时，保持平衡按短时间尺度计奖，接近目的地按更长时间尺度计奖。机器人提前看向后来走过的地面，也能获得奖励。
+  - Training rewards balance over short intervals and navigation over longer ones. The policy also earns a reward for looking toward the ground it later traverses.
+- 在含障碍和迷宫的模拟地形上，策略抵达目标的比例为 80.9%。采用统一时间尺度的对照方案最高为 20.2%。
+  - On simulated terrain with obstacles and mazes, the policy reached 80.9% of goals. The strongest comparison using one time horizon reached 20.2%.
+
+### 为什么重要 / Why it matters
+
+这项实验展示了机器人如何学会提前转动传感器，为之后的落脚位置收集信息。
+
+The experiment shows how a robot can learn to aim its sensor early enough to guide later footsteps.
+
+---
+
 <a id="2026-12-09-retone-humanoid-impedance-demo-weights"></a>
 ## [ReTone 发布适配器，可在模拟宇树 G1 上测试关节阻抗调节](https://huggingface.co/SorenShi/ReTone)
 

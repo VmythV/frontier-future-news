@@ -2,6 +2,350 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-10-dexter-1-browser-cursor-model"></a>
+## [Steelman 发布 Dexter-1 0.8B，根据屏幕画面执行鼠标操作](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B)
+
+**English:** [Steelman releases Dexter-1 0.8B to operate a mouse from screen images](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B)
+
+- **发布 / Published:** `2026-12-10T13:38:56Z`
+- **来源 / Source:** [Steelman Labs (Hugging Face)](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `computer-use`, `gui-agent`, `open-source`, `vision-language-action`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+Dexter-1 接收简短指令，根据最近的屏幕画面和鼠标轨迹控制指针。Steelman 以 Apache 2.0 许可发布权重。在团队测试中，GPT-6.2 Sol 负责规划，Dexter 负责鼠标操作，这套组合在 HardBench 和 ComponentBench 上分别取得 92.1% 和 98.9% 的成绩。
+
+Dexter-1 takes a short instruction and controls the pointer using recent screen images and mouse history. Steelman released the weights under Apache 2.0. In the team’s tests, GPT-6.2 Sol handled planning and Dexter handled the mouse, scoring 92.1% on HardBench and 98.9% on ComponentBench.
+
+### 技术点 / Technical points
+
+- 每次预测读取相隔 200 毫秒的两帧画面、光标附近的局部放大图，以及过去两秒的鼠标状态。
+  - Each prediction uses two frames taken 200 milliseconds apart, a close-up around the cursor and two seconds of mouse history.
+- 模型分别输出目标位置和手势类型，另由状态分类器判断指令何时完成或无法执行。
+  - Separate outputs specify where to move and which gesture to perform. A status classifier signals when the instruction is complete or cannot be carried out.
+
+### 为什么重要 / Why it matters
+
+有了公开权重，研究者可以固定鼠标执行模型，单独更换并比较上层规划器。
+
+The released weights make it possible to test a different planner while keeping the component that executes mouse actions fixed.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B/commit/8a1a2f24827258a93e460ddcf5634c47949065ae) · [Evidence 2](https://steelmanlabs.com/blog/dexter-1-08b)
+
+---
+
+<a id="2026-12-10-pairs-world-model-action-adapters"></a>
+## [PAIRS 发布 24 份动作适配器权重，用于应对仿真控制条件变化](https://huggingface.co/OpenCausaLab/PAIRS)
+
+**English:** [PAIRS publishes 24 action adapters for changes in simulated control dynamics](https://huggingface.co/OpenCausaLab/PAIRS)
+
+- **发布 / Published:** `2026-12-10T04:47:56Z`
+- **来源 / Source:** [OpenCausaLab (Hugging Face)](https://huggingface.co/OpenCausaLab/PAIRS) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `world-model`, `continuous-control`, `test-time-adaptation`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+OpenCausaLab 为八项连续控制任务各发布了三份训练好的适配器。团队固定世界模型和规划器后，在控制条件发生变化时，平均成功率从 43.5% 升至 69.6%。在原始条件下则下降了 0.9 个百分点。
+
+OpenCausaLab released three trained adapters for each of eight continuous-control tasks. With the world model and planner held fixed, the team reports that average success under altered dynamics rose from 43.5% to 69.6%. Under the original conditions, it fell by 0.9 percentage points.
+
+### 技术点 / Technical points
+
+- 该方法从同一初始状态尝试不同动作，比较各自的结果，据此调整动作计划。
+  - The method compares outcomes of alternative actions from the same starting state and uses those differences to adapt the action plan.
+- 在动作幅度减半的 PushT 中，成功率从 10.0% 升至 66.7%。在引入两步延迟的 PushCube 中，成功率维持在 93.3%。
+  - On PushT with action magnitude halved, success rose from 10.0% to 66.7%. On PushCube with a two-step delay it held at 93.3%.
+
+### 为什么重要 / Why it matters
+
+这些权重让研究者能够检查小型适配器可以校正哪些变化，以及这种调整会给原始条件下的性能带来多大代价。
+
+The checkpoints let researchers examine which changes a small adapter can correct and how much that adaptation costs under the original dynamics.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/OpenCausaLab/PAIRS/commit/2a09838e5b2bcf3079389d708c6b77f4686673ba) · [Evidence 2](https://github.com/OpenCausaLab/PAIRS)
+
+---
+
+<a id="2026-12-10-sola-enterprise-browser-workflow-simulator"></a>
+## [Sola 从企业业务操作记录生成可交互的浏览器仿真环境](https://www.sola.ai/articles/world-model-generator)
+
+**English:** [Sola builds browser simulators from recorded enterprise workflows](https://www.sola.ai/articles/world-model-generator)
+
+- **发布 / Published:** `2026-12-10T00:00:00Z`
+- **来源 / Source:** [Sola Research](https://www.sola.ai/articles/world-model-generator) · `primary`
+- **分类 / Categories:** Agents / 智能体, World models / 世界模型
+- **标签 / Tags:** `computer-use`, `simulation`, `benchmark`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+Sola 的生成器把浏览器操作记录转成可运行的应用副本，重现流程涉及的界面和数据。团队用 150 个参照企业业务设计的流程评测环境生成能力。Gemini 4 Neon（High）生成的副本有 68% 通过核验。
+
+Sola’s generator turns recorded browser sessions into working replicas of the screens and data involved in a workflow. The team tested environment builders on 150 enterprise-inspired workflows. Gemini 4 Neon (High) produced replicas that passed verification in 68% of cases.
+
+### 技术点 / Technical points
+
+- 回放从相同初始状态出发，核对界面元素、数值、动作顺序和最终结果，全部匹配才算通过。
+  - A replay passes when it reproduces the recorded elements, values, sequence of actions and final result from the same initial state.
+- 副本遇到未覆盖的状态变化时，由语言模型预测下一状态及观测结果。系统会保存部分预测，供以后复现。
+  - If the replica lacks a transition, a language model predicts the next state and observation. Selected predictions are saved so later runs can reproduce them.
+
+### 为什么重要 / Why it matters
+
+团队可以在副本里核验智能体能否完成发票流程，避免为了测试而在生产系统再提交一张发票。
+
+A team can test whether a computer-use agent completes an invoice workflow without having to submit another invoice in its live system.
+
+### 链接 / Links
+
+[Discussion 1](https://news.ycombinator.com/item?id=50846370)
+
+---
+
+<a id="2026-12-09-robotarena-360-simulation-progress-scoring"></a>
+## [RobotArena∞ 360 从单张照片重建机器人任务场景，并为中间进展打分](https://arxiv.org/abs/2612.15479)
+
+**English:** [RobotArena∞ 360 scores robot task progress in scenes reconstructed from single photos](https://arxiv.org/abs/2612.15479)
+
+- **发布 / Published:** `2026-12-09T18:55:23Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15479) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `benchmark`, `simulation`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+团队从 DROID 的 20 个操控场景各取一张图像，重建场景后测试了六种机器人策略。编码智能体编写评分程序，直接读取仿真中的物体状态。即使最后一步失败，也能记录机器人此前完成了哪些步骤。
+
+The team reconstructed 20 DROID manipulation scenes from one image each and tested six robot policies. A coding agent writes scoring programs that read object states in the simulator, so an evaluation can record how far a robot got even when it failed the final step.
+
+### 技术点 / Technical points
+
+- 程序在执行过程中检查任务的物理条件，可以重复使用，每次打分无需再调用模型。
+  - The generated programs check physical milestones during a rollout and can be reused without running a model for each score.
+- 进度评分与人工评分的皮尔逊相关系数为 0.88，视频评分基线 GVL 为 0.81。
+  - Progress scores had a Pearson correlation of 0.88 with human ratings, compared with 0.81 for the GVL video-scoring baseline.
+
+### 为什么重要 / Why it matters
+
+最终成功率相同的两种策略，可能在不同步骤失手。逐步检查物理状态可以找出这种差别。
+
+Two policies can have the same final success rate yet fail at different stages. The physical checks make those differences visible.
+
+### 链接 / Links
+
+[Evidence 1](https://robotarena360.github.io/)
+
+---
+
+<a id="2026-12-09-phycoder-simulation-rewards-robot-control"></a>
+## [Phycoder 从仿真任务的成败反馈中学习机器人运动指令](https://arxiv.org/abs/2612.15470)
+
+**English:** [Phycoder learns robot motion commands from success or failure in simulation](https://arxiv.org/abs/2612.15470)
+
+- **发布 / Published:** `2026-12-09T18:51:44Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15470) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `reinforcement-learning`, `manipulation`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+Phycoder 根据相机画面生成短段六自由度运动指令。团队在 LIBERO 的 40 个操控任务上用成败两种反馈训练模型，无需演示数据。作者报告其在 LIBERO 上的成功率为 75.0%，直接迁移到 LIBERO-Plus 后为 72.5%。
+
+Phycoder generates short sequences of six-degree-of-freedom movements from camera images. The team trained it across all 40 LIBERO manipulation tasks using binary rewards and no demonstrations. It reports 75.0% success on LIBERO and 72.5% on LIBERO-Plus without additional training.
+
+### 技术点 / Technical points
+
+- 每次决策都读取当前 RGB 画面和已核验的动作反馈，使长时间交互的单次输入大小保持有界。
+  - Each decision uses current RGB views and verified feedback on earlier actions. This keeps the input size bounded across a long interaction.
+- 作者报告训练用量为 3,100 个 H100 GPU 小时。对照方法 PEAR 在 LIBERO 上的成功率为 74.4%，训练算力用量超过前者的十倍。
+  - The authors report 3,100 H100 GPU-hours of training. The PEAR comparison achieved 74.4% on LIBERO with more than ten times that compute.
+
+### 为什么重要 / Why it matters
+
+这项对照量化了视觉语言控制器在仿真中通过试错学习操控动作所需的训练算力。
+
+The comparison quantifies how much training compute a vision-language controller needs to learn manipulation from trial and error in simulation.
+
+---
+
+<a id="2026-12-09-catch-agent-memory-delayed-requests"></a>
+## [CATCH 测试智能体在得知下一项请求之前保留了哪些信息](https://arxiv.org/abs/2612.15367)
+
+**English:** [CATCH tests what an agent remembers before it knows the next request](https://arxiv.org/abs/2612.15367)
+
+- **发布 / Published:** `2026-12-09T17:45:27Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15367) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `memory`, `benchmark`, `long-context`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+CATCH 要求智能体先决定保留哪些交互信息，再揭示下一项任务。每道题有两段仅在一个关键事件上不同的历史。智能体必须在两种情况下都还原正确状态并选对动作，才能得分。
+
+CATCH asks an agent to retain information from an interaction before revealing what it must do next. Each test has two histories that differ in one decisive event. To earn credit, the agent must recover the relevant state and choose the right action in both versions.
+
+### 技术点 / Technical points
+
+- 作者在长度为 3.2 万至 12.8 万个词元的交互轨迹上比较了 14 种上下文处理方法。
+  - The authors compared 14 ways to handle histories ranging from 32,000 to 128,000 tokens.
+- 在论文的 source-native 测试划分中，只能使用请求揭示前所选上下文的方法得分为 0–26.3%。揭示后可检索原始历史的方法为 81.3–98.8%。
+  - On the source-native split, methods limited to active context selected before the request scored 0–26.3%. Methods allowed to search the original history afterward reached 81.3–98.8%.
+
+### 为什么重要 / Why it matters
+
+两段历史配对出题，可以找出那些能回忆相关事实、却无法据此选对动作的情况。
+
+The paired cases expose memory systems that recall a relevant fact but lose the rule needed to act on it.
+
+---
+
+<a id="2026-12-09-robot-daily-exam-cross-day-work"></a>
+## [Robot Daily Exam 测试机器人智能体能否从同一工作场所的十天经验中学习](https://arxiv.org/abs/2612.15352)
+
+**English:** [Robot Daily Exam tests whether robot agents learn from ten days in the same workplace](https://arxiv.org/abs/2612.15352)
+
+- **发布 / Published:** `2026-12-09T17:36:59Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15352) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `benchmark`, `memory`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+Robot Daily Exam 让智能体在医院、超市等六种 MuJoCo 仿真场所分别连续工作十天。智能体可以保存笔记和控制代码，供次日使用。作者发现，对照物理状态核验时，模拟用户会系统性高估子任务完成率。
+
+Robot Daily Exam gives an agent ten consecutive workdays in each of six MuJoCo settings, including a hospital and a supermarket. Agents retain notes and control code between days. The authors found that simulated users systematically overestimated subtask completion when compared with checks on the physical state.
+
+### 技术点 / Technical points
+
+- 六种场所共有 24 名模拟用户。每天结束后，独立验证器会按各场所的评分标准核对仿真状态。
+  - The six settings contain 24 simulated users. At the end of the day an independent verifier scores the world state against criteria specific to the workplace.
+- 在仅提供底层电机控制的条件下，GPT-6.2 Astra 和 GPT-6.2 Sol 在同一 Codex 运行框架内的得分分别为 31.7% 和 31.5%。
+  - In the motor-only setting, the authors report completion scores of 31.7% for GPT-6.2 Astra and 31.5% for GPT-6.2 Sol under the same Codex harness.
+
+### 为什么重要 / Why it matters
+
+评测可以分别检查模拟用户是否认可结果，以及机器人是否真的把工作场所整理到了指定状态。
+
+The benchmark can distinguish a user saying a job is done from a robot leaving the workplace in the requested state.
+
+### 链接 / Links
+
+[Evidence 1](https://www.robot-daily-exam.com/)
+
+---
+
+<a id="2026-12-09-worldscape-3-interactive-scene-state"></a>
+## [WorldScape 3.0 让多个视角同步呈现智能体对仿真场景的修改](https://arxiv.org/abs/2612.15307)
+
+**English:** [WorldScape 3.0 keeps multiple views in sync as agents edit a simulated world](https://arxiv.org/abs/2612.15307)
+
+- **发布 / Published:** `2026-12-09T17:04:13Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15307) · `research`
+- **分类 / Categories:** World models / 世界模型, Agents / 智能体
+- **标签 / Tags:** `interactive-simulation`, `neural-rendering`, `multi-agent`, `spatial-intelligence`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+WorldScape 3.0 可从照片、视频或文字生成可编辑的三维场景。参与者共用同一份物理仿真状态，神经渲染器依据当前几何结构生成各自的画面。作者报告渲染速度超过每秒 30 帧。
+
+WorldScape 3.0 converts a photo, video or prompt into an editable 3D scene. Participants share one physics simulation, while a learned renderer generates each view from the current geometry. The authors report rendering above 30 frames per second.
+
+### 技术点 / Technical points
+
+- 智能体使用几何工具搭建场景。仿真运行期间，它可以对照保留版本记录的场景表示检查修改。
+  - An agent uses geometry tools to build the scene and checks its edits against a versioned representation while the simulation runs.
+- 各视角分别渲染。物体在共享仿真中发生变化后，其他参与者也能从自己的视角看到变化。
+  - Each viewpoint is rendered separately, so changes to objects in the shared simulation propagate to the other participants’ views.
+
+### 为什么重要 / Why it matters
+
+研究者可以让另一名参与者从不同方向靠近，检验修改后的物体是否仍然可见、物理状态是否一致。
+
+A shared scene lets researchers test whether an edit remains visible and physically consistent when another participant approaches from a different angle.
+
+---
+
+<a id="2026-12-09-steer-s1-guided-world-action-model"></a>
+## [Steer-S1 将物体框和夹爪轨迹转化为机器人动作](https://arxiv.org/abs/2612.15277)
+
+**English:** [Steer-S1 turns object boxes and gripper paths into robot actions](https://arxiv.org/abs/2612.15277)
+
+- **发布 / Published:** `2026-12-09T16:40:52Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15277) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `world-action-model`, `pretraining`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+视觉语言模型可以指定目标物体并画出夹爪路径，Steer-S1 据此同时预测控制动作和接下来的场景。作者报告，该方法在 RoboTwin 2.0 仿真基准上的总体成功率为 80.1%。
+
+A vision-language model can tell Steer-S1 which object to move and sketch a path for the gripper. Steer-S1 predicts the controls and the future scene together. The authors report 80.1% overall success on the RoboTwin 2.0 simulation benchmark.
+
+### 技术点 / Technical points
+
+- 团队为 6,500 小时演示数据对齐了子任务描述、物体框和二维末端执行器轨迹。
+  - The team aligned 6,500 hours of demonstrations with subtask descriptions, object boxes and two-dimensional end-effector paths.
+- 在 RoboTwin 2.0 的随机化场景中，加入视觉语言模型的引导后，成功率提高了 13.8 个百分点。
+  - In randomized RoboTwin 2.0 scenes, adding guidance from the vision-language model improved success by 13.8 percentage points.
+
+### 为什么重要 / Why it matters
+
+规划器可以调整目标物体或路径，把精细动作交给学得的控制策略。
+
+A planner can revise an object or a path while the learned controller handles fine movements.
+
+### 链接 / Links
+
+[Evidence 1](https://hanyangyu1021.github.io/Steer-S1/)
+
+---
+
+<a id="2026-12-09-long-humanoid-navigation-gaze"></a>
+## [LoNG 让人形机器人在走向目的地时学会把视线投向哪里](https://arxiv.org/abs/2612.15247)
+
+**English:** [LoNG learns where a humanoid should look while walking toward a goal](https://arxiv.org/abs/2612.15247)
+
+- **发布 / Published:** `2026-12-09T16:25:49Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15247) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `humanoid`, `locomotion`, `navigation`, `reinforcement-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+LoNG 用同一套策略控制人形机器人的步态和深度相机朝向。在真机测试中，机器人用这套策略上楼梯、绕开障碍，并抵达超过 20 米外的目的地。
+
+LoNG trains one policy to move a humanoid’s legs and aim its depth camera. In hardware tests the same policy climbed stairs, went around obstacles and reached destinations more than 20 metres away.
+
+### 技术点 / Technical points
+
+- 训练时，保持平衡按短时间尺度计奖，接近目的地按更长时间尺度计奖。机器人提前看向后来走过的地面，也能获得奖励。
+  - Training rewards balance over short intervals and navigation over longer ones. The policy also earns a reward for looking toward the ground it later traverses.
+- 在含障碍和迷宫的模拟地形上，策略抵达目标的比例为 80.9%。采用统一时间尺度的对照方案最高为 20.2%。
+  - On simulated terrain with obstacles and mazes, the policy reached 80.9% of goals. The strongest comparison using one time horizon reached 20.2%.
+
+### 为什么重要 / Why it matters
+
+这项实验展示了机器人如何学会提前转动传感器，为之后的落脚位置收集信息。
+
+The experiment shows how a robot can learn to aim its sensor early enough to guide later footsteps.
+
+---
+
 <a id="2026-12-09-retone-humanoid-impedance-demo-weights"></a>
 ## [ReTone 发布适配器，可在模拟宇树 G1 上测试关节阻抗调节](https://huggingface.co/SorenShi/ReTone)
 
@@ -359,356 +703,3 @@ With the released weights, other teams can measure how compressing history affec
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/mxuang/AptMem/commit/15c52d51f363a2e1defe4d000bb3220e1e9a43c8) · [Evidence 2](https://aswhalefall.github.io/AptMem/)
-
----
-
-<a id="2026-12-08-anytool-agent-execution-feedback"></a>
-## [AnyTool-Agent 用可重放的 API 调用训练智能体使用陌生工具](https://arxiv.org/abs/2612.12533)
-
-**English:** [AnyTool-Agent uses replayed API calls to train agents on unfamiliar tools](https://arxiv.org/abs/2612.12533)
-
-- **发布 / Published:** `2026-12-08T06:11:56Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.12533) · `research`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `tool-use`, `reinforcement-learning`, `benchmark`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
-
-### 摘要 / Summary
-
-AnyTool-Agent 围绕多种 API 的组合构造训练任务，并在新的沙箱中重放成功的调用序列。在 AppWorld 上，两种方法各保留 800 项任务时，该方法覆盖的不同 API 数量是随机探索的 2.4 倍。
-
-AnyTool-Agent constructs training tasks around combinations of APIs and replays successful call sequences in fresh sandboxes. In AppWorld, with 800 retained tasks per method, this approach covered 2.4 times as many distinct APIs as random exploration.
-
-### 技术点 / Technical points
-
-- 在强化学习阶段，系统结合执行反馈和已验证的调用序列，为单次工具调用分配训练信号。
-  - During reinforcement learning, execution feedback and verified call sequences help assign credit to individual tool calls.
-- 在与 GRPO 基线使用相同监督微调初始策略时，每项任务运行四次的平均成功率在 AppWorld 上提高 2.53 至 6.60 个百分点，在 BFCL 多轮任务上提高 3.81 至 7.38 个百分点。
-  - Given the same supervised starting policies as the GRPO baseline, average success over four runs per task rose by 2.53–6.60 percentage points on AppWorld and 3.81–7.38 points on multi-turn BFCL.
-
-### 为什么重要 / Why it matters
-
-当新 API 缺少使用示范时，这种方法既能构造训练样本，也能判断一串调用中哪些步骤有帮助。
-
-The method gives developers a way to build training examples and diagnose individual calls when demonstrations for a new API are scarce.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.12533v1)
-
----
-
-<a id="2026-12-08-videofs-searchable-video-workspace"></a>
-## [VideoFS 让智能体先检索文字时间线，再回看原始画面回答长视频问题](https://arxiv.org/abs/2612.12509)
-
-**English:** [VideoFS agents search a text timeline and revisit source frames to answer video questions](https://arxiv.org/abs/2612.12509)
-
-- **发布 / Published:** `2026-12-08T05:37:24Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.12509) · `research`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `tool-use`, `video-understanding`, `benchmark`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
-
-### 摘要 / Summary
-
-VideoFS 将长视频整理成可按时间检索的文本文件。智能体先定位相关片段，需要辨别画面细节时再回看对应的原始帧。作者报告，在 LVBench 上，其得分比所测最强基线高 8.4 分。
-
-VideoFS converts a long video into searchable text files indexed by time. An agent can locate a relevant passage and inspect the corresponding frames when it needs visual detail. The authors report an 8.4-point lead over the strongest baseline they tested on LVBench.
-
-### 技术点 / Technical points
-
-- 文本中的时间标记帮助智能体在相距很远的事件之间跳转。
-  - Time references in the text let the agent move between events that occur far apart in the video.
-- 在每组对比中，作者为不同系统配备了相同的主干模型和辅助工具模型。
-  - In each comparison, the authors matched the backbone and the auxiliary tool models across systems.
-
-### 为什么重要 / Why it matters
-
-回答画面细节问题时，智能体可以只重看证据所在的时刻，省去再次处理整段视频的开销。
-
-A question about a small visual detail can send the agent back to a specific moment without making it process the whole video again.
-
----
-
-<a id="2026-12-08-sunnypilot-driving-world-model-four-steps"></a>
-## [sunnypilot 将 comma 驾驶世界模型的采样步数从 15 步减至 4 步](https://huggingface.co/sunnypilot/worldmodel-4B-4step)
-
-**English:** [sunnypilot distills comma’s driving world model from 15 steps to four](https://huggingface.co/sunnypilot/worldmodel-4B-4step)
-
-- **发布 / Published:** `2026-12-08T01:23:04Z`
-- **来源 / Source:** [sunnypilot (Hugging Face)](https://huggingface.co/sunnypilot/worldmodel-4B-4step) · `primary`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `driving`, `distillation`, `video-prediction`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `77/100`
-
-### 摘要 / Summary
-
-sunnypilot 发布从 comma 的 40 亿参数驾驶世界模型蒸馏而来的四步权重。在 24 段留出视频上，发布方测得四步模型在 0.2 秒和 2 秒处的图像保真度高于原版，在 5 秒处则低于原版。
-
-sunnypilot released a four-step checkpoint distilled from comma’s 4B driving world model. Across 24 held-out clips, the publisher measured higher image fidelity at 0.2 and 2 seconds than with the 15-step model, and lower fidelity at 5 seconds.
-
-### 技术点 / Technical points
-
-- 以实拍画面为参考，四步模型在 2 秒处的峰值信噪比为 25.37 dB，十五步基线为 24.49 dB。
-  - At 2 seconds, the four-step model scored 25.37 dB in peak signal-to-noise ratio against recorded footage, compared with 24.49 dB for the 15-step baseline.
-- 在 5 秒处，四步模型的峰值信噪比降至 21.22 dB，基线为 21.97 dB。
-  - At 5 seconds the same metric fell to 21.22 dB for the distilled model, compared with 21.97 dB for the baseline.
-
-### 为什么重要 / Why it matters
-
-开发者可用这组权重检验，随着预测时间延长，减少采样步数会怎样影响画面质量。
-
-The released weights let developers test how the quality cost of fewer sampling steps changes with the prediction horizon.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/sunnypilot/worldmodel-4B-4step/commit/1bdb3dc00725c8d6f5e4ccee695e789b35ca5c24) · [Evidence 2](https://huggingface.co/commaai/worldmodel-4B)
-
----
-
-<a id="2026-12-07-myodyssey-musculoskeletal-policy-release"></a>
-## [Myodyssey 发布动作跟踪策略，用 354 块模拟肌肉复现人体运动](https://github.com/NJITBioDynamics/myodyssey/releases/tag/v0.1.0)
-
-**English:** [Myodyssey releases policies that drive 354 simulated muscles to track human motion](https://github.com/NJITBioDynamics/myodyssey/releases/tag/v0.1.0)
-
-- **发布 / Published:** `2026-12-07T18:44:57Z`
-- **来源 / Source:** [NJIT BioDynamics Lab](https://github.com/NJITBioDynamics/myodyssey/releases/tag/v0.1.0) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
-- **标签 / Tags:** `simulation`, `motion-tracking`, `locomotion`, `model-based-learning`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-Myodyssey v0.1.0 发布全身动作跟踪的代码和权重，覆盖平地与多种地形。训练时，系统结合学习得到的世界模型与显式肌肉力学模型来控制模拟人体。
-
-The Myodyssey v0.1.0 release includes code and checkpoints for whole-body motion tracking on flat ground and varied terrain. A learned world model and an explicit model of muscle mechanics are used together to train the simulated body.
-
-### 技术点 / Technical points
-
-- 世界模型以解析方式计算肌肉力和关节力矩，再学习骨骼运动及接触响应。
-  - The world model computes muscle forces and joint torques analytically, then learns how the skeleton and contacts respond.
-- 发布内容包括平地与地形两个训练阶段的策略、可续训的检查点，以及楼梯和坡道的动作样例。
-  - The release provides separate policies for the flat-ground and terrain training stages, plus training checkpoints and example motion data for stairs and ramps.
-
-### 为什么重要 / Why it matters
-
-有了两个阶段的权重，研究者就能在同一模拟人体上比较地形训练给动作复现能力带来的变化。
-
-Access to both training stages makes it possible to test what terrain training adds to the same simulated body's ability to reproduce motion.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/BioDynamicsLab-NJIT/myodyssey-fullbody) · [Evidence 2](https://arxiv.org/abs/2611.40448)
-
----
-
-<a id="2026-12-07-r-hdlo-learned-hose-routing"></a>
-## [R-HDLO 用四种仿真器学习软管动力学，并在实物布管时重新规划](https://arxiv.org/abs/2612.11634)
-
-**English:** [R-HDLO learns hose dynamics across four simulators for physical routing](https://arxiv.org/abs/2612.11634)
-
-- **发布 / Published:** `2026-12-07T18:29:10Z`
-- **来源 / Source:** [R-HDLO authors (arXiv)](https://arxiv.org/abs/2612.11634) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
-- **标签 / Tags:** `robotics`, `manipulation`, `model-predictive-control`, `sim-to-real`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-研究团队用四种物理仿真器的数据训练图模型预测软管形变，再让机器人通过实际交互估计新软管的力学特性。在两个实物布管目标上，团队报告平均成功率为 62.5%，每步重新规划约需 1.07 秒。
-
-The team trained a graph model on four physics simulators to predict hose deformation, then inferred the properties of an unfamiliar hose through interaction. Across two physical routing goals, the authors report 62.5% mean success and about 1.07 seconds per replanning step.
-
-### 技术点 / Technical points
-
-- 控制器用调整后的动力学模型预估候选动作会把软管推向哪里，再选择下一步动作。
-  - The controller samples candidate actions, predicts the hose motion with the adapted dynamics model and selects the next action.
-- 在仿真布管测试中，四种来源联合训练的模型成功率为 81.3%，表现最好的单一来源模型为 25.0%。
-  - In simulated routing, the model trained across simulators succeeded in 81.3% of trials, against 25.0% for the best single-source learned model.
-
-### 为什么重要 / Why it matters
-
-软管刚度和弯曲方式会影响同一动作的结果，实物试验衡量了控制器在遇到新材料时的适应能力。
-
-Hoses of different stiffness can respond differently to the same motion. The physical trials test how well a controller adapts when the material changes.
-
-### 链接 / Links
-
-[Evidence 1](https://routing-hose.github.io/)
-
----
-
-<a id="2026-12-07-jepa-short-hop-planning"></a>
-## [把远目标拆成短程路点，提高了 JEPA 在 PushT 上的规划成功率](https://arxiv.org/abs/2612.11606)
-
-**English:** [Short waypoints improve long-horizon JEPA planning on PushT](https://arxiv.org/abs/2612.11606)
-
-- **发布 / Published:** `2026-12-07T18:11:55Z`
-- **来源 / Source:** [Tal Oved and Lior Wolf (arXiv)](https://arxiv.org/abs/2612.11606) · `research`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `planning`, `latent-dynamics`, `model-based-rl`, `benchmark`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
-
-### 摘要 / Summary
-
-Tal Oved 和 Lior Wolf 用离线轨迹建立路点图，让已有的 JEPA 世界模型每次只规划到下一个路点。在配对的 PushT 仿真测试中，目标距离为 75 步时，HamJEPA 的成功率由 15% 升至 63%，全程无需重新训练模型。
-
-Tal Oved and Lior Wolf built a waypoint graph from offline trajectories and asked an existing JEPA world model to plan only as far as the next waypoint. In paired PushT simulations with the goal 75 steps away, HamJEPA’s success rate rose from 15% to 63% without retraining.
-
-### 技术点 / Technical points
-
-- 图中保留数据里实际发生的状态转移，并用潜在表示识别不同轨迹中可相连的状态。
-  - The graph keeps recorded transitions and uses the learned representation to identify connections between trajectories.
-- 作者在 200 个配对回合上比较规划方法，在 50 步目标条件下，成功率从 29% 提高到 70%。
-  - The authors compared planners on 200 paired episodes. For goals 50 steps away, success rose from 29% to 70%.
-
-### 为什么重要 / Why it matters
-
-这些对照实验可以用来判断，远距离任务中的错误有多少能通过更换规划方式解决。
-
-The comparison tests how much long-range planning can improve while holding the learned dynamics fixed.
-
----
-
-<a id="2026-12-07-sage-wam-egocentric-motion-forecast"></a>
-## [Sage WAM 从第一人称视角联合预测双目视频和手部运动](https://huggingface.co/Nirvana-AI/sage-wam)
-
-**English:** [Sage WAM predicts stereo video and hand motion from a first-person view](https://huggingface.co/Nirvana-AI/sage-wam)
-
-- **发布 / Published:** `2026-12-07T16:45:36Z`
-- **来源 / Source:** [Nirvana AI](https://huggingface.co/Nirvana-AI/sage-wam) · `primary`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `egocentric-video`, `motion-prediction`, `world-action-model`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
-
-### 摘要 / Summary
-
-Nirvana AI 发布了用人类活动数据预训练的 60 亿参数 FastWAM 权重。模型接收双目图像、近期手部和头部运动及任务描述，预测随后约一秒的视频与动作。
-
-Nirvana AI released a six-billion-parameter FastWAM checkpoint pretrained on human activity. Given stereo images, recent hand and head motion and a task description, it predicts roughly one second of future video and movement.
-
-### 技术点 / Technical points
-
-- 输出包括 9 帧双目画面和 32 步动作，动作表示涵盖腕部、指尖和身体在平面内的移动。
-  - The outputs span nine stereo frames and 32 motion steps. The motion representation includes wrists, fingertips and planar body movement.
-- 作者报告，在 EgoPro 未见任务上，提前一秒预测腕部位置的平均误差为 8.86 厘米，假设腕部静止时为 11.40 厘米。
-  - On unseen EgoPro tasks, the authors report a mean wrist-position error at one second of 8.86 cm, compared with 11.40 cm when the wrist is assumed to stay still.
-
-### 为什么重要 / Why it matters
-
-机器人团队可以从该权重出发，用机器人数据做后续适配。已公布的误差衡量的是人体运动预测。
-
-The checkpoint gives robotics teams a starting point for adapting human motion forecasts to robot data. The published error measures human motion.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/Nirvana-AI/sage-wam/commit/0d347391852f5a1c3c22c6b36f0eb771a90398d7)
-
----
-
-<a id="2026-12-07-qwen-code-extension-subagent-round-limits"></a>
-## [Qwen Code 0.29.6 支持限制扩展子智能体在单个回合内调用模型的轮数](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6)
-
-**English:** [Qwen Code 0.29.6 enforces model-round limits for extension subagents](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6)
-
-- **发布 / Published:** `2026-12-07T16:11:35Z`
-- **来源 / Source:** [Qwen Code](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `coding-agents`, `multi-agent`, `reliability`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `76/100`
-
-### 摘要 / Summary
-
-Qwen Code 0.29.6 允许扩展为其子智能体设置单个回合内的模型调用轮数上限。会话恢复或由其他工作进程接管后，该上限仍然有效。
-
-Qwen Code 0.29.6 lets an extension declare a per-turn model-round limit for its subagent. The runtime retains the limit when a session is recovered or taken over by another worker.
-
-### 技术点 / Technical points
-
-- 扩展编译器会校验 maxTurns。运行时也设有上限时，子智能体取更严格的值，父会话仍使用自己的预算。
-  - The extension compiler validates maxTurns. If the runtime also sets a limit, the subagent uses the tighter bound and the parent keeps its own budget.
-- 等待工作进程接手的已恢复回合也会占用名额，避免调度器把同一份容量分配两次。
-  - A recovered turn waiting for a worker now occupies a slot, so the scheduler cannot hand out the same capacity twice.
-
-### 为什么重要 / Why it matters
-
-开发者可以限制扩展接手的工作量，并在工作进程重启后继续执行同一约束。
-
-Developers can bound the work delegated to an extension and preserve that constraint when a worker restarts.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/QwenLM/qwen-code/pull/19280) · [Evidence 2](https://github.com/QwenLM/qwen-code/pull/19313)
-
----
-
-<a id="2026-12-07-stanford-live-imitation-robot-learning"></a>
-## [斯坦福 Live Imitation 让双臂机器人在人工纠正动作时持续学习](https://aneeshers.github.io/live-imitation/)
-
-**English:** [Stanford’s Live Imitation updates a bimanual robot policy during human corrections](https://aneeshers.github.io/live-imitation/)
-
-- **发布 / Published:** `2026-12-07T15:41:29Z`
-- **来源 / Source:** [Stanford IRIS Lab](https://aneeshers.github.io/live-imitation/) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `imitation-learning`, `manipulation`, `human-in-the-loop`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
-
-### 摘要 / Summary
-
-斯坦福研究团队公开了 Live Imitation。操作者在真实机器人上示范和纠错时，系统同步更新扩散策略。团队报告，在 9 项双臂任务中的 7 项上，从开机算起 17 至 40 分钟后，成功率达到 88% 至 100%。部分实验还使用了强化学习。
-
-Stanford researchers published Live Imitation, a system that updates a diffusion policy while a person demonstrates and corrects a task on a real robot. On seven of nine bimanual tasks, the team reports 88–100% success after 17–40 minutes measured from power-on, with reinforcement learning optional.
-
-### 技术点 / Technical points
-
-- 操作者可在机器人执行时接管机械臂，以手动方式完成任务。模仿学习使用成功回合中由人控制的步骤。
-  - An operator can take over a moving arm and finish a task by hand. The imitation learner uses the human-controlled steps from successful episodes.
-- 使用两张 GPU 时，策略查询延迟中位数为 11.8 毫秒。人工接管时，所用权重距上次更新的时间中位数为 115 毫秒。
-  - On two GPUs, the median policy-query latency was 11.8 milliseconds. At takeover, the deployed weights were a median of 115 milliseconds old.
-
-### 为什么重要 / Why it matters
-
-从开机开始计时，可以把操作者等待纠错生效的时间也纳入不同学习方法的比较。
-
-Timing the entire session captures the time an operator spends waiting for corrections to change robot behavior.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/Aneeshers/live-imitation) · [Evidence 2](https://aneeshers.github.io/live-imitation/assets/live_imitation.pdf) · [Evidence 3](https://api.github.com/repos/Aneeshers/live-imitation/deployments/8352705321/statuses)
-[Discussion 1](https://news.ycombinator.com/item?id=50801750)
-
----
-
-<a id="2026-12-07-seoul-drive-model-programmable-traffic"></a>
-## [Seoul Drive Model 将首尔交通仿真与多车视角视频生成相结合](https://arxiv.org/abs/2612.11222)
-
-**English:** [Seoul Drive Model renders one simulated traffic scenario from different vehicles](https://arxiv.org/abs/2612.11222)
-
-- **发布 / Published:** `2026-12-07T14:49:11Z`
-- **来源 / Source:** [Seoul Drive Model authors (arXiv)](https://arxiv.org/abs/2612.11222) · `research`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `simulation`, `video-generation`, `multi-agent`, `traffic`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
-
-### 摘要 / Summary
-
-KAIST、NAVER 等机构的研究者把首尔的车道地图、信号和交通流量接入仿真，再根据街景图像生成驾驶视频。用户可以用自然语言改变一个场景，从不同车辆和时间点查看同一次仿真。
-
-Researchers from KAIST, NAVER and partner institutions coupled Seoul lane maps, signals and traffic measurements to a simulator and rendered driving video using street imagery. A natural-language request can change a scenario, which can then be viewed from different vehicles and starting times.
-
-### 技术点 / Technical points
-
-- 一个智能体把请求写成可执行的场景程序，并依据仿真结果修正它。周围车辆各自根据可见信息驾驶。
-  - One agent writes and revises the scenario program using the simulated outcome. Agents driving surrounding vehicles respond to their own observations.
-- 不同视角共用车辆和场景的外观缓存，使同一辆车在分别生成的镜头中保持一致。
-  - The renderer shares cached vehicle and scene appearance across separately generated views of the same event.
-
-### 为什么重要 / Why it matters
-
-研究者可以改变交通条件，再从多个视角检查车辆对同一事件的反应。
-
-Researchers can vary traffic conditions and inspect how vehicles respond to the same event from multiple viewpoints.
-
-### 链接 / Links
-
-[Evidence 1](https://seoul-drive-model.github.io/)

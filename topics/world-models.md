@@ -2,6 +2,146 @@
 
 # World models / 世界模型
 
+<a id="2026-12-10-pairs-world-model-action-adapters"></a>
+## [PAIRS 发布 24 份动作适配器权重，用于应对仿真控制条件变化](https://huggingface.co/OpenCausaLab/PAIRS)
+
+**English:** [PAIRS publishes 24 action adapters for changes in simulated control dynamics](https://huggingface.co/OpenCausaLab/PAIRS)
+
+- **发布 / Published:** `2026-12-10T04:47:56Z`
+- **来源 / Source:** [OpenCausaLab (Hugging Face)](https://huggingface.co/OpenCausaLab/PAIRS) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `world-model`, `continuous-control`, `test-time-adaptation`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+OpenCausaLab 为八项连续控制任务各发布了三份训练好的适配器。团队固定世界模型和规划器后，在控制条件发生变化时，平均成功率从 43.5% 升至 69.6%。在原始条件下则下降了 0.9 个百分点。
+
+OpenCausaLab released three trained adapters for each of eight continuous-control tasks. With the world model and planner held fixed, the team reports that average success under altered dynamics rose from 43.5% to 69.6%. Under the original conditions, it fell by 0.9 percentage points.
+
+### 技术点 / Technical points
+
+- 该方法从同一初始状态尝试不同动作，比较各自的结果，据此调整动作计划。
+  - The method compares outcomes of alternative actions from the same starting state and uses those differences to adapt the action plan.
+- 在动作幅度减半的 PushT 中，成功率从 10.0% 升至 66.7%。在引入两步延迟的 PushCube 中，成功率维持在 93.3%。
+  - On PushT with action magnitude halved, success rose from 10.0% to 66.7%. On PushCube with a two-step delay it held at 93.3%.
+
+### 为什么重要 / Why it matters
+
+这些权重让研究者能够检查小型适配器可以校正哪些变化，以及这种调整会给原始条件下的性能带来多大代价。
+
+The checkpoints let researchers examine which changes a small adapter can correct and how much that adaptation costs under the original dynamics.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/OpenCausaLab/PAIRS/commit/2a09838e5b2bcf3079389d708c6b77f4686673ba) · [Evidence 2](https://github.com/OpenCausaLab/PAIRS)
+
+---
+
+<a id="2026-12-10-sola-enterprise-browser-workflow-simulator"></a>
+## [Sola 从企业业务操作记录生成可交互的浏览器仿真环境](https://www.sola.ai/articles/world-model-generator)
+
+**English:** [Sola builds browser simulators from recorded enterprise workflows](https://www.sola.ai/articles/world-model-generator)
+
+- **发布 / Published:** `2026-12-10T00:00:00Z`
+- **来源 / Source:** [Sola Research](https://www.sola.ai/articles/world-model-generator) · `primary`
+- **分类 / Categories:** Agents / 智能体, World models / 世界模型
+- **标签 / Tags:** `computer-use`, `simulation`, `benchmark`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+Sola 的生成器把浏览器操作记录转成可运行的应用副本，重现流程涉及的界面和数据。团队用 150 个参照企业业务设计的流程评测环境生成能力。Gemini 4 Neon（High）生成的副本有 68% 通过核验。
+
+Sola’s generator turns recorded browser sessions into working replicas of the screens and data involved in a workflow. The team tested environment builders on 150 enterprise-inspired workflows. Gemini 4 Neon (High) produced replicas that passed verification in 68% of cases.
+
+### 技术点 / Technical points
+
+- 回放从相同初始状态出发，核对界面元素、数值、动作顺序和最终结果，全部匹配才算通过。
+  - A replay passes when it reproduces the recorded elements, values, sequence of actions and final result from the same initial state.
+- 副本遇到未覆盖的状态变化时，由语言模型预测下一状态及观测结果。系统会保存部分预测，供以后复现。
+  - If the replica lacks a transition, a language model predicts the next state and observation. Selected predictions are saved so later runs can reproduce them.
+
+### 为什么重要 / Why it matters
+
+团队可以在副本里核验智能体能否完成发票流程，避免为了测试而在生产系统再提交一张发票。
+
+A team can test whether a computer-use agent completes an invoice workflow without having to submit another invoice in its live system.
+
+### 链接 / Links
+
+[Discussion 1](https://news.ycombinator.com/item?id=50846370)
+
+---
+
+<a id="2026-12-09-worldscape-3-interactive-scene-state"></a>
+## [WorldScape 3.0 让多个视角同步呈现智能体对仿真场景的修改](https://arxiv.org/abs/2612.15307)
+
+**English:** [WorldScape 3.0 keeps multiple views in sync as agents edit a simulated world](https://arxiv.org/abs/2612.15307)
+
+- **发布 / Published:** `2026-12-09T17:04:13Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15307) · `research`
+- **分类 / Categories:** World models / 世界模型, Agents / 智能体
+- **标签 / Tags:** `interactive-simulation`, `neural-rendering`, `multi-agent`, `spatial-intelligence`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+WorldScape 3.0 可从照片、视频或文字生成可编辑的三维场景。参与者共用同一份物理仿真状态，神经渲染器依据当前几何结构生成各自的画面。作者报告渲染速度超过每秒 30 帧。
+
+WorldScape 3.0 converts a photo, video or prompt into an editable 3D scene. Participants share one physics simulation, while a learned renderer generates each view from the current geometry. The authors report rendering above 30 frames per second.
+
+### 技术点 / Technical points
+
+- 智能体使用几何工具搭建场景。仿真运行期间，它可以对照保留版本记录的场景表示检查修改。
+  - An agent uses geometry tools to build the scene and checks its edits against a versioned representation while the simulation runs.
+- 各视角分别渲染。物体在共享仿真中发生变化后，其他参与者也能从自己的视角看到变化。
+  - Each viewpoint is rendered separately, so changes to objects in the shared simulation propagate to the other participants’ views.
+
+### 为什么重要 / Why it matters
+
+研究者可以让另一名参与者从不同方向靠近，检验修改后的物体是否仍然可见、物理状态是否一致。
+
+A shared scene lets researchers test whether an edit remains visible and physically consistent when another participant approaches from a different angle.
+
+---
+
+<a id="2026-12-09-steer-s1-guided-world-action-model"></a>
+## [Steer-S1 将物体框和夹爪轨迹转化为机器人动作](https://arxiv.org/abs/2612.15277)
+
+**English:** [Steer-S1 turns object boxes and gripper paths into robot actions](https://arxiv.org/abs/2612.15277)
+
+- **发布 / Published:** `2026-12-09T16:40:52Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.15277) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `world-action-model`, `pretraining`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+视觉语言模型可以指定目标物体并画出夹爪路径，Steer-S1 据此同时预测控制动作和接下来的场景。作者报告，该方法在 RoboTwin 2.0 仿真基准上的总体成功率为 80.1%。
+
+A vision-language model can tell Steer-S1 which object to move and sketch a path for the gripper. Steer-S1 predicts the controls and the future scene together. The authors report 80.1% overall success on the RoboTwin 2.0 simulation benchmark.
+
+### 技术点 / Technical points
+
+- 团队为 6,500 小时演示数据对齐了子任务描述、物体框和二维末端执行器轨迹。
+  - The team aligned 6,500 hours of demonstrations with subtask descriptions, object boxes and two-dimensional end-effector paths.
+- 在 RoboTwin 2.0 的随机化场景中，加入视觉语言模型的引导后，成功率提高了 13.8 个百分点。
+  - In randomized RoboTwin 2.0 scenes, adding guidance from the vision-language model improved success by 13.8 percentage points.
+
+### 为什么重要 / Why it matters
+
+规划器可以调整目标物体或路径，把精细动作交给学得的控制策略。
+
+A planner can revise an object or a path while the learned controller handles fine movements.
+
+### 链接 / Links
+
+[Evidence 1](https://hanyangyu1021.github.io/Steer-S1/)
+
+---
+
 <a id="2026-12-08-hoiworld-hand-object-video-weights"></a>
 ## [HOIWorld 发布可用手部或物体轨迹控制第一人称视频的两组权重](https://huggingface.co/adirik/HOIWorld)
 
