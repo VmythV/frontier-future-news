@@ -2,6 +2,78 @@
 
 # World models / 世界模型
 
+<a id="2026-12-10-hwm-0-world-prediction-robot-action-report"></a>
+## [地平线公布 HWM-0 技术报告，说明如何用视频预测指导机器人动作](https://horizonrobotics.github.io/HWM/)
+
+**English:** [Horizon Robotics details how HWM-0 uses predicted video to guide robot actions](https://horizonrobotics.github.io/HWM/)
+
+- **发布 / Published:** `2026-12-10T18:37:51Z`
+- **来源 / Source:** [Horizon Robotics](https://horizonrobotics.github.io/HWM/) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robot-learning`, `world-action-model`, `manipulation`, `video-prediction`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+地平线公布 HWM-0 技术报告预览版，说明如何联合利用人类视频、机器人示范和仿真交互训练模型。团队在固定机器人数据量的实验中发现，增加第一人称视频改善了动作预测和闭环执行表现。
+
+Horizon Robotics published a preview technical report on HWM-0, which learns from human video, robot demonstrations and simulated interactions. The authors held the robot dataset fixed and found that adding first-person video improved both action prediction and closed-loop execution.
+
+### 技术点 / Technical points
+
+- 视觉语言模型为视频分支和动作分支提供指令条件。动作分支在部分网络层读取视频分支的特征。
+  - The vision-language model conditions both the video and action branches on the instruction. At selected layers, the action branch reads features from the video branch.
+- 项目并列展示同一指令下的视频预测和仿真执行，也展示了需要接触或双臂协调的真机测试。
+  - The project pairs predicted video with simulated execution for the same instruction and shows physical robot tests that require contact or two-arm coordination.
+
+### 为什么重要 / Why it matters
+
+固定机器人数据量后，可以更清楚地判断，额外观看人类活动视频究竟能为机器人带来什么。
+
+Holding robot data constant helps isolate what a robot can gain from watching additional human activity.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/HorizonRobotics/HWM/commit/c250044d22c196454d925ee6c8e5ad701993c8fa)
+
+---
+
+<a id="2026-12-10-wish-language-conditioned-latent-skills"></a>
+## [WISH 从操作视频中学习可复用技能，用指令控制世界模型](https://arxiv.org/abs/2612.16244)
+
+**English:** [WISH learns reusable skills from manipulation videos to steer a world model](https://arxiv.org/abs/2612.16244)
+
+- **发布 / Published:** `2026-12-10T07:06:31Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.16244) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `latent-dynamics`, `video-generation`, `robot-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+WISH 从没有动作标注的操作视频中学习技能及其起止位置。模型根据指令选择技能，再由世界模型生成更细的动作过程。作者还用机器人策略测试了这些技能对新任务的帮助。
+
+WISH learns where one skill ends and another begins in videos that lack action labels. Given an instruction, it selects skills that guide a world model through the finer movements. The authors also tested whether these skills help a robot policy learn new tasks.
+
+### 技术点 / Technical points
+
+- 训练时，模型将从连续画面变化中推断出的技能与根据指令预测的技能对齐。
+  - Training aligns the skills inferred from a sequence of video transitions with the skills predicted from the instruction.
+- 固定学到的技能表征后，研究者用它训练下游策略，在四组 LIBERO 任务上取得 87.7% 的平均成功率。技能学习阶段未使用这四组任务。
+  - A downstream policy trained using the frozen skills averaged 87.7% success across four LIBERO suites. These suites were held out during skill learning.
+
+### 为什么重要 / Why it matters
+
+同一套技能表征既能控制视频预测，也能用来监督机器人策略，研究者可以分别检验这两种用途。
+
+The same skill representation can be tested both as a control for video prediction and as supervision for a policy that acts.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.16244v1)
+
+---
+
 <a id="2026-12-10-pairs-world-model-action-adapters"></a>
 ## [PAIRS 发布 24 份动作适配器权重，用于应对仿真控制条件变化](https://huggingface.co/OpenCausaLab/PAIRS)
 

@@ -2,6 +2,222 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-10-hwm-0-world-prediction-robot-action-report"></a>
+## [地平线公布 HWM-0 技术报告，说明如何用视频预测指导机器人动作](https://horizonrobotics.github.io/HWM/)
+
+**English:** [Horizon Robotics details how HWM-0 uses predicted video to guide robot actions](https://horizonrobotics.github.io/HWM/)
+
+- **发布 / Published:** `2026-12-10T18:37:51Z`
+- **来源 / Source:** [Horizon Robotics](https://horizonrobotics.github.io/HWM/) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robot-learning`, `world-action-model`, `manipulation`, `video-prediction`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+地平线公布 HWM-0 技术报告预览版，说明如何联合利用人类视频、机器人示范和仿真交互训练模型。团队在固定机器人数据量的实验中发现，增加第一人称视频改善了动作预测和闭环执行表现。
+
+Horizon Robotics published a preview technical report on HWM-0, which learns from human video, robot demonstrations and simulated interactions. The authors held the robot dataset fixed and found that adding first-person video improved both action prediction and closed-loop execution.
+
+### 技术点 / Technical points
+
+- 视觉语言模型为视频分支和动作分支提供指令条件。动作分支在部分网络层读取视频分支的特征。
+  - The vision-language model conditions both the video and action branches on the instruction. At selected layers, the action branch reads features from the video branch.
+- 项目并列展示同一指令下的视频预测和仿真执行，也展示了需要接触或双臂协调的真机测试。
+  - The project pairs predicted video with simulated execution for the same instruction and shows physical robot tests that require contact or two-arm coordination.
+
+### 为什么重要 / Why it matters
+
+固定机器人数据量后，可以更清楚地判断，额外观看人类活动视频究竟能为机器人带来什么。
+
+Holding robot data constant helps isolate what a robot can gain from watching additional human activity.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/HorizonRobotics/HWM/commit/c250044d22c196454d925ee6c8e5ad701993c8fa)
+
+---
+
+<a id="2026-12-10-touchmeter-contact-aware-robot-reward"></a>
+## [TouchMeter 用接触事件估计机器人任务进度](https://arxiv.org/abs/2612.17163)
+
+**English:** [TouchMeter uses contact events to estimate progress on robot tasks](https://arxiv.org/abs/2612.17163)
+
+- **发布 / Published:** `2026-12-10T17:31:21Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.17163) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `tactile-sensing`, `reward-model`, `robot-learning`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+TouchMeter 学习识别抓稳物体等机械臂位移很小的关键时刻。模型用相机、触觉和夹爪数据训练，推理时即使只有相机画面，也能估计任务进度。
+
+TouchMeter learns to recognize milestones such as making a grasp, where the arm may barely move. It trains with camera, touch and gripper data, then estimates progress from camera images alone when a robot has no tactile input.
+
+### 技术点 / Technical points
+
+- 训练样本优先通过光学触觉信号定位接触关键帧，缺少触觉记录时则利用夹爪状态变化。
+  - Training examples identify contact keyframes from optical touch signals where available and from changes in gripper state otherwise.
+- 一个 40 亿参数模型同时估计任务进度、识别交互关键帧，并预测距离下一事件还有多久。
+  - A 4B model estimates progress, identifies interaction keyframes and predicts how long remains until the next event.
+
+### 为什么重要 / Why it matters
+
+以接触为依据的奖励，有助于区分机械臂已经移动到位和已经抓牢物体这两个阶段。
+
+A reward tied to contact can distinguish an arm that reaches the right position from one that has actually secured the object.
+
+### 链接 / Links
+
+[Evidence 1](https://zijian-wu.github.io/TouchMeter/)
+
+---
+
+<a id="2026-12-10-opensauce-transferable-robot-skills"></a>
+## [OpenSauce 让编码智能体在不同机器人之间迁移任务技能](https://arxiv.org/abs/2612.17072)
+
+**English:** [OpenSauce transfers task skills between robots through coding agents](https://arxiv.org/abs/2612.17072)
+
+- **发布 / Published:** `2026-12-10T16:48:52Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.17072) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robot-learning`, `coding-agents`, `sim-to-real`, `skill-transfer`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+OpenSauce 让编码智能体把开发机器人任务的经验写成技能，交给另一个智能体适配。研究覆盖八个仿真平台和两种实体机器人。在真机之间迁移时，与从头开发相比，复用技能使测试平均成功率从 30.0% 升至 94.4%。
+
+OpenSauce lets a coding agent turn lessons from developing a robot task into a skill another agent can adapt. The researchers evaluated transfer across eight simulators and two physical robot designs. For transfer between physical robots, starting with a skill raised mean success from 30.0% to 94.4% in their tests.
+
+### 技术点 / Technical points
+
+- 共享技能描述任务做法，独立接口则告诉智能体怎样操作具体的机器人或仿真器。
+  - Shared skills describe the task. A separate interface tells the agent how to operate each robot or simulator.
+- 在测试的不同迁移设置中，复用技能将适配时间缩短了 33.5% 至 46.5%。
+  - Across the tested transfer settings, skills cut the time needed for adaptation by 33.5% to 46.5%.
+
+### 为什么重要 / Why it matters
+
+更换相机或机器人时，团队可以复用既有的调试经验，省去为每套配置重新训练策略的工作。
+
+The separation makes it possible to reuse debugging experience when the camera or robot changes without retraining a policy for each setup.
+
+### 链接 / Links
+
+[Evidence 1](https://robot-opensauce.github.io/)
+
+---
+
+<a id="2026-12-10-midivla-video-pretraining-robot-actions"></a>
+## [MiDiVLA 从网络视频提取动作伪标签，用于机器人预训练](https://arxiv.org/abs/2612.16918)
+
+**English:** [MiDiVLA learns action labels from internet video for robot pretraining](https://arxiv.org/abs/2612.16918)
+
+- **发布 / Published:** `2026-12-10T15:22:19Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.16918) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `vla`, `robot-learning`, `pretraining`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+MiDiVLA 从无标注视频中提取运动线索，先预训练视觉语言动作模型，再用机器人数据适配。作者报告，加入 EgoDex 预训练后，四项 Franka 真机任务的平均成功率从 38.7% 升至 61.7%。
+
+MiDiVLA extracts motion cues from unlabeled videos to pretrain a vision-language-action model before adapting it to robot data. With EgoDex pretraining, the authors report that average success on four physical Franka tasks rose from 38.7% to 61.7%.
+
+### 技术点 / Technical points
+
+- 模型在最粗尺度上保留对动作时序重要的变化，同时压缩画面外观细节。
+  - The model encourages the coarsest representation to retain motion that matters for timing while discarding details of appearance.
+- 在 SimplerEnv 仿真中，同一预训练对照的平均成功率从 52.1% 升至 64.6%。
+  - The same pretraining comparison in SimplerEnv raised mean success from 52.1% to 64.6%.
+
+### 为什么重要 / Why it matters
+
+真机结果提供了一个检验标准，可用来判断从人类视频中提取的运动线索能否迁移到机械臂上。
+
+The physical tests give researchers a way to judge which motion cues from human video carry over to a robot arm.
+
+### 链接 / Links
+
+[Evidence 1](https://weiyu0726.github.io/midivla/)
+
+---
+
+<a id="2026-12-10-unified-rua-robot-trajectory-decoding"></a>
+## [Unified-RUA 用同一个解码器控制机器人、推理和调用工具](https://arxiv.org/abs/2612.16356)
+
+**English:** [Unified-RUA uses one decoder to control a robot, reason and call tools](https://arxiv.org/abs/2612.16356)
+
+- **发布 / Published:** `2026-12-10T08:44:36Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.16356) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `manipulation`, `tool-use`, `vision-language-action`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+Unified-RUA 让视觉语言模型通过一次前向计算生成一小段连续机器人轨迹。这个 40 亿参数模型还支持问答和工具调用。作者报告，在 LIBERO 的 2,000 次仿真测试中，操作成功率为 95.4%。
+
+Unified-RUA lets a vision-language model produce a short continuous robot trajectory in one forward pass. The 4B model can also answer questions and call tools. The authors report 95.4% manipulation success over 2,000 simulated LIBERO episodes.
+
+### 技术点 / Technical points
+
+- 首个输出词元决定模型是立即行动，还是先推理再行动。
+  - The first output token determines whether to act immediately or spend more time reasoning before moving.
+- 输出词表中有一组专用词元表示运动。生成文本或工具调用时，解码器会屏蔽这组词元。
+  - A dedicated part of the output vocabulary represents motion. The decoder masks those tokens when producing text or tool calls.
+
+### 为什么重要 / Why it matters
+
+这种设计能用来测量机器人控制器多常需要先推理，以及推理会让下一次动作延后多久。
+
+The design lets researchers measure how often a robot controller needs deliberation and how much time that adds between movements.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.16356v1)
+
+---
+
+<a id="2026-12-10-wish-language-conditioned-latent-skills"></a>
+## [WISH 从操作视频中学习可复用技能，用指令控制世界模型](https://arxiv.org/abs/2612.16244)
+
+**English:** [WISH learns reusable skills from manipulation videos to steer a world model](https://arxiv.org/abs/2612.16244)
+
+- **发布 / Published:** `2026-12-10T07:06:31Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.16244) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `latent-dynamics`, `video-generation`, `robot-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+WISH 从没有动作标注的操作视频中学习技能及其起止位置。模型根据指令选择技能，再由世界模型生成更细的动作过程。作者还用机器人策略测试了这些技能对新任务的帮助。
+
+WISH learns where one skill ends and another begins in videos that lack action labels. Given an instruction, it selects skills that guide a world model through the finer movements. The authors also tested whether these skills help a robot policy learn new tasks.
+
+### 技术点 / Technical points
+
+- 训练时，模型将从连续画面变化中推断出的技能与根据指令预测的技能对齐。
+  - Training aligns the skills inferred from a sequence of video transitions with the skills predicted from the instruction.
+- 固定学到的技能表征后，研究者用它训练下游策略，在四组 LIBERO 任务上取得 87.7% 的平均成功率。技能学习阶段未使用这四组任务。
+  - A downstream policy trained using the frozen skills averaged 87.7% success across four LIBERO suites. These suites were held out during skill learning.
+
+### 为什么重要 / Why it matters
+
+同一套技能表征既能控制视频预测，也能用来监督机器人策略，研究者可以分别检验这两种用途。
+
+The same skill representation can be tested both as a control for video prediction and as supervision for a policy that acts.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.16244v1)
+
+---
+
 <a id="2026-12-10-pairs-world-model-action-adapters"></a>
 ## [PAIRS 发布 24 份动作适配器权重，用于应对仿真控制条件变化](https://huggingface.co/OpenCausaLab/PAIRS)
 

@@ -2,6 +2,175 @@
 
 # Agents / 智能体
 
+<a id="2026-12-11-gpt-6-3-astra-persistent-mode"></a>
+## [OpenAI 为 GPT-6.3 Astra 推出持续模式，支持长时间执行单项任务](https://openai.com/index/introducing-gpt-6-3-astra/)
+
+**English:** [OpenAI introduces persistent mode for long-running tasks with GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)
+
+- **发布 / Published:** `2026-12-11T19:00:00Z`
+- **来源 / Source:** [OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `long-horizon`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `96/100`
+
+### 摘要 / Summary
+
+OpenAI 发布 GPT-6.3 Astra，并在 Codex 和 Responses API 中推出持续模式，允许模型为同一请求工作数小时。OpenAI 报告，在一组内部研究数学题上，常规最高推理档位的正确率为 67.3%，而每题最多给 24 小时时达到 78.5%。
+
+OpenAI introduced GPT-6.3 Astra with persistent mode in Codex and the Responses API. It lets the model spend hours on one request. OpenAI reports that on an internal set of research mathematics problems, accuracy rose from 67.3% at maximum effort to 78.5% when the model had up to 24 hours per problem.
+
+### 技术点 / Technical points
+
+- 在另一项编码评测 Terminal-Bench 4.1 上，OpenAI 列出的成功率为 67.3%，每项任务成本为 4.40 美元。
+  - On the separate Terminal-Bench 4.1 coding evaluation, OpenAI lists 67.3% success at $4.40 per task.
+- 持续模式给模型更多时间，在同一请求中回看先前的尝试并调整后续做法。
+  - Persistent mode gives the model time to revisit earlier attempts during a single request.
+
+### 为什么重要 / Why it matters
+
+这组带时间预算的对照结果，为开发者判断哪些任务值得等待数小时提供了依据。
+
+The timed comparison gives developers a reference for deciding when an hours-long run is worth the wait.
+
+### 链接 / Links
+
+[Evidence 1](https://openai.com/news/rss.xml)
+[Discussion 1](https://news.ycombinator.com/item?id=50857431)
+
+---
+
+<a id="2026-12-10-chrome-gemini-automatic-skill-selection"></a>
+## [Chrome 中的 Gemini 可根据当前页面和任务自动选用已保存的技能](https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/)
+
+**English:** [Gemini in Chrome can select saved skills from the page and task](https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/)
+
+- **发布 / Published:** `2026-12-10T18:00:00Z`
+- **来源 / Source:** [Google](https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `browser-agent`, `skills`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
+
+### 摘要 / Summary
+
+Google 开始在桌面版 Chrome 的 Gemini 中推出自动技能选择。Gemini 可以结合当前页面和用户任务调用已保存的技能。用户也可以为技能添加参考文件，或通过对话创建技能。
+
+Google began rolling out automatic skill selection in Gemini for desktop Chrome. Gemini can apply a saved skill when it fits the active page and the user's request. People can also attach reference files to a skill or build one through conversation.
+
+### 技术点 / Technical points
+
+- 自动选择适用于用户自建、导入或从 Chrome 技能库保存的技能。
+  - Automatic selection covers skills the user created, imported or saved from Chrome’s library.
+- Chrome 可以按 SKILL.md 格式导入和导出技能，供兼容工具使用。
+  - Chrome can import and export skills in SKILL.md format for use with compatible tools.
+
+### 为什么重要 / Why it matters
+
+浏览器助手可以在相关页面上复用用户设定的做法，减少每次执行任务前手动查找和调用技能的步骤。
+
+A browser assistant can now reuse a user’s procedure on relevant pages without requiring the user to find and invoke it for each task.
+
+---
+
+<a id="2026-12-10-assay-paired-tests-agent-harness"></a>
+## [ASSAY 从同一执行状态重跑，检验提示词和工具改动是否有效](https://arxiv.org/abs/2612.17171)
+
+**English:** [ASSAY replays the same agent state to test changes to prompts and tools](https://arxiv.org/abs/2612.17171)
+
+- **发布 / Published:** `2026-12-10T17:37:56Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.17171) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `agent-evaluation`, `tool-use`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+ASSAY 找到智能体成功轨迹与失败轨迹开始分叉的位置，从同一状态分别运行原版和修改版。在四个基准、两个模型的实验中，作者报告，使用相同的轨迹采样预算时，ASSAY 比最强基线平均高 5.6 分。
+
+ASSAY finds the point where successful and unsuccessful agent runs diverge, then resumes from that state with and without a proposed change. Across four benchmarks and two models, the authors report an average gain of 5.6 points over the strongest baseline with the same rollout budget.
+
+### 技术点 / Technical points
+
+- 候选改动涉及提示词、工具、记忆或控制逻辑，底层模型权重保持固定。
+  - Candidate changes affect the prompts, tools, memory or control logic around a model whose weights stay fixed.
+- 方法还会在提出改动时未见过的状态上复测，只有改善持续出现才会保留改动。
+  - The method retests a change on states held out when the change was proposed, retaining it only if the improvement persists.
+
+### 为什么重要 / Why it matters
+
+即使从头重跑有偶然成功的可能，配对测试仍有助于判断某项改动是否在原先出错的位置起了作用。
+
+Paired runs give developers a way to tell whether a change helped at the point of failure when a fresh rollout might succeed by chance.
+
+---
+
+<a id="2026-12-10-opensauce-transferable-robot-skills"></a>
+## [OpenSauce 让编码智能体在不同机器人之间迁移任务技能](https://arxiv.org/abs/2612.17072)
+
+**English:** [OpenSauce transfers task skills between robots through coding agents](https://arxiv.org/abs/2612.17072)
+
+- **发布 / Published:** `2026-12-10T16:48:52Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.17072) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robot-learning`, `coding-agents`, `sim-to-real`, `skill-transfer`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+OpenSauce 让编码智能体把开发机器人任务的经验写成技能，交给另一个智能体适配。研究覆盖八个仿真平台和两种实体机器人。在真机之间迁移时，与从头开发相比，复用技能使测试平均成功率从 30.0% 升至 94.4%。
+
+OpenSauce lets a coding agent turn lessons from developing a robot task into a skill another agent can adapt. The researchers evaluated transfer across eight simulators and two physical robot designs. For transfer between physical robots, starting with a skill raised mean success from 30.0% to 94.4% in their tests.
+
+### 技术点 / Technical points
+
+- 共享技能描述任务做法，独立接口则告诉智能体怎样操作具体的机器人或仿真器。
+  - Shared skills describe the task. A separate interface tells the agent how to operate each robot or simulator.
+- 在测试的不同迁移设置中，复用技能将适配时间缩短了 33.5% 至 46.5%。
+  - Across the tested transfer settings, skills cut the time needed for adaptation by 33.5% to 46.5%.
+
+### 为什么重要 / Why it matters
+
+更换相机或机器人时，团队可以复用既有的调试经验，省去为每套配置重新训练策略的工作。
+
+The separation makes it possible to reuse debugging experience when the camera or robot changes without retraining a policy for each setup.
+
+### 链接 / Links
+
+[Evidence 1](https://robot-opensauce.github.io/)
+
+---
+
+<a id="2026-12-10-evidencequest-replayable-web-agent-benchmark"></a>
+## [EvidenceQuest 固定网页快照，让智能体检索测试可以重放](https://arxiv.org/abs/2612.16826)
+
+**English:** [EvidenceQuest freezes web sources to make agent evaluations replayable](https://arxiv.org/abs/2612.16826)
+
+- **发布 / Published:** `2026-12-10T14:25:45Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.16826) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `web-agents`, `tool-use`, `reproducibility`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+EvidenceQuest 设置了 120 道巴西葡萄牙语任务，要求网页智能体从公开来源拼合线索。离线快照让每次运行都能访问相同证据。在抽查的 300 个回答中，自动评分与人工判断的一致率为 99%。
+
+EvidenceQuest asks web agents to combine clues from public sources across 120 Brazilian Portuguese tasks. An offline snapshot keeps the evidence available across runs. On 300 audited responses, its automatic grader agreed with human review 99% of the time.
+
+### 技术点 / Technical points
+
+- 任务采用数值答案，可以用固定规则判分，无需调用另一个语言模型裁判。
+  - Tasks have numerical answers, so fixed rules can grade the results without asking a second language model to judge.
+- 在十次联网测试中，有五次因搜索服务问题而掉分，其中一个模型最多损失 15 分。
+  - Across ten live runs, search endpoint problems hurt scores in five. The reported loss reached 15 points for one model.
+
+### 为什么重要 / Why it matters
+
+重放相同的检索环境，有助于判断分数下降源于智能体的检索决策，还是搜索服务本身的变化。
+
+A replay can help establish whether a lower score came from the agent’s search decisions or from changes in the search service.
+
+---
+
 <a id="2026-12-10-dexter-1-browser-cursor-model"></a>
 ## [Steelman 发布 Dexter-1 0.8B，根据屏幕画面执行鼠标操作](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B)
 
@@ -35,6 +204,42 @@ The released weights make it possible to test a different planner while keeping 
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B/commit/8a1a2f24827258a93e460ddcf5634c47949065ae) · [Evidence 2](https://steelmanlabs.com/blog/dexter-1-08b)
+
+---
+
+<a id="2026-12-10-unified-rua-robot-trajectory-decoding"></a>
+## [Unified-RUA 用同一个解码器控制机器人、推理和调用工具](https://arxiv.org/abs/2612.16356)
+
+**English:** [Unified-RUA uses one decoder to control a robot, reason and call tools](https://arxiv.org/abs/2612.16356)
+
+- **发布 / Published:** `2026-12-10T08:44:36Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.16356) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `manipulation`, `tool-use`, `vision-language-action`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+Unified-RUA 让视觉语言模型通过一次前向计算生成一小段连续机器人轨迹。这个 40 亿参数模型还支持问答和工具调用。作者报告，在 LIBERO 的 2,000 次仿真测试中，操作成功率为 95.4%。
+
+Unified-RUA lets a vision-language model produce a short continuous robot trajectory in one forward pass. The 4B model can also answer questions and call tools. The authors report 95.4% manipulation success over 2,000 simulated LIBERO episodes.
+
+### 技术点 / Technical points
+
+- 首个输出词元决定模型是立即行动，还是先推理再行动。
+  - The first output token determines whether to act immediately or spend more time reasoning before moving.
+- 输出词表中有一组专用词元表示运动。生成文本或工具调用时，解码器会屏蔽这组词元。
+  - A dedicated part of the output vocabulary represents motion. The decoder masks those tokens when producing text or tool calls.
+
+### 为什么重要 / Why it matters
+
+这种设计能用来测量机器人控制器多常需要先推理，以及推理会让下一次动作延后多久。
+
+The design lets researchers measure how often a robot controller needs deliberation and how much time that adds between movements.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.16356v1)
 
 ---
 
