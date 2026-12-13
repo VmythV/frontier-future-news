@@ -2,6 +2,186 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-12-emelia-g1-five-task-motion-library"></a>
+## [Emelia 为宇树 G1 发布一套控制策略和 7,556 段搬运与推箱参考动作](https://huggingface.co/yeager1225/Emelia)
+
+**English:** [Emelia releases a Unitree G1 policy and 7,556 reference clips for carrying and pushing boxes](https://huggingface.co/yeager1225/Emelia)
+
+- **发布 / Published:** `2026-12-12T11:52:27Z`
+- **来源 / Source:** [Emelia / Zhejiang University](https://huggingface.co/yeager1225/Emelia) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `humanoid`, `locomotion`, `manipulation`, `dataset`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+浙江大学 Emelia 团队公开了宇树 G1 的 ONNX 策略和覆盖五项任务的参考动作库。同一套策略接收目标位置指令，控制人形机器人搬运或推动不同箱体。
+
+Zhejiang University’s Emelia team published an ONNX policy for the Unitree G1 alongside a library of reference motions for five tasks. One policy takes a destination and controls the humanoid as it carries or pushes different boxes.
+
+### 技术点 / Technical points
+
+- 动作库分为三项搬运任务和两项推箱任务，以 50 Hz 采样。
+  - The library covers three carrying tasks and two pushing tasks, sampled at 50 Hz.
+- 每帧包含 630 个数值，记录骨盆和物体的运动、29 个关节的位置和速度，以及身体各部位的接触状态等信息。
+  - Each frame contains 630 values, including pelvis and object motion, positions and velocities for 29 joints, and contact indicators for individual body parts.
+
+### 为什么重要 / Why it matters
+
+研究者可以把策略执行时的步态、物体运动和接触时机与参考动作逐帧对照。
+
+Researchers can compare gait, object motion and contact timing during policy execution with the reference motions frame by frame.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/yeager1225/Emelia/commit/79a77879a770d10154ecb0c4f6a8325105ba4ad1) · [Evidence 2](https://nangongyeee.github.io/Emelia/) · [Evidence 3](https://huggingface.co/yeager1225/Emelia/raw/main/datasets/emelia_5tasks/manifest.json)
+
+---
+
+<a id="2026-12-12-openeta-eta0-27b-robot-weights"></a>
+## [OpenETA 团队发布 ETA0-27B 权重，让机器人根据操作结果调整下一步](https://huggingface.co/OpenMOSS-Team/ETA0-27B)
+
+**English:** [OpenETA releases ETA0-27B weights for robots that check the outcome of each action](https://huggingface.co/OpenMOSS-Team/ETA0-27B)
+
+- **发布 / Published:** `2026-12-12T07:06:38Z`
+- **来源 / Source:** [OpenMOSS / OpenETA](https://huggingface.co/OpenMOSS-Team/ETA0-27B) · `primary`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `tool-use`, `open-weights`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+OpenETA 团队公开了 ETA0-27B 的 BF16 权重。该模型由 Qwen3.8-27B 微调而来，能结合多个相机视角和机器人状态生成结构化工具调用。
+
+The OpenETA team published BF16 weights for ETA0-27B, fine-tuned from Qwen3.8-27B. The model reads multiple camera views and robot state to issue structured tool calls.
+
+### 技术点 / Technical points
+
+- OpenETA 执行调用并返回新观测。模型据此判断上一步是否奏效，再选择下一项操作。
+  - OpenETA executes the calls and returns fresh observations. The model checks whether the action worked before choosing the next one.
+- 此次发布包含 18 个权重分片和一个单独的多词元预测权重文件。模型卡分别列出 LIBERO、LIBERO-Pro 和 RoboCasa Cosmos 的仿真结果。
+  - The release includes 18 weight shards and a separate file for multi-token prediction. The model card reports simulation results separately for LIBERO, LIBERO-Pro and RoboCasa Cosmos.
+
+### 为什么重要 / Why it matters
+
+公开权重让研究者能够复现从观察、调用工具到复查结果的操作过程，并定位失败发生在哪一步。
+
+The weights let researchers reproduce the observation, tool call and verification cycle and isolate where a manipulation attempt fails.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/OpenMOSS-Team/ETA0-27B/commit/d0a12e055c8e58265d79c9c944f2cd995fdcb0b5)
+
+---
+
+<a id="2026-12-11-huddle-multirobot-deliberation-traces"></a>
+## [HUDDLE 公开机器人团队判断风险的 2,416 份仿真记录](https://huggingface.co/datasets/mrteymoorian/huddle-multirobot)
+
+**English:** [HUDDLE releases 2,416 traces of three-robot teams weighing whether to proceed](https://huggingface.co/datasets/mrteymoorian/huddle-multirobot)
+
+- **发布 / Published:** `2026-12-11T19:51:22Z`
+- **来源 / Source:** [HUDDLE](https://huggingface.co/datasets/mrteymoorian/huddle-multirobot) · `primary`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `multi-agent`, `robotics`, `simulation`, `dataset`, `safety`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+HUDDLE 团队公开了四个仿真环境中的 48 个案例和 2,416 份运行记录。每台机器人只能看到部分场景，并掌握一条其他成员不知道的信息。三台机器人需要共同决定是否继续行动。
+
+The HUDDLE team published 48 cases and 2,416 runs across four simulated environments. Each robot sees only part of the scene and has information its peers lack. The three must decide together whether an action is safe to take.
+
+### 技术点 / Technical points
+
+- 数据覆盖七种视觉语言模型。每份记录都保留了开放讨论或 HUDDLE 协议下的逐轮提示、回答、投票和团队决定。
+  - The traces cover seven vision-language models under open deliberation and HUDDLE, with prompts, replies, votes and team decisions recorded round by round.
+- 在卧室场景中，机器人可以改变视角检查物品。在医院场景中，机器人可以在房间之间移动。
+  - Robots can change viewpoint to inspect objects in the bedroom and move between rooms in the hospital.
+
+### 为什么重要 / Why it matters
+
+逐轮记录有助于定位误判的原因，例如有成员漏看了线索，或团队讨论时没有用上已发现的信息。
+
+The records can help pinpoint how a team reached a wrong decision, from a missed visual cue to evidence that went unused in discussion.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/mrteymoorian/huddle-multirobot/commit/b99912b6b373cf9a28c277792b5ce2fe1713f5dc) · [Evidence 2](https://huddleproject.github.io/)
+
+---
+
+<a id="2026-12-11-wall-wm-2-video-action-training-code"></a>
+## [智平方开源 WALL-WM 2.0 代码，三种视频与动作模型共用训练框架](https://github.com/X-Square-Robot/wall-wm-2.0)
+
+**English:** [X Square Robot releases WALL-WM 2.0 training code for three video-action models](https://github.com/X-Square-Robot/wall-wm-2.0)
+
+- **发布 / Published:** `2026-12-11T15:18:52Z`
+- **来源 / Source:** [X Square Robot](https://github.com/X-Square-Robot/wall-wm-2.0) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `video-prediction`, `action-planning`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+智平方公开了 WALL-WM 2.0 的训练与本地推理代码。VAP、UNI 和 VGA 共用数据加载、优化与验证流程，各自保留注意力机制、历史信息处理方式和损失函数。
+
+X Square Robot published training and local inference code for WALL-WM 2.0. VAP, UNI and VGA share data loading, optimization and validation while retaining separate attention mechanisms, history handling and losses.
+
+### 技术点 / Technical points
+
+- VAP 将文本、记忆、图像、视频和动作放在同一序列中做联合注意力计算。UNI 按任务决定视频与动作两个专家模块可以交换哪些信息。
+  - VAP applies joint attention to text, memory, images, video and actions in one sequence. UNI uses the task to determine what its video and action experts can share.
+- VGA 同步为视频和动作去噪，结合近期历史和视频计划，向前规划 128 步动作。
+  - VGA denoises video and actions together, drawing on recent history and video plans to predict the next 128 action steps.
+
+### 为什么重要 / Why it matters
+
+研究人员可以沿用同一套训练流程，比较不同的视频预测方式如何影响机器人动作规划。
+
+Researchers can keep the training pipeline fixed while comparing how different approaches to video prediction affect robot action planning.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/X-Square-Robot/wall-wm-2.0/commit/82eb9f657a0ca6b9ba7f9a88eae35d80e4249786)
+
+---
+
+<a id="2026-12-11-spar-cosft-sim-robot-trajectories"></a>
+## [美团机器人团队公开 SPAR 的 33,633 条仿真操作轨迹](https://huggingface.co/datasets/manyuan97/SPAR-CoSFT-Sim)
+
+**English:** [Meituan Robotics releases 33,633 simulated manipulation trajectories from SPAR](https://huggingface.co/datasets/manyuan97/SPAR-CoSFT-Sim)
+
+- **发布 / Published:** `2026-12-11T07:47:37Z`
+- **来源 / Source:** [Meituan Robotics](https://huggingface.co/datasets/manyuan97/SPAR-CoSFT-Sim) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `dataset`, `manipulation`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+美团机器人团队发布 SPAR-CoSFT-Sim，收录来自五个仿真测试套件的多轮操作轨迹。团队对轨迹去重并回放验证，公开部分仅含仿真数据。
+
+Meituan Robotics published SPAR-CoSFT-Sim, a collection of multi-turn manipulation episodes from five simulation suites. The team deduplicated the trajectories and checked them by replay. The release covers simulation only.
+
+### 技术点 / Technical points
+
+- 六个子集共含 2,637,822 张图像，其中 RoboTwin 2 的标准场景和随机化场景分别存放。
+  - Six subsets contain 2,637,822 images in total, with separate splits for standard and randomized RoboTwin 2 scenes.
+- 动作以 JSON 记录末端执行器的相对位移和姿态变化。部分轨迹还附有简短的运动学解释。
+  - JSON actions encode relative changes in end-effector position and orientation. Some trajectories include short kinematic explanations.
+
+### 为什么重要 / Why it matters
+
+研究者可以用同一组图像和动作比较直接预测动作与先解释运动再执行的训练方式。
+
+Researchers can reuse the same images and actions to compare training for direct action prediction with training to explain a motion before acting.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/manyuan97/SPAR-CoSFT-Sim/commit/0dc523d2169d12942f64d3dd0b8bbe1c687eed3f) · [Evidence 2](https://huggingface.co/datasets/manyuan97/SPAR-CoSFT-Sim/raw/main/manifest.json)
+
+---
+
 <a id="2026-12-10-hwm-0-world-prediction-robot-action-report"></a>
 ## [地平线公布 HWM-0 技术报告，说明如何用视频预测指导机器人动作](https://horizonrobotics.github.io/HWM/)
 

@@ -2,6 +2,114 @@
 
 # World models / 世界模型
 
+<a id="2026-12-12-gwm-elysium-v1-interactive-demo"></a>
+## [GWM-Elysium-v1 展示如何按用户动作实时更新虚拟场景](https://opengwm.github.io/GWM-Elysium-v1/)
+
+**English:** [GWM-Elysium-v1 demos show virtual scenes responding to user movements in real time](https://opengwm.github.io/GWM-Elysium-v1/)
+
+- **发布 / Published:** `2026-12-12T13:49:54Z`
+- **来源 / Source:** [SII-GWM](https://opengwm.github.io/GWM-Elysium-v1/) · `primary`
+- **分类 / Categories:** World models / 世界模型, Agents / 智能体
+- **标签 / Tags:** `interactive-generation`, `spatial-intelligence`, `planning`, `multimodal`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+SII-GWM 团队公开了 GWM-Elysium-v1 的项目演示。规划器跟踪用户意图、场景状态和交互历史，随用户的语音和动作更新渲染条件。团队展示了空间视频渲染等七类任务。
+
+The SII-GWM team published demos of GWM-Elysium-v1. Its planner tracks intent, scene state and interaction history, updating rendering conditions as users speak and move. The demos span seven tasks including spatial video rendering.
+
+### 技术点 / Technical points
+
+- 规划器把文本、参考图像、姿态、深度和用于表示场景的三维几何体等信息组合成参考序列。
+  - The planner assembles a reference sequence from inputs such as text, reference images, poses, depth and 3D scene proxies.
+- 团队介绍，渲染器对每个片段执行四步因果生成，输出带同步音频的 720p 视频。演示发布时，代码和权重尚未开放。
+  - The team describes a renderer that generates each chunk in four causal steps and produces 720p video with synchronized sound. Code and weights were still pending at the time of the demos.
+
+### 为什么重要 / Why it matters
+
+观看者可以检查视角或指令中途改变时，场景中哪些细节得到保留。
+
+Viewers can inspect which scene details persist when the viewpoint or instruction changes partway through an interaction.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/OpenGWM/GWM-Elysium) · [Evidence 2](https://github.com/OpenGWM/GWM-Elysium-v1/commit/d1f0cff02c37366eacbda365be66b9637164f60f)
+
+---
+
+<a id="2026-12-11-wall-wm-2-video-action-training-code"></a>
+## [智平方开源 WALL-WM 2.0 代码，三种视频与动作模型共用训练框架](https://github.com/X-Square-Robot/wall-wm-2.0)
+
+**English:** [X Square Robot releases WALL-WM 2.0 training code for three video-action models](https://github.com/X-Square-Robot/wall-wm-2.0)
+
+- **发布 / Published:** `2026-12-11T15:18:52Z`
+- **来源 / Source:** [X Square Robot](https://github.com/X-Square-Robot/wall-wm-2.0) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `video-prediction`, `action-planning`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+智平方公开了 WALL-WM 2.0 的训练与本地推理代码。VAP、UNI 和 VGA 共用数据加载、优化与验证流程，各自保留注意力机制、历史信息处理方式和损失函数。
+
+X Square Robot published training and local inference code for WALL-WM 2.0. VAP, UNI and VGA share data loading, optimization and validation while retaining separate attention mechanisms, history handling and losses.
+
+### 技术点 / Technical points
+
+- VAP 将文本、记忆、图像、视频和动作放在同一序列中做联合注意力计算。UNI 按任务决定视频与动作两个专家模块可以交换哪些信息。
+  - VAP applies joint attention to text, memory, images, video and actions in one sequence. UNI uses the task to determine what its video and action experts can share.
+- VGA 同步为视频和动作去噪，结合近期历史和视频计划，向前规划 128 步动作。
+  - VGA denoises video and actions together, drawing on recent history and video plans to predict the next 128 action steps.
+
+### 为什么重要 / Why it matters
+
+研究人员可以沿用同一套训练流程，比较不同的视频预测方式如何影响机器人动作规划。
+
+Researchers can keep the training pipeline fixed while comparing how different approaches to video prediction affect robot action planning.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/X-Square-Robot/wall-wm-2.0/commit/82eb9f657a0ca6b9ba7f9a88eae35d80e4249786)
+
+---
+
+<a id="2026-12-11-donk-live-four-view-control"></a>
+## [DONK 演示加入实时操控，可从四个视角观察同一次击球](https://huggingface.co/spaces/Enderfga/DONK)
+
+**English:** [DONK adds live controls to its four-view world model demo](https://huggingface.co/spaces/Enderfga/DONK)
+
+- **发布 / Published:** `2026-12-11T06:13:26Z`
+- **来源 / Source:** [DONK](https://huggingface.co/spaces/Enderfga/DONK) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `interactive-simulation`, `multi-view`, `controllability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+DONK 团队更新了四人赛车足球世界模型的在线演示。用户可以切换操控的车辆，也能在小地图上拖动鼠标改变球速和方向，观察四路画面如何随之变化。
+
+The DONK team updated its four-player car soccer demo. Users can switch between cars or drag on the map to change the ball’s velocity and watch all four views respond.
+
+### 技术点 / Technical points
+
+- 模型在同一个采样步骤中生成四名玩家的视角和一份共享状态，后者记录球和各辆车的位置、速度等信息。
+  - One sampling step generates the four players’ views and a shared state that tracks positions and velocities for the ball and cars.
+- 对照模式固定随机种子和玩家动作，并排展示对球施加冲量和不施加冲量时的两段推演。
+  - A comparison mode holds the seed and player actions fixed while showing rollouts with and without a change to the ball’s velocity.
+
+### 为什么重要 / Why it matters
+
+研究者可以直接检查一次状态干预能否在不同视角下产生一致的后果。
+
+Researchers can inspect whether an intervention produces consistent consequences across viewpoints.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/spaces/Enderfga/DONK/commit/804a08da37d6606a8c93a325f1f7388e7804371d) · [Evidence 2](https://github.com/Enderfga/DONK)
+
+---
+
 <a id="2026-12-10-hwm-0-world-prediction-robot-action-report"></a>
 ## [地平线公布 HWM-0 技术报告，说明如何用视频预测指导机器人动作](https://horizonrobotics.github.io/HWM/)
 

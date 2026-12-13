@@ -2,6 +2,150 @@
 
 # Agents / 智能体
 
+<a id="2026-12-12-gwm-elysium-v1-interactive-demo"></a>
+## [GWM-Elysium-v1 展示如何按用户动作实时更新虚拟场景](https://opengwm.github.io/GWM-Elysium-v1/)
+
+**English:** [GWM-Elysium-v1 demos show virtual scenes responding to user movements in real time](https://opengwm.github.io/GWM-Elysium-v1/)
+
+- **发布 / Published:** `2026-12-12T13:49:54Z`
+- **来源 / Source:** [SII-GWM](https://opengwm.github.io/GWM-Elysium-v1/) · `primary`
+- **分类 / Categories:** World models / 世界模型, Agents / 智能体
+- **标签 / Tags:** `interactive-generation`, `spatial-intelligence`, `planning`, `multimodal`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+SII-GWM 团队公开了 GWM-Elysium-v1 的项目演示。规划器跟踪用户意图、场景状态和交互历史，随用户的语音和动作更新渲染条件。团队展示了空间视频渲染等七类任务。
+
+The SII-GWM team published demos of GWM-Elysium-v1. Its planner tracks intent, scene state and interaction history, updating rendering conditions as users speak and move. The demos span seven tasks including spatial video rendering.
+
+### 技术点 / Technical points
+
+- 规划器把文本、参考图像、姿态、深度和用于表示场景的三维几何体等信息组合成参考序列。
+  - The planner assembles a reference sequence from inputs such as text, reference images, poses, depth and 3D scene proxies.
+- 团队介绍，渲染器对每个片段执行四步因果生成，输出带同步音频的 720p 视频。演示发布时，代码和权重尚未开放。
+  - The team describes a renderer that generates each chunk in four causal steps and produces 720p video with synchronized sound. Code and weights were still pending at the time of the demos.
+
+### 为什么重要 / Why it matters
+
+观看者可以检查视角或指令中途改变时，场景中哪些细节得到保留。
+
+Viewers can inspect which scene details persist when the viewpoint or instruction changes partway through an interaction.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/OpenGWM/GWM-Elysium) · [Evidence 2](https://github.com/OpenGWM/GWM-Elysium-v1/commit/d1f0cff02c37366eacbda365be66b9637164f60f)
+
+---
+
+<a id="2026-12-12-openeta-eta0-27b-robot-weights"></a>
+## [OpenETA 团队发布 ETA0-27B 权重，让机器人根据操作结果调整下一步](https://huggingface.co/OpenMOSS-Team/ETA0-27B)
+
+**English:** [OpenETA releases ETA0-27B weights for robots that check the outcome of each action](https://huggingface.co/OpenMOSS-Team/ETA0-27B)
+
+- **发布 / Published:** `2026-12-12T07:06:38Z`
+- **来源 / Source:** [OpenMOSS / OpenETA](https://huggingface.co/OpenMOSS-Team/ETA0-27B) · `primary`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `tool-use`, `open-weights`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+OpenETA 团队公开了 ETA0-27B 的 BF16 权重。该模型由 Qwen3.8-27B 微调而来，能结合多个相机视角和机器人状态生成结构化工具调用。
+
+The OpenETA team published BF16 weights for ETA0-27B, fine-tuned from Qwen3.8-27B. The model reads multiple camera views and robot state to issue structured tool calls.
+
+### 技术点 / Technical points
+
+- OpenETA 执行调用并返回新观测。模型据此判断上一步是否奏效，再选择下一项操作。
+  - OpenETA executes the calls and returns fresh observations. The model checks whether the action worked before choosing the next one.
+- 此次发布包含 18 个权重分片和一个单独的多词元预测权重文件。模型卡分别列出 LIBERO、LIBERO-Pro 和 RoboCasa Cosmos 的仿真结果。
+  - The release includes 18 weight shards and a separate file for multi-token prediction. The model card reports simulation results separately for LIBERO, LIBERO-Pro and RoboCasa Cosmos.
+
+### 为什么重要 / Why it matters
+
+公开权重让研究者能够复现从观察、调用工具到复查结果的操作过程，并定位失败发生在哪一步。
+
+The weights let researchers reproduce the observation, tool call and verification cycle and isolate where a manipulation attempt fails.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/OpenMOSS-Team/ETA0-27B/commit/d0a12e055c8e58265d79c9c944f2cd995fdcb0b5)
+
+---
+
+<a id="2026-12-11-openclaw-structured-task-state-compaction"></a>
+## [OpenClaw 2026.12.9 用九项任务记录保留长会话上下文](https://github.com/openclaw/openclaw/releases/tag/v2026.12.9)
+
+**English:** [OpenClaw 2026.12.9 tracks task state in nine sections when compacting long chats](https://github.com/openclaw/openclaw/releases/tag/v2026.12.9)
+
+- **发布 / Published:** `2026-12-11T21:59:42Z`
+- **来源 / Source:** [OpenClaw](https://github.com/openclaw/openclaw/releases/tag/v2026.12.9) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `memory`, `context-management`, `multi-agent`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `78/100`
+
+### 摘要 / Summary
+
+OpenClaw 改变了长会话的压缩方式。每次压缩都会更新一份分为九项的任务记录，保留有限篇幅的原文摘录和指向历史消息的引用。
+
+OpenClaw changed how it condenses long sessions. Each pass updates a nine-section task record with short verbatim excerpts and references to earlier messages.
+
+### 技术点 / Technical points
+
+- 记录由模型撰写，完整程度仍取决于保留的历史和可用工具。
+  - The model writes the record, so its coverage still depends on the history retained and the tools available.
+- 等待部分本地命令或子任务时，用户可以补充指示，让正在运行的命令继续执行。这项能力不覆盖远程节点。
+  - During supported waits for local commands or child tasks, users can redirect the agent while the command keeps running. Remote nodes are excluded.
+
+### 为什么重要 / Why it matters
+
+智能体恢复长任务时可以沿引用回看具体要求，用户也能在等待期间修正任务方向。
+
+The agent can follow references back to specific requirements when resuming work, and users can redirect the task during a wait.
+
+### 链接 / Links
+
+[Evidence 1](https://docs.openclaw.ai/releases/2026.12.9)
+
+---
+
+<a id="2026-12-11-huddle-multirobot-deliberation-traces"></a>
+## [HUDDLE 公开机器人团队判断风险的 2,416 份仿真记录](https://huggingface.co/datasets/mrteymoorian/huddle-multirobot)
+
+**English:** [HUDDLE releases 2,416 traces of three-robot teams weighing whether to proceed](https://huggingface.co/datasets/mrteymoorian/huddle-multirobot)
+
+- **发布 / Published:** `2026-12-11T19:51:22Z`
+- **来源 / Source:** [HUDDLE](https://huggingface.co/datasets/mrteymoorian/huddle-multirobot) · `primary`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `multi-agent`, `robotics`, `simulation`, `dataset`, `safety`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+HUDDLE 团队公开了四个仿真环境中的 48 个案例和 2,416 份运行记录。每台机器人只能看到部分场景，并掌握一条其他成员不知道的信息。三台机器人需要共同决定是否继续行动。
+
+The HUDDLE team published 48 cases and 2,416 runs across four simulated environments. Each robot sees only part of the scene and has information its peers lack. The three must decide together whether an action is safe to take.
+
+### 技术点 / Technical points
+
+- 数据覆盖七种视觉语言模型。每份记录都保留了开放讨论或 HUDDLE 协议下的逐轮提示、回答、投票和团队决定。
+  - The traces cover seven vision-language models under open deliberation and HUDDLE, with prompts, replies, votes and team decisions recorded round by round.
+- 在卧室场景中，机器人可以改变视角检查物品。在医院场景中，机器人可以在房间之间移动。
+  - Robots can change viewpoint to inspect objects in the bedroom and move between rooms in the hospital.
+
+### 为什么重要 / Why it matters
+
+逐轮记录有助于定位误判的原因，例如有成员漏看了线索，或团队讨论时没有用上已发现的信息。
+
+The records can help pinpoint how a team reached a wrong decision, from a missed visual cue to evidence that went unused in discussion.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/mrteymoorian/huddle-multirobot/commit/b99912b6b373cf9a28c277792b5ce2fe1713f5dc) · [Evidence 2](https://huddleproject.github.io/)
+
+---
+
 <a id="2026-12-11-gpt-6-3-astra-persistent-mode"></a>
 ## [OpenAI 为 GPT-6.3 Astra 推出持续模式，支持长时间执行单项任务](https://openai.com/index/introducing-gpt-6-3-astra/)
 
@@ -36,6 +180,78 @@ The timed comparison gives developers a reference for deciding when an hours-lon
 
 [Evidence 1](https://openai.com/news/rss.xml)
 [Discussion 1](https://news.ycombinator.com/item?id=50857431)
+
+---
+
+<a id="2026-12-11-pydantic-ai-pax-load-authored-plugins"></a>
+## [Pydantic AI 2.81.0 让 Pax 在同一会话中加载自己编写的插件](https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0)
+
+**English:** [Pydantic AI 2.81.0 lets Pax load a plugin it wrote in the current session](https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0)
+
+- **发布 / Published:** `2026-12-11T18:51:02Z`
+- **来源 / Source:** [Pydantic](https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `coding-agents`, `plugins`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+Pydantic AI 2.81.0 允许 Pax 加载刚写好的插件。普通插件加载成功后，智能体无需重启会话，在下一次模型请求中即可使用新工具。
+
+Pydantic AI 2.81.0 adds a tool for Pax to load its own plugins. Once a basic plugin loads, its tools become available on the next model request within the same run.
+
+### 技术点 / Technical points
+
+- 智能体只能加载指定目录下的常规插件文件。项目配置中声明的插件不在此列。
+  - The agent can load only regular files in the designated plugin directory. Plugins declared in the project configuration are excluded.
+- 在非完全授权模式下，交互式终端会请求用户批准，无人值守运行则拒绝加载。
+  - Outside full permission mode, the interactive terminal asks for approval and a headless run denies the load.
+
+### 为什么重要 / Why it matters
+
+智能体可以在一次任务中编写并试用新工具，开发者也能明确区分交互运行和无人值守运行的行为。
+
+An agent can build and try a tool during one task, with explicit behavior for interactive and unattended runs.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/pydantic/pydantic-ai/pull/15546)
+
+---
+
+<a id="2026-12-11-thinkzero-agent-handoff-environments"></a>
+## [Thinkzero 发布八个练习环境，其中六个考查智能体如何交接信息](https://huggingface.co/datasets/Thinkzero/thinkzero-envs)
+
+**English:** [Thinkzero releases eight practice environments, six focused on agent handoffs](https://huggingface.co/datasets/Thinkzero/thinkzero-envs)
+
+- **发布 / Published:** `2026-12-11T06:46:32Z`
+- **来源 / Source:** [Thinkzero Labs](https://huggingface.co/datasets/Thinkzero/thinkzero-envs) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `evaluation`, `memory`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `73/100`
+
+### 摘要 / Summary
+
+Thinkzero 在 Hugging Face 发布八个带参考答案和评分程序的环境。其中六个考查智能体如何传递工作信息，另外两个涉及仿真中的光学器件设计和机器人传感器校准。
+
+Thinkzero published eight environments with reference solutions and graders on Hugging Face. Six examine what agents share about their work. The other two cover optical design and robot sensor calibration in simulation.
+
+### 技术点 / Technical points
+
+- 一对任务分别检查智能体能否标明决策依赖的文件版本，以及在任务相互独立时省去多余的留言。
+  - A pair of tasks tests whether an agent records the file revision behind a decision and avoids leaving a needless note when work is independent.
+- 另一项任务要求智能体在下一次会话缺失上下文时，保留调用方对输入格式的要求。
+  - Another task asks the agent to preserve a caller’s input requirements when the next session lacks the original context.
+
+### 为什么重要 / Why it matters
+
+公开答案便于开发者调试交接规则和评分逻辑。这些任务不适合用作保密评测。
+
+Public solutions help developers debug handoff rules and graders. The tasks are unsuitable for held-out evaluation.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/Thinkzero/thinkzero-envs/commit/be76df7e36fbd9701793db7af91e2aa532dab050)
 
 ---
 
