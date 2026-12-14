@@ -37072,6 +37072,497 @@
         "technical_depth": 12,
         "traction": 1
       }
+    },
+    {
+      "id": "2026-12-12-langgraph-133-async-checkpoint-failures",
+      "published_at": "2026-12-12T00:30:23Z",
+      "collected_at": "2026-12-14T00:06:40Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "reliability",
+        "checkpointing",
+        "tool-use",
+        "concurrency"
+      ],
+      "title_en": "LangGraph 1.3.3 stops new agent steps after an asynchronous checkpoint fails",
+      "title_zh": "LangGraph 1.3.3 在检查点异步保存失败时中止后续步骤",
+      "summary_en": "LangGraph now reports a failed background save before the next step begins. The release also lets concurrent runs that append to the same conversation history finish on separate branches.",
+      "summary_zh": "LangGraph 检测到后台保存失败后，会在开始下一步前报错退出。如果两个并发任务向同一段对话历史追加消息，系统可让它们沿不同分支各自完成。",
+      "tech_points_en": [
+        "A step already in progress when the failure becomes known can still finish. The runtime does not wait for every save before continuing.",
+        "On a TranscriptChannel conflict, the second writer branches from the history it originally loaded and retries the checkpoint."
+      ],
+      "tech_points_zh": [
+        "运行时仍可在保存期间继续执行。发现保存失败时，已经开始的步骤仍能完成。",
+        "遇到 TranscriptChannel 写入冲突时，后写入的任务从最初读取的历史位置分出新分支，再次保存检查点。"
+      ],
+      "why_it_matters_en": "Stopping sooner reduces the chance of repeating tool calls when an agent resumes from its last saved state.",
+      "why_it_matters_zh": "尽早停止可降低智能体从上一次保存的状态恢复时重复调用工具的风险。",
+      "source": {
+        "name": "LangChain",
+        "type": "primary",
+        "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.3",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/langchain-ai/langgraph/pull/10139",
+        "https://github.com/langchain-ai/langgraph/pull/10109"
+      ],
+      "confidence": "high",
+      "score": 74,
+      "score_breakdown": {
+        "relevance": 26,
+        "evidence": 24,
+        "novelty": 11,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-12-robin-world-camera-time-weights",
+      "published_at": "2026-12-12T02:40:21Z",
+      "collected_at": "2026-12-14T00:06:40Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "spatial-intelligence",
+        "simulation",
+        "video-generation",
+        "geometry"
+      ],
+      "title_en": "Robin-World releases weights for controlling viewpoint and scene time separately",
+      "title_zh": "Robin-World 发布模型权重，可分别控制视角和场景时间",
+      "summary_en": "The Robin-World team released a trajectory predictor, geometry modules and a visual reasoning model. Its simulator can move the camera while holding the scene at a chosen moment.",
+      "summary_zh": "Robin-World 团队公开了轨迹预测器、几何模块和视觉推理模型的权重。模拟器可以将场景固定在某一时刻，同时移动相机。",
+      "tech_points_en": [
+        "The 33B H3 backbone generates video and predicts geometry, including inverse depth and surface normals.",
+        "The simulator takes separate queries for camera position and physical time, using a predictive state based on V-JEPA 2.1."
+      ],
+      "tech_points_zh": [
+        "H3 主干网络拥有 330 亿个参数，可生成视频并预测逆深度、表面法向量等几何信息。",
+        "模拟器使用基于 V-JEPA 2.1 的预测状态，分别接收相机位置和物理时间的查询。"
+      ],
+      "why_it_matters_en": "Changing one variable at a time helps researchers distinguish errors in viewpoint consistency from errors in object motion.",
+      "why_it_matters_zh": "研究者可以一次只改变一个变量，区分视角切换造成的几何不一致和物体运动预测错误。",
+      "source": {
+        "name": "Robin-World",
+        "type": "primary",
+        "url": "https://huggingface.co/Richard-ZZZZZ/Robin-World",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/Richard-ZZZZZ/Robin-World/commit/554b6856da32a4a59368ebaca13db3dce74971f1",
+        "https://github.com/Richard-Zhang-AI/Robin-World"
+      ],
+      "confidence": "high",
+      "score": 82,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 23,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-12-deepagents-talon-013-persistent-planner",
+      "published_at": "2026-12-12T03:12:32Z",
+      "collected_at": "2026-12-14T00:06:40Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "planning",
+        "multi-agent",
+        "scheduling",
+        "checkpointing",
+        "tool-use"
+      ],
+      "title_en": "Deep Agents Talon 0.1.3 adds a planner that can schedule its own follow-ups",
+      "title_zh": "Deep Agents Talon 0.1.3 新增可自行安排后续任务的持久化规划器",
+      "summary_en": "Talon gives long-running goals a separate conversation and workspace. The planner can schedule a single follow-up or return periodically, even if the user starts a new main chat.",
+      "summary_zh": "Talon 为长期目标提供独立的对话线程和工作区。规划器可安排一次性或周期性任务，即使用户另开主对话，原有计划也会保留。",
+      "tech_points_en": [
+        "Background workers save checkpoints so they can recover after a restart.",
+        "The main agent and planner share a tool approval process in Slack, Discord and Telegram. Pending requests still need approval after a restart."
+      ],
+      "tech_points_zh": [
+        "后台执行任务的智能体会保存检查点，重启后可据此恢复工作。",
+        "主智能体和规划器在 Slack、Discord 和 Telegram 中共用工具审批流程。重启后，待审批的请求仍需用户确认。"
+      ],
+      "why_it_matters_en": "Users can continue a separate conversation while a long task progresses and still review its tool requests in the main chat.",
+      "why_it_matters_zh": "长期任务执行期间，用户可以继续讨论其他事项，并在主对话中审查任务发起的工具调用请求。",
+      "source": {
+        "name": "LangChain",
+        "type": "primary",
+        "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents-talon%3D%3D0.1.3",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/langchain-ai/deepagents/pull/8215",
+        "https://github.com/langchain-ai/deepagents/pull/8216",
+        "https://github.com/langchain-ai/deepagents/pull/8217"
+      ],
+      "confidence": "high",
+      "score": 84,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-12-worldmemory-recall-prediction-policies",
+      "published_at": "2026-12-12T10:03:07Z",
+      "collected_at": "2026-12-14T00:06:40Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "memory",
+        "manipulation",
+        "world-action-model"
+      ],
+      "title_en": "WorldMemory releases robot policies that carry 128 memory tokens between actions",
+      "title_zh": "WorldMemory 发布机器人策略，用 128 个记忆词元保留操作历史",
+      "summary_en": "WorldMemory trains one transformer to reconstruct earlier observations and predict future scenes. The release includes a pretrained model and separate robot policies for RMBench and RoboMemArena.",
+      "summary_zh": "WorldMemory 训练同一个 Transformer 重建过去的观测并预测未来场景。团队公开了预训练权重，以及分别用于 RMBench 和 RoboMemArena 的机器人策略。",
+      "tech_points_en": [
+        "Each new observation updates 128 memory tokens. The robot uses them to generate a sequence of actions without running the recall branch at inference time.",
+        "The authors report 86.67% success on RMBench and a task success rate of 82.46% on RoboMemArena."
+      ],
+      "tech_points_zh": [
+        "每次收到新观测，模型都会更新 128 个记忆词元。机器人推理时直接利用这些词元生成一段动作，无需运行回忆分支。",
+        "作者报告，模型在 RMBench 上的成功率为 86.67%，在 RoboMemArena 上的任务成功率为 82.46%。"
+      ],
+      "why_it_matters_en": "The checkpoints let researchers test whether a fixed amount of memory preserves information about objects that have left the camera view.",
+      "why_it_matters_zh": "研究者可用这些权重检验，在记忆容量固定时，机器人能否保留已离开相机视野的物体信息。",
+      "source": {
+        "name": "WorldMemory",
+        "type": "primary",
+        "url": "https://huggingface.co/liujiahao2077/WorldMemory",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/liujiahao2077/WorldMemory/commit/ec5d6ed3cbf751d52d00341a9aaad66e16b52913",
+        "https://github.com/liujiahao2077/WorldMemory"
+      ],
+      "confidence": "high",
+      "score": 83,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-13-memorydp-rgb-point-cloud-policies",
+      "published_at": "2026-12-13T05:57:10Z",
+      "collected_at": "2026-12-14T00:06:40Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "memory",
+        "diffusion-policy",
+        "manipulation",
+        "benchmark"
+      ],
+      "title_en": "MemoryDP releases 21 robot policies for tasks where the current view is ambiguous",
+      "title_zh": "MemoryDP 发布 21 份机器人策略权重，用于仅凭当前画面难以判断下一步的任务",
+      "summary_en": "MemoryDP uses the first observation, recent views and a compressed history to decide what to do when different stages of a task look alike. The team released 21 simulation checkpoints for RMBench and SABench.",
+      "summary_zh": "当任务的不同阶段看起来很相似时，MemoryDP 结合初始观测、近期画面和压缩后的历史记录来选择动作。团队公开了用于 RMBench 和 SABench 的 21 份仿真策略权重。",
+      "tech_points_en": [
+        "Eight checkpoints take RGB images from a head camera. The other 13 take 3D point clouds. Both variants predict eight actions per request.",
+        "For the point-cloud policies on SABench’s Swap T Restore task, the team reports 87 successes in 100 trials in the standard setting and 4 in 100 in the randomized setting."
+      ],
+      "tech_points_zh": [
+        "其中 8 份权重以头部相机的 RGB 图像为输入，另外 13 份使用三维点云。两种策略每次都预测 8 个动作。",
+        "在 SABench 的 Swap T Restore 任务中，团队报告点云策略在标准和随机化设置下各测试 100 次，分别成功 87 次和 4 次。"
+      ],
+      "why_it_matters_en": "The results identify a task where strong performance in a fixed setup gives little indication of performance under randomization.",
+      "why_it_matters_zh": "这项任务说明，即使策略在固定环境中表现良好，换到随机化环境后也可能频繁失败。",
+      "source": {
+        "name": "MemoryDP",
+        "type": "primary",
+        "url": "https://huggingface.co/MemoryDP/MemoryDP",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/MemoryDP/MemoryDP/commit/7462a1ffc7c03226658c744dd9abd82caa150162",
+        "https://github.com/MemoryDP/MemoryDP"
+      ],
+      "confidence": "high",
+      "score": 79,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 24,
+        "novelty": 14,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-13-lento-10-robot-use-agent-weights",
+      "published_at": "2026-12-13T15:08:48Z",
+      "collected_at": "2026-12-14T00:06:40Z",
+      "categories": [
+        "embodied-ai",
+        "agents"
+      ],
+      "tags": [
+        "robotics",
+        "tool-use",
+        "sim-to-real",
+        "manipulation",
+        "error-recovery"
+      ],
+      "title_en": "RLinf releases Lento 1.0, a robot agent fine-tuned on 6,584 simulated trajectories",
+      "title_zh": "RLinf 发布机器人智能体 Lento 1.0，使用 6,584 条仿真轨迹微调",
+      "summary_en": "RLinf released weights for Lento 1.0, a Qwen3.8-27B agent that writes short Python snippets to control robots. It checks camera views and execution feedback after acting so it can correct mistakes.",
+      "summary_zh": "RLinf 公开了基于 Qwen3.8-27B 的 Lento 1.0 权重。智能体用简短的 Python 代码控制机器人，执行动作后检查相机画面和反馈，发现失误时可调整下一步操作。",
+      "tech_points_en": [
+        "The team used 6,584 simulated trajectories for supervised fine-tuning, including examples of recovery after failed actions. It used no real-robot demonstrations for this step.",
+        "On a physical Franka FR3 arm, the team reports 33 successes in 40 trials across four test conditions, compared with 12 for the base model."
+      ],
+      "tech_points_zh": [
+        "团队用 6,584 条仿真轨迹进行监督微调，其中包括动作失败后的纠错过程。这一步未使用真机示范。",
+        "团队报告，在 Franka FR3 机械臂的四组真机测试中，Lento 共成功 33 次，基础模型成功 12 次，两者各测试 40 次。"
+      ],
+      "why_it_matters_en": "The weights provide a way to study how well a robot can transfer error recovery learned in simulation to physical tasks.",
+      "why_it_matters_zh": "研究者可以用这些权重检验，机器人在仿真中学到的纠错策略能在多大程度上迁移到真机任务。",
+      "source": {
+        "name": "RLinf",
+        "type": "primary",
+        "url": "https://huggingface.co/RLinf/Lento-1.0",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/RLinf/Lento-1.0/commit/4baecff35372a9112de4c6bc8d3291d0e36da6bd",
+        "https://lento-1.github.io/"
+      ],
+      "confidence": "high",
+      "score": 85,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 24,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-13-organizeit-tabletop-rearrangement-dataset",
+      "published_at": "2026-12-13T18:34:43Z",
+      "collected_at": "2026-12-14T00:06:40Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "dataset",
+        "simulation",
+        "spatial-intelligence",
+        "manipulation"
+      ],
+      "title_en": "OrganizeIt pairs 1,000 cluttered tabletops with human tidying examples",
+      "title_zh": "OrganizeIt 发布 1,000 个桌面整理任务，提供人工整理参考布局",
+      "summary_en": "The OrganizeIt dataset pairs each cluttered tabletop with an English instruction and a reference arrangement made by a person. Its 1,000 simulated tasks span 10 settings and 72 daily activities.",
+      "summary_zh": "OrganizeIt 为每张杂乱的桌面提供一条英文指令和一份人工整理的参考布局。数据集包含 1,000 个仿真任务，覆盖 10 种场景和 72 类日常活动。",
+      "tech_points_en": [
+        "Each layout contains 4 to 13 objects. The tasks use 593 distinct models from a library of 890 assets.",
+        "The authors report testing both the initial and reference layouts for stability in 10-second simulations. Peak displacement across 8,000 runs was at most 1 mm."
+      ],
+      "tech_points_zh": [
+        "每个布局包含 4 至 13 件物品。任务从随附的 890 项资产中选用了 593 种不同的物体模型。",
+        "作者报告，初始布局和参考布局都经过 10 秒的仿真稳定性测试，8,000 次测试中的最大位移不超过 1 毫米。"
+      ],
+      "why_it_matters_en": "Researchers can compare a robot’s proposed layout with how a person arranged the same objects for a particular activity.",
+      "why_it_matters_zh": "研究者可以针对同一项活动，比较机器人和人会如何摆放同一组物品。",
+      "source": {
+        "name": "OrganizeIt (JunshanHuang)",
+        "type": "primary",
+        "url": "https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset/commit/3c374d4b6256f6dd470f71ecee66809c47567885",
+        "https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset/blob/main/metadata/scene_index.csv"
+      ],
+      "confidence": "high",
+      "score": 73,
+      "score_breakdown": {
+        "relevance": 25,
+        "evidence": 23,
+        "novelty": 14,
+        "technical_depth": 11,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-13-mobile-manipulation-subtask-vla-checkpoint",
+      "published_at": "2026-12-13T18:37:08Z",
+      "collected_at": "2026-12-14T00:06:40Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "vla",
+        "mobile-manipulation",
+        "simulation",
+        "imitation-learning"
+      ],
+      "title_en": "PKU-VaLuE-Lab releases a vision-language-action policy for RoboCasa365 subtasks",
+      "title_zh": "PKU-VaLuE-Lab 发布用于 RoboCasa365 子任务的视觉语言动作策略权重",
+      "summary_en": "The Cracking Mobile Manipulation project released a policy checkpoint trained on human demonstrations from 115 RoboCasa365 datasets. The release covers individual skills. The high-level planner and full system evaluation are still pending.",
+      "summary_zh": "Cracking Mobile Manipulation 项目公开了子任务策略权重。团队用 115 个 RoboCasa365 数据集中的人类示范训练该策略，高层规划器和完整系统的评测工具仍待公开。",
+      "tech_points_en": [
+        "The policy combines Qwen3-VL-4B-Instruct with a 36-layer action head trained by flow matching.",
+        "The checkpoint from training step 20,830 predicts 50 steps of 12-dimensional actions from inputs that include a 16-dimensional state."
+      ],
+      "tech_points_zh": [
+        "策略采用 Qwen3-VL-4B-Instruct 作为主干网络，并用流匹配训练 36 层动作预测头。",
+        "此次公开的权重来自训练第 20,830 步。模型的输入包含 16 维状态，一次预测 50 步动作，每步 12 维。"
+      ],
+      "why_it_matters_en": "Testing individual skills separately can help pinpoint whether a longer task failed during an action or at a transition between skills.",
+      "why_it_matters_zh": "单独测试每项技能，有助于判断长任务的失败发生在动作执行期间还是技能切换时。",
+      "source": {
+        "name": "PKU-VaLuE-Lab",
+        "type": "primary",
+        "url": "https://huggingface.co/wzx999/Cracking-Mobile-Manipulation-Subtask-VLA",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/wzx999/Cracking-Mobile-Manipulation-Subtask-VLA/commit/f177c5802510b3290e042588ea01e752e4162a6a",
+        "https://github.com/PKU-VaLuE-Lab/Cracking-Mobile-Manipulation"
+      ],
+      "confidence": "high",
+      "score": 75,
+      "score_breakdown": {
+        "relevance": 27,
+        "evidence": 23,
+        "novelty": 12,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-13-xrzero-g1-100h-human-demonstrations",
+      "published_at": "2026-12-13T20:03:05Z",
+      "collected_at": "2026-12-14T00:06:40Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "dataset",
+        "imitation-learning",
+        "mobile-manipulation",
+        "tactile-sensing"
+      ],
+      "title_en": "X Square Robot releases 100 hours of human demonstrations in the XRZero-G1 preview",
+      "title_zh": "X Square Robot 发布 XRZero-G1 数据预览，含 100 小时人类操作示范",
+      "summary_en": "X Square Robot’s XRZero-G1 preview contains 4,871 demonstrations recorded without a robot. The 100 hours cover two-handed tasks, mobile manipulation and tasks involving contact, with 492 distinct instructions.",
+      "summary_zh": "XRZero-G1 预览集收录了 4,871 段人类操作示范，采集时无需使用机器人。数据共 100 小时，涵盖双手操作、移动操作和接触类任务，对应 492 条不同的指令。",
+      "tech_points_en": [
+        "Head and wrist cameras record at 30 frames per second, synchronized with hand poses and gripper opening.",
+        "The 941 tactile episodes include readings from both grippers, validity flags and the age of each sample relative to the video frame."
+      ],
+      "tech_points_zh": [
+        "头部和双腕相机以每秒 30 帧记录画面，并与手部姿态和夹爪开合度同步。",
+        "941 段触觉示范还提供左右夹爪的传感器读数、有效性标记，以及每次采样与对应视频帧之间的时间差。"
+      ],
+      "why_it_matters_en": "Researchers can align contact signals with visible motion in tasks such as inserting a plug or opening a bottle.",
+      "why_it_matters_zh": "研究者可以在连接电源插头、打开瓶盖等任务中，将接触信号与画面中的动作逐帧对齐。",
+      "source": {
+        "name": "X Square Robot",
+        "type": "primary",
+        "url": "https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h/commit/f9ab782242f0341d3d990c601fed4d4c622c150a",
+        "https://github.com/X-Square-Robot/XRZero-G1"
+      ],
+      "confidence": "high",
+      "score": 83,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-13-imitative-autonomous-play-world-models",
+      "published_at": "2026-12-13T21:51:46Z",
+      "collected_at": "2026-12-14T00:06:40Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "dataset",
+        "imitation-learning",
+        "video-prediction",
+        "diffusion-models"
+      ],
+      "title_en": "Imitative Autonomous Play releases 18 world model checkpoints for robot manipulation",
+      "title_zh": "Imitative Autonomous Play 公开 18 份机器人操作世界模型权重",
+      "summary_en": "The team released 18 action-conditioned world model checkpoints alongside policies that collect more training data through autonomous play. The collection covers three simulated tasks and a stirring task on a physical robot.",
+      "summary_zh": "团队公开了 18 份以动作为条件的世界模型权重，以及让机器人自主探索、采集更多训练数据的策略。实验涵盖三项仿真任务和一项真机搅拌任务。",
+      "tech_points_en": [
+        "The latent diffusion models cover mug handling, bottle handling, sweeping and stirring. The release also includes separate encoders for overhead and wrist views.",
+        "For stirring, one model uses two hours of human data and another uses one hour each of human and autonomous data."
+      ],
+      "tech_points_zh": [
+        "这些潜空间扩散模型覆盖杯子操作、瓶子操作、清扫和搅拌。团队还提供了分别处理俯视和腕部画面的编码器。",
+        "在搅拌任务中，一个模型使用两小时人类操作数据，另一个使用一小时人类操作数据和一小时机器人自主探索数据。"
+      ],
+      "why_it_matters_en": "With the total recording time held constant, researchers can test how replacing some human data with autonomous trials affects prediction quality.",
+      "why_it_matters_zh": "在总录制时长相同的条件下，研究者可以比较两组模型的预测质量，评估机器人自主探索数据能否替代部分人类操作数据。",
+      "source": {
+        "name": "Albert J. Zhai et al.",
+        "type": "primary",
+        "url": "https://huggingface.co/ajzhai/imitative-auto-play-checkpoints",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/ajzhai/imitative-auto-play-checkpoints/commit/b9a12815283c122dd52a0657b9620707574f0190",
+        "https://huggingface.co/datasets/ajzhai/imitative-auto-play-data"
+      ],
+      "confidence": "high",
+      "score": 81,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 23,
+        "novelty": 16,
+        "technical_depth": 13,
+        "traction": 0
+      }
     }
   ]
 }

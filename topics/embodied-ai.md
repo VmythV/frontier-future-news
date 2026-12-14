@@ -2,6 +2,222 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-13-imitative-autonomous-play-world-models"></a>
+## [Imitative Autonomous Play 公开 18 份机器人操作世界模型权重](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints)
+
+**English:** [Imitative Autonomous Play releases 18 world model checkpoints for robot manipulation](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints)
+
+- **发布 / Published:** `2026-12-13T21:51:46Z`
+- **来源 / Source:** [Albert J. Zhai et al.](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `dataset`, `imitation-learning`, `video-prediction`, `diffusion-models`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
+
+### 摘要 / Summary
+
+团队公开了 18 份以动作为条件的世界模型权重，以及让机器人自主探索、采集更多训练数据的策略。实验涵盖三项仿真任务和一项真机搅拌任务。
+
+The team released 18 action-conditioned world model checkpoints alongside policies that collect more training data through autonomous play. The collection covers three simulated tasks and a stirring task on a physical robot.
+
+### 技术点 / Technical points
+
+- 这些潜空间扩散模型覆盖杯子操作、瓶子操作、清扫和搅拌。团队还提供了分别处理俯视和腕部画面的编码器。
+  - The latent diffusion models cover mug handling, bottle handling, sweeping and stirring. The release also includes separate encoders for overhead and wrist views.
+- 在搅拌任务中，一个模型使用两小时人类操作数据，另一个使用一小时人类操作数据和一小时机器人自主探索数据。
+  - For stirring, one model uses two hours of human data and another uses one hour each of human and autonomous data.
+
+### 为什么重要 / Why it matters
+
+在总录制时长相同的条件下，研究者可以比较两组模型的预测质量，评估机器人自主探索数据能否替代部分人类操作数据。
+
+With the total recording time held constant, researchers can test how replacing some human data with autonomous trials affects prediction quality.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints/commit/b9a12815283c122dd52a0657b9620707574f0190) · [Evidence 2](https://huggingface.co/datasets/ajzhai/imitative-auto-play-data)
+
+---
+
+<a id="2026-12-13-xrzero-g1-100h-human-demonstrations"></a>
+## [X Square Robot 发布 XRZero-G1 数据预览，含 100 小时人类操作示范](https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h)
+
+**English:** [X Square Robot releases 100 hours of human demonstrations in the XRZero-G1 preview](https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h)
+
+- **发布 / Published:** `2026-12-13T20:03:05Z`
+- **来源 / Source:** [X Square Robot](https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `dataset`, `imitation-learning`, `mobile-manipulation`, `tactile-sensing`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+XRZero-G1 预览集收录了 4,871 段人类操作示范，采集时无需使用机器人。数据共 100 小时，涵盖双手操作、移动操作和接触类任务，对应 492 条不同的指令。
+
+X Square Robot’s XRZero-G1 preview contains 4,871 demonstrations recorded without a robot. The 100 hours cover two-handed tasks, mobile manipulation and tasks involving contact, with 492 distinct instructions.
+
+### 技术点 / Technical points
+
+- 头部和双腕相机以每秒 30 帧记录画面，并与手部姿态和夹爪开合度同步。
+  - Head and wrist cameras record at 30 frames per second, synchronized with hand poses and gripper opening.
+- 941 段触觉示范还提供左右夹爪的传感器读数、有效性标记，以及每次采样与对应视频帧之间的时间差。
+  - The 941 tactile episodes include readings from both grippers, validity flags and the age of each sample relative to the video frame.
+
+### 为什么重要 / Why it matters
+
+研究者可以在连接电源插头、打开瓶盖等任务中，将接触信号与画面中的动作逐帧对齐。
+
+Researchers can align contact signals with visible motion in tasks such as inserting a plug or opening a bottle.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h/commit/f9ab782242f0341d3d990c601fed4d4c622c150a) · [Evidence 2](https://github.com/X-Square-Robot/XRZero-G1)
+
+---
+
+<a id="2026-12-13-mobile-manipulation-subtask-vla-checkpoint"></a>
+## [PKU-VaLuE-Lab 发布用于 RoboCasa365 子任务的视觉语言动作策略权重](https://huggingface.co/wzx999/Cracking-Mobile-Manipulation-Subtask-VLA)
+
+**English:** [PKU-VaLuE-Lab releases a vision-language-action policy for RoboCasa365 subtasks](https://huggingface.co/wzx999/Cracking-Mobile-Manipulation-Subtask-VLA)
+
+- **发布 / Published:** `2026-12-13T18:37:08Z`
+- **来源 / Source:** [PKU-VaLuE-Lab](https://huggingface.co/wzx999/Cracking-Mobile-Manipulation-Subtask-VLA) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `vla`, `mobile-manipulation`, `simulation`, `imitation-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
+
+### 摘要 / Summary
+
+Cracking Mobile Manipulation 项目公开了子任务策略权重。团队用 115 个 RoboCasa365 数据集中的人类示范训练该策略，高层规划器和完整系统的评测工具仍待公开。
+
+The Cracking Mobile Manipulation project released a policy checkpoint trained on human demonstrations from 115 RoboCasa365 datasets. The release covers individual skills. The high-level planner and full system evaluation are still pending.
+
+### 技术点 / Technical points
+
+- 策略采用 Qwen3-VL-4B-Instruct 作为主干网络，并用流匹配训练 36 层动作预测头。
+  - The policy combines Qwen3-VL-4B-Instruct with a 36-layer action head trained by flow matching.
+- 此次公开的权重来自训练第 20,830 步。模型的输入包含 16 维状态，一次预测 50 步动作，每步 12 维。
+  - The checkpoint from training step 20,830 predicts 50 steps of 12-dimensional actions from inputs that include a 16-dimensional state.
+
+### 为什么重要 / Why it matters
+
+单独测试每项技能，有助于判断长任务的失败发生在动作执行期间还是技能切换时。
+
+Testing individual skills separately can help pinpoint whether a longer task failed during an action or at a transition between skills.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/wzx999/Cracking-Mobile-Manipulation-Subtask-VLA/commit/f177c5802510b3290e042588ea01e752e4162a6a) · [Evidence 2](https://github.com/PKU-VaLuE-Lab/Cracking-Mobile-Manipulation)
+
+---
+
+<a id="2026-12-13-organizeit-tabletop-rearrangement-dataset"></a>
+## [OrganizeIt 发布 1,000 个桌面整理任务，提供人工整理参考布局](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset)
+
+**English:** [OrganizeIt pairs 1,000 cluttered tabletops with human tidying examples](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset)
+
+- **发布 / Published:** `2026-12-13T18:34:43Z`
+- **来源 / Source:** [OrganizeIt (JunshanHuang)](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `dataset`, `simulation`, `spatial-intelligence`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `73/100`
+
+### 摘要 / Summary
+
+OrganizeIt 为每张杂乱的桌面提供一条英文指令和一份人工整理的参考布局。数据集包含 1,000 个仿真任务，覆盖 10 种场景和 72 类日常活动。
+
+The OrganizeIt dataset pairs each cluttered tabletop with an English instruction and a reference arrangement made by a person. Its 1,000 simulated tasks span 10 settings and 72 daily activities.
+
+### 技术点 / Technical points
+
+- 每个布局包含 4 至 13 件物品。任务从随附的 890 项资产中选用了 593 种不同的物体模型。
+  - Each layout contains 4 to 13 objects. The tasks use 593 distinct models from a library of 890 assets.
+- 作者报告，初始布局和参考布局都经过 10 秒的仿真稳定性测试，8,000 次测试中的最大位移不超过 1 毫米。
+  - The authors report testing both the initial and reference layouts for stability in 10-second simulations. Peak displacement across 8,000 runs was at most 1 mm.
+
+### 为什么重要 / Why it matters
+
+研究者可以针对同一项活动，比较机器人和人会如何摆放同一组物品。
+
+Researchers can compare a robot’s proposed layout with how a person arranged the same objects for a particular activity.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset/commit/3c374d4b6256f6dd470f71ecee66809c47567885) · [Evidence 2](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset/blob/main/metadata/scene_index.csv)
+
+---
+
+<a id="2026-12-13-lento-10-robot-use-agent-weights"></a>
+## [RLinf 发布机器人智能体 Lento 1.0，使用 6,584 条仿真轨迹微调](https://huggingface.co/RLinf/Lento-1.0)
+
+**English:** [RLinf releases Lento 1.0, a robot agent fine-tuned on 6,584 simulated trajectories](https://huggingface.co/RLinf/Lento-1.0)
+
+- **发布 / Published:** `2026-12-13T15:08:48Z`
+- **来源 / Source:** [RLinf](https://huggingface.co/RLinf/Lento-1.0) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `tool-use`, `sim-to-real`, `manipulation`, `error-recovery`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+RLinf 公开了基于 Qwen3.8-27B 的 Lento 1.0 权重。智能体用简短的 Python 代码控制机器人，执行动作后检查相机画面和反馈，发现失误时可调整下一步操作。
+
+RLinf released weights for Lento 1.0, a Qwen3.8-27B agent that writes short Python snippets to control robots. It checks camera views and execution feedback after acting so it can correct mistakes.
+
+### 技术点 / Technical points
+
+- 团队用 6,584 条仿真轨迹进行监督微调，其中包括动作失败后的纠错过程。这一步未使用真机示范。
+  - The team used 6,584 simulated trajectories for supervised fine-tuning, including examples of recovery after failed actions. It used no real-robot demonstrations for this step.
+- 团队报告，在 Franka FR3 机械臂的四组真机测试中，Lento 共成功 33 次，基础模型成功 12 次，两者各测试 40 次。
+  - On a physical Franka FR3 arm, the team reports 33 successes in 40 trials across four test conditions, compared with 12 for the base model.
+
+### 为什么重要 / Why it matters
+
+研究者可以用这些权重检验，机器人在仿真中学到的纠错策略能在多大程度上迁移到真机任务。
+
+The weights provide a way to study how well a robot can transfer error recovery learned in simulation to physical tasks.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/RLinf/Lento-1.0/commit/4baecff35372a9112de4c6bc8d3291d0e36da6bd) · [Evidence 2](https://lento-1.github.io/)
+
+---
+
+<a id="2026-12-13-memorydp-rgb-point-cloud-policies"></a>
+## [MemoryDP 发布 21 份机器人策略权重，用于仅凭当前画面难以判断下一步的任务](https://huggingface.co/MemoryDP/MemoryDP)
+
+**English:** [MemoryDP releases 21 robot policies for tasks where the current view is ambiguous](https://huggingface.co/MemoryDP/MemoryDP)
+
+- **发布 / Published:** `2026-12-13T05:57:10Z`
+- **来源 / Source:** [MemoryDP](https://huggingface.co/MemoryDP/MemoryDP) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `memory`, `diffusion-policy`, `manipulation`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+当任务的不同阶段看起来很相似时，MemoryDP 结合初始观测、近期画面和压缩后的历史记录来选择动作。团队公开了用于 RMBench 和 SABench 的 21 份仿真策略权重。
+
+MemoryDP uses the first observation, recent views and a compressed history to decide what to do when different stages of a task look alike. The team released 21 simulation checkpoints for RMBench and SABench.
+
+### 技术点 / Technical points
+
+- 其中 8 份权重以头部相机的 RGB 图像为输入，另外 13 份使用三维点云。两种策略每次都预测 8 个动作。
+  - Eight checkpoints take RGB images from a head camera. The other 13 take 3D point clouds. Both variants predict eight actions per request.
+- 在 SABench 的 Swap T Restore 任务中，团队报告点云策略在标准和随机化设置下各测试 100 次，分别成功 87 次和 4 次。
+  - For the point-cloud policies on SABench’s Swap T Restore task, the team reports 87 successes in 100 trials in the standard setting and 4 in 100 in the randomized setting.
+
+### 为什么重要 / Why it matters
+
+这项任务说明，即使策略在固定环境中表现良好，换到随机化环境后也可能频繁失败。
+
+The results identify a task where strong performance in a fixed setup gives little indication of performance under randomization.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/MemoryDP/MemoryDP/commit/7462a1ffc7c03226658c744dd9abd82caa150162) · [Evidence 2](https://github.com/MemoryDP/MemoryDP)
+
+---
+
 <a id="2026-12-12-emelia-g1-five-task-motion-library"></a>
 ## [Emelia 为宇树 G1 发布一套控制策略和 7,556 段搬运与推箱参考动作](https://huggingface.co/yeager1225/Emelia)
 
@@ -35,6 +251,42 @@ Researchers can compare gait, object motion and contact timing during policy exe
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/yeager1225/Emelia/commit/79a77879a770d10154ecb0c4f6a8325105ba4ad1) · [Evidence 2](https://nangongyeee.github.io/Emelia/) · [Evidence 3](https://huggingface.co/yeager1225/Emelia/raw/main/datasets/emelia_5tasks/manifest.json)
+
+---
+
+<a id="2026-12-12-worldmemory-recall-prediction-policies"></a>
+## [WorldMemory 发布机器人策略，用 128 个记忆词元保留操作历史](https://huggingface.co/liujiahao2077/WorldMemory)
+
+**English:** [WorldMemory releases robot policies that carry 128 memory tokens between actions](https://huggingface.co/liujiahao2077/WorldMemory)
+
+- **发布 / Published:** `2026-12-12T10:03:07Z`
+- **来源 / Source:** [WorldMemory](https://huggingface.co/liujiahao2077/WorldMemory) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `memory`, `manipulation`, `world-action-model`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+WorldMemory 训练同一个 Transformer 重建过去的观测并预测未来场景。团队公开了预训练权重，以及分别用于 RMBench 和 RoboMemArena 的机器人策略。
+
+WorldMemory trains one transformer to reconstruct earlier observations and predict future scenes. The release includes a pretrained model and separate robot policies for RMBench and RoboMemArena.
+
+### 技术点 / Technical points
+
+- 每次收到新观测，模型都会更新 128 个记忆词元。机器人推理时直接利用这些词元生成一段动作，无需运行回忆分支。
+  - Each new observation updates 128 memory tokens. The robot uses them to generate a sequence of actions without running the recall branch at inference time.
+- 作者报告，模型在 RMBench 上的成功率为 86.67%，在 RoboMemArena 上的任务成功率为 82.46%。
+  - The authors report 86.67% success on RMBench and a task success rate of 82.46% on RoboMemArena.
+
+### 为什么重要 / Why it matters
+
+研究者可用这些权重检验，在记忆容量固定时，机器人能否保留已离开相机视野的物体信息。
+
+The checkpoints let researchers test whether a fixed amount of memory preserves information about objects that have left the camera view.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/liujiahao2077/WorldMemory/commit/ec5d6ed3cbf751d52d00341a9aaad66e16b52913) · [Evidence 2](https://github.com/liujiahao2077/WorldMemory)
 
 ---
 

@@ -2,6 +2,42 @@
 
 # World models / 世界模型
 
+<a id="2026-12-13-imitative-autonomous-play-world-models"></a>
+## [Imitative Autonomous Play 公开 18 份机器人操作世界模型权重](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints)
+
+**English:** [Imitative Autonomous Play releases 18 world model checkpoints for robot manipulation](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints)
+
+- **发布 / Published:** `2026-12-13T21:51:46Z`
+- **来源 / Source:** [Albert J. Zhai et al.](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `dataset`, `imitation-learning`, `video-prediction`, `diffusion-models`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
+
+### 摘要 / Summary
+
+团队公开了 18 份以动作为条件的世界模型权重，以及让机器人自主探索、采集更多训练数据的策略。实验涵盖三项仿真任务和一项真机搅拌任务。
+
+The team released 18 action-conditioned world model checkpoints alongside policies that collect more training data through autonomous play. The collection covers three simulated tasks and a stirring task on a physical robot.
+
+### 技术点 / Technical points
+
+- 这些潜空间扩散模型覆盖杯子操作、瓶子操作、清扫和搅拌。团队还提供了分别处理俯视和腕部画面的编码器。
+  - The latent diffusion models cover mug handling, bottle handling, sweeping and stirring. The release also includes separate encoders for overhead and wrist views.
+- 在搅拌任务中，一个模型使用两小时人类操作数据，另一个使用一小时人类操作数据和一小时机器人自主探索数据。
+  - For stirring, one model uses two hours of human data and another uses one hour each of human and autonomous data.
+
+### 为什么重要 / Why it matters
+
+在总录制时长相同的条件下，研究者可以比较两组模型的预测质量，评估机器人自主探索数据能否替代部分人类操作数据。
+
+With the total recording time held constant, researchers can test how replacing some human data with autonomous trials affects prediction quality.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints/commit/b9a12815283c122dd52a0657b9620707574f0190) · [Evidence 2](https://huggingface.co/datasets/ajzhai/imitative-auto-play-data)
+
+---
+
 <a id="2026-12-12-gwm-elysium-v1-interactive-demo"></a>
 ## [GWM-Elysium-v1 展示如何按用户动作实时更新虚拟场景](https://opengwm.github.io/GWM-Elysium-v1/)
 
@@ -35,6 +71,78 @@ Viewers can inspect which scene details persist when the viewpoint or instructio
 ### 链接 / Links
 
 [Evidence 1](https://github.com/OpenGWM/GWM-Elysium) · [Evidence 2](https://github.com/OpenGWM/GWM-Elysium-v1/commit/d1f0cff02c37366eacbda365be66b9637164f60f)
+
+---
+
+<a id="2026-12-12-worldmemory-recall-prediction-policies"></a>
+## [WorldMemory 发布机器人策略，用 128 个记忆词元保留操作历史](https://huggingface.co/liujiahao2077/WorldMemory)
+
+**English:** [WorldMemory releases robot policies that carry 128 memory tokens between actions](https://huggingface.co/liujiahao2077/WorldMemory)
+
+- **发布 / Published:** `2026-12-12T10:03:07Z`
+- **来源 / Source:** [WorldMemory](https://huggingface.co/liujiahao2077/WorldMemory) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `memory`, `manipulation`, `world-action-model`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+WorldMemory 训练同一个 Transformer 重建过去的观测并预测未来场景。团队公开了预训练权重，以及分别用于 RMBench 和 RoboMemArena 的机器人策略。
+
+WorldMemory trains one transformer to reconstruct earlier observations and predict future scenes. The release includes a pretrained model and separate robot policies for RMBench and RoboMemArena.
+
+### 技术点 / Technical points
+
+- 每次收到新观测，模型都会更新 128 个记忆词元。机器人推理时直接利用这些词元生成一段动作，无需运行回忆分支。
+  - Each new observation updates 128 memory tokens. The robot uses them to generate a sequence of actions without running the recall branch at inference time.
+- 作者报告，模型在 RMBench 上的成功率为 86.67%，在 RoboMemArena 上的任务成功率为 82.46%。
+  - The authors report 86.67% success on RMBench and a task success rate of 82.46% on RoboMemArena.
+
+### 为什么重要 / Why it matters
+
+研究者可用这些权重检验，在记忆容量固定时，机器人能否保留已离开相机视野的物体信息。
+
+The checkpoints let researchers test whether a fixed amount of memory preserves information about objects that have left the camera view.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/liujiahao2077/WorldMemory/commit/ec5d6ed3cbf751d52d00341a9aaad66e16b52913) · [Evidence 2](https://github.com/liujiahao2077/WorldMemory)
+
+---
+
+<a id="2026-12-12-robin-world-camera-time-weights"></a>
+## [Robin-World 发布模型权重，可分别控制视角和场景时间](https://huggingface.co/Richard-ZZZZZ/Robin-World)
+
+**English:** [Robin-World releases weights for controlling viewpoint and scene time separately](https://huggingface.co/Richard-ZZZZZ/Robin-World)
+
+- **发布 / Published:** `2026-12-12T02:40:21Z`
+- **来源 / Source:** [Robin-World](https://huggingface.co/Richard-ZZZZZ/Robin-World) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `spatial-intelligence`, `simulation`, `video-generation`, `geometry`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+Robin-World 团队公开了轨迹预测器、几何模块和视觉推理模型的权重。模拟器可以将场景固定在某一时刻，同时移动相机。
+
+The Robin-World team released a trajectory predictor, geometry modules and a visual reasoning model. Its simulator can move the camera while holding the scene at a chosen moment.
+
+### 技术点 / Technical points
+
+- H3 主干网络拥有 330 亿个参数，可生成视频并预测逆深度、表面法向量等几何信息。
+  - The 33B H3 backbone generates video and predicts geometry, including inverse depth and surface normals.
+- 模拟器使用基于 V-JEPA 2.1 的预测状态，分别接收相机位置和物理时间的查询。
+  - The simulator takes separate queries for camera position and physical time, using a predictive state based on V-JEPA 2.1.
+
+### 为什么重要 / Why it matters
+
+研究者可以一次只改变一个变量，区分视角切换造成的几何不一致和物体运动预测错误。
+
+Changing one variable at a time helps researchers distinguish errors in viewpoint consistency from errors in object motion.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/Richard-ZZZZZ/Robin-World/commit/554b6856da32a4a59368ebaca13db3dce74971f1) · [Evidence 2](https://github.com/Richard-Zhang-AI/Robin-World)
 
 ---
 

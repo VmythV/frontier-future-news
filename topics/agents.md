@@ -2,6 +2,42 @@
 
 # Agents / 智能体
 
+<a id="2026-12-13-lento-10-robot-use-agent-weights"></a>
+## [RLinf 发布机器人智能体 Lento 1.0，使用 6,584 条仿真轨迹微调](https://huggingface.co/RLinf/Lento-1.0)
+
+**English:** [RLinf releases Lento 1.0, a robot agent fine-tuned on 6,584 simulated trajectories](https://huggingface.co/RLinf/Lento-1.0)
+
+- **发布 / Published:** `2026-12-13T15:08:48Z`
+- **来源 / Source:** [RLinf](https://huggingface.co/RLinf/Lento-1.0) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `tool-use`, `sim-to-real`, `manipulation`, `error-recovery`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+RLinf 公开了基于 Qwen3.8-27B 的 Lento 1.0 权重。智能体用简短的 Python 代码控制机器人，执行动作后检查相机画面和反馈，发现失误时可调整下一步操作。
+
+RLinf released weights for Lento 1.0, a Qwen3.8-27B agent that writes short Python snippets to control robots. It checks camera views and execution feedback after acting so it can correct mistakes.
+
+### 技术点 / Technical points
+
+- 团队用 6,584 条仿真轨迹进行监督微调，其中包括动作失败后的纠错过程。这一步未使用真机示范。
+  - The team used 6,584 simulated trajectories for supervised fine-tuning, including examples of recovery after failed actions. It used no real-robot demonstrations for this step.
+- 团队报告，在 Franka FR3 机械臂的四组真机测试中，Lento 共成功 33 次，基础模型成功 12 次，两者各测试 40 次。
+  - On a physical Franka FR3 arm, the team reports 33 successes in 40 trials across four test conditions, compared with 12 for the base model.
+
+### 为什么重要 / Why it matters
+
+研究者可以用这些权重检验，机器人在仿真中学到的纠错策略能在多大程度上迁移到真机任务。
+
+The weights provide a way to study how well a robot can transfer error recovery learned in simulation to physical tasks.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/RLinf/Lento-1.0/commit/4baecff35372a9112de4c6bc8d3291d0e36da6bd) · [Evidence 2](https://lento-1.github.io/)
+
+---
+
 <a id="2026-12-12-gwm-elysium-v1-interactive-demo"></a>
 ## [GWM-Elysium-v1 展示如何按用户动作实时更新虚拟场景](https://opengwm.github.io/GWM-Elysium-v1/)
 
@@ -71,6 +107,78 @@ The weights let researchers reproduce the observation, tool call and verificatio
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/OpenMOSS-Team/ETA0-27B/commit/d0a12e055c8e58265d79c9c944f2cd995fdcb0b5)
+
+---
+
+<a id="2026-12-12-deepagents-talon-013-persistent-planner"></a>
+## [Deep Agents Talon 0.1.3 新增可自行安排后续任务的持久化规划器](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-talon%3D%3D0.1.3)
+
+**English:** [Deep Agents Talon 0.1.3 adds a planner that can schedule its own follow-ups](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-talon%3D%3D0.1.3)
+
+- **发布 / Published:** `2026-12-12T03:12:32Z`
+- **来源 / Source:** [LangChain](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-talon%3D%3D0.1.3) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `planning`, `multi-agent`, `scheduling`, `checkpointing`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+Talon 为长期目标提供独立的对话线程和工作区。规划器可安排一次性或周期性任务，即使用户另开主对话，原有计划也会保留。
+
+Talon gives long-running goals a separate conversation and workspace. The planner can schedule a single follow-up or return periodically, even if the user starts a new main chat.
+
+### 技术点 / Technical points
+
+- 后台执行任务的智能体会保存检查点，重启后可据此恢复工作。
+  - Background workers save checkpoints so they can recover after a restart.
+- 主智能体和规划器在 Slack、Discord 和 Telegram 中共用工具审批流程。重启后，待审批的请求仍需用户确认。
+  - The main agent and planner share a tool approval process in Slack, Discord and Telegram. Pending requests still need approval after a restart.
+
+### 为什么重要 / Why it matters
+
+长期任务执行期间，用户可以继续讨论其他事项，并在主对话中审查任务发起的工具调用请求。
+
+Users can continue a separate conversation while a long task progresses and still review its tool requests in the main chat.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/langchain-ai/deepagents/pull/8215) · [Evidence 2](https://github.com/langchain-ai/deepagents/pull/8216) · [Evidence 3](https://github.com/langchain-ai/deepagents/pull/8217)
+
+---
+
+<a id="2026-12-12-langgraph-133-async-checkpoint-failures"></a>
+## [LangGraph 1.3.3 在检查点异步保存失败时中止后续步骤](https://github.com/langchain-ai/langgraph/releases/tag/1.3.3)
+
+**English:** [LangGraph 1.3.3 stops new agent steps after an asynchronous checkpoint fails](https://github.com/langchain-ai/langgraph/releases/tag/1.3.3)
+
+- **发布 / Published:** `2026-12-12T00:30:23Z`
+- **来源 / Source:** [LangChain](https://github.com/langchain-ai/langgraph/releases/tag/1.3.3) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `reliability`, `checkpointing`, `tool-use`, `concurrency`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `74/100`
+
+### 摘要 / Summary
+
+LangGraph 检测到后台保存失败后，会在开始下一步前报错退出。如果两个并发任务向同一段对话历史追加消息，系统可让它们沿不同分支各自完成。
+
+LangGraph now reports a failed background save before the next step begins. The release also lets concurrent runs that append to the same conversation history finish on separate branches.
+
+### 技术点 / Technical points
+
+- 运行时仍可在保存期间继续执行。发现保存失败时，已经开始的步骤仍能完成。
+  - A step already in progress when the failure becomes known can still finish. The runtime does not wait for every save before continuing.
+- 遇到 TranscriptChannel 写入冲突时，后写入的任务从最初读取的历史位置分出新分支，再次保存检查点。
+  - On a TranscriptChannel conflict, the second writer branches from the history it originally loaded and retries the checkpoint.
+
+### 为什么重要 / Why it matters
+
+尽早停止可降低智能体从上一次保存的状态恢复时重复调用工具的风险。
+
+Stopping sooner reduces the chance of repeating tool calls when an agent resumes from its last saved state.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/langchain-ai/langgraph/pull/10139) · [Evidence 2](https://github.com/langchain-ai/langgraph/pull/10109)
 
 ---
 
