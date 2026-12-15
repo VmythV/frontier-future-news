@@ -2,6 +2,150 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-14-duet-vjepa-cross-view-predictor"></a>
+## [DUET-DINO 新增基于 V-JEPA 2 的预测器权重，支持侧视与腕部双视角规划](https://huggingface.co/UTN-AIR/DUET-DINO)
+
+**English:** [DUET-DINO adds a V-JEPA 2 predictor for planning with side and wrist cameras](https://huggingface.co/UTN-AIR/DUET-DINO)
+
+- **发布 / Published:** `2026-12-14T12:55:25Z`
+- **来源 / Source:** [UTN-AIR](https://huggingface.co/UTN-AIR/DUET-DINO) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `latent-dynamics`, `manipulation`, `planning`, `multi-view`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+DUET-DINO 团队新增了对照模型 DUET-VJEPA 的权重。给定候选动作，预测器在潜空间中联合预测侧面相机和腕部相机所见场景的变化。
+
+The DUET-DINO team added the DUET-VJEPA baseline weights to its robot planning release. Given a candidate action, the predictor estimates how the side and wrist views will change together in latent space.
+
+### 技术点 / Technical points
+
+- 新预测器使用 V-JEPA 2 ViT-g，原有的 DUET-DINO 预测器使用 DINOv3 ViT-H+/16。
+  - The new predictor uses V-JEPA 2 ViT-g. The existing DUET-DINO predictor uses DINOv3 ViT-H+/16.
+- 两份权重均为预测器。推理还需要另行获取对应的视觉编码器和项目代码。
+  - Both downloads contain predictors. Running either one also requires its matching visual encoder and the project’s inference code.
+
+### 为什么重要 / Why it matters
+
+研究者可以比较两种视觉编码器在利用侧面全局视野的同时，能否捕捉腕部的细微转动。
+
+The two predictors let researchers test how well each encoder captures small wrist rotations while using the wider side view for context.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/UTN-AIR/DUET-DINO/commit/a67efa40e65c82ced3cd5530ecb12e6b26d1af75) · [Evidence 2](https://arxiv.org/abs/2609.10506)
+
+---
+
+<a id="2026-12-14-inspatio-r2s2r-piper-manipulation"></a>
+## [影溯开源 InSpatio-R2S2R，在双臂 PiPER 上检验仿真策略的迁移效果](https://github.com/inspatio/InSpatio-R2S2R)
+
+**English:** [InSpatio releases R2S2R to test how simulated pick-and-place tasks transfer to PiPER arms](https://github.com/inspatio/InSpatio-R2S2R)
+
+- **发布 / Published:** `2026-12-14T09:17:27Z`
+- **来源 / Source:** [InSpatio](https://github.com/inspatio/InSpatio-R2S2R) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `sim-to-real`, `manipulation`, `simulation`, `coding-agents`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+影溯公开了工位重建、仿真示范生成和双臂 PiPER 抓放测试代码。团队在人员监督下实测了三种控制方案，均未使用目标任务的真机示范。
+
+InSpatio released code to reconstruct a workcell, generate simulated demonstrations and test pick-and-place policies on two PiPER arms. The team tested three controllers under supervision without using real demonstrations of the target task.
+
+### 技术点 / Technical points
+
+- 主训练集包含 22 种商品的 4,400 条仿真示范。团队还让基于 Qwen4-Max 的编程智能体在 MuJoCo 中编写了一套控制程序。
+  - The main training set has 4,400 simulated demonstrations across 22 products. A separate controller came from a Qwen4-Max coding agent working in MuJoCo.
+- 影溯报告，π0.5 在标准条件下抓放已见商品时，88 次试验成功 81 次。换成未见物体后，40 次试验成功 32 次。
+  - InSpatio reports that π0.5 succeeded in 81 of 88 trials with familiar products under standard conditions and 32 of 40 trials with held-out objects.
+
+### 为什么重要 / Why it matters
+
+在同一工位测试，便于比较学习型策略和智能体编写的控制程序对新物体和光照变化的适应能力。
+
+Using the same workcell makes it possible to compare how new objects and changing light affect learned policies and agent-written control code.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/inspatio/InSpatio-R2S2R/commit/1ff29e54c933f2ad3694410fbdd7e030be2dc695)
+
+---
+
+<a id="2026-12-14-riemann-rua-27b-robodojo"></a>
+## [Riemann-RUA 发布在 RoboDojo 中仅靠 RGB 图像执行操作的 27B 策略](https://huggingface.co/bolwang/Riemann-RUA-27B)
+
+**English:** [Riemann-RUA releases a 27B policy for RGB-only manipulation in RoboDojo](https://huggingface.co/bolwang/Riemann-RUA-27B)
+
+- **发布 / Published:** `2026-12-14T08:51:49Z`
+- **来源 / Source:** [bolwang](https://huggingface.co/bolwang/Riemann-RUA-27B) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `manipulation`, `benchmark`, `simulation`, `vision-language-model`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+Riemann-RUA 团队公开了 27B 机器人策略权重。团队固定模型参数，关闭深度输入和任务专用技能，在 RoboDojo 的 42 项任务中共测试了 2,100 次。
+
+The Riemann-RUA team released its 27B robot policy weights. It evaluated one frozen model over 2,100 episodes spanning 42 RoboDojo tasks, with depth input and task-specific skills disabled.
+
+### 技术点 / Technical points
+
+- 策略按 640 × 480 原始分辨率处理图像，并使用预设的 ARX X5 机械臂运动学模型和相机模型。
+  - The policy processes 640 × 480 images at their original resolution and uses a fixed model of the ARX X5 arm and its cameras.
+- 团队报告，使用随机种子 0 时，五个能力维度的严格成功率均值为 52.08%。其中长程任务为 34.50%，精细操作任务为 67.00%。
+  - For seed 0, the team reports a mean strict success rate of 52.08% across five skill dimensions. Long-horizon tasks scored 34.50%, compared with 67.00% for precision tasks.
+
+### 为什么重要 / Why it matters
+
+分项结果展示了该策略在同一仿真环境中完成连续多步任务与精细动作的成功率差距。
+
+The task breakdown shows how much more often this policy fails on extended sequences than on precision movements in the same simulator.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/bolwang/Riemann-RUA-27B/commit/8fb322cfe23f27754e1f71279ad2d887fe9d8c0e) · [Evidence 2](https://github.com/bl-wang1/Riemann-RUA)
+
+---
+
+<a id="2026-12-14-motionrelay-g1-motion-generators"></a>
+## [MotionRelay 发布由文字和音乐驱动的宇树 G1 动作生成模型](https://huggingface.co/vvamanda/MotionRelay)
+
+**English:** [MotionRelay releases models that turn text or music into motion for Unitree G1](https://huggingface.co/vvamanda/MotionRelay)
+
+- **发布 / Published:** `2026-12-14T07:10:10Z`
+- **来源 / Source:** [Yuwei Gui et al.](https://huggingface.co/vvamanda/MotionRelay) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `humanoid`, `robotics`, `motion-generation`, `distillation`, `flow-matching`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+MotionRelay 团队公开了两款模型，可将文本或音乐转换为宇树 G1 人形机器人的参考动作。发布包还包含动作自编码器和归一化统计量，真机所需的跟踪策略和部署软件需另行准备。
+
+The MotionRelay team released two models that turn text or music into reference motions for the Unitree G1 humanoid. The package includes a motion autoencoder and normalization statistics. Robot tracking and deployment software are separate.
+
+### 技术点 / Technical points
+
+- 两个模型每次最多生成 250 帧、频率为 50 Hz 的动作。团队将 50 步教师模型蒸馏为四步学生模型。
+  - Both models generate up to 250 frames at 50 Hz per request. The team distilled the 50-step teacher into a four-step student.
+- 团队测得，每块 GPU 并发处理 8 个请求时，学生模型处理单次文本和音乐请求的延迟分别为 117 毫秒和 191 毫秒。
+  - With eight requests running concurrently per GPU, the team measured 117 ms per text request and 191 ms per music request for the student.
+
+### 为什么重要 / Why it matters
+
+有了这两套权重，研究者就能比较机器人中途切换指令时，生成速度的变化对动作质量有何影响。
+
+The two sets of weights let researchers test how faster generation affects motion quality when a robot changes commands mid-sequence.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/vvamanda/MotionRelay/commit/e4f8518d35018fb6fce6eaae39b2f246a0597b91) · [Evidence 2](https://github.com/vvamanda/MotionRelay)
+
+---
+
 <a id="2026-12-13-imitative-autonomous-play-world-models"></a>
 ## [Imitative Autonomous Play 公开 18 份机器人操作世界模型权重](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints)
 
@@ -143,6 +287,42 @@ Researchers can compare a robot’s proposed layout with how a person arranged t
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset/commit/3c374d4b6256f6dd470f71ecee66809c47567885) · [Evidence 2](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset/blob/main/metadata/scene_index.csv)
+
+---
+
+<a id="2026-12-13-robotalk-rlvr-dual-robot-coordination"></a>
+## [RoboTalk-RLVR 发布双机器人协作适配器，让机器人通过消息协商分工](https://huggingface.co/sojeongrhee/robotalk-rlvr)
+
+**English:** [RoboTalk-RLVR releases an adapter for two robots that coordinate by messaging](https://huggingface.co/sojeongrhee/robotalk-rlvr)
+
+- **发布 / Published:** `2026-12-13T15:54:56Z`
+- **来源 / Source:** [sojeongrhee](https://huggingface.co/sojeongrhee/robotalk-rlvr) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `multi-agent`, `reinforcement-learning`, `simulation`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+RoboTalk-RLVR 公开了适用于 Qwen3-VL-8B-Instruct 的 LoRA 适配器。在仿真厨房中，两台机器人各自观察摄像头画面，通过消息协商分工。
+
+RoboTalk-RLVR released a LoRA adapter for Qwen3-VL-8B-Instruct. In simulated kitchens, each robot observes its own camera feed and exchanges messages with its partner to divide the work.
+
+### 技术点 / Technical points
+
+- 训练先使用 615 条示范，再让两台 Panda 机器人进行 90 轮强化学习，由符号规则检查任务完成情况并给出奖励。
+  - Training started with 615 demonstrations. A symbolic task checker supplied rewards for 90 rounds of reinforcement learning with two Panda robots.
+- 作者让 Panda 和 GR1 在有臂展限制的条件下完成未见任务，每轮测试 200 次。强化学习后，严格成功率从 17.5% 升至 40.8%。只要有一次动作调用被拒就算失败。
+  - The author tested a Panda–GR1 pair on unseen tasks with reach limits enforced. Over 200 episodes per run, strict success rose from 17.5% to 40.8% after reinforcement learning. Any rejected action call counted as a failure.
+
+### 为什么重要 / Why it matters
+
+这项测试能检验只和同型号伙伴训练过的机器人，能否适应作业范围不同的新搭档。
+
+The test probes whether a policy trained with identical partners can adapt to a teammate with a different reach.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/sojeongrhee/robotalk-rlvr/commit/c0da4e469be33729a24b46f6ae1d7f67f5f18fba) · [Evidence 2](https://github.com/sojeongrhee/RoboTalk-RLVR)
 
 ---
 

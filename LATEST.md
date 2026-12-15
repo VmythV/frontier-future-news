@@ -2,6 +2,332 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-14-langgraph-checkpoint-440-transcripts"></a>
+## [LangGraph Checkpoint 4.4.0 支持以追加方式保存智能体对话历史](https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0)
+
+**English:** [LangGraph Checkpoint 4.4.0 adds append-only storage for agent conversation history](https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0)
+
+- **发布 / Published:** `2026-12-14T22:29:11Z`
+- **来源 / Source:** [LangChain](https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `memory`, `checkpointing`, `conversation-history`, `reliability`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+LangChain 为 langgraph-checkpoint 增加了可选的对话记录接口。实现该接口的存储后端可将消息逐条追加到日志中，每个检查点只需记录日志标识和末条消息的位置。
+
+LangChain added an optional transcript interface to langgraph-checkpoint. Storage backends that implement it can append messages to a log and keep just the log identifier and the last message position in each checkpoint.
+
+### 技术点 / Technical points
+
+- 后端必须拒绝占用已有序号的写入，并在重放检查点时核对其引用的消息是否一致。
+  - A backend must reject a write that reuses an existing sequence number and verify that a replayed checkpoint references the same messages.
+- 从旧检查点分支后，后端读取分支点之前的消息时会查询父日志。团队还提供了检验这些存储规则的一致性测试。
+  - When a run branches from an earlier checkpoint, reads follow the parent log up to the branch point. The release includes conformance tests for these storage rules.
+
+### 为什么重要 / Why it matters
+
+存储后端可以保留恢复长程任务所需的历史记录，减少在每一步重复复制整段对话的开销。
+
+Storage providers can keep a recoverable history of a long agent run without copying the full conversation at every step.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/langchain-ai/langgraph/pull/10136) · [Evidence 2](https://github.com/langchain-ai/langgraph/pull/9725)
+
+---
+
+<a id="2026-12-14-claude-code-21347-review-evals"></a>
+## [Claude Code 推出 /eval-builder，用历史缺陷测试代码审查规则](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)
+
+**English:** [Claude Code’s /eval-builder tests review rules against past bugs](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)
+
+- **发布 / Published:** `2026-12-14T19:55:28Z`
+- **来源 / Source:** [Anthropic](https://github.com/anthropics/claude-code/releases/tag/v2.1.347) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `evaluation`, `code-review`, `reliability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+Anthropic 在 2.1.347 的发布说明中公布了面向付费用户的 /eval-builder 测试版。团队可重新审查历史拉取请求，检验修改 REVIEW.md 后，/code-review 能否发现更多已知缺陷。
+
+Anthropic announced the /eval-builder beta for paid Claude plans in the 2.1.347 release notes. Teams can replay past pull requests to check whether edits to REVIEW.md improve the findings from /code-review.
+
+### 技术点 / Technical points
+
+- Claude 找出曾引入缺陷、后来有修复记录的拉取请求，再选取相似且没有已知缺陷的请求作为对照。用户确认后即可保存测试集。
+  - Claude pairs changes that introduced bugs later fixed with similar changes that have no known defects. The user checks the selection before saving the test set.
+- 报告统计查出的已知缺陷数，同时记录没有已知缺陷的拉取请求平均收到多少条审查意见。
+  - The report counts known bugs caught and tracks the average number of review comments on changes with no known bugs.
+
+### 为什么重要 / Why it matters
+
+团队可以判断新规则减少漏检的同时，是否也给维护者带来了更多无关评论。
+
+Teams can check whether a new review rule catches missed bugs at the cost of more noise for maintainers.
+
+### 链接 / Links
+
+[Evidence 1](https://code.claude.com/docs/en/eval-builder)
+
+---
+
+<a id="2026-12-14-google-gemini-agent-personal-tasks"></a>
+## [Google 新版 Gemini 智能体在同一对话中管理计划和后台任务](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/)
+
+**English:** [Google’s new Gemini agent keeps plans and background tasks in one conversation](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/)
+
+- **发布 / Published:** `2026-12-14T17:00:00Z`
+- **来源 / Source:** [Google](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `personal-assistant`, `planning`, `tool-use`, `memory`, `multimodal`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+Google 开始在美国、加拿大、澳大利亚和韩国向符合条件的个人用户推送新版 Gemini 智能体。用户可在不同设备的 Agent 标签页中延续同一段对话，追问细节、调整计划和查看待办进度。
+
+Google began rolling out a personal Agent tab in Gemini to eligible users in the US, Canada, Australia and South Korea. It keeps follow-up questions, plans and pending tasks together across devices.
+
+### 技术点 / Technical points
+
+- 经用户授权连接 Gmail 和日历后，智能体能提示日程冲突或紧急邮件，并起草回复供用户审阅。
+  - With access to Gmail and Calendar, the agent can flag scheduling conflicts or urgent messages and prepare replies for review.
+- Google 还更新了移动端 Gemini Live，通过语音或摄像头交办的任务可在通话结束后继续执行，完成后会通知用户。
+  - Google also updated Gemini Live on mobile so that tasks assigned by voice or camera can continue after the call ends. Users receive a notification when the result is ready.
+
+### 为什么重要 / Why it matters
+
+用户可以在后台任务执行期间修改计划，随后回到同一段对话检查结果。
+
+Users can change a plan while related tasks run in the background and return to the same conversation to review the results.
+
+### 链接 / Links
+
+[Evidence 1](https://gemini.google/overview/agent/)
+[Discussion 1](https://news.ycombinator.com/item?id=50893169)
+
+---
+
+<a id="2026-12-14-duet-vjepa-cross-view-predictor"></a>
+## [DUET-DINO 新增基于 V-JEPA 2 的预测器权重，支持侧视与腕部双视角规划](https://huggingface.co/UTN-AIR/DUET-DINO)
+
+**English:** [DUET-DINO adds a V-JEPA 2 predictor for planning with side and wrist cameras](https://huggingface.co/UTN-AIR/DUET-DINO)
+
+- **发布 / Published:** `2026-12-14T12:55:25Z`
+- **来源 / Source:** [UTN-AIR](https://huggingface.co/UTN-AIR/DUET-DINO) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `latent-dynamics`, `manipulation`, `planning`, `multi-view`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+DUET-DINO 团队新增了对照模型 DUET-VJEPA 的权重。给定候选动作，预测器在潜空间中联合预测侧面相机和腕部相机所见场景的变化。
+
+The DUET-DINO team added the DUET-VJEPA baseline weights to its robot planning release. Given a candidate action, the predictor estimates how the side and wrist views will change together in latent space.
+
+### 技术点 / Technical points
+
+- 新预测器使用 V-JEPA 2 ViT-g，原有的 DUET-DINO 预测器使用 DINOv3 ViT-H+/16。
+  - The new predictor uses V-JEPA 2 ViT-g. The existing DUET-DINO predictor uses DINOv3 ViT-H+/16.
+- 两份权重均为预测器。推理还需要另行获取对应的视觉编码器和项目代码。
+  - Both downloads contain predictors. Running either one also requires its matching visual encoder and the project’s inference code.
+
+### 为什么重要 / Why it matters
+
+研究者可以比较两种视觉编码器在利用侧面全局视野的同时，能否捕捉腕部的细微转动。
+
+The two predictors let researchers test how well each encoder captures small wrist rotations while using the wider side view for context.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/UTN-AIR/DUET-DINO/commit/a67efa40e65c82ced3cd5530ecb12e6b26d1af75) · [Evidence 2](https://arxiv.org/abs/2609.10506)
+
+---
+
+<a id="2026-12-14-deepseek-v41-flash-1214-computer-use"></a>
+## [DeepSeek 发布 V4.1-Flash-1214，工具调用提速，电脑操作评测得分提高](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
+
+**English:** [DeepSeek releases V4.1-Flash-1214 with faster tool use and higher computer-use scores](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
+
+- **发布 / Published:** `2026-12-14T11:39:37Z`
+- **来源 / Source:** [DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `computer-use`, `tool-use`, `coding-agents`, `benchmark`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `94/100`
+
+### 摘要 / Summary
+
+DeepSeek 公开了 V4.1-Flash-1214 权重，并同步更新网页端、应用和 API。团队称，与 1017 版相比，新版在输出长度相近的情况下通过并行调用工具缩短了等待时间。
+
+DeepSeek released the V4.1-Flash-1214 weights and updated its web, app and API services. The team reports that calling tools in parallel reduced waiting time relative to the 1017 version at similar output lengths.
+
+### 技术点 / Technical points
+
+- 据 DeepSeek 报告，在 OSWorld V2.1 的 82 项离线任务中，新版得分为 83.3，1017 版为 74.9。
+  - DeepSeek reports an OSWorld V2.1 score of 83.3 for the new model and 74.9 for the 1017 version on the 82-task offline subset.
+- Terminal-Bench 4.1 得分从 39.2 升至 61.1。DeepSeek 使用 Claude Code 评测 1214 版的编程能力。
+  - On Terminal-Bench 4.1 the reported score rose from 39.2 to 61.1. DeepSeek used Claude Code for the 1214 coding evaluations.
+
+### 为什么重要 / Why it matters
+
+开发者可以在自己的工作流程中分别检验任务完成率和工具等待时间，判断升级能否节省实际用时。
+
+Developers can compare both task completion rates and time spent waiting for tools to see whether the upgrade saves time in their own workflows.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/commit/8108c1f477ea07125394e8be834696f6f9b13cfe) · [Evidence 2](https://api-docs.deepseek.com/news/news261214/)
+[Discussion 1](https://news.ycombinator.com/item?id=50889013)
+
+---
+
+<a id="2026-12-14-inspatio-r2s2r-piper-manipulation"></a>
+## [影溯开源 InSpatio-R2S2R，在双臂 PiPER 上检验仿真策略的迁移效果](https://github.com/inspatio/InSpatio-R2S2R)
+
+**English:** [InSpatio releases R2S2R to test how simulated pick-and-place tasks transfer to PiPER arms](https://github.com/inspatio/InSpatio-R2S2R)
+
+- **发布 / Published:** `2026-12-14T09:17:27Z`
+- **来源 / Source:** [InSpatio](https://github.com/inspatio/InSpatio-R2S2R) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `sim-to-real`, `manipulation`, `simulation`, `coding-agents`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+影溯公开了工位重建、仿真示范生成和双臂 PiPER 抓放测试代码。团队在人员监督下实测了三种控制方案，均未使用目标任务的真机示范。
+
+InSpatio released code to reconstruct a workcell, generate simulated demonstrations and test pick-and-place policies on two PiPER arms. The team tested three controllers under supervision without using real demonstrations of the target task.
+
+### 技术点 / Technical points
+
+- 主训练集包含 22 种商品的 4,400 条仿真示范。团队还让基于 Qwen4-Max 的编程智能体在 MuJoCo 中编写了一套控制程序。
+  - The main training set has 4,400 simulated demonstrations across 22 products. A separate controller came from a Qwen4-Max coding agent working in MuJoCo.
+- 影溯报告，π0.5 在标准条件下抓放已见商品时，88 次试验成功 81 次。换成未见物体后，40 次试验成功 32 次。
+  - InSpatio reports that π0.5 succeeded in 81 of 88 trials with familiar products under standard conditions and 32 of 40 trials with held-out objects.
+
+### 为什么重要 / Why it matters
+
+在同一工位测试，便于比较学习型策略和智能体编写的控制程序对新物体和光照变化的适应能力。
+
+Using the same workcell makes it possible to compare how new objects and changing light affect learned policies and agent-written control code.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/inspatio/InSpatio-R2S2R/commit/1ff29e54c933f2ad3694410fbdd7e030be2dc695)
+
+---
+
+<a id="2026-12-14-riemann-rua-27b-robodojo"></a>
+## [Riemann-RUA 发布在 RoboDojo 中仅靠 RGB 图像执行操作的 27B 策略](https://huggingface.co/bolwang/Riemann-RUA-27B)
+
+**English:** [Riemann-RUA releases a 27B policy for RGB-only manipulation in RoboDojo](https://huggingface.co/bolwang/Riemann-RUA-27B)
+
+- **发布 / Published:** `2026-12-14T08:51:49Z`
+- **来源 / Source:** [bolwang](https://huggingface.co/bolwang/Riemann-RUA-27B) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `manipulation`, `benchmark`, `simulation`, `vision-language-model`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+Riemann-RUA 团队公开了 27B 机器人策略权重。团队固定模型参数，关闭深度输入和任务专用技能，在 RoboDojo 的 42 项任务中共测试了 2,100 次。
+
+The Riemann-RUA team released its 27B robot policy weights. It evaluated one frozen model over 2,100 episodes spanning 42 RoboDojo tasks, with depth input and task-specific skills disabled.
+
+### 技术点 / Technical points
+
+- 策略按 640 × 480 原始分辨率处理图像，并使用预设的 ARX X5 机械臂运动学模型和相机模型。
+  - The policy processes 640 × 480 images at their original resolution and uses a fixed model of the ARX X5 arm and its cameras.
+- 团队报告，使用随机种子 0 时，五个能力维度的严格成功率均值为 52.08%。其中长程任务为 34.50%，精细操作任务为 67.00%。
+  - For seed 0, the team reports a mean strict success rate of 52.08% across five skill dimensions. Long-horizon tasks scored 34.50%, compared with 67.00% for precision tasks.
+
+### 为什么重要 / Why it matters
+
+分项结果展示了该策略在同一仿真环境中完成连续多步任务与精细动作的成功率差距。
+
+The task breakdown shows how much more often this policy fails on extended sequences than on precision movements in the same simulator.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/bolwang/Riemann-RUA-27B/commit/8fb322cfe23f27754e1f71279ad2d887fe9d8c0e) · [Evidence 2](https://github.com/bl-wang1/Riemann-RUA)
+
+---
+
+<a id="2026-12-14-motionrelay-g1-motion-generators"></a>
+## [MotionRelay 发布由文字和音乐驱动的宇树 G1 动作生成模型](https://huggingface.co/vvamanda/MotionRelay)
+
+**English:** [MotionRelay releases models that turn text or music into motion for Unitree G1](https://huggingface.co/vvamanda/MotionRelay)
+
+- **发布 / Published:** `2026-12-14T07:10:10Z`
+- **来源 / Source:** [Yuwei Gui et al.](https://huggingface.co/vvamanda/MotionRelay) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `humanoid`, `robotics`, `motion-generation`, `distillation`, `flow-matching`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+MotionRelay 团队公开了两款模型，可将文本或音乐转换为宇树 G1 人形机器人的参考动作。发布包还包含动作自编码器和归一化统计量，真机所需的跟踪策略和部署软件需另行准备。
+
+The MotionRelay team released two models that turn text or music into reference motions for the Unitree G1 humanoid. The package includes a motion autoencoder and normalization statistics. Robot tracking and deployment software are separate.
+
+### 技术点 / Technical points
+
+- 两个模型每次最多生成 250 帧、频率为 50 Hz 的动作。团队将 50 步教师模型蒸馏为四步学生模型。
+  - Both models generate up to 250 frames at 50 Hz per request. The team distilled the 50-step teacher into a four-step student.
+- 团队测得，每块 GPU 并发处理 8 个请求时，学生模型处理单次文本和音乐请求的延迟分别为 117 毫秒和 191 毫秒。
+  - With eight requests running concurrently per GPU, the team measured 117 ms per text request and 191 ms per music request for the student.
+
+### 为什么重要 / Why it matters
+
+有了这两套权重，研究者就能比较机器人中途切换指令时，生成速度的变化对动作质量有何影响。
+
+The two sets of weights let researchers test how faster generation affects motion quality when a robot changes commands mid-sequence.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/vvamanda/MotionRelay/commit/e4f8518d35018fb6fce6eaae39b2f246a0597b91) · [Evidence 2](https://github.com/vvamanda/MotionRelay)
+
+---
+
+<a id="2026-12-14-pcm-world-point-cloud-memory"></a>
+## [PCM-World 发布利用点云记忆保持场景一致性的模型权重](https://huggingface.co/KCS97/PCM-world)
+
+**English:** [PCM-World releases weights that use point clouds to preserve scenes across camera moves](https://huggingface.co/KCS97/PCM-world)
+
+- **发布 / Published:** `2026-12-14T04:35:20Z`
+- **来源 / Source:** [KCS97](https://huggingface.co/KCS97/PCM-world) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `spatial-intelligence`, `point-cloud`, `memory`, `camera-control`, `video-generation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+PCM-World 在生成视频的同时构建三维点云。每次生成新片段前，模型从下一视角渲染已记录的场景，帮助镜头回到原处时还原先前的画面。
+
+PCM-World builds a 3D point cloud as it generates video. It renders that memory from the next viewpoint to guide each new clip when the camera returns to a familiar spot.
+
+### 技术点 / Technical points
+
+- 发布内容包括 40 步模型的 LoRA 权重、四步学生模型适配器，以及从按键预测相机轨迹的运动先验。
+  - The release includes LoRA weights for the 40-step model, a four-step student adapter and a learned mapping from keystrokes to camera motion.
+- 作者报告，在 100 个重访场景的测试中，四步模型的匹配准确率为 74.5%，公开的 Spatia 基线为 31.1%。
+  - Across 100 revisit cases, the author reports a match accuracy of 74.5% for the four-step model and 31.1% for the public Spatia baseline.
+
+### 为什么重要 / Why it matters
+
+让镜头回到原处，可以检验物体离开画面后，模型还能否保留原有的空间布局。
+
+Returning the camera to an earlier location tests how well the model preserves layout after objects leave the frame.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/KCS97/PCM-world/commit/94070b82783da1447999fae3db594bf96bdd5bb9)
+
+---
+
 <a id="2026-12-13-imitative-autonomous-play-world-models"></a>
 ## [Imitative Autonomous Play 公开 18 份机器人操作世界模型权重](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints)
 
@@ -143,6 +469,42 @@ Researchers can compare a robot’s proposed layout with how a person arranged t
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset/commit/3c374d4b6256f6dd470f71ecee66809c47567885) · [Evidence 2](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset/blob/main/metadata/scene_index.csv)
+
+---
+
+<a id="2026-12-13-robotalk-rlvr-dual-robot-coordination"></a>
+## [RoboTalk-RLVR 发布双机器人协作适配器，让机器人通过消息协商分工](https://huggingface.co/sojeongrhee/robotalk-rlvr)
+
+**English:** [RoboTalk-RLVR releases an adapter for two robots that coordinate by messaging](https://huggingface.co/sojeongrhee/robotalk-rlvr)
+
+- **发布 / Published:** `2026-12-13T15:54:56Z`
+- **来源 / Source:** [sojeongrhee](https://huggingface.co/sojeongrhee/robotalk-rlvr) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `multi-agent`, `reinforcement-learning`, `simulation`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+RoboTalk-RLVR 公开了适用于 Qwen3-VL-8B-Instruct 的 LoRA 适配器。在仿真厨房中，两台机器人各自观察摄像头画面，通过消息协商分工。
+
+RoboTalk-RLVR released a LoRA adapter for Qwen3-VL-8B-Instruct. In simulated kitchens, each robot observes its own camera feed and exchanges messages with its partner to divide the work.
+
+### 技术点 / Technical points
+
+- 训练先使用 615 条示范，再让两台 Panda 机器人进行 90 轮强化学习，由符号规则检查任务完成情况并给出奖励。
+  - Training started with 615 demonstrations. A symbolic task checker supplied rewards for 90 rounds of reinforcement learning with two Panda robots.
+- 作者让 Panda 和 GR1 在有臂展限制的条件下完成未见任务，每轮测试 200 次。强化学习后，严格成功率从 17.5% 升至 40.8%。只要有一次动作调用被拒就算失败。
+  - The author tested a Panda–GR1 pair on unseen tasks with reach limits enforced. Over 200 episodes per run, strict success rose from 17.5% to 40.8% after reinforcement learning. Any rejected action call counted as a failure.
+
+### 为什么重要 / Why it matters
+
+这项测试能检验只和同型号伙伴训练过的机器人，能否适应作业范围不同的新搭档。
+
+The test probes whether a policy trained with identical partners can adapt to a teammate with a different reach.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/sojeongrhee/robotalk-rlvr/commit/c0da4e469be33729a24b46f6ae1d7f67f5f18fba) · [Evidence 2](https://github.com/sojeongrhee/RoboTalk-RLVR)
 
 ---
 
@@ -359,364 +721,3 @@ The weights let researchers reproduce the observation, tool call and verificatio
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/OpenMOSS-Team/ETA0-27B/commit/d0a12e055c8e58265d79c9c944f2cd995fdcb0b5)
-
----
-
-<a id="2026-12-12-deepagents-talon-013-persistent-planner"></a>
-## [Deep Agents Talon 0.1.3 新增可自行安排后续任务的持久化规划器](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-talon%3D%3D0.1.3)
-
-**English:** [Deep Agents Talon 0.1.3 adds a planner that can schedule its own follow-ups](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-talon%3D%3D0.1.3)
-
-- **发布 / Published:** `2026-12-12T03:12:32Z`
-- **来源 / Source:** [LangChain](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-talon%3D%3D0.1.3) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `planning`, `multi-agent`, `scheduling`, `checkpointing`, `tool-use`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
-
-### 摘要 / Summary
-
-Talon 为长期目标提供独立的对话线程和工作区。规划器可安排一次性或周期性任务，即使用户另开主对话，原有计划也会保留。
-
-Talon gives long-running goals a separate conversation and workspace. The planner can schedule a single follow-up or return periodically, even if the user starts a new main chat.
-
-### 技术点 / Technical points
-
-- 后台执行任务的智能体会保存检查点，重启后可据此恢复工作。
-  - Background workers save checkpoints so they can recover after a restart.
-- 主智能体和规划器在 Slack、Discord 和 Telegram 中共用工具审批流程。重启后，待审批的请求仍需用户确认。
-  - The main agent and planner share a tool approval process in Slack, Discord and Telegram. Pending requests still need approval after a restart.
-
-### 为什么重要 / Why it matters
-
-长期任务执行期间，用户可以继续讨论其他事项，并在主对话中审查任务发起的工具调用请求。
-
-Users can continue a separate conversation while a long task progresses and still review its tool requests in the main chat.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/langchain-ai/deepagents/pull/8215) · [Evidence 2](https://github.com/langchain-ai/deepagents/pull/8216) · [Evidence 3](https://github.com/langchain-ai/deepagents/pull/8217)
-
----
-
-<a id="2026-12-12-robin-world-camera-time-weights"></a>
-## [Robin-World 发布模型权重，可分别控制视角和场景时间](https://huggingface.co/Richard-ZZZZZ/Robin-World)
-
-**English:** [Robin-World releases weights for controlling viewpoint and scene time separately](https://huggingface.co/Richard-ZZZZZ/Robin-World)
-
-- **发布 / Published:** `2026-12-12T02:40:21Z`
-- **来源 / Source:** [Robin-World](https://huggingface.co/Richard-ZZZZZ/Robin-World) · `primary`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `spatial-intelligence`, `simulation`, `video-generation`, `geometry`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
-
-### 摘要 / Summary
-
-Robin-World 团队公开了轨迹预测器、几何模块和视觉推理模型的权重。模拟器可以将场景固定在某一时刻，同时移动相机。
-
-The Robin-World team released a trajectory predictor, geometry modules and a visual reasoning model. Its simulator can move the camera while holding the scene at a chosen moment.
-
-### 技术点 / Technical points
-
-- H3 主干网络拥有 330 亿个参数，可生成视频并预测逆深度、表面法向量等几何信息。
-  - The 33B H3 backbone generates video and predicts geometry, including inverse depth and surface normals.
-- 模拟器使用基于 V-JEPA 2.1 的预测状态，分别接收相机位置和物理时间的查询。
-  - The simulator takes separate queries for camera position and physical time, using a predictive state based on V-JEPA 2.1.
-
-### 为什么重要 / Why it matters
-
-研究者可以一次只改变一个变量，区分视角切换造成的几何不一致和物体运动预测错误。
-
-Changing one variable at a time helps researchers distinguish errors in viewpoint consistency from errors in object motion.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/Richard-ZZZZZ/Robin-World/commit/554b6856da32a4a59368ebaca13db3dce74971f1) · [Evidence 2](https://github.com/Richard-Zhang-AI/Robin-World)
-
----
-
-<a id="2026-12-12-langgraph-133-async-checkpoint-failures"></a>
-## [LangGraph 1.3.3 在检查点异步保存失败时中止后续步骤](https://github.com/langchain-ai/langgraph/releases/tag/1.3.3)
-
-**English:** [LangGraph 1.3.3 stops new agent steps after an asynchronous checkpoint fails](https://github.com/langchain-ai/langgraph/releases/tag/1.3.3)
-
-- **发布 / Published:** `2026-12-12T00:30:23Z`
-- **来源 / Source:** [LangChain](https://github.com/langchain-ai/langgraph/releases/tag/1.3.3) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `reliability`, `checkpointing`, `tool-use`, `concurrency`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `74/100`
-
-### 摘要 / Summary
-
-LangGraph 检测到后台保存失败后，会在开始下一步前报错退出。如果两个并发任务向同一段对话历史追加消息，系统可让它们沿不同分支各自完成。
-
-LangGraph now reports a failed background save before the next step begins. The release also lets concurrent runs that append to the same conversation history finish on separate branches.
-
-### 技术点 / Technical points
-
-- 运行时仍可在保存期间继续执行。发现保存失败时，已经开始的步骤仍能完成。
-  - A step already in progress when the failure becomes known can still finish. The runtime does not wait for every save before continuing.
-- 遇到 TranscriptChannel 写入冲突时，后写入的任务从最初读取的历史位置分出新分支，再次保存检查点。
-  - On a TranscriptChannel conflict, the second writer branches from the history it originally loaded and retries the checkpoint.
-
-### 为什么重要 / Why it matters
-
-尽早停止可降低智能体从上一次保存的状态恢复时重复调用工具的风险。
-
-Stopping sooner reduces the chance of repeating tool calls when an agent resumes from its last saved state.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/langchain-ai/langgraph/pull/10139) · [Evidence 2](https://github.com/langchain-ai/langgraph/pull/10109)
-
----
-
-<a id="2026-12-11-openclaw-structured-task-state-compaction"></a>
-## [OpenClaw 2026.12.9 用九项任务记录保留长会话上下文](https://github.com/openclaw/openclaw/releases/tag/v2026.12.9)
-
-**English:** [OpenClaw 2026.12.9 tracks task state in nine sections when compacting long chats](https://github.com/openclaw/openclaw/releases/tag/v2026.12.9)
-
-- **发布 / Published:** `2026-12-11T21:59:42Z`
-- **来源 / Source:** [OpenClaw](https://github.com/openclaw/openclaw/releases/tag/v2026.12.9) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `memory`, `context-management`, `multi-agent`, `open-source`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `78/100`
-
-### 摘要 / Summary
-
-OpenClaw 改变了长会话的压缩方式。每次压缩都会更新一份分为九项的任务记录，保留有限篇幅的原文摘录和指向历史消息的引用。
-
-OpenClaw changed how it condenses long sessions. Each pass updates a nine-section task record with short verbatim excerpts and references to earlier messages.
-
-### 技术点 / Technical points
-
-- 记录由模型撰写，完整程度仍取决于保留的历史和可用工具。
-  - The model writes the record, so its coverage still depends on the history retained and the tools available.
-- 等待部分本地命令或子任务时，用户可以补充指示，让正在运行的命令继续执行。这项能力不覆盖远程节点。
-  - During supported waits for local commands or child tasks, users can redirect the agent while the command keeps running. Remote nodes are excluded.
-
-### 为什么重要 / Why it matters
-
-智能体恢复长任务时可以沿引用回看具体要求，用户也能在等待期间修正任务方向。
-
-The agent can follow references back to specific requirements when resuming work, and users can redirect the task during a wait.
-
-### 链接 / Links
-
-[Evidence 1](https://docs.openclaw.ai/releases/2026.12.9)
-
----
-
-<a id="2026-12-11-huddle-multirobot-deliberation-traces"></a>
-## [HUDDLE 公开机器人团队判断风险的 2,416 份仿真记录](https://huggingface.co/datasets/mrteymoorian/huddle-multirobot)
-
-**English:** [HUDDLE releases 2,416 traces of three-robot teams weighing whether to proceed](https://huggingface.co/datasets/mrteymoorian/huddle-multirobot)
-
-- **发布 / Published:** `2026-12-11T19:51:22Z`
-- **来源 / Source:** [HUDDLE](https://huggingface.co/datasets/mrteymoorian/huddle-multirobot) · `primary`
-- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
-- **标签 / Tags:** `multi-agent`, `robotics`, `simulation`, `dataset`, `safety`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
-
-### 摘要 / Summary
-
-HUDDLE 团队公开了四个仿真环境中的 48 个案例和 2,416 份运行记录。每台机器人只能看到部分场景，并掌握一条其他成员不知道的信息。三台机器人需要共同决定是否继续行动。
-
-The HUDDLE team published 48 cases and 2,416 runs across four simulated environments. Each robot sees only part of the scene and has information its peers lack. The three must decide together whether an action is safe to take.
-
-### 技术点 / Technical points
-
-- 数据覆盖七种视觉语言模型。每份记录都保留了开放讨论或 HUDDLE 协议下的逐轮提示、回答、投票和团队决定。
-  - The traces cover seven vision-language models under open deliberation and HUDDLE, with prompts, replies, votes and team decisions recorded round by round.
-- 在卧室场景中，机器人可以改变视角检查物品。在医院场景中，机器人可以在房间之间移动。
-  - Robots can change viewpoint to inspect objects in the bedroom and move between rooms in the hospital.
-
-### 为什么重要 / Why it matters
-
-逐轮记录有助于定位误判的原因，例如有成员漏看了线索，或团队讨论时没有用上已发现的信息。
-
-The records can help pinpoint how a team reached a wrong decision, from a missed visual cue to evidence that went unused in discussion.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/mrteymoorian/huddle-multirobot/commit/b99912b6b373cf9a28c277792b5ce2fe1713f5dc) · [Evidence 2](https://huddleproject.github.io/)
-
----
-
-<a id="2026-12-11-gpt-6-3-astra-persistent-mode"></a>
-## [OpenAI 为 GPT-6.3 Astra 推出持续模式，支持长时间执行单项任务](https://openai.com/index/introducing-gpt-6-3-astra/)
-
-**English:** [OpenAI introduces persistent mode for long-running tasks with GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)
-
-- **发布 / Published:** `2026-12-11T19:00:00Z`
-- **来源 / Source:** [OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `coding-agents`, `long-horizon`, `benchmark`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `96/100`
-
-### 摘要 / Summary
-
-OpenAI 发布 GPT-6.3 Astra，并在 Codex 和 Responses API 中推出持续模式，允许模型为同一请求工作数小时。OpenAI 报告，在一组内部研究数学题上，常规最高推理档位的正确率为 67.3%，而每题最多给 24 小时时达到 78.5%。
-
-OpenAI introduced GPT-6.3 Astra with persistent mode in Codex and the Responses API. It lets the model spend hours on one request. OpenAI reports that on an internal set of research mathematics problems, accuracy rose from 67.3% at maximum effort to 78.5% when the model had up to 24 hours per problem.
-
-### 技术点 / Technical points
-
-- 在另一项编码评测 Terminal-Bench 4.1 上，OpenAI 列出的成功率为 67.3%，每项任务成本为 4.40 美元。
-  - On the separate Terminal-Bench 4.1 coding evaluation, OpenAI lists 67.3% success at $4.40 per task.
-- 持续模式给模型更多时间，在同一请求中回看先前的尝试并调整后续做法。
-  - Persistent mode gives the model time to revisit earlier attempts during a single request.
-
-### 为什么重要 / Why it matters
-
-这组带时间预算的对照结果，为开发者判断哪些任务值得等待数小时提供了依据。
-
-The timed comparison gives developers a reference for deciding when an hours-long run is worth the wait.
-
-### 链接 / Links
-
-[Evidence 1](https://openai.com/news/rss.xml)
-[Discussion 1](https://news.ycombinator.com/item?id=50857431)
-
----
-
-<a id="2026-12-11-pydantic-ai-pax-load-authored-plugins"></a>
-## [Pydantic AI 2.81.0 让 Pax 在同一会话中加载自己编写的插件](https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0)
-
-**English:** [Pydantic AI 2.81.0 lets Pax load a plugin it wrote in the current session](https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0)
-
-- **发布 / Published:** `2026-12-11T18:51:02Z`
-- **来源 / Source:** [Pydantic](https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `tool-use`, `coding-agents`, `plugins`, `open-source`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
-
-### 摘要 / Summary
-
-Pydantic AI 2.81.0 允许 Pax 加载刚写好的插件。普通插件加载成功后，智能体无需重启会话，在下一次模型请求中即可使用新工具。
-
-Pydantic AI 2.81.0 adds a tool for Pax to load its own plugins. Once a basic plugin loads, its tools become available on the next model request within the same run.
-
-### 技术点 / Technical points
-
-- 智能体只能加载指定目录下的常规插件文件。项目配置中声明的插件不在此列。
-  - The agent can load only regular files in the designated plugin directory. Plugins declared in the project configuration are excluded.
-- 在非完全授权模式下，交互式终端会请求用户批准，无人值守运行则拒绝加载。
-  - Outside full permission mode, the interactive terminal asks for approval and a headless run denies the load.
-
-### 为什么重要 / Why it matters
-
-智能体可以在一次任务中编写并试用新工具，开发者也能明确区分交互运行和无人值守运行的行为。
-
-An agent can build and try a tool during one task, with explicit behavior for interactive and unattended runs.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/pydantic/pydantic-ai/pull/15546)
-
----
-
-<a id="2026-12-11-wall-wm-2-video-action-training-code"></a>
-## [智平方开源 WALL-WM 2.0 代码，三种视频与动作模型共用训练框架](https://github.com/X-Square-Robot/wall-wm-2.0)
-
-**English:** [X Square Robot releases WALL-WM 2.0 training code for three video-action models](https://github.com/X-Square-Robot/wall-wm-2.0)
-
-- **发布 / Published:** `2026-12-11T15:18:52Z`
-- **来源 / Source:** [X Square Robot](https://github.com/X-Square-Robot/wall-wm-2.0) · `primary`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `video-prediction`, `action-planning`, `open-source`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
-
-### 摘要 / Summary
-
-智平方公开了 WALL-WM 2.0 的训练与本地推理代码。VAP、UNI 和 VGA 共用数据加载、优化与验证流程，各自保留注意力机制、历史信息处理方式和损失函数。
-
-X Square Robot published training and local inference code for WALL-WM 2.0. VAP, UNI and VGA share data loading, optimization and validation while retaining separate attention mechanisms, history handling and losses.
-
-### 技术点 / Technical points
-
-- VAP 将文本、记忆、图像、视频和动作放在同一序列中做联合注意力计算。UNI 按任务决定视频与动作两个专家模块可以交换哪些信息。
-  - VAP applies joint attention to text, memory, images, video and actions in one sequence. UNI uses the task to determine what its video and action experts can share.
-- VGA 同步为视频和动作去噪，结合近期历史和视频计划，向前规划 128 步动作。
-  - VGA denoises video and actions together, drawing on recent history and video plans to predict the next 128 action steps.
-
-### 为什么重要 / Why it matters
-
-研究人员可以沿用同一套训练流程，比较不同的视频预测方式如何影响机器人动作规划。
-
-Researchers can keep the training pipeline fixed while comparing how different approaches to video prediction affect robot action planning.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/X-Square-Robot/wall-wm-2.0/commit/82eb9f657a0ca6b9ba7f9a88eae35d80e4249786)
-
----
-
-<a id="2026-12-11-spar-cosft-sim-robot-trajectories"></a>
-## [美团机器人团队公开 SPAR 的 33,633 条仿真操作轨迹](https://huggingface.co/datasets/manyuan97/SPAR-CoSFT-Sim)
-
-**English:** [Meituan Robotics releases 33,633 simulated manipulation trajectories from SPAR](https://huggingface.co/datasets/manyuan97/SPAR-CoSFT-Sim)
-
-- **发布 / Published:** `2026-12-11T07:47:37Z`
-- **来源 / Source:** [Meituan Robotics](https://huggingface.co/datasets/manyuan97/SPAR-CoSFT-Sim) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `dataset`, `manipulation`, `simulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-美团机器人团队发布 SPAR-CoSFT-Sim，收录来自五个仿真测试套件的多轮操作轨迹。团队对轨迹去重并回放验证，公开部分仅含仿真数据。
-
-Meituan Robotics published SPAR-CoSFT-Sim, a collection of multi-turn manipulation episodes from five simulation suites. The team deduplicated the trajectories and checked them by replay. The release covers simulation only.
-
-### 技术点 / Technical points
-
-- 六个子集共含 2,637,822 张图像，其中 RoboTwin 2 的标准场景和随机化场景分别存放。
-  - Six subsets contain 2,637,822 images in total, with separate splits for standard and randomized RoboTwin 2 scenes.
-- 动作以 JSON 记录末端执行器的相对位移和姿态变化。部分轨迹还附有简短的运动学解释。
-  - JSON actions encode relative changes in end-effector position and orientation. Some trajectories include short kinematic explanations.
-
-### 为什么重要 / Why it matters
-
-研究者可以用同一组图像和动作比较直接预测动作与先解释运动再执行的训练方式。
-
-Researchers can reuse the same images and actions to compare training for direct action prediction with training to explain a motion before acting.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/manyuan97/SPAR-CoSFT-Sim/commit/0dc523d2169d12942f64d3dd0b8bbe1c687eed3f) · [Evidence 2](https://huggingface.co/datasets/manyuan97/SPAR-CoSFT-Sim/raw/main/manifest.json)
-
----
-
-<a id="2026-12-11-thinkzero-agent-handoff-environments"></a>
-## [Thinkzero 发布八个练习环境，其中六个考查智能体如何交接信息](https://huggingface.co/datasets/Thinkzero/thinkzero-envs)
-
-**English:** [Thinkzero releases eight practice environments, six focused on agent handoffs](https://huggingface.co/datasets/Thinkzero/thinkzero-envs)
-
-- **发布 / Published:** `2026-12-11T06:46:32Z`
-- **来源 / Source:** [Thinkzero Labs](https://huggingface.co/datasets/Thinkzero/thinkzero-envs) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `multi-agent`, `evaluation`, `memory`, `open-source`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `73/100`
-
-### 摘要 / Summary
-
-Thinkzero 在 Hugging Face 发布八个带参考答案和评分程序的环境。其中六个考查智能体如何传递工作信息，另外两个涉及仿真中的光学器件设计和机器人传感器校准。
-
-Thinkzero published eight environments with reference solutions and graders on Hugging Face. Six examine what agents share about their work. The other two cover optical design and robot sensor calibration in simulation.
-
-### 技术点 / Technical points
-
-- 一对任务分别检查智能体能否标明决策依赖的文件版本，以及在任务相互独立时省去多余的留言。
-  - A pair of tasks tests whether an agent records the file revision behind a decision and avoids leaving a needless note when work is independent.
-- 另一项任务要求智能体在下一次会话缺失上下文时，保留调用方对输入格式的要求。
-  - Another task asks the agent to preserve a caller’s input requirements when the next session lacks the original context.
-
-### 为什么重要 / Why it matters
-
-公开答案便于开发者调试交接规则和评分逻辑。这些任务不适合用作保密评测。
-
-Public solutions help developers debug handoff rules and graders. The tasks are unsuitable for held-out evaluation.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/Thinkzero/thinkzero-envs/commit/be76df7e36fbd9701793db7af91e2aa532dab050)

@@ -2,6 +2,78 @@
 
 # World models / 世界模型
 
+<a id="2026-12-14-duet-vjepa-cross-view-predictor"></a>
+## [DUET-DINO 新增基于 V-JEPA 2 的预测器权重，支持侧视与腕部双视角规划](https://huggingface.co/UTN-AIR/DUET-DINO)
+
+**English:** [DUET-DINO adds a V-JEPA 2 predictor for planning with side and wrist cameras](https://huggingface.co/UTN-AIR/DUET-DINO)
+
+- **发布 / Published:** `2026-12-14T12:55:25Z`
+- **来源 / Source:** [UTN-AIR](https://huggingface.co/UTN-AIR/DUET-DINO) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `latent-dynamics`, `manipulation`, `planning`, `multi-view`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+DUET-DINO 团队新增了对照模型 DUET-VJEPA 的权重。给定候选动作，预测器在潜空间中联合预测侧面相机和腕部相机所见场景的变化。
+
+The DUET-DINO team added the DUET-VJEPA baseline weights to its robot planning release. Given a candidate action, the predictor estimates how the side and wrist views will change together in latent space.
+
+### 技术点 / Technical points
+
+- 新预测器使用 V-JEPA 2 ViT-g，原有的 DUET-DINO 预测器使用 DINOv3 ViT-H+/16。
+  - The new predictor uses V-JEPA 2 ViT-g. The existing DUET-DINO predictor uses DINOv3 ViT-H+/16.
+- 两份权重均为预测器。推理还需要另行获取对应的视觉编码器和项目代码。
+  - Both downloads contain predictors. Running either one also requires its matching visual encoder and the project’s inference code.
+
+### 为什么重要 / Why it matters
+
+研究者可以比较两种视觉编码器在利用侧面全局视野的同时，能否捕捉腕部的细微转动。
+
+The two predictors let researchers test how well each encoder captures small wrist rotations while using the wider side view for context.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/UTN-AIR/DUET-DINO/commit/a67efa40e65c82ced3cd5530ecb12e6b26d1af75) · [Evidence 2](https://arxiv.org/abs/2609.10506)
+
+---
+
+<a id="2026-12-14-pcm-world-point-cloud-memory"></a>
+## [PCM-World 发布利用点云记忆保持场景一致性的模型权重](https://huggingface.co/KCS97/PCM-world)
+
+**English:** [PCM-World releases weights that use point clouds to preserve scenes across camera moves](https://huggingface.co/KCS97/PCM-world)
+
+- **发布 / Published:** `2026-12-14T04:35:20Z`
+- **来源 / Source:** [KCS97](https://huggingface.co/KCS97/PCM-world) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `spatial-intelligence`, `point-cloud`, `memory`, `camera-control`, `video-generation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+PCM-World 在生成视频的同时构建三维点云。每次生成新片段前，模型从下一视角渲染已记录的场景，帮助镜头回到原处时还原先前的画面。
+
+PCM-World builds a 3D point cloud as it generates video. It renders that memory from the next viewpoint to guide each new clip when the camera returns to a familiar spot.
+
+### 技术点 / Technical points
+
+- 发布内容包括 40 步模型的 LoRA 权重、四步学生模型适配器，以及从按键预测相机轨迹的运动先验。
+  - The release includes LoRA weights for the 40-step model, a four-step student adapter and a learned mapping from keystrokes to camera motion.
+- 作者报告，在 100 个重访场景的测试中，四步模型的匹配准确率为 74.5%，公开的 Spatia 基线为 31.1%。
+  - Across 100 revisit cases, the author reports a match accuracy of 74.5% for the four-step model and 31.1% for the public Spatia baseline.
+
+### 为什么重要 / Why it matters
+
+让镜头回到原处，可以检验物体离开画面后，模型还能否保留原有的空间布局。
+
+Returning the camera to an earlier location tests how well the model preserves layout after objects leave the frame.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/KCS97/PCM-world/commit/94070b82783da1447999fae3db594bf96bdd5bb9)
+
+---
+
 <a id="2026-12-13-imitative-autonomous-play-world-models"></a>
 ## [Imitative Autonomous Play 公开 18 份机器人操作世界模型权重](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints)
 

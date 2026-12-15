@@ -2,6 +2,224 @@
 
 # Agents / 智能体
 
+<a id="2026-12-14-langgraph-checkpoint-440-transcripts"></a>
+## [LangGraph Checkpoint 4.4.0 支持以追加方式保存智能体对话历史](https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0)
+
+**English:** [LangGraph Checkpoint 4.4.0 adds append-only storage for agent conversation history](https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0)
+
+- **发布 / Published:** `2026-12-14T22:29:11Z`
+- **来源 / Source:** [LangChain](https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `memory`, `checkpointing`, `conversation-history`, `reliability`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+LangChain 为 langgraph-checkpoint 增加了可选的对话记录接口。实现该接口的存储后端可将消息逐条追加到日志中，每个检查点只需记录日志标识和末条消息的位置。
+
+LangChain added an optional transcript interface to langgraph-checkpoint. Storage backends that implement it can append messages to a log and keep just the log identifier and the last message position in each checkpoint.
+
+### 技术点 / Technical points
+
+- 后端必须拒绝占用已有序号的写入，并在重放检查点时核对其引用的消息是否一致。
+  - A backend must reject a write that reuses an existing sequence number and verify that a replayed checkpoint references the same messages.
+- 从旧检查点分支后，后端读取分支点之前的消息时会查询父日志。团队还提供了检验这些存储规则的一致性测试。
+  - When a run branches from an earlier checkpoint, reads follow the parent log up to the branch point. The release includes conformance tests for these storage rules.
+
+### 为什么重要 / Why it matters
+
+存储后端可以保留恢复长程任务所需的历史记录，减少在每一步重复复制整段对话的开销。
+
+Storage providers can keep a recoverable history of a long agent run without copying the full conversation at every step.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/langchain-ai/langgraph/pull/10136) · [Evidence 2](https://github.com/langchain-ai/langgraph/pull/9725)
+
+---
+
+<a id="2026-12-14-claude-code-21347-review-evals"></a>
+## [Claude Code 推出 /eval-builder，用历史缺陷测试代码审查规则](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)
+
+**English:** [Claude Code’s /eval-builder tests review rules against past bugs](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)
+
+- **发布 / Published:** `2026-12-14T19:55:28Z`
+- **来源 / Source:** [Anthropic](https://github.com/anthropics/claude-code/releases/tag/v2.1.347) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `evaluation`, `code-review`, `reliability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+Anthropic 在 2.1.347 的发布说明中公布了面向付费用户的 /eval-builder 测试版。团队可重新审查历史拉取请求，检验修改 REVIEW.md 后，/code-review 能否发现更多已知缺陷。
+
+Anthropic announced the /eval-builder beta for paid Claude plans in the 2.1.347 release notes. Teams can replay past pull requests to check whether edits to REVIEW.md improve the findings from /code-review.
+
+### 技术点 / Technical points
+
+- Claude 找出曾引入缺陷、后来有修复记录的拉取请求，再选取相似且没有已知缺陷的请求作为对照。用户确认后即可保存测试集。
+  - Claude pairs changes that introduced bugs later fixed with similar changes that have no known defects. The user checks the selection before saving the test set.
+- 报告统计查出的已知缺陷数，同时记录没有已知缺陷的拉取请求平均收到多少条审查意见。
+  - The report counts known bugs caught and tracks the average number of review comments on changes with no known bugs.
+
+### 为什么重要 / Why it matters
+
+团队可以判断新规则减少漏检的同时，是否也给维护者带来了更多无关评论。
+
+Teams can check whether a new review rule catches missed bugs at the cost of more noise for maintainers.
+
+### 链接 / Links
+
+[Evidence 1](https://code.claude.com/docs/en/eval-builder)
+
+---
+
+<a id="2026-12-14-google-gemini-agent-personal-tasks"></a>
+## [Google 新版 Gemini 智能体在同一对话中管理计划和后台任务](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/)
+
+**English:** [Google’s new Gemini agent keeps plans and background tasks in one conversation](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/)
+
+- **发布 / Published:** `2026-12-14T17:00:00Z`
+- **来源 / Source:** [Google](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `personal-assistant`, `planning`, `tool-use`, `memory`, `multimodal`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+Google 开始在美国、加拿大、澳大利亚和韩国向符合条件的个人用户推送新版 Gemini 智能体。用户可在不同设备的 Agent 标签页中延续同一段对话，追问细节、调整计划和查看待办进度。
+
+Google began rolling out a personal Agent tab in Gemini to eligible users in the US, Canada, Australia and South Korea. It keeps follow-up questions, plans and pending tasks together across devices.
+
+### 技术点 / Technical points
+
+- 经用户授权连接 Gmail 和日历后，智能体能提示日程冲突或紧急邮件，并起草回复供用户审阅。
+  - With access to Gmail and Calendar, the agent can flag scheduling conflicts or urgent messages and prepare replies for review.
+- Google 还更新了移动端 Gemini Live，通过语音或摄像头交办的任务可在通话结束后继续执行，完成后会通知用户。
+  - Google also updated Gemini Live on mobile so that tasks assigned by voice or camera can continue after the call ends. Users receive a notification when the result is ready.
+
+### 为什么重要 / Why it matters
+
+用户可以在后台任务执行期间修改计划，随后回到同一段对话检查结果。
+
+Users can change a plan while related tasks run in the background and return to the same conversation to review the results.
+
+### 链接 / Links
+
+[Evidence 1](https://gemini.google/overview/agent/)
+[Discussion 1](https://news.ycombinator.com/item?id=50893169)
+
+---
+
+<a id="2026-12-14-deepseek-v41-flash-1214-computer-use"></a>
+## [DeepSeek 发布 V4.1-Flash-1214，工具调用提速，电脑操作评测得分提高](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
+
+**English:** [DeepSeek releases V4.1-Flash-1214 with faster tool use and higher computer-use scores](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
+
+- **发布 / Published:** `2026-12-14T11:39:37Z`
+- **来源 / Source:** [DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `computer-use`, `tool-use`, `coding-agents`, `benchmark`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `94/100`
+
+### 摘要 / Summary
+
+DeepSeek 公开了 V4.1-Flash-1214 权重，并同步更新网页端、应用和 API。团队称，与 1017 版相比，新版在输出长度相近的情况下通过并行调用工具缩短了等待时间。
+
+DeepSeek released the V4.1-Flash-1214 weights and updated its web, app and API services. The team reports that calling tools in parallel reduced waiting time relative to the 1017 version at similar output lengths.
+
+### 技术点 / Technical points
+
+- 据 DeepSeek 报告，在 OSWorld V2.1 的 82 项离线任务中，新版得分为 83.3，1017 版为 74.9。
+  - DeepSeek reports an OSWorld V2.1 score of 83.3 for the new model and 74.9 for the 1017 version on the 82-task offline subset.
+- Terminal-Bench 4.1 得分从 39.2 升至 61.1。DeepSeek 使用 Claude Code 评测 1214 版的编程能力。
+  - On Terminal-Bench 4.1 the reported score rose from 39.2 to 61.1. DeepSeek used Claude Code for the 1214 coding evaluations.
+
+### 为什么重要 / Why it matters
+
+开发者可以在自己的工作流程中分别检验任务完成率和工具等待时间，判断升级能否节省实际用时。
+
+Developers can compare both task completion rates and time spent waiting for tools to see whether the upgrade saves time in their own workflows.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/commit/8108c1f477ea07125394e8be834696f6f9b13cfe) · [Evidence 2](https://api-docs.deepseek.com/news/news261214/)
+[Discussion 1](https://news.ycombinator.com/item?id=50889013)
+
+---
+
+<a id="2026-12-14-inspatio-r2s2r-piper-manipulation"></a>
+## [影溯开源 InSpatio-R2S2R，在双臂 PiPER 上检验仿真策略的迁移效果](https://github.com/inspatio/InSpatio-R2S2R)
+
+**English:** [InSpatio releases R2S2R to test how simulated pick-and-place tasks transfer to PiPER arms](https://github.com/inspatio/InSpatio-R2S2R)
+
+- **发布 / Published:** `2026-12-14T09:17:27Z`
+- **来源 / Source:** [InSpatio](https://github.com/inspatio/InSpatio-R2S2R) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `sim-to-real`, `manipulation`, `simulation`, `coding-agents`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+影溯公开了工位重建、仿真示范生成和双臂 PiPER 抓放测试代码。团队在人员监督下实测了三种控制方案，均未使用目标任务的真机示范。
+
+InSpatio released code to reconstruct a workcell, generate simulated demonstrations and test pick-and-place policies on two PiPER arms. The team tested three controllers under supervision without using real demonstrations of the target task.
+
+### 技术点 / Technical points
+
+- 主训练集包含 22 种商品的 4,400 条仿真示范。团队还让基于 Qwen4-Max 的编程智能体在 MuJoCo 中编写了一套控制程序。
+  - The main training set has 4,400 simulated demonstrations across 22 products. A separate controller came from a Qwen4-Max coding agent working in MuJoCo.
+- 影溯报告，π0.5 在标准条件下抓放已见商品时，88 次试验成功 81 次。换成未见物体后，40 次试验成功 32 次。
+  - InSpatio reports that π0.5 succeeded in 81 of 88 trials with familiar products under standard conditions and 32 of 40 trials with held-out objects.
+
+### 为什么重要 / Why it matters
+
+在同一工位测试，便于比较学习型策略和智能体编写的控制程序对新物体和光照变化的适应能力。
+
+Using the same workcell makes it possible to compare how new objects and changing light affect learned policies and agent-written control code.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/inspatio/InSpatio-R2S2R/commit/1ff29e54c933f2ad3694410fbdd7e030be2dc695)
+
+---
+
+<a id="2026-12-13-robotalk-rlvr-dual-robot-coordination"></a>
+## [RoboTalk-RLVR 发布双机器人协作适配器，让机器人通过消息协商分工](https://huggingface.co/sojeongrhee/robotalk-rlvr)
+
+**English:** [RoboTalk-RLVR releases an adapter for two robots that coordinate by messaging](https://huggingface.co/sojeongrhee/robotalk-rlvr)
+
+- **发布 / Published:** `2026-12-13T15:54:56Z`
+- **来源 / Source:** [sojeongrhee](https://huggingface.co/sojeongrhee/robotalk-rlvr) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `multi-agent`, `reinforcement-learning`, `simulation`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+RoboTalk-RLVR 公开了适用于 Qwen3-VL-8B-Instruct 的 LoRA 适配器。在仿真厨房中，两台机器人各自观察摄像头画面，通过消息协商分工。
+
+RoboTalk-RLVR released a LoRA adapter for Qwen3-VL-8B-Instruct. In simulated kitchens, each robot observes its own camera feed and exchanges messages with its partner to divide the work.
+
+### 技术点 / Technical points
+
+- 训练先使用 615 条示范，再让两台 Panda 机器人进行 90 轮强化学习，由符号规则检查任务完成情况并给出奖励。
+  - Training started with 615 demonstrations. A symbolic task checker supplied rewards for 90 rounds of reinforcement learning with two Panda robots.
+- 作者让 Panda 和 GR1 在有臂展限制的条件下完成未见任务，每轮测试 200 次。强化学习后，严格成功率从 17.5% 升至 40.8%。只要有一次动作调用被拒就算失败。
+  - The author tested a Panda–GR1 pair on unseen tasks with reach limits enforced. Over 200 episodes per run, strict success rose from 17.5% to 40.8% after reinforcement learning. Any rejected action call counted as a failure.
+
+### 为什么重要 / Why it matters
+
+这项测试能检验只和同型号伙伴训练过的机器人，能否适应作业范围不同的新搭档。
+
+The test probes whether a policy trained with identical partners can adapt to a teammate with a different reach.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/sojeongrhee/robotalk-rlvr/commit/c0da4e469be33729a24b46f6ae1d7f67f5f18fba) · [Evidence 2](https://github.com/sojeongrhee/RoboTalk-RLVR)
+
+---
+
 <a id="2026-12-13-lento-10-robot-use-agent-weights"></a>
 ## [RLinf 发布机器人智能体 Lento 1.0，使用 6,584 条仿真轨迹微调](https://huggingface.co/RLinf/Lento-1.0)
 
