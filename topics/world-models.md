@@ -2,6 +2,78 @@
 
 # World models / 世界模型
 
+<a id="2026-12-14-jit-world-offscreen-dynamics"></a>
+## [JiT-World 让虚拟角色在镜头移开后继续行动](https://arxiv.org/abs/2612.22951)
+
+**English:** [JiT-World keeps characters moving beyond the camera’s view](https://arxiv.org/abs/2612.22951)
+
+- **发布 / Published:** `2026-12-14T18:59:05Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22951) · `research`
+- **分类 / Categories:** World models / 世界模型, Agents / 智能体
+- **标签 / Tags:** `interactive-simulation`, `video-generation`, `coding-agents`, `spatial-memory`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+JiT-World 结合编程智能体和流式视频模型，随用户探索逐步构建环境。即使角色离开镜头，模拟引擎也会继续更新其状态。
+
+JiT-World pairs coding agents with a streaming video model to build an environment as a user explores it. A simulation engine continues to update characters outside the camera’s field of view.
+
+### 技术点 / Technical points
+
+- 智能体用三维包围框标出物体位置，并编写控制角色行为的程序。引擎将包围框投影到当前相机画面中，引导视频生成。
+  - Agents specify object locations with 3D boxes and write programs for character behavior. The engine projects those boxes onto the current camera view to guide video generation.
+- 模型按相机位姿检索过去的片段。在作者对比的历史检索方案中，这种方法在重访同一视角的四项视觉一致性指标上均得分最高。
+  - The model retrieves previous clips by camera pose. In the authors’ tests, this method scored highest on all four measures of visual consistency when revisiting a view.
+
+### 为什么重要 / Why it matters
+
+用户转回原来的视角时，既能认出熟悉的地标，也能看到角色在这段时间里移动到了哪里。
+
+When a user turns back, the scene can retain familiar landmarks while showing where moving characters have gone.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.22951v1)
+
+---
+
+<a id="2026-12-14-mras-wm-online-push-correction"></a>
+## [MRAS-WM 用上一次推动的结果校正世界模型对下一步的预测](https://arxiv.org/abs/2612.22378)
+
+**English:** [MRAS-WM uses the last push to correct a world model’s predictions for the next one](https://arxiv.org/abs/2612.22378)
+
+- **发布 / Published:** `2026-12-14T14:46:03Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22378) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `predictive-control`, `test-time-adaptation`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+MRAS-WM 比较物体的实际位移与冻结世界模型的预测值。摩擦或负载变化时，系统用一个小型线性模型根据偏差重新排列下一步的候选动作。
+
+MRAS-WM compares where an object actually moved with where a frozen world model predicted it would go. A small linear model uses that error to update the ranking of possible next moves as friction or payload changes.
+
+### 技术点 / Technical points
+
+- 校正幅度取决于每个候选动作的接触位置。机器人只需实际推一次，就能对多个备选动作的预测结果做不同幅度的修正。
+  - The correction depends on where each candidate push would make contact. One executed push can therefore change the predicted outcomes of several alternatives by different amounts.
+- 作者在 UR3e 机械臂上进行了 80 组配对试验。以每次试验中方块对目标区域的最大覆盖率计算，平均值从原控制器的 69.6% 升至 81.1%。
+  - Across 80 paired trials on a UR3e arm, the authors report that the block covered an average of 81.1% of the target area at its best position, up from 69.6% with the original controller.
+
+### 为什么重要 / Why it matters
+
+控制器能在日常操作中适应物体滑动方式的变化，无需重新训练世界模型。
+
+The controller can adapt to changes in how objects slide during ordinary operation without retraining the world model.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.22378v1)
+
+---
+
 <a id="2026-12-14-duet-vjepa-cross-view-predictor"></a>
 ## [DUET-DINO 新增基于 V-JEPA 2 的预测器权重，支持侧视与腕部双视角规划](https://huggingface.co/UTN-AIR/DUET-DINO)
 
@@ -35,6 +107,42 @@ The two predictors let researchers test how well each encoder captures small wri
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/UTN-AIR/DUET-DINO/commit/a67efa40e65c82ced3cd5530ecb12e6b26d1af75) · [Evidence 2](https://arxiv.org/abs/2609.10506)
+
+---
+
+<a id="2026-12-14-auxgeowam-training-geometry-g1"></a>
+## [AuxGeoWAM 在训练时引入三维几何监督，提升机器人抓放成功率](https://arxiv.org/abs/2612.21728)
+
+**English:** [AuxGeoWAM uses 3D supervision during training to improve robot pick-and-place](https://arxiv.org/abs/2612.21728)
+
+- **发布 / Published:** `2026-12-14T08:15:50Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.21728) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `world-action-model`, `spatial-intelligence`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+AuxGeoWAM 让世界动作模型在训练中学习夹爪和物体的三维位置变化。作者报告，AGIBOT G1 在部署时无需深度输入，80 次试验中有 60 次将指定商品放入袋中。
+
+AuxGeoWAM trains a world action model to predict how the gripper and objects move in 3D. On an AGIBOT G1, the authors report that the robot put the requested product into a bag in 60 of 80 trials without depth input at deployment.
+
+### 技术点 / Technical points
+
+- 辅助网络读取视觉特征，对当前和未来的三维坐标图去噪，并通过梯度更新主干网络。推理时可移除这一分支。
+  - An auxiliary network learns to denoise maps of current and future 3D coordinates. It reads visual features and updates the backbone through gradients, so the team can remove it at inference.
+- 标准条件下，团队对四种商品各测试 20 次。AuxGeoWAM 的成功率为 75%，表现最好的基线 π0.5 为 52.5%。
+  - The team tested four products 20 times each under standard conditions. AuxGeoWAM succeeded in 75% of trials, compared with 52.5% for the strongest baseline, π0.5.
+
+### 为什么重要 / Why it matters
+
+即使部署时只用彩色相机获取视觉信息，训练阶段的深度测量也能帮助机器人抓取物体。
+
+Depth measurements from training can still help a robot grasp objects when it relies on color cameras for vision at runtime.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.21728v1)
 
 ---
 

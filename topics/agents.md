@@ -2,6 +2,114 @@
 
 # Agents / 智能体
 
+<a id="2026-12-15-codex-0178-multi-turn-goal-execution"></a>
+## [Codex CLI 0.178.0 会等待当前目标的后续轮次完成](https://github.com/openai/codex/releases/tag/rust-v0.178.0)
+
+**English:** [Codex CLI 0.178.0 waits for follow-up turns on active goals](https://github.com/openai/codex/releases/tag/rust-v0.178.0)
+
+- **发布 / Published:** `2026-12-15T22:13:51Z`
+- **来源 / Source:** [OpenAI](https://github.com/openai/codex/releases/tag/rust-v0.178.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `tool-use`, `observability`, `reliability`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
+
+### 摘要 / Summary
+
+OpenAI 更新了 `codex exec`。目标仍在执行时，命令会等待自动触发的后续轮次。此前，首轮结束后它可能把中间回复当作最终结果返回。
+
+OpenAI updated `codex exec` to wait for automatic follow-up turns while a goal remains active. Previously, it could return an intermediate reply as the final result after the first turn.
+
+### 技术点 / Technical points
+
+- 命令只跟踪由本次提示触发的轮次。指定输出结构的任务以及在计划模式下恢复的会话不会自动继续执行。
+  - The command follows only turns originating from the current prompt. Runs with an output schema and sessions resumed in Plan mode skip automatic continuation.
+- JSON 输出现在会逐轮报告词元用量，并记录更多工具调用、钩子提示和子智能体活动。
+  - JSON output now includes token usage for each turn and covers more tool calls, hook prompts and subagent activity.
+
+### 为什么重要 / Why it matters
+
+自动化脚本可以等到多轮任务结束再处理结果，并追踪各轮的操作与资源消耗。
+
+Scripts can wait for a multi-turn job to finish and track actions and resource use across turns.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/openai/codex/pull/66928) · [Evidence 2](https://github.com/openai/codex/pull/66906)
+
+---
+
+<a id="2026-12-15-se3-labs-robodojo-real-astra-63"></a>
+## [SE3 Labs 公开 GPT-6.3 Astra Max Fast 的 100 次真机试验记录](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot)
+
+**English:** [SE3 Labs releases 100 real robot trials of GPT-6.3 Astra Max Fast](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot)
+
+- **发布 / Published:** `2026-12-15T19:28:04Z`
+- **来源 / Source:** [SE3 Labs](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `benchmark`, `dataset`, `bimanual-manipulation`, `zero-shot`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+SE3 Labs 公开了 GPT-6.3 Astra Max Fast 在 RoboDojo Real 中操控 YAM 双臂机器人的 22.9 小时零样本试验记录。100 次试验中有 58 次完成全部步骤，数据集也保留了失败记录。
+
+SE3 Labs published 22.9 hours of zero-shot trials on a dual-arm YAM robot for RoboDojo Real. GPT-6.3 Astra Max Fast completed 58 of 100 trials, and the dataset retains the failed attempts.
+
+### 技术点 / Technical points
+
+- 10 项任务各测试 10 次，每次限时 15 分钟。按阶段目标计分，未完成的任务也可获得部分分数，平均得分为 77.55 分，满分 100 分。
+  - Each of the ten tasks had ten trials with a 15-minute limit per trial. The mean milestone score was 77.55 out of 100, with partial credit for unfinished tasks.
+- LeRobot v3.0 文件将机械臂状态和动作与俯视、腕部相机视频对齐。每次试验还记录得分、是否成功以及结束原因。
+  - The LeRobot v3.0 files pair arm states and actions with overhead and wrist-camera video. Per-episode metadata records the score, success flag and reason the trial ended.
+
+### 为什么重要 / Why it matters
+
+研究人员可以回放只完成了部分目标的试验，定位机器人在哪一步遇到困难。
+
+Researchers can replay partially successful attempts to see where the robot stopped making progress.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot/commit/f5ca6be279bc713afa8a42fe2263c0ffa5c4b901) · [Evidence 2](https://se3labs.ai/benchmark/)
+
+---
+
+<a id="2026-12-15-github-copilot-fusion-energy-estimates"></a>
+## [GitHub 估算编程智能体在 Terminal-Bench 4.1 上的单次任务能耗](https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/)
+
+**English:** [GitHub estimates the energy used by coding agents on Terminal-Bench 4.1](https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/)
+
+- **发布 / Published:** `2026-12-15T16:00:00Z`
+- **来源 / Source:** [GitHub](https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `benchmark`, `model-routing`, `energy-efficiency`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `76/100`
+
+### 摘要 / Summary
+
+GitHub 与微软 AI for Good 实验室估算，在 Terminal-Bench 4.1 上，Copilot Fusion Max 每次尝试平均耗电 471 瓦时，搭配 Opus 5.5 Max 的 Claude Code 约为 800 瓦时，前者低约 41%。
+
+GitHub and Microsoft’s AI for Good Lab estimate that Copilot Fusion Max used 471 Wh per attempt on Terminal-Bench 4.1, about 41% less than the 800 Wh estimate for Claude Code with Opus 5.5 Max.
+
+### 技术点 / Technical points
+
+- 两种配置各执行 66 项任务，每项重复 5 次。在各自的 330 次尝试中，Copilot Fusion Max 成功 235 次，Claude Code 成功 217 次。平均能耗包含失败的尝试。
+  - Each configuration ran 66 tasks five times. Copilot Fusion Max succeeded in 235 of 330 attempts and Claude Code in 217. Energy averages include failed attempts.
+- 研究人员结合词元用量和同类模型部署的能耗数据进行估算，未直接测量两项服务的用电量。
+  - The researchers combined token counts with energy profiles from comparable model deployments. They did not directly meter the two services.
+
+### 为什么重要 / Why it matters
+
+这项比较计入了 Fusion 调用的所有模型的开销，包括复核其他模型草稿所消耗的电量。
+
+The comparison accounts for the work of every model that Fusion calls, including those that review another model’s draft.
+
+### 链接 / Links
+
+[Discussion 1](https://news.ycombinator.com/item?id=50911931)
+
+---
+
 <a id="2026-12-14-langgraph-checkpoint-440-transcripts"></a>
 ## [LangGraph Checkpoint 4.4.0 支持以追加方式保存智能体对话历史](https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0)
 
@@ -71,6 +179,186 @@ Teams can check whether a new review rule catches missed bugs at the cost of mor
 ### 链接 / Links
 
 [Evidence 1](https://code.claude.com/docs/en/eval-builder)
+
+---
+
+<a id="2026-12-14-atomharness-robot-action-recovery"></a>
+## [AtomHarness 将机器人对语言模型的调用集中在规划和失败恢复上](https://arxiv.org/abs/2612.22959)
+
+**English:** [AtomHarness reserves language model calls for robot planning and recovery](https://arxiv.org/abs/2612.22959)
+
+- **发布 / Published:** `2026-12-14T18:59:36Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22959) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `vla`, `manipulation`, `planning`, `error-recovery`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+AtomHarness 把操作任务拆成一系列结果可验证的短动作。语言模型先安排执行顺序，随后只在动作失败时重新介入。
+
+AtomHarness breaks manipulation tasks into short actions whose outcomes the robot can check. A language model plans the sequence, then steps back in when an action fails.
+
+### 技术点 / Technical points
+
+- 系统把每个动作交给预先编写的运动程序或参数冻结的视觉语言动作模型。作者报告，在 LIBERO-PRO 上，组合方案的成功率为 92%，单用 π0.5 时为 44%。
+  - Each action goes to a programmed motion routine or a frozen vision-language-action model. On LIBERO-PRO, the authors report a 92% success rate with this combination versus 44% for π0.5 alone.
+- 在同一仿真基准上，AtomHarness 每回合平均调用语言模型 3.4 次，约为 Harness VLA 所报告调用次数的七分之一。
+  - On the same simulation benchmark, AtomHarness averaged 3.4 language model calls per episode, about one seventh of the count reported for Harness VLA.
+
+### 为什么重要 / Why it matters
+
+逐个检查动作结果，让机器人能在长任务中判断何时需要语言模型协助。
+
+Checking the outcome of each motion gives a robot a way to request help selectively during a long task.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.22959v1)
+
+---
+
+<a id="2026-12-14-jit-world-offscreen-dynamics"></a>
+## [JiT-World 让虚拟角色在镜头移开后继续行动](https://arxiv.org/abs/2612.22951)
+
+**English:** [JiT-World keeps characters moving beyond the camera’s view](https://arxiv.org/abs/2612.22951)
+
+- **发布 / Published:** `2026-12-14T18:59:05Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22951) · `research`
+- **分类 / Categories:** World models / 世界模型, Agents / 智能体
+- **标签 / Tags:** `interactive-simulation`, `video-generation`, `coding-agents`, `spatial-memory`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+JiT-World 结合编程智能体和流式视频模型，随用户探索逐步构建环境。即使角色离开镜头，模拟引擎也会继续更新其状态。
+
+JiT-World pairs coding agents with a streaming video model to build an environment as a user explores it. A simulation engine continues to update characters outside the camera’s field of view.
+
+### 技术点 / Technical points
+
+- 智能体用三维包围框标出物体位置，并编写控制角色行为的程序。引擎将包围框投影到当前相机画面中，引导视频生成。
+  - Agents specify object locations with 3D boxes and write programs for character behavior. The engine projects those boxes onto the current camera view to guide video generation.
+- 模型按相机位姿检索过去的片段。在作者对比的历史检索方案中，这种方法在重访同一视角的四项视觉一致性指标上均得分最高。
+  - The model retrieves previous clips by camera pose. In the authors’ tests, this method scored highest on all four measures of visual consistency when revisiting a view.
+
+### 为什么重要 / Why it matters
+
+用户转回原来的视角时，既能认出熟悉的地标，也能看到角色在这段时间里移动到了哪里。
+
+When a user turns back, the scene can retain familiar landmarks while showing where moving characters have gone.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.22951v1)
+
+---
+
+<a id="2026-12-14-zevo-multi-agent-training-experiments"></a>
+## [Zevo 让多个智能体协作开展多轮语言模型训练实验](https://arxiv.org/abs/2612.22933)
+
+**English:** [Zevo coordinates agents across repeated rounds of language model training](https://arxiv.org/abs/2612.22933)
+
+- **发布 / Published:** `2026-12-14T18:57:06Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22933) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `autonomous-research`, `evaluation`, `model-training`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+Zevo 将训练和评测工作分配给专门的智能体。协调智能体根据验证结果选择下一轮实验方案、决定从哪个检查点继续训练，并判断何时停止。
+
+Zevo assigns training and evaluation work to specialist agents. A coordinator uses validation results to decide what to try next, which checkpoint to continue from and when to stop.
+
+### 技术点 / Technical points
+
+- ZevoBench 将用于反馈的 21 个验证集与 29 个留出测试集分开。作者在 14 次实验中共进行了 139 轮训练。
+  - ZevoBench separates 21 validation sets used for feedback from 29 held-out test sets. The authors ran 139 training iterations across 14 experiments.
+- 在留出测试集上，按验证表现选出的模型平均比人工训练的参考模型高 4.57 个百分点。每次实验均未预设固定算力预算。
+  - On held-out tests, the selected models averaged 4.57 percentage points above the human-trained references. The experiments had no fixed compute budget per run.
+
+### 为什么重要 / Why it matters
+
+独立测试能检验智能体在连续多轮实验中选出的改动，能否在未见过的样本上带来提升。
+
+The separate tests let researchers check whether changes chosen during a long sequence of experiments also help on unseen examples.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.22933v1)
+
+---
+
+<a id="2026-12-14-constructionbench-team-scaling"></a>
+## [ConstructionBench 用拼图和积木测试增加智能体能节省多少时间](https://arxiv.org/abs/2612.22831)
+
+**English:** [ConstructionBench measures when adding agents speeds up a shared build](https://arxiv.org/abs/2612.22831)
+
+- **发布 / Published:** `2026-12-14T18:10:32Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22831) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `benchmark`, `coordination`, `spatial-reasoning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+ConstructionBench 让多个智能体在同一张虚拟桌面上拼图或搭建立体积木。每个智能体按自己的节奏行动，既能并行分工，也可能互相干扰。
+
+ConstructionBench asks agents to assemble jigsaw puzzles and 3D brick structures on a shared virtual table. Each agent acts on its own schedule, so teammates can work in parallel or get in one another’s way.
+
+### 技术点 / Technical points
+
+- 作者测量了正确放好一半拼图块所需的时间。团队从 1 个智能体增至 2 个时，中位加速比为 1.69 倍，从 16 个增至 32 个时降至 1.22 倍。
+  - The authors timed how long teams took to place half the puzzle pieces correctly. The median speedup was 1.69× going from one agent to two, falling to 1.22× going from 16 to 32.
+- 需要合力搬运的重积木会拖慢搭建进度。与单个智能体能搬动所有积木的任务相比，这类任务更能从团队扩容中受益。
+  - Heavy bricks that required joint lifting slowed construction, but larger teams helped more on those builds than on versions where one agent could lift every brick.
+
+### 为什么重要 / Why it matters
+
+开发者可以根据任务规模和需要协作完成的动作，决定同时运行多少个智能体。
+
+Task size and the need for joint actions give developers concrete criteria for choosing how many agents to run.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.22831v1) · [Evidence 2](https://github.com/addisonwu05/ConstructionCollabBench)
+
+---
+
+<a id="2026-12-14-openai-skydive-macos"></a>
+## [OpenAI 在 macOS 版 ChatGPT 中推出实时桌面操作功能 Skydive](https://openai.com/index/meet-skydive/)
+
+**English:** [OpenAI brings live desktop control to ChatGPT for macOS with Skydive](https://openai.com/index/meet-skydive/)
+
+- **发布 / Published:** `2026-12-14T18:00:00Z`
+- **来源 / Source:** [OpenAI](https://openai.com/index/meet-skydive/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `computer-use`, `multimodal`, `real-time`, `human-agent-interaction`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+OpenAI 开始向符合条件的 Pro 和 Business Premium 用户推送 Skydive。用户可以用语音或文字下达指令，观看 ChatGPT 跨 Mac 应用操作，并随时调整任务。
+
+OpenAI began rolling out Skydive to eligible Pro and Business Premium users. People can give instructions by voice or text, watch ChatGPT work across Mac apps and redirect it mid-task.
+
+### 技术点 / Technical points
+
+- 模型持续接收桌面视频流，在点击和输入过程中也能看到画面变化。用户移动鼠标就能接管操作。
+  - The model receives a continuous desktop video stream, including during clicks and typing. Users can take control by moving the mouse.
+- 在 OpenAI 使用 GPT-6.1 Terra 进行的 OSWorld 2.1 测试中，Skydive 每项任务耗时约 2 分钟，原有界面约为 11 分钟，两者准确率相近。
+  - In OpenAI’s OSWorld 2.1 tests with GPT-6.1 Terra, Skydive took about two minutes per task versus eleven for the previous interface, with similar accuracy.
+
+### 为什么重要 / Why it matters
+
+持续的画面反馈缩短了应用界面发生变化到智能体做出响应之间的等待时间。
+
+Continuous screen feedback shortens the delay between an app changing and the agent acting on what it sees.
+
+### 链接 / Links
+
+[Evidence 1](https://openai.com/news/rss.xml)
 
 ---
 

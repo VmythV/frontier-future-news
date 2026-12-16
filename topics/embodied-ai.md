@@ -2,6 +2,114 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-15-se3-labs-robodojo-real-astra-63"></a>
+## [SE3 Labs 公开 GPT-6.3 Astra Max Fast 的 100 次真机试验记录](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot)
+
+**English:** [SE3 Labs releases 100 real robot trials of GPT-6.3 Astra Max Fast](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot)
+
+- **发布 / Published:** `2026-12-15T19:28:04Z`
+- **来源 / Source:** [SE3 Labs](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `benchmark`, `dataset`, `bimanual-manipulation`, `zero-shot`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+SE3 Labs 公开了 GPT-6.3 Astra Max Fast 在 RoboDojo Real 中操控 YAM 双臂机器人的 22.9 小时零样本试验记录。100 次试验中有 58 次完成全部步骤，数据集也保留了失败记录。
+
+SE3 Labs published 22.9 hours of zero-shot trials on a dual-arm YAM robot for RoboDojo Real. GPT-6.3 Astra Max Fast completed 58 of 100 trials, and the dataset retains the failed attempts.
+
+### 技术点 / Technical points
+
+- 10 项任务各测试 10 次，每次限时 15 分钟。按阶段目标计分，未完成的任务也可获得部分分数，平均得分为 77.55 分，满分 100 分。
+  - Each of the ten tasks had ten trials with a 15-minute limit per trial. The mean milestone score was 77.55 out of 100, with partial credit for unfinished tasks.
+- LeRobot v3.0 文件将机械臂状态和动作与俯视、腕部相机视频对齐。每次试验还记录得分、是否成功以及结束原因。
+  - The LeRobot v3.0 files pair arm states and actions with overhead and wrist-camera video. Per-episode metadata records the score, success flag and reason the trial ended.
+
+### 为什么重要 / Why it matters
+
+研究人员可以回放只完成了部分目标的试验，定位机器人在哪一步遇到困难。
+
+Researchers can replay partially successful attempts to see where the robot stopped making progress.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot/commit/f5ca6be279bc713afa8a42fe2263c0ffa5c4b901) · [Evidence 2](https://se3labs.ai/benchmark/)
+
+---
+
+<a id="2026-12-14-atomharness-robot-action-recovery"></a>
+## [AtomHarness 将机器人对语言模型的调用集中在规划和失败恢复上](https://arxiv.org/abs/2612.22959)
+
+**English:** [AtomHarness reserves language model calls for robot planning and recovery](https://arxiv.org/abs/2612.22959)
+
+- **发布 / Published:** `2026-12-14T18:59:36Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22959) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `vla`, `manipulation`, `planning`, `error-recovery`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+AtomHarness 把操作任务拆成一系列结果可验证的短动作。语言模型先安排执行顺序，随后只在动作失败时重新介入。
+
+AtomHarness breaks manipulation tasks into short actions whose outcomes the robot can check. A language model plans the sequence, then steps back in when an action fails.
+
+### 技术点 / Technical points
+
+- 系统把每个动作交给预先编写的运动程序或参数冻结的视觉语言动作模型。作者报告，在 LIBERO-PRO 上，组合方案的成功率为 92%，单用 π0.5 时为 44%。
+  - Each action goes to a programmed motion routine or a frozen vision-language-action model. On LIBERO-PRO, the authors report a 92% success rate with this combination versus 44% for π0.5 alone.
+- 在同一仿真基准上，AtomHarness 每回合平均调用语言模型 3.4 次，约为 Harness VLA 所报告调用次数的七分之一。
+  - On the same simulation benchmark, AtomHarness averaged 3.4 language model calls per episode, about one seventh of the count reported for Harness VLA.
+
+### 为什么重要 / Why it matters
+
+逐个检查动作结果，让机器人能在长任务中判断何时需要语言模型协助。
+
+Checking the outcome of each motion gives a robot a way to request help selectively during a long task.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.22959v1)
+
+---
+
+<a id="2026-12-14-mras-wm-online-push-correction"></a>
+## [MRAS-WM 用上一次推动的结果校正世界模型对下一步的预测](https://arxiv.org/abs/2612.22378)
+
+**English:** [MRAS-WM uses the last push to correct a world model’s predictions for the next one](https://arxiv.org/abs/2612.22378)
+
+- **发布 / Published:** `2026-12-14T14:46:03Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22378) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `predictive-control`, `test-time-adaptation`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+MRAS-WM 比较物体的实际位移与冻结世界模型的预测值。摩擦或负载变化时，系统用一个小型线性模型根据偏差重新排列下一步的候选动作。
+
+MRAS-WM compares where an object actually moved with where a frozen world model predicted it would go. A small linear model uses that error to update the ranking of possible next moves as friction or payload changes.
+
+### 技术点 / Technical points
+
+- 校正幅度取决于每个候选动作的接触位置。机器人只需实际推一次，就能对多个备选动作的预测结果做不同幅度的修正。
+  - The correction depends on where each candidate push would make contact. One executed push can therefore change the predicted outcomes of several alternatives by different amounts.
+- 作者在 UR3e 机械臂上进行了 80 组配对试验。以每次试验中方块对目标区域的最大覆盖率计算，平均值从原控制器的 69.6% 升至 81.1%。
+  - Across 80 paired trials on a UR3e arm, the authors report that the block covered an average of 81.1% of the target area at its best position, up from 69.6% with the original controller.
+
+### 为什么重要 / Why it matters
+
+控制器能在日常操作中适应物体滑动方式的变化，无需重新训练世界模型。
+
+The controller can adapt to changes in how objects slide during ordinary operation without retraining the world model.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.22378v1)
+
+---
+
 <a id="2026-12-14-duet-vjepa-cross-view-predictor"></a>
 ## [DUET-DINO 新增基于 V-JEPA 2 的预测器权重，支持侧视与腕部双视角规划](https://huggingface.co/UTN-AIR/DUET-DINO)
 
@@ -107,6 +215,42 @@ The task breakdown shows how much more often this policy fails on extended seque
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/bolwang/Riemann-RUA-27B/commit/8fb322cfe23f27754e1f71279ad2d887fe9d8c0e) · [Evidence 2](https://github.com/bl-wang1/Riemann-RUA)
+
+---
+
+<a id="2026-12-14-auxgeowam-training-geometry-g1"></a>
+## [AuxGeoWAM 在训练时引入三维几何监督，提升机器人抓放成功率](https://arxiv.org/abs/2612.21728)
+
+**English:** [AuxGeoWAM uses 3D supervision during training to improve robot pick-and-place](https://arxiv.org/abs/2612.21728)
+
+- **发布 / Published:** `2026-12-14T08:15:50Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.21728) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `world-action-model`, `spatial-intelligence`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+AuxGeoWAM 让世界动作模型在训练中学习夹爪和物体的三维位置变化。作者报告，AGIBOT G1 在部署时无需深度输入，80 次试验中有 60 次将指定商品放入袋中。
+
+AuxGeoWAM trains a world action model to predict how the gripper and objects move in 3D. On an AGIBOT G1, the authors report that the robot put the requested product into a bag in 60 of 80 trials without depth input at deployment.
+
+### 技术点 / Technical points
+
+- 辅助网络读取视觉特征，对当前和未来的三维坐标图去噪，并通过梯度更新主干网络。推理时可移除这一分支。
+  - An auxiliary network learns to denoise maps of current and future 3D coordinates. It reads visual features and updates the backbone through gradients, so the team can remove it at inference.
+- 标准条件下，团队对四种商品各测试 20 次。AuxGeoWAM 的成功率为 75%，表现最好的基线 π0.5 为 52.5%。
+  - The team tested four products 20 times each under standard conditions. AuxGeoWAM succeeded in 75% of trials, compared with 52.5% for the strongest baseline, π0.5.
+
+### 为什么重要 / Why it matters
+
+即使部署时只用彩色相机获取视觉信息，训练阶段的深度测量也能帮助机器人抓取物体。
+
+Depth measurements from training can still help a robot grasp objects when it relies on color cameras for vision at runtime.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.21728v1)
 
 ---
 

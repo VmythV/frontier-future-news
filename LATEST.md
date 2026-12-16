@@ -2,6 +2,114 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-15-codex-0178-multi-turn-goal-execution"></a>
+## [Codex CLI 0.178.0 会等待当前目标的后续轮次完成](https://github.com/openai/codex/releases/tag/rust-v0.178.0)
+
+**English:** [Codex CLI 0.178.0 waits for follow-up turns on active goals](https://github.com/openai/codex/releases/tag/rust-v0.178.0)
+
+- **发布 / Published:** `2026-12-15T22:13:51Z`
+- **来源 / Source:** [OpenAI](https://github.com/openai/codex/releases/tag/rust-v0.178.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `tool-use`, `observability`, `reliability`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
+
+### 摘要 / Summary
+
+OpenAI 更新了 `codex exec`。目标仍在执行时，命令会等待自动触发的后续轮次。此前，首轮结束后它可能把中间回复当作最终结果返回。
+
+OpenAI updated `codex exec` to wait for automatic follow-up turns while a goal remains active. Previously, it could return an intermediate reply as the final result after the first turn.
+
+### 技术点 / Technical points
+
+- 命令只跟踪由本次提示触发的轮次。指定输出结构的任务以及在计划模式下恢复的会话不会自动继续执行。
+  - The command follows only turns originating from the current prompt. Runs with an output schema and sessions resumed in Plan mode skip automatic continuation.
+- JSON 输出现在会逐轮报告词元用量，并记录更多工具调用、钩子提示和子智能体活动。
+  - JSON output now includes token usage for each turn and covers more tool calls, hook prompts and subagent activity.
+
+### 为什么重要 / Why it matters
+
+自动化脚本可以等到多轮任务结束再处理结果，并追踪各轮的操作与资源消耗。
+
+Scripts can wait for a multi-turn job to finish and track actions and resource use across turns.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/openai/codex/pull/66928) · [Evidence 2](https://github.com/openai/codex/pull/66906)
+
+---
+
+<a id="2026-12-15-se3-labs-robodojo-real-astra-63"></a>
+## [SE3 Labs 公开 GPT-6.3 Astra Max Fast 的 100 次真机试验记录](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot)
+
+**English:** [SE3 Labs releases 100 real robot trials of GPT-6.3 Astra Max Fast](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot)
+
+- **发布 / Published:** `2026-12-15T19:28:04Z`
+- **来源 / Source:** [SE3 Labs](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `benchmark`, `dataset`, `bimanual-manipulation`, `zero-shot`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+SE3 Labs 公开了 GPT-6.3 Astra Max Fast 在 RoboDojo Real 中操控 YAM 双臂机器人的 22.9 小时零样本试验记录。100 次试验中有 58 次完成全部步骤，数据集也保留了失败记录。
+
+SE3 Labs published 22.9 hours of zero-shot trials on a dual-arm YAM robot for RoboDojo Real. GPT-6.3 Astra Max Fast completed 58 of 100 trials, and the dataset retains the failed attempts.
+
+### 技术点 / Technical points
+
+- 10 项任务各测试 10 次，每次限时 15 分钟。按阶段目标计分，未完成的任务也可获得部分分数，平均得分为 77.55 分，满分 100 分。
+  - Each of the ten tasks had ten trials with a 15-minute limit per trial. The mean milestone score was 77.55 out of 100, with partial credit for unfinished tasks.
+- LeRobot v3.0 文件将机械臂状态和动作与俯视、腕部相机视频对齐。每次试验还记录得分、是否成功以及结束原因。
+  - The LeRobot v3.0 files pair arm states and actions with overhead and wrist-camera video. Per-episode metadata records the score, success flag and reason the trial ended.
+
+### 为什么重要 / Why it matters
+
+研究人员可以回放只完成了部分目标的试验，定位机器人在哪一步遇到困难。
+
+Researchers can replay partially successful attempts to see where the robot stopped making progress.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot/commit/f5ca6be279bc713afa8a42fe2263c0ffa5c4b901) · [Evidence 2](https://se3labs.ai/benchmark/)
+
+---
+
+<a id="2026-12-15-github-copilot-fusion-energy-estimates"></a>
+## [GitHub 估算编程智能体在 Terminal-Bench 4.1 上的单次任务能耗](https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/)
+
+**English:** [GitHub estimates the energy used by coding agents on Terminal-Bench 4.1](https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/)
+
+- **发布 / Published:** `2026-12-15T16:00:00Z`
+- **来源 / Source:** [GitHub](https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `benchmark`, `model-routing`, `energy-efficiency`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `76/100`
+
+### 摘要 / Summary
+
+GitHub 与微软 AI for Good 实验室估算，在 Terminal-Bench 4.1 上，Copilot Fusion Max 每次尝试平均耗电 471 瓦时，搭配 Opus 5.5 Max 的 Claude Code 约为 800 瓦时，前者低约 41%。
+
+GitHub and Microsoft’s AI for Good Lab estimate that Copilot Fusion Max used 471 Wh per attempt on Terminal-Bench 4.1, about 41% less than the 800 Wh estimate for Claude Code with Opus 5.5 Max.
+
+### 技术点 / Technical points
+
+- 两种配置各执行 66 项任务，每项重复 5 次。在各自的 330 次尝试中，Copilot Fusion Max 成功 235 次，Claude Code 成功 217 次。平均能耗包含失败的尝试。
+  - Each configuration ran 66 tasks five times. Copilot Fusion Max succeeded in 235 of 330 attempts and Claude Code in 217. Energy averages include failed attempts.
+- 研究人员结合词元用量和同类模型部署的能耗数据进行估算，未直接测量两项服务的用电量。
+  - The researchers combined token counts with energy profiles from comparable model deployments. They did not directly meter the two services.
+
+### 为什么重要 / Why it matters
+
+这项比较计入了 Fusion 调用的所有模型的开销，包括复核其他模型草稿所消耗的电量。
+
+The comparison accounts for the work of every model that Fusion calls, including those that review another model’s draft.
+
+### 链接 / Links
+
+[Discussion 1](https://news.ycombinator.com/item?id=50911931)
+
+---
+
 <a id="2026-12-14-langgraph-checkpoint-440-transcripts"></a>
 ## [LangGraph Checkpoint 4.4.0 支持以追加方式保存智能体对话历史](https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0)
 
@@ -74,6 +182,186 @@ Teams can check whether a new review rule catches missed bugs at the cost of mor
 
 ---
 
+<a id="2026-12-14-atomharness-robot-action-recovery"></a>
+## [AtomHarness 将机器人对语言模型的调用集中在规划和失败恢复上](https://arxiv.org/abs/2612.22959)
+
+**English:** [AtomHarness reserves language model calls for robot planning and recovery](https://arxiv.org/abs/2612.22959)
+
+- **发布 / Published:** `2026-12-14T18:59:36Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22959) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `vla`, `manipulation`, `planning`, `error-recovery`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+AtomHarness 把操作任务拆成一系列结果可验证的短动作。语言模型先安排执行顺序，随后只在动作失败时重新介入。
+
+AtomHarness breaks manipulation tasks into short actions whose outcomes the robot can check. A language model plans the sequence, then steps back in when an action fails.
+
+### 技术点 / Technical points
+
+- 系统把每个动作交给预先编写的运动程序或参数冻结的视觉语言动作模型。作者报告，在 LIBERO-PRO 上，组合方案的成功率为 92%，单用 π0.5 时为 44%。
+  - Each action goes to a programmed motion routine or a frozen vision-language-action model. On LIBERO-PRO, the authors report a 92% success rate with this combination versus 44% for π0.5 alone.
+- 在同一仿真基准上，AtomHarness 每回合平均调用语言模型 3.4 次，约为 Harness VLA 所报告调用次数的七分之一。
+  - On the same simulation benchmark, AtomHarness averaged 3.4 language model calls per episode, about one seventh of the count reported for Harness VLA.
+
+### 为什么重要 / Why it matters
+
+逐个检查动作结果，让机器人能在长任务中判断何时需要语言模型协助。
+
+Checking the outcome of each motion gives a robot a way to request help selectively during a long task.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.22959v1)
+
+---
+
+<a id="2026-12-14-jit-world-offscreen-dynamics"></a>
+## [JiT-World 让虚拟角色在镜头移开后继续行动](https://arxiv.org/abs/2612.22951)
+
+**English:** [JiT-World keeps characters moving beyond the camera’s view](https://arxiv.org/abs/2612.22951)
+
+- **发布 / Published:** `2026-12-14T18:59:05Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22951) · `research`
+- **分类 / Categories:** World models / 世界模型, Agents / 智能体
+- **标签 / Tags:** `interactive-simulation`, `video-generation`, `coding-agents`, `spatial-memory`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+JiT-World 结合编程智能体和流式视频模型，随用户探索逐步构建环境。即使角色离开镜头，模拟引擎也会继续更新其状态。
+
+JiT-World pairs coding agents with a streaming video model to build an environment as a user explores it. A simulation engine continues to update characters outside the camera’s field of view.
+
+### 技术点 / Technical points
+
+- 智能体用三维包围框标出物体位置，并编写控制角色行为的程序。引擎将包围框投影到当前相机画面中，引导视频生成。
+  - Agents specify object locations with 3D boxes and write programs for character behavior. The engine projects those boxes onto the current camera view to guide video generation.
+- 模型按相机位姿检索过去的片段。在作者对比的历史检索方案中，这种方法在重访同一视角的四项视觉一致性指标上均得分最高。
+  - The model retrieves previous clips by camera pose. In the authors’ tests, this method scored highest on all four measures of visual consistency when revisiting a view.
+
+### 为什么重要 / Why it matters
+
+用户转回原来的视角时，既能认出熟悉的地标，也能看到角色在这段时间里移动到了哪里。
+
+When a user turns back, the scene can retain familiar landmarks while showing where moving characters have gone.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.22951v1)
+
+---
+
+<a id="2026-12-14-zevo-multi-agent-training-experiments"></a>
+## [Zevo 让多个智能体协作开展多轮语言模型训练实验](https://arxiv.org/abs/2612.22933)
+
+**English:** [Zevo coordinates agents across repeated rounds of language model training](https://arxiv.org/abs/2612.22933)
+
+- **发布 / Published:** `2026-12-14T18:57:06Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22933) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `autonomous-research`, `evaluation`, `model-training`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+Zevo 将训练和评测工作分配给专门的智能体。协调智能体根据验证结果选择下一轮实验方案、决定从哪个检查点继续训练，并判断何时停止。
+
+Zevo assigns training and evaluation work to specialist agents. A coordinator uses validation results to decide what to try next, which checkpoint to continue from and when to stop.
+
+### 技术点 / Technical points
+
+- ZevoBench 将用于反馈的 21 个验证集与 29 个留出测试集分开。作者在 14 次实验中共进行了 139 轮训练。
+  - ZevoBench separates 21 validation sets used for feedback from 29 held-out test sets. The authors ran 139 training iterations across 14 experiments.
+- 在留出测试集上，按验证表现选出的模型平均比人工训练的参考模型高 4.57 个百分点。每次实验均未预设固定算力预算。
+  - On held-out tests, the selected models averaged 4.57 percentage points above the human-trained references. The experiments had no fixed compute budget per run.
+
+### 为什么重要 / Why it matters
+
+独立测试能检验智能体在连续多轮实验中选出的改动，能否在未见过的样本上带来提升。
+
+The separate tests let researchers check whether changes chosen during a long sequence of experiments also help on unseen examples.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.22933v1)
+
+---
+
+<a id="2026-12-14-constructionbench-team-scaling"></a>
+## [ConstructionBench 用拼图和积木测试增加智能体能节省多少时间](https://arxiv.org/abs/2612.22831)
+
+**English:** [ConstructionBench measures when adding agents speeds up a shared build](https://arxiv.org/abs/2612.22831)
+
+- **发布 / Published:** `2026-12-14T18:10:32Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22831) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `benchmark`, `coordination`, `spatial-reasoning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+ConstructionBench 让多个智能体在同一张虚拟桌面上拼图或搭建立体积木。每个智能体按自己的节奏行动，既能并行分工，也可能互相干扰。
+
+ConstructionBench asks agents to assemble jigsaw puzzles and 3D brick structures on a shared virtual table. Each agent acts on its own schedule, so teammates can work in parallel or get in one another’s way.
+
+### 技术点 / Technical points
+
+- 作者测量了正确放好一半拼图块所需的时间。团队从 1 个智能体增至 2 个时，中位加速比为 1.69 倍，从 16 个增至 32 个时降至 1.22 倍。
+  - The authors timed how long teams took to place half the puzzle pieces correctly. The median speedup was 1.69× going from one agent to two, falling to 1.22× going from 16 to 32.
+- 需要合力搬运的重积木会拖慢搭建进度。与单个智能体能搬动所有积木的任务相比，这类任务更能从团队扩容中受益。
+  - Heavy bricks that required joint lifting slowed construction, but larger teams helped more on those builds than on versions where one agent could lift every brick.
+
+### 为什么重要 / Why it matters
+
+开发者可以根据任务规模和需要协作完成的动作，决定同时运行多少个智能体。
+
+Task size and the need for joint actions give developers concrete criteria for choosing how many agents to run.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.22831v1) · [Evidence 2](https://github.com/addisonwu05/ConstructionCollabBench)
+
+---
+
+<a id="2026-12-14-openai-skydive-macos"></a>
+## [OpenAI 在 macOS 版 ChatGPT 中推出实时桌面操作功能 Skydive](https://openai.com/index/meet-skydive/)
+
+**English:** [OpenAI brings live desktop control to ChatGPT for macOS with Skydive](https://openai.com/index/meet-skydive/)
+
+- **发布 / Published:** `2026-12-14T18:00:00Z`
+- **来源 / Source:** [OpenAI](https://openai.com/index/meet-skydive/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `computer-use`, `multimodal`, `real-time`, `human-agent-interaction`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+OpenAI 开始向符合条件的 Pro 和 Business Premium 用户推送 Skydive。用户可以用语音或文字下达指令，观看 ChatGPT 跨 Mac 应用操作，并随时调整任务。
+
+OpenAI began rolling out Skydive to eligible Pro and Business Premium users. People can give instructions by voice or text, watch ChatGPT work across Mac apps and redirect it mid-task.
+
+### 技术点 / Technical points
+
+- 模型持续接收桌面视频流，在点击和输入过程中也能看到画面变化。用户移动鼠标就能接管操作。
+  - The model receives a continuous desktop video stream, including during clicks and typing. Users can take control by moving the mouse.
+- 在 OpenAI 使用 GPT-6.1 Terra 进行的 OSWorld 2.1 测试中，Skydive 每项任务耗时约 2 分钟，原有界面约为 11 分钟，两者准确率相近。
+  - In OpenAI’s OSWorld 2.1 tests with GPT-6.1 Terra, Skydive took about two minutes per task versus eleven for the previous interface, with similar accuracy.
+
+### 为什么重要 / Why it matters
+
+持续的画面反馈缩短了应用界面发生变化到智能体做出响应之间的等待时间。
+
+Continuous screen feedback shortens the delay between an app changing and the agent acting on what it sees.
+
+### 链接 / Links
+
+[Evidence 1](https://openai.com/news/rss.xml)
+
+---
+
 <a id="2026-12-14-google-gemini-agent-personal-tasks"></a>
 ## [Google 新版 Gemini 智能体在同一对话中管理计划和后台任务](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/)
 
@@ -108,6 +396,42 @@ Users can change a plan while related tasks run in the background and return to 
 
 [Evidence 1](https://gemini.google/overview/agent/)
 [Discussion 1](https://news.ycombinator.com/item?id=50893169)
+
+---
+
+<a id="2026-12-14-mras-wm-online-push-correction"></a>
+## [MRAS-WM 用上一次推动的结果校正世界模型对下一步的预测](https://arxiv.org/abs/2612.22378)
+
+**English:** [MRAS-WM uses the last push to correct a world model’s predictions for the next one](https://arxiv.org/abs/2612.22378)
+
+- **发布 / Published:** `2026-12-14T14:46:03Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22378) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `predictive-control`, `test-time-adaptation`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+MRAS-WM 比较物体的实际位移与冻结世界模型的预测值。摩擦或负载变化时，系统用一个小型线性模型根据偏差重新排列下一步的候选动作。
+
+MRAS-WM compares where an object actually moved with where a frozen world model predicted it would go. A small linear model uses that error to update the ranking of possible next moves as friction or payload changes.
+
+### 技术点 / Technical points
+
+- 校正幅度取决于每个候选动作的接触位置。机器人只需实际推一次，就能对多个备选动作的预测结果做不同幅度的修正。
+  - The correction depends on where each candidate push would make contact. One executed push can therefore change the predicted outcomes of several alternatives by different amounts.
+- 作者在 UR3e 机械臂上进行了 80 组配对试验。以每次试验中方块对目标区域的最大覆盖率计算，平均值从原控制器的 69.6% 升至 81.1%。
+  - Across 80 paired trials on a UR3e arm, the authors report that the block covered an average of 81.1% of the target area at its best position, up from 69.6% with the original controller.
+
+### 为什么重要 / Why it matters
+
+控制器能在日常操作中适应物体滑动方式的变化，无需重新训练世界模型。
+
+The controller can adapt to changes in how objects slide during ordinary operation without retraining the world model.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.22378v1)
 
 ---
 
@@ -256,6 +580,42 @@ The task breakdown shows how much more often this policy fails on extended seque
 
 ---
 
+<a id="2026-12-14-auxgeowam-training-geometry-g1"></a>
+## [AuxGeoWAM 在训练时引入三维几何监督，提升机器人抓放成功率](https://arxiv.org/abs/2612.21728)
+
+**English:** [AuxGeoWAM uses 3D supervision during training to improve robot pick-and-place](https://arxiv.org/abs/2612.21728)
+
+- **发布 / Published:** `2026-12-14T08:15:50Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.21728) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `world-action-model`, `spatial-intelligence`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+AuxGeoWAM 让世界动作模型在训练中学习夹爪和物体的三维位置变化。作者报告，AGIBOT G1 在部署时无需深度输入，80 次试验中有 60 次将指定商品放入袋中。
+
+AuxGeoWAM trains a world action model to predict how the gripper and objects move in 3D. On an AGIBOT G1, the authors report that the robot put the requested product into a bag in 60 of 80 trials without depth input at deployment.
+
+### 技术点 / Technical points
+
+- 辅助网络读取视觉特征，对当前和未来的三维坐标图去噪，并通过梯度更新主干网络。推理时可移除这一分支。
+  - An auxiliary network learns to denoise maps of current and future 3D coordinates. It reads visual features and updates the backbone through gradients, so the team can remove it at inference.
+- 标准条件下，团队对四种商品各测试 20 次。AuxGeoWAM 的成功率为 75%，表现最好的基线 π0.5 为 52.5%。
+  - The team tested four products 20 times each under standard conditions. AuxGeoWAM succeeded in 75% of trials, compared with 52.5% for the strongest baseline, π0.5.
+
+### 为什么重要 / Why it matters
+
+即使部署时只用彩色相机获取视觉信息，训练阶段的深度测量也能帮助机器人抓取物体。
+
+Depth measurements from training can still help a robot grasp objects when it relies on color cameras for vision at runtime.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.21728v1)
+
+---
+
 <a id="2026-12-14-motionrelay-g1-motion-generators"></a>
 ## [MotionRelay 发布由文字和音乐驱动的宇树 G1 动作生成模型](https://huggingface.co/vvamanda/MotionRelay)
 
@@ -361,363 +721,3 @@ With the total recording time held constant, researchers can test how replacing 
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints/commit/b9a12815283c122dd52a0657b9620707574f0190) · [Evidence 2](https://huggingface.co/datasets/ajzhai/imitative-auto-play-data)
-
----
-
-<a id="2026-12-13-xrzero-g1-100h-human-demonstrations"></a>
-## [X Square Robot 发布 XRZero-G1 数据预览，含 100 小时人类操作示范](https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h)
-
-**English:** [X Square Robot releases 100 hours of human demonstrations in the XRZero-G1 preview](https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h)
-
-- **发布 / Published:** `2026-12-13T20:03:05Z`
-- **来源 / Source:** [X Square Robot](https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `dataset`, `imitation-learning`, `mobile-manipulation`, `tactile-sensing`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
-
-### 摘要 / Summary
-
-XRZero-G1 预览集收录了 4,871 段人类操作示范，采集时无需使用机器人。数据共 100 小时，涵盖双手操作、移动操作和接触类任务，对应 492 条不同的指令。
-
-X Square Robot’s XRZero-G1 preview contains 4,871 demonstrations recorded without a robot. The 100 hours cover two-handed tasks, mobile manipulation and tasks involving contact, with 492 distinct instructions.
-
-### 技术点 / Technical points
-
-- 头部和双腕相机以每秒 30 帧记录画面，并与手部姿态和夹爪开合度同步。
-  - Head and wrist cameras record at 30 frames per second, synchronized with hand poses and gripper opening.
-- 941 段触觉示范还提供左右夹爪的传感器读数、有效性标记，以及每次采样与对应视频帧之间的时间差。
-  - The 941 tactile episodes include readings from both grippers, validity flags and the age of each sample relative to the video frame.
-
-### 为什么重要 / Why it matters
-
-研究者可以在连接电源插头、打开瓶盖等任务中，将接触信号与画面中的动作逐帧对齐。
-
-Researchers can align contact signals with visible motion in tasks such as inserting a plug or opening a bottle.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h/commit/f9ab782242f0341d3d990c601fed4d4c622c150a) · [Evidence 2](https://github.com/X-Square-Robot/XRZero-G1)
-
----
-
-<a id="2026-12-13-mobile-manipulation-subtask-vla-checkpoint"></a>
-## [PKU-VaLuE-Lab 发布用于 RoboCasa365 子任务的视觉语言动作策略权重](https://huggingface.co/wzx999/Cracking-Mobile-Manipulation-Subtask-VLA)
-
-**English:** [PKU-VaLuE-Lab releases a vision-language-action policy for RoboCasa365 subtasks](https://huggingface.co/wzx999/Cracking-Mobile-Manipulation-Subtask-VLA)
-
-- **发布 / Published:** `2026-12-13T18:37:08Z`
-- **来源 / Source:** [PKU-VaLuE-Lab](https://huggingface.co/wzx999/Cracking-Mobile-Manipulation-Subtask-VLA) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `vla`, `mobile-manipulation`, `simulation`, `imitation-learning`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `75/100`
-
-### 摘要 / Summary
-
-Cracking Mobile Manipulation 项目公开了子任务策略权重。团队用 115 个 RoboCasa365 数据集中的人类示范训练该策略，高层规划器和完整系统的评测工具仍待公开。
-
-The Cracking Mobile Manipulation project released a policy checkpoint trained on human demonstrations from 115 RoboCasa365 datasets. The release covers individual skills. The high-level planner and full system evaluation are still pending.
-
-### 技术点 / Technical points
-
-- 策略采用 Qwen3-VL-4B-Instruct 作为主干网络，并用流匹配训练 36 层动作预测头。
-  - The policy combines Qwen3-VL-4B-Instruct with a 36-layer action head trained by flow matching.
-- 此次公开的权重来自训练第 20,830 步。模型的输入包含 16 维状态，一次预测 50 步动作，每步 12 维。
-  - The checkpoint from training step 20,830 predicts 50 steps of 12-dimensional actions from inputs that include a 16-dimensional state.
-
-### 为什么重要 / Why it matters
-
-单独测试每项技能，有助于判断长任务的失败发生在动作执行期间还是技能切换时。
-
-Testing individual skills separately can help pinpoint whether a longer task failed during an action or at a transition between skills.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/wzx999/Cracking-Mobile-Manipulation-Subtask-VLA/commit/f177c5802510b3290e042588ea01e752e4162a6a) · [Evidence 2](https://github.com/PKU-VaLuE-Lab/Cracking-Mobile-Manipulation)
-
----
-
-<a id="2026-12-13-organizeit-tabletop-rearrangement-dataset"></a>
-## [OrganizeIt 发布 1,000 个桌面整理任务，提供人工整理参考布局](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset)
-
-**English:** [OrganizeIt pairs 1,000 cluttered tabletops with human tidying examples](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset)
-
-- **发布 / Published:** `2026-12-13T18:34:43Z`
-- **来源 / Source:** [OrganizeIt (JunshanHuang)](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `dataset`, `simulation`, `spatial-intelligence`, `manipulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `73/100`
-
-### 摘要 / Summary
-
-OrganizeIt 为每张杂乱的桌面提供一条英文指令和一份人工整理的参考布局。数据集包含 1,000 个仿真任务，覆盖 10 种场景和 72 类日常活动。
-
-The OrganizeIt dataset pairs each cluttered tabletop with an English instruction and a reference arrangement made by a person. Its 1,000 simulated tasks span 10 settings and 72 daily activities.
-
-### 技术点 / Technical points
-
-- 每个布局包含 4 至 13 件物品。任务从随附的 890 项资产中选用了 593 种不同的物体模型。
-  - Each layout contains 4 to 13 objects. The tasks use 593 distinct models from a library of 890 assets.
-- 作者报告，初始布局和参考布局都经过 10 秒的仿真稳定性测试，8,000 次测试中的最大位移不超过 1 毫米。
-  - The authors report testing both the initial and reference layouts for stability in 10-second simulations. Peak displacement across 8,000 runs was at most 1 mm.
-
-### 为什么重要 / Why it matters
-
-研究者可以针对同一项活动，比较机器人和人会如何摆放同一组物品。
-
-Researchers can compare a robot’s proposed layout with how a person arranged the same objects for a particular activity.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset/commit/3c374d4b6256f6dd470f71ecee66809c47567885) · [Evidence 2](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset/blob/main/metadata/scene_index.csv)
-
----
-
-<a id="2026-12-13-robotalk-rlvr-dual-robot-coordination"></a>
-## [RoboTalk-RLVR 发布双机器人协作适配器，让机器人通过消息协商分工](https://huggingface.co/sojeongrhee/robotalk-rlvr)
-
-**English:** [RoboTalk-RLVR releases an adapter for two robots that coordinate by messaging](https://huggingface.co/sojeongrhee/robotalk-rlvr)
-
-- **发布 / Published:** `2026-12-13T15:54:56Z`
-- **来源 / Source:** [sojeongrhee](https://huggingface.co/sojeongrhee/robotalk-rlvr) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
-- **标签 / Tags:** `robotics`, `multi-agent`, `reinforcement-learning`, `simulation`, `tool-use`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
-
-### 摘要 / Summary
-
-RoboTalk-RLVR 公开了适用于 Qwen3-VL-8B-Instruct 的 LoRA 适配器。在仿真厨房中，两台机器人各自观察摄像头画面，通过消息协商分工。
-
-RoboTalk-RLVR released a LoRA adapter for Qwen3-VL-8B-Instruct. In simulated kitchens, each robot observes its own camera feed and exchanges messages with its partner to divide the work.
-
-### 技术点 / Technical points
-
-- 训练先使用 615 条示范，再让两台 Panda 机器人进行 90 轮强化学习，由符号规则检查任务完成情况并给出奖励。
-  - Training started with 615 demonstrations. A symbolic task checker supplied rewards for 90 rounds of reinforcement learning with two Panda robots.
-- 作者让 Panda 和 GR1 在有臂展限制的条件下完成未见任务，每轮测试 200 次。强化学习后，严格成功率从 17.5% 升至 40.8%。只要有一次动作调用被拒就算失败。
-  - The author tested a Panda–GR1 pair on unseen tasks with reach limits enforced. Over 200 episodes per run, strict success rose from 17.5% to 40.8% after reinforcement learning. Any rejected action call counted as a failure.
-
-### 为什么重要 / Why it matters
-
-这项测试能检验只和同型号伙伴训练过的机器人，能否适应作业范围不同的新搭档。
-
-The test probes whether a policy trained with identical partners can adapt to a teammate with a different reach.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/sojeongrhee/robotalk-rlvr/commit/c0da4e469be33729a24b46f6ae1d7f67f5f18fba) · [Evidence 2](https://github.com/sojeongrhee/RoboTalk-RLVR)
-
----
-
-<a id="2026-12-13-lento-10-robot-use-agent-weights"></a>
-## [RLinf 发布机器人智能体 Lento 1.0，使用 6,584 条仿真轨迹微调](https://huggingface.co/RLinf/Lento-1.0)
-
-**English:** [RLinf releases Lento 1.0, a robot agent fine-tuned on 6,584 simulated trajectories](https://huggingface.co/RLinf/Lento-1.0)
-
-- **发布 / Published:** `2026-12-13T15:08:48Z`
-- **来源 / Source:** [RLinf](https://huggingface.co/RLinf/Lento-1.0) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
-- **标签 / Tags:** `robotics`, `tool-use`, `sim-to-real`, `manipulation`, `error-recovery`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
-
-### 摘要 / Summary
-
-RLinf 公开了基于 Qwen3.8-27B 的 Lento 1.0 权重。智能体用简短的 Python 代码控制机器人，执行动作后检查相机画面和反馈，发现失误时可调整下一步操作。
-
-RLinf released weights for Lento 1.0, a Qwen3.8-27B agent that writes short Python snippets to control robots. It checks camera views and execution feedback after acting so it can correct mistakes.
-
-### 技术点 / Technical points
-
-- 团队用 6,584 条仿真轨迹进行监督微调，其中包括动作失败后的纠错过程。这一步未使用真机示范。
-  - The team used 6,584 simulated trajectories for supervised fine-tuning, including examples of recovery after failed actions. It used no real-robot demonstrations for this step.
-- 团队报告，在 Franka FR3 机械臂的四组真机测试中，Lento 共成功 33 次，基础模型成功 12 次，两者各测试 40 次。
-  - On a physical Franka FR3 arm, the team reports 33 successes in 40 trials across four test conditions, compared with 12 for the base model.
-
-### 为什么重要 / Why it matters
-
-研究者可以用这些权重检验，机器人在仿真中学到的纠错策略能在多大程度上迁移到真机任务。
-
-The weights provide a way to study how well a robot can transfer error recovery learned in simulation to physical tasks.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/RLinf/Lento-1.0/commit/4baecff35372a9112de4c6bc8d3291d0e36da6bd) · [Evidence 2](https://lento-1.github.io/)
-
----
-
-<a id="2026-12-13-memorydp-rgb-point-cloud-policies"></a>
-## [MemoryDP 发布 21 份机器人策略权重，用于仅凭当前画面难以判断下一步的任务](https://huggingface.co/MemoryDP/MemoryDP)
-
-**English:** [MemoryDP releases 21 robot policies for tasks where the current view is ambiguous](https://huggingface.co/MemoryDP/MemoryDP)
-
-- **发布 / Published:** `2026-12-13T05:57:10Z`
-- **来源 / Source:** [MemoryDP](https://huggingface.co/MemoryDP/MemoryDP) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `memory`, `diffusion-policy`, `manipulation`, `benchmark`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
-
-### 摘要 / Summary
-
-当任务的不同阶段看起来很相似时，MemoryDP 结合初始观测、近期画面和压缩后的历史记录来选择动作。团队公开了用于 RMBench 和 SABench 的 21 份仿真策略权重。
-
-MemoryDP uses the first observation, recent views and a compressed history to decide what to do when different stages of a task look alike. The team released 21 simulation checkpoints for RMBench and SABench.
-
-### 技术点 / Technical points
-
-- 其中 8 份权重以头部相机的 RGB 图像为输入，另外 13 份使用三维点云。两种策略每次都预测 8 个动作。
-  - Eight checkpoints take RGB images from a head camera. The other 13 take 3D point clouds. Both variants predict eight actions per request.
-- 在 SABench 的 Swap T Restore 任务中，团队报告点云策略在标准和随机化设置下各测试 100 次，分别成功 87 次和 4 次。
-  - For the point-cloud policies on SABench’s Swap T Restore task, the team reports 87 successes in 100 trials in the standard setting and 4 in 100 in the randomized setting.
-
-### 为什么重要 / Why it matters
-
-这项任务说明，即使策略在固定环境中表现良好，换到随机化环境后也可能频繁失败。
-
-The results identify a task where strong performance in a fixed setup gives little indication of performance under randomization.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/MemoryDP/MemoryDP/commit/7462a1ffc7c03226658c744dd9abd82caa150162) · [Evidence 2](https://github.com/MemoryDP/MemoryDP)
-
----
-
-<a id="2026-12-12-gwm-elysium-v1-interactive-demo"></a>
-## [GWM-Elysium-v1 展示如何按用户动作实时更新虚拟场景](https://opengwm.github.io/GWM-Elysium-v1/)
-
-**English:** [GWM-Elysium-v1 demos show virtual scenes responding to user movements in real time](https://opengwm.github.io/GWM-Elysium-v1/)
-
-- **发布 / Published:** `2026-12-12T13:49:54Z`
-- **来源 / Source:** [SII-GWM](https://opengwm.github.io/GWM-Elysium-v1/) · `primary`
-- **分类 / Categories:** World models / 世界模型, Agents / 智能体
-- **标签 / Tags:** `interactive-generation`, `spatial-intelligence`, `planning`, `multimodal`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
-
-### 摘要 / Summary
-
-SII-GWM 团队公开了 GWM-Elysium-v1 的项目演示。规划器跟踪用户意图、场景状态和交互历史，随用户的语音和动作更新渲染条件。团队展示了空间视频渲染等七类任务。
-
-The SII-GWM team published demos of GWM-Elysium-v1. Its planner tracks intent, scene state and interaction history, updating rendering conditions as users speak and move. The demos span seven tasks including spatial video rendering.
-
-### 技术点 / Technical points
-
-- 规划器把文本、参考图像、姿态、深度和用于表示场景的三维几何体等信息组合成参考序列。
-  - The planner assembles a reference sequence from inputs such as text, reference images, poses, depth and 3D scene proxies.
-- 团队介绍，渲染器对每个片段执行四步因果生成，输出带同步音频的 720p 视频。演示发布时，代码和权重尚未开放。
-  - The team describes a renderer that generates each chunk in four causal steps and produces 720p video with synchronized sound. Code and weights were still pending at the time of the demos.
-
-### 为什么重要 / Why it matters
-
-观看者可以检查视角或指令中途改变时，场景中哪些细节得到保留。
-
-Viewers can inspect which scene details persist when the viewpoint or instruction changes partway through an interaction.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/OpenGWM/GWM-Elysium) · [Evidence 2](https://github.com/OpenGWM/GWM-Elysium-v1/commit/d1f0cff02c37366eacbda365be66b9637164f60f)
-
----
-
-<a id="2026-12-12-emelia-g1-five-task-motion-library"></a>
-## [Emelia 为宇树 G1 发布一套控制策略和 7,556 段搬运与推箱参考动作](https://huggingface.co/yeager1225/Emelia)
-
-**English:** [Emelia releases a Unitree G1 policy and 7,556 reference clips for carrying and pushing boxes](https://huggingface.co/yeager1225/Emelia)
-
-- **发布 / Published:** `2026-12-12T11:52:27Z`
-- **来源 / Source:** [Emelia / Zhejiang University](https://huggingface.co/yeager1225/Emelia) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `humanoid`, `locomotion`, `manipulation`, `dataset`, `open-weights`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
-
-### 摘要 / Summary
-
-浙江大学 Emelia 团队公开了宇树 G1 的 ONNX 策略和覆盖五项任务的参考动作库。同一套策略接收目标位置指令，控制人形机器人搬运或推动不同箱体。
-
-Zhejiang University’s Emelia team published an ONNX policy for the Unitree G1 alongside a library of reference motions for five tasks. One policy takes a destination and controls the humanoid as it carries or pushes different boxes.
-
-### 技术点 / Technical points
-
-- 动作库分为三项搬运任务和两项推箱任务，以 50 Hz 采样。
-  - The library covers three carrying tasks and two pushing tasks, sampled at 50 Hz.
-- 每帧包含 630 个数值，记录骨盆和物体的运动、29 个关节的位置和速度，以及身体各部位的接触状态等信息。
-  - Each frame contains 630 values, including pelvis and object motion, positions and velocities for 29 joints, and contact indicators for individual body parts.
-
-### 为什么重要 / Why it matters
-
-研究者可以把策略执行时的步态、物体运动和接触时机与参考动作逐帧对照。
-
-Researchers can compare gait, object motion and contact timing during policy execution with the reference motions frame by frame.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/yeager1225/Emelia/commit/79a77879a770d10154ecb0c4f6a8325105ba4ad1) · [Evidence 2](https://nangongyeee.github.io/Emelia/) · [Evidence 3](https://huggingface.co/yeager1225/Emelia/raw/main/datasets/emelia_5tasks/manifest.json)
-
----
-
-<a id="2026-12-12-worldmemory-recall-prediction-policies"></a>
-## [WorldMemory 发布机器人策略，用 128 个记忆词元保留操作历史](https://huggingface.co/liujiahao2077/WorldMemory)
-
-**English:** [WorldMemory releases robot policies that carry 128 memory tokens between actions](https://huggingface.co/liujiahao2077/WorldMemory)
-
-- **发布 / Published:** `2026-12-12T10:03:07Z`
-- **来源 / Source:** [WorldMemory](https://huggingface.co/liujiahao2077/WorldMemory) · `primary`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `memory`, `manipulation`, `world-action-model`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
-
-### 摘要 / Summary
-
-WorldMemory 训练同一个 Transformer 重建过去的观测并预测未来场景。团队公开了预训练权重，以及分别用于 RMBench 和 RoboMemArena 的机器人策略。
-
-WorldMemory trains one transformer to reconstruct earlier observations and predict future scenes. The release includes a pretrained model and separate robot policies for RMBench and RoboMemArena.
-
-### 技术点 / Technical points
-
-- 每次收到新观测，模型都会更新 128 个记忆词元。机器人推理时直接利用这些词元生成一段动作，无需运行回忆分支。
-  - Each new observation updates 128 memory tokens. The robot uses them to generate a sequence of actions without running the recall branch at inference time.
-- 作者报告，模型在 RMBench 上的成功率为 86.67%，在 RoboMemArena 上的任务成功率为 82.46%。
-  - The authors report 86.67% success on RMBench and a task success rate of 82.46% on RoboMemArena.
-
-### 为什么重要 / Why it matters
-
-研究者可用这些权重检验，在记忆容量固定时，机器人能否保留已离开相机视野的物体信息。
-
-The checkpoints let researchers test whether a fixed amount of memory preserves information about objects that have left the camera view.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/liujiahao2077/WorldMemory/commit/ec5d6ed3cbf751d52d00341a9aaad66e16b52913) · [Evidence 2](https://github.com/liujiahao2077/WorldMemory)
-
----
-
-<a id="2026-12-12-openeta-eta0-27b-robot-weights"></a>
-## [OpenETA 团队发布 ETA0-27B 权重，让机器人根据操作结果调整下一步](https://huggingface.co/OpenMOSS-Team/ETA0-27B)
-
-**English:** [OpenETA releases ETA0-27B weights for robots that check the outcome of each action](https://huggingface.co/OpenMOSS-Team/ETA0-27B)
-
-- **发布 / Published:** `2026-12-12T07:06:38Z`
-- **来源 / Source:** [OpenMOSS / OpenETA](https://huggingface.co/OpenMOSS-Team/ETA0-27B) · `primary`
-- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `tool-use`, `open-weights`, `manipulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-OpenETA 团队公开了 ETA0-27B 的 BF16 权重。该模型由 Qwen3.8-27B 微调而来，能结合多个相机视角和机器人状态生成结构化工具调用。
-
-The OpenETA team published BF16 weights for ETA0-27B, fine-tuned from Qwen3.8-27B. The model reads multiple camera views and robot state to issue structured tool calls.
-
-### 技术点 / Technical points
-
-- OpenETA 执行调用并返回新观测。模型据此判断上一步是否奏效，再选择下一项操作。
-  - OpenETA executes the calls and returns fresh observations. The model checks whether the action worked before choosing the next one.
-- 此次发布包含 18 个权重分片和一个单独的多词元预测权重文件。模型卡分别列出 LIBERO、LIBERO-Pro 和 RoboCasa Cosmos 的仿真结果。
-  - The release includes 18 weight shards and a separate file for multi-token prediction. The model card reports simulation results separately for LIBERO, LIBERO-Pro and RoboCasa Cosmos.
-
-### 为什么重要 / Why it matters
-
-公开权重让研究者能够复现从观察、调用工具到复查结果的操作过程，并定位失败发生在哪一步。
-
-The weights let researchers reproduce the observation, tool call and verification cycle and isolate where a manipulation attempt fails.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/OpenMOSS-Team/ETA0-27B/commit/d0a12e055c8e58265d79c9c944f2cd995fdcb0b5)
