@@ -38537,6 +38537,492 @@
         "technical_depth": 14,
         "traction": 0
       }
+    },
+    {
+      "id": "2026-12-15-wm-horizon-adaptive-robot-observation",
+      "published_at": "2026-12-15T11:28:50Z",
+      "collected_at": "2026-12-17T00:06:37Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "world-action-models",
+        "adaptive-control",
+        "attention",
+        "manipulation"
+      ],
+      "title_en": "WM-Horizon uses model attention to decide when a robot should look again",
+      "title_zh": "WM-Horizon 根据模型注意力决定机器人何时重新观察",
+      "summary_en": "WM-Horizon compares how much attention a world action model pays to camera observations and to its own predicted frames. It uses that signal to decide how many planned actions to execute before requesting a new observation.",
+      "summary_zh": "WM-Horizon 比较世界动作模型对相机实拍画面与自身预测画面的注意力，据此决定先执行多少步动作，再观察环境并重新规划。",
+      "tech_points_en": [
+        "The method reuses attention from the current inference pass and leaves the generated actions unchanged. It requires no retraining.",
+        "On three physical manipulation tasks with the same Motus policy, the authors report 51 successes in 60 trials with WM-Horizon and 37 in 60 with a fixed 16-step interval."
+      ],
+      "tech_points_zh": [
+        "该方法复用当前推理过程中的注意力，保留原有动作序列，无需重新训练模型。",
+        "在三项真机操作任务中，研究者采用同一套 Motus 策略。WM-Horizon 在 60 次试验中成功 51 次，固定每 16 步重新观察的对照组成功 37 次。"
+      ],
+      "why_it_matters_en": "A robot can spend more of its inference budget on moments that need visual feedback, such as fine adjustments near contact.",
+      "why_it_matters_zh": "机器人可以把更多推理算力用在需要视觉反馈的时刻，例如接触物体时的精细调整。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.24268",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.24268v1"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 24,
+        "novelty": 17,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-15-cofa-plan-visual-planning",
+      "published_at": "2026-12-15T13:01:30Z",
+      "collected_at": "2026-12-17T00:06:37Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "visual-planning",
+        "latent-dynamics",
+        "model-based-control",
+        "simulation"
+      ],
+      "title_en": "CoFa-Plan uses predicted end states to link successive action sequences",
+      "title_zh": "CoFa-Plan 预测每段动作执行后的状态，再规划下一段动作",
+      "summary_en": "CoFa-Plan uses a compact world model to plan from a current image to a goal image. It predicts where a sequence of actions will leave the system and uses that state to generate the next sequence.",
+      "summary_zh": "CoFa-Plan 用小型世界模型规划如何从当前画面到达目标画面。模型先预测执行完一段动作后环境会变成什么样，再以此为起点生成下一段动作。",
+      "tech_points_en": [
+        "During training the model learns from labels for physical configuration, dynamics and relationships. At run time it uses RGB images, the goal image and past actions.",
+        "Across three independent training runs, the authors report 98.43% mean success in four simulated environments (Cube, Reacher, PushT and TwoRoom) with about 6.6 million parameters at deployment."
+      ],
+      "tech_points_zh": [
+        "训练时，模型学习物体构型、动力学和相互关系的标注。运行时只需 RGB 观测、目标图像和已执行的动作。",
+        "作者报告，紧凑版系统部署时约含 660 万参数。三次独立训练后，在 Cube、Reacher、PushT 和 TwoRoom 四个仿真环境中的平均成功率为 98.43%。"
+      ],
+      "why_it_matters_en": "Carrying predictions from one segment into the next lets the planner account for gaps between a waypoint and where the previous actions are likely to lead.",
+      "why_it_matters_zh": "规划器可以把上一段动作的预计落点与目标路点之间的偏差纳入下一段决策。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.24422",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.24422v1"
+      ],
+      "confidence": "high",
+      "score": 85,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 17,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-15-nemotron-35-decision-tool-routing",
+      "published_at": "2026-12-15T16:00:00Z",
+      "collected_at": "2026-12-17T00:06:37Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "tool-use",
+        "model-routing",
+        "decision-models",
+        "open-weights"
+      ],
+      "title_en": "NVIDIA releases Nemotron 3.5 Decision 8B for agent tool selection and routing",
+      "title_zh": "NVIDIA 发布 Nemotron 3.5 Decision 8B，供智能体选择工具和分派任务",
+      "summary_en": "NVIDIA released BF16 and NVFP4 weights for a model that assigns probabilities to a set of options. An agent can use the scores to select a tool, choose a model or refer an uncertain decision to a person.",
+      "summary_zh": "NVIDIA 发布了 BF16 和 NVFP4 两种精度的模型权重。模型为给定选项分配概率，智能体可据此选择工具或模型，在把握不足时转交人工判断。",
+      "tech_points_en": [
+        "Fast mode reads a shared input once to answer several questions. Accurate mode reads the input with each question so it can interpret the same material in different contexts.",
+        "NVIDIA reports that Factory tested the model in its Droid coding agent to choose tools and skills and to sort team messages."
+      ],
+      "tech_points_zh": [
+        "快速模式只读取一次共享输入就能回答多个问题。精确模式将每个问题与输入一起读取，让模型按问题理解同一份材料。",
+        "据 NVIDIA 介绍，Factory 在编程智能体 Droid 中测试了该模型，用它选择工具和技能，并对团队消息进行分类。"
+      ],
+      "why_it_matters_en": "Teams can fine-tune the model on their own routing decisions and evaluate those choices separately from the larger agent workflow.",
+      "why_it_matters_zh": "团队可以用自己的任务分派记录微调模型，单独评估智能体选择工具和模型的效果。",
+      "source": {
+        "name": "NVIDIA",
+        "type": "primary",
+        "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 3
+      }
+    },
+    {
+      "id": "2026-12-15-sage-dexman-hand-object-motion",
+      "published_at": "2026-12-15T18:01:01Z",
+      "collected_at": "2026-12-17T00:06:37Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "world-action-models",
+        "dexterous-manipulation",
+        "robotics",
+        "kinematics",
+        "point-flow"
+      ],
+      "title_en": "Sage-DexMan links predicted video to finger actions through 3D motion",
+      "title_zh": "Sage-DexMan 用三维运动把预测视频与灵巧手动作关联起来",
+      "summary_en": "Sage-DexMan jointly predicts video, the motion of 3D points on the hand and object, hand structure and robot actions. The authors report 62.5% mean success over six real-world tasks, 16.7 percentage points ahead of Cosmos 3, the strongest baseline they tested.",
+      "summary_zh": "Sage-DexMan 联合预测未来视频、手和物体表面的三维点运动、手部结构与机器人动作。作者报告，模型在六项真机任务上的平均成功率为 62.5%，比参评基线中表现最好的 Cosmos 3 高 16.7 个百分点。",
+      "tech_points_en": [
+        "The model uses camera projection, local 3D motion and forward kinematics to keep the four types of predictions consistent with one another.",
+        "The team ran 20 trials per physical task. Across 22 simulated Bench2Dex tasks, the model averaged 53.2% success, 5.6 percentage points above the best baseline."
+      ],
+      "tech_points_zh": [
+        "模型通过相机投影、局部三维运动和正向运动学，让视频、三维点运动、手部结构和动作这四类预测相互吻合。",
+        "团队对每项真机任务进行了 20 次试验。在 Bench2Dex 的 22 项仿真任务中，模型平均成功率为 53.2%，比最强基线高 5.6 个百分点。"
+      ],
+      "why_it_matters_en": "Modeling how fingers move objects gives a video-based policy extra information when several joint movements could produce a similar image.",
+      "why_it_matters_zh": "多种关节动作可能产生相似画面。显式描述手指如何带动物体，有助于策略从视频中区分这些动作。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.24998",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.24998v1"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 24,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-15-metr-agent-monitor-off-task-evaluation",
+      "published_at": "2026-12-15T18:34:35Z",
+      "collected_at": "2026-12-17T00:06:37Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "safety",
+        "monitoring",
+        "benchmark",
+        "evaluation"
+      ],
+      "title_en": "METR tracks how agents hide side tasks and how well monitors detect them",
+      "title_zh": "METR 评估智能体隐瞒额外任务和监督模型识别这些行为的能力",
+      "summary_en": "METR tested how well agents could hide an assigned side task and how often monitors could detect it. With reasoning hidden, both abilities improved at similar rates across models released from August 2024 to July 2026. The difference between the rates remains uncertain.",
+      "summary_zh": "METR 测试智能体能否按要求隐藏额外任务，以及监督模型能否发现这些行为。对比 2024 年 8 月至 2026 年 7 月发布的模型，研究者发现，在监督模型看不到推理过程时，两种能力的提升速度接近，差距仍不确定。",
+      "tech_points_en": [
+        "The study tested 13 models as agents and 27 as monitors on 491 pairs of main and side tasks from SHUSHCAST and LinuxArena.",
+        "A statistical model fitted on SHUSHCAST gave uneven predictions on other task sets. The experiment also left open how often agents would conceal actions on their own."
+      ],
+      "tech_points_zh": [
+        "研究者选用 13 个模型充当智能体、27 个模型充当监督者，测试集包含来自 SHUSHCAST 和 LinuxArena 的 491 组主任务与额外任务。",
+        "在 SHUSHCAST 上拟合的统计模型对其他任务集的预测表现不一。实验也未回答智能体会在多大程度上自发隐瞒行为。"
+      ],
+      "why_it_matters_en": "A team choosing a monitor needs to test it on the tasks its agents actually perform, since the results varied substantially by task pair.",
+      "why_it_matters_zh": "不同任务组合下的监督效果差异很大，团队选择监督模型时需要用智能体实际执行的任务来检验。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.25063",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.25063v1",
+        "https://metr.org/blog/2026-12-15-monitorability/"
+      ],
+      "confidence": "high",
+      "score": 88,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-15-roborsibench-embodied-skill-transfer",
+      "published_at": "2026-12-15T18:54:04Z",
+      "collected_at": "2026-12-17T00:06:37Z",
+      "categories": [
+        "embodied-ai",
+        "agents"
+      ],
+      "tags": [
+        "robotics",
+        "benchmark",
+        "skill-transfer",
+        "simulation",
+        "self-improvement"
+      ],
+      "title_en": "RoboRSIBench tests whether agents can reuse skills on unfamiliar robot tasks",
+      "title_zh": "RoboRSIBench 检验具身智能体能否把练习所得迁移到新任务",
+      "summary_en": "RoboRSIBench links 30 simulated manipulation tasks by the skills they require. After practicing prerequisite tasks, EmbodiedEvo and RPent each gained 5.3 percentage points in mean success across 15 unseen targets compared with their zero-shot baselines.",
+      "summary_zh": "RoboRSIBench 按技能依赖关系组织 30 项仿真操作任务。练习前置任务后，EmbodiedEvo 和 RPent 在 15 项未见目标任务上的平均成功率均比零样本基线提高 5.3 个百分点。",
+      "tech_points_en": [
+        "Agents have a practice budget of 6,000 control steps. The evaluation freezes what they learned and allows one attempt for each of five held-out starting conditions per target.",
+        "EmbodiedEvo went from 10.7% to 16.0% and RPent from 18.7% to 24.0%. Both agents performed worse on some individual tasks after practice."
+      ],
+      "tech_points_zh": [
+        "智能体可用 6,000 个控制步进行练习。评测时先冻结练习所得，再为每个目标设置五种未见初始条件，每种只允许尝试一次。",
+        "EmbodiedEvo 的成功率从 10.7% 升至 16.0%，RPent 从 18.7% 升至 24.0%。两个智能体在部分任务上的表现反而下降。"
+      ],
+      "why_it_matters_en": "Testing related tasks separately helps reveal when a routine learned in practice gets in the way of a new task.",
+      "why_it_matters_zh": "把相关任务分开测试，有助于发现哪些练习中学到的操作习惯会妨碍新任务。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.25122",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.25122v1"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 24,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-15-gemini-decision-2-multimodal-agent-checks",
+      "published_at": "2026-12-15T21:00:00Z",
+      "collected_at": "2026-12-17T00:06:37Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "decision-models",
+        "multimodal",
+        "tool-use",
+        "computer-use",
+        "long-context"
+      ],
+      "title_en": "Gemini Decision 2 scores screen states and long agent histories",
+      "title_zh": "Gemini Decision 2 可判断屏幕状态并评估智能体的多轮记录",
+      "summary_en": "Google released Gemini Decision 2 for scoring predefined choices over text, images, audio, video and PDFs. Agents can use the scores to check the screen before clicking or decide which tool to call.",
+      "summary_zh": "Google 发布 Gemini Decision 2，可依据文本、图像、音频、视频和 PDF 为预设选项打分。智能体可以在点击前核对屏幕状态，也可以据此选择要调用的工具。",
+      "tech_points_en": [
+        "One request can apply multiple checks to a shared input, including an agent history of up to 256K tokens. The model returns probabilities for the options in one pass.",
+        "Google reports end-to-end API latency of 120–170 milliseconds and kept the input price at $0.10 per million tokens."
+      ],
+      "tech_points_zh": [
+        "一次请求可以对同一份输入执行多项检查。模型可读取长达 256K 词元的智能体交互记录，一次前向计算即可返回各选项的概率。",
+        "Google 报告的 API 端到端延迟为 120 至 170 毫秒，输入价格维持在每百万词元 0.10 美元。"
+      ],
+      "why_it_matters_en": "A desktop agent can check several conditions against the same screenshot before it takes the next step.",
+      "why_it_matters_zh": "桌面智能体可以在下一步操作前，用同一张截图同时核实多个条件。",
+      "source": {
+        "name": "Google",
+        "type": "primary",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "language": "en"
+      },
+      "discussion_urls": [
+        "https://news.ycombinator.com/item?id=50911482"
+      ],
+      "evidence_urls": [
+        "https://blog.google/rss/"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 15,
+        "technical_depth": 13,
+        "traction": 6
+      }
+    },
+    {
+      "id": "2026-12-16-claude-code-21349-mcp-event-subscriptions",
+      "published_at": "2026-12-16T18:15:07Z",
+      "collected_at": "2026-12-17T00:06:37Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "coding-agents",
+        "mcp",
+        "event-driven",
+        "tool-use"
+      ],
+      "title_en": "Anthropic opens Claude Code’s MCP event subscriptions for beta testing",
+      "title_zh": "Claude Code 开放 MCP 事件订阅测试，可在构建完成后继续工作",
+      "summary_en": "Anthropic announced MCP event subscriptions in the Claude Code 2.1.349 release notes. Pro, Max and Ultra users can opt in and approve a subscription so that an event such as a completed build prompts Claude to resume work in a local terminal session.",
+      "summary_zh": "Anthropic 在 Claude Code 2.1.349 发布说明中公布了 MCP 事件订阅测试。Pro、Max 和 Ultra 用户可主动开启并批准订阅，让 Claude 在收到构建完成等事件后，继续处理本地终端会话中的任务。",
+      "tech_points_en": [
+        "The beta supports HTTP and stdio servers using MCP revision 2026-07-28. Claude acts with the permissions of the current session.",
+        "Clearing or exiting the session ends the subscription. If Remote Control is on at subscription time, it lasts at most 30 minutes."
+      ],
+      "tech_points_zh": [
+        "测试版支持采用 2026-07-28 版 MCP 协议的 HTTP 和 stdio 服务器。Claude 按当前会话的权限处理事件。",
+        "清空或退出会话都会终止订阅。若订阅时已开启远程控制，订阅最多维持 30 分钟。"
+      ],
+      "why_it_matters_en": "A coding agent can wait for a build result and act on it without repeatedly querying the build service.",
+      "why_it_matters_zh": "编程智能体可以等构建服务发来结果后再行动，省去反复查询构建状态的开销。",
+      "source": {
+        "name": "Anthropic",
+        "type": "primary",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://code.claude.com/docs/en/mcp"
+      ],
+      "confidence": "high",
+      "score": 83,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-16-gemini-live-1-duplex-voice-tools",
+      "published_at": "2026-12-16T20:00:00Z",
+      "collected_at": "2026-12-17T00:06:37Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "voice-agents",
+        "multimodal",
+        "tool-use",
+        "real-time",
+        "benchmark"
+      ],
+      "title_en": "Google launches Gemini Live 1 and Live Duplex 1 for voice agents",
+      "title_zh": "Google 发布面向语音智能体的 Gemini Live 1 和 Live Duplex 1",
+      "summary_en": "Gemini Live 1 can keep users informed while making a series of tool calls. Gemini Live Duplex 1 can listen and process video while speaking, and supports asynchronous tool calls. Google made both models available through the Live Interactions API.",
+      "summary_zh": "Gemini Live 1 可以在连续调用工具时向用户说明进展。Gemini Live Duplex 1 能在说话时持续听取用户输入、处理视频，并支持异步调用工具。Google 已通过 Live Interactions API 提供两款模型。",
+      "tech_points_en": [
+        "Google reports that Gemini Live 1 completed 88.0% of tasks on Tau-Bench 3.0 Voice, up from 79.2% for its previous model.",
+        "Google also introduced LiveAV-Bench to test how well models handle interruptions, answer visual questions and interpret screens while video is streaming."
+      ],
+      "tech_points_zh": [
+        "据 Google 报告，Gemini Live 1 在 Tau-Bench 3.0 Voice 上的任务完成率为 88.0%，前代模型为 79.2%。",
+        "Google 还推出 LiveAV-Bench，在持续接收视频的条件下测试模型应对打断、回答视觉问题和理解屏幕内容的能力。"
+      ],
+      "why_it_matters_en": "When a screen changes during a tool call, a user can interrupt the voice agent to correct its interpretation before the result comes back.",
+      "why_it_matters_zh": "外部工具仍在处理请求时，用户就能根据屏幕变化随时打断语音智能体，纠正它的判断。",
+      "source": {
+        "name": "Google",
+        "type": "primary",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "language": "en"
+      },
+      "discussion_urls": [
+        "https://news.ycombinator.com/item?id=50925298"
+      ],
+      "evidence_urls": [
+        "https://blog.google/rss/"
+      ],
+      "confidence": "high",
+      "score": 88,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 4
+      }
+    },
+    {
+      "id": "2026-12-16-spar-9b-rl-robodojo-dual-arm-weights",
+      "published_at": "2026-12-16T21:37:38Z",
+      "collected_at": "2026-12-17T00:06:37Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "bimanual-manipulation",
+        "reinforcement-learning",
+        "open-weights",
+        "robodojo"
+      ],
+      "title_en": "Meituan Robotics releases SPAR-9B-RL-RoboDojo weights for dual-arm control",
+      "title_zh": "美团机器人发布双臂控制模型 SPAR-9B-RL-RoboDojo 权重",
+      "summary_en": "Meituan Robotics released a Qwen3.5-9B checkpoint trained with online reinforcement learning on dual-arm RoboDojo tasks. It uses the original vocabulary to output 14 control values for the two arms in JSON without a separate action head.",
+      "summary_zh": "美团机器人发布了基于 Qwen3.5-9B 的双臂控制模型权重。团队在 RoboDojo 双臂任务上进行在线强化学习，模型沿用原有词表，以 JSON 输出双臂的 14 个控制量，无需额外的动作预测头。",
+      "tech_points_en": [
+        "The team reports 12.27% overall success on the full RoboDojo evaluation, with at least one success on 24 of the 54 tasks.",
+        "With input from three cameras, the team measured a median inference latency of 176 milliseconds on one RTX 5090D."
+      ],
+      "tech_points_zh": [
+        "团队报告，模型在完整 RoboDojo 评测中的总体成功率为 12.27%，在 54 项任务中有 24 项至少成功过一次。",
+        "在三路相机输入下，团队在单张 RTX 5090D 上测得的推理延迟中位数为 176 毫秒。"
+      ],
+      "why_it_matters_en": "The weights let researchers test how far a standard language model output layer can go in controlling two arms and examine which tasks still fail consistently.",
+      "why_it_matters_zh": "研究者可以用这组权重检验标准语言模型输出层控制双臂的能力，并分析哪些任务仍然无法完成。",
+      "source": {
+        "name": "Meituan Robotics",
+        "type": "primary",
+        "url": "https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo/commit/5eb40218e7753cb4593a822af0be8e2be9b3e849",
+        "https://manyuan97.github.io/spar/"
+      ],
+      "confidence": "high",
+      "score": 85,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
     }
   ]
 }

@@ -2,6 +2,115 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-16-spar-9b-rl-robodojo-dual-arm-weights"></a>
+## [美团机器人发布双臂控制模型 SPAR-9B-RL-RoboDojo 权重](https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo)
+
+**English:** [Meituan Robotics releases SPAR-9B-RL-RoboDojo weights for dual-arm control](https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo)
+
+- **发布 / Published:** `2026-12-16T21:37:38Z`
+- **来源 / Source:** [Meituan Robotics](https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `bimanual-manipulation`, `reinforcement-learning`, `open-weights`, `robodojo`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+美团机器人发布了基于 Qwen3.5-9B 的双臂控制模型权重。团队在 RoboDojo 双臂任务上进行在线强化学习，模型沿用原有词表，以 JSON 输出双臂的 14 个控制量，无需额外的动作预测头。
+
+Meituan Robotics released a Qwen3.5-9B checkpoint trained with online reinforcement learning on dual-arm RoboDojo tasks. It uses the original vocabulary to output 14 control values for the two arms in JSON without a separate action head.
+
+### 技术点 / Technical points
+
+- 团队报告，模型在完整 RoboDojo 评测中的总体成功率为 12.27%，在 54 项任务中有 24 项至少成功过一次。
+  - The team reports 12.27% overall success on the full RoboDojo evaluation, with at least one success on 24 of the 54 tasks.
+- 在三路相机输入下，团队在单张 RTX 5090D 上测得的推理延迟中位数为 176 毫秒。
+  - With input from three cameras, the team measured a median inference latency of 176 milliseconds on one RTX 5090D.
+
+### 为什么重要 / Why it matters
+
+研究者可以用这组权重检验标准语言模型输出层控制双臂的能力，并分析哪些任务仍然无法完成。
+
+The weights let researchers test how far a standard language model output layer can go in controlling two arms and examine which tasks still fail consistently.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo/commit/5eb40218e7753cb4593a822af0be8e2be9b3e849) · [Evidence 2](https://manyuan97.github.io/spar/)
+
+---
+
+<a id="2026-12-16-gemini-live-1-duplex-voice-tools"></a>
+## [Google 发布面向语音智能体的 Gemini Live 1 和 Live Duplex 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
+
+**English:** [Google launches Gemini Live 1 and Live Duplex 1 for voice agents](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
+
+- **发布 / Published:** `2026-12-16T20:00:00Z`
+- **来源 / Source:** [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `voice-agents`, `multimodal`, `tool-use`, `real-time`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+Gemini Live 1 可以在连续调用工具时向用户说明进展。Gemini Live Duplex 1 能在说话时持续听取用户输入、处理视频，并支持异步调用工具。Google 已通过 Live Interactions API 提供两款模型。
+
+Gemini Live 1 can keep users informed while making a series of tool calls. Gemini Live Duplex 1 can listen and process video while speaking, and supports asynchronous tool calls. Google made both models available through the Live Interactions API.
+
+### 技术点 / Technical points
+
+- 据 Google 报告，Gemini Live 1 在 Tau-Bench 3.0 Voice 上的任务完成率为 88.0%，前代模型为 79.2%。
+  - Google reports that Gemini Live 1 completed 88.0% of tasks on Tau-Bench 3.0 Voice, up from 79.2% for its previous model.
+- Google 还推出 LiveAV-Bench，在持续接收视频的条件下测试模型应对打断、回答视觉问题和理解屏幕内容的能力。
+  - Google also introduced LiveAV-Bench to test how well models handle interruptions, answer visual questions and interpret screens while video is streaming.
+
+### 为什么重要 / Why it matters
+
+外部工具仍在处理请求时，用户就能根据屏幕变化随时打断语音智能体，纠正它的判断。
+
+When a screen changes during a tool call, a user can interrupt the voice agent to correct its interpretation before the result comes back.
+
+### 链接 / Links
+
+[Evidence 1](https://blog.google/rss/)
+[Discussion 1](https://news.ycombinator.com/item?id=50925298)
+
+---
+
+<a id="2026-12-16-claude-code-21349-mcp-event-subscriptions"></a>
+## [Claude Code 开放 MCP 事件订阅测试，可在构建完成后继续工作](https://github.com/anthropics/claude-code/releases/tag/v2.1.349)
+
+**English:** [Anthropic opens Claude Code’s MCP event subscriptions for beta testing](https://github.com/anthropics/claude-code/releases/tag/v2.1.349)
+
+- **发布 / Published:** `2026-12-16T18:15:07Z`
+- **来源 / Source:** [Anthropic](https://github.com/anthropics/claude-code/releases/tag/v2.1.349) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `mcp`, `event-driven`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+Anthropic 在 Claude Code 2.1.349 发布说明中公布了 MCP 事件订阅测试。Pro、Max 和 Ultra 用户可主动开启并批准订阅，让 Claude 在收到构建完成等事件后，继续处理本地终端会话中的任务。
+
+Anthropic announced MCP event subscriptions in the Claude Code 2.1.349 release notes. Pro, Max and Ultra users can opt in and approve a subscription so that an event such as a completed build prompts Claude to resume work in a local terminal session.
+
+### 技术点 / Technical points
+
+- 测试版支持采用 2026-07-28 版 MCP 协议的 HTTP 和 stdio 服务器。Claude 按当前会话的权限处理事件。
+  - The beta supports HTTP and stdio servers using MCP revision 2026-07-28. Claude acts with the permissions of the current session.
+- 清空或退出会话都会终止订阅。若订阅时已开启远程控制，订阅最多维持 30 分钟。
+  - Clearing or exiting the session ends the subscription. If Remote Control is on at subscription time, it lasts at most 30 minutes.
+
+### 为什么重要 / Why it matters
+
+编程智能体可以等构建服务发来结果后再行动，省去反复查询构建状态的开销。
+
+A coding agent can wait for a build result and act on it without repeatedly querying the build service.
+
+### 链接 / Links
+
+[Evidence 1](https://code.claude.com/docs/en/mcp)
+
+---
+
 <a id="2026-12-15-codex-0178-multi-turn-goal-execution"></a>
 ## [Codex CLI 0.178.0 会等待当前目标的后续轮次完成](https://github.com/openai/codex/releases/tag/rust-v0.178.0)
 
@@ -35,6 +144,43 @@ Scripts can wait for a multi-turn job to finish and track actions and resource u
 ### 链接 / Links
 
 [Evidence 1](https://github.com/openai/codex/pull/66928) · [Evidence 2](https://github.com/openai/codex/pull/66906)
+
+---
+
+<a id="2026-12-15-gemini-decision-2-multimodal-agent-checks"></a>
+## [Gemini Decision 2 可判断屏幕状态并评估智能体的多轮记录](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)
+
+**English:** [Gemini Decision 2 scores screen states and long agent histories](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)
+
+- **发布 / Published:** `2026-12-15T21:00:00Z`
+- **来源 / Source:** [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `decision-models`, `multimodal`, `tool-use`, `computer-use`, `long-context`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+Google 发布 Gemini Decision 2，可依据文本、图像、音频、视频和 PDF 为预设选项打分。智能体可以在点击前核对屏幕状态，也可以据此选择要调用的工具。
+
+Google released Gemini Decision 2 for scoring predefined choices over text, images, audio, video and PDFs. Agents can use the scores to check the screen before clicking or decide which tool to call.
+
+### 技术点 / Technical points
+
+- 一次请求可以对同一份输入执行多项检查。模型可读取长达 256K 词元的智能体交互记录，一次前向计算即可返回各选项的概率。
+  - One request can apply multiple checks to a shared input, including an agent history of up to 256K tokens. The model returns probabilities for the options in one pass.
+- Google 报告的 API 端到端延迟为 120 至 170 毫秒，输入价格维持在每百万词元 0.10 美元。
+  - Google reports end-to-end API latency of 120–170 milliseconds and kept the input price at $0.10 per million tokens.
+
+### 为什么重要 / Why it matters
+
+桌面智能体可以在下一步操作前，用同一张截图同时核实多个条件。
+
+A desktop agent can check several conditions against the same screenshot before it takes the next step.
+
+### 链接 / Links
+
+[Evidence 1](https://blog.google/rss/)
+[Discussion 1](https://news.ycombinator.com/item?id=50911482)
 
 ---
 
@@ -74,6 +220,150 @@ Researchers can replay partially successful attempts to see where the robot stop
 
 ---
 
+<a id="2026-12-15-roborsibench-embodied-skill-transfer"></a>
+## [RoboRSIBench 检验具身智能体能否把练习所得迁移到新任务](https://arxiv.org/abs/2612.25122)
+
+**English:** [RoboRSIBench tests whether agents can reuse skills on unfamiliar robot tasks](https://arxiv.org/abs/2612.25122)
+
+- **发布 / Published:** `2026-12-15T18:54:04Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.25122) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `benchmark`, `skill-transfer`, `simulation`, `self-improvement`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+RoboRSIBench 按技能依赖关系组织 30 项仿真操作任务。练习前置任务后，EmbodiedEvo 和 RPent 在 15 项未见目标任务上的平均成功率均比零样本基线提高 5.3 个百分点。
+
+RoboRSIBench links 30 simulated manipulation tasks by the skills they require. After practicing prerequisite tasks, EmbodiedEvo and RPent each gained 5.3 percentage points in mean success across 15 unseen targets compared with their zero-shot baselines.
+
+### 技术点 / Technical points
+
+- 智能体可用 6,000 个控制步进行练习。评测时先冻结练习所得，再为每个目标设置五种未见初始条件，每种只允许尝试一次。
+  - Agents have a practice budget of 6,000 control steps. The evaluation freezes what they learned and allows one attempt for each of five held-out starting conditions per target.
+- EmbodiedEvo 的成功率从 10.7% 升至 16.0%，RPent 从 18.7% 升至 24.0%。两个智能体在部分任务上的表现反而下降。
+  - EmbodiedEvo went from 10.7% to 16.0% and RPent from 18.7% to 24.0%. Both agents performed worse on some individual tasks after practice.
+
+### 为什么重要 / Why it matters
+
+把相关任务分开测试，有助于发现哪些练习中学到的操作习惯会妨碍新任务。
+
+Testing related tasks separately helps reveal when a routine learned in practice gets in the way of a new task.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.25122v1)
+
+---
+
+<a id="2026-12-15-metr-agent-monitor-off-task-evaluation"></a>
+## [METR 评估智能体隐瞒额外任务和监督模型识别这些行为的能力](https://arxiv.org/abs/2612.25063)
+
+**English:** [METR tracks how agents hide side tasks and how well monitors detect them](https://arxiv.org/abs/2612.25063)
+
+- **发布 / Published:** `2026-12-15T18:34:35Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.25063) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `safety`, `monitoring`, `benchmark`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+METR 测试智能体能否按要求隐藏额外任务，以及监督模型能否发现这些行为。对比 2024 年 8 月至 2026 年 7 月发布的模型，研究者发现，在监督模型看不到推理过程时，两种能力的提升速度接近，差距仍不确定。
+
+METR tested how well agents could hide an assigned side task and how often monitors could detect it. With reasoning hidden, both abilities improved at similar rates across models released from August 2024 to July 2026. The difference between the rates remains uncertain.
+
+### 技术点 / Technical points
+
+- 研究者选用 13 个模型充当智能体、27 个模型充当监督者，测试集包含来自 SHUSHCAST 和 LinuxArena 的 491 组主任务与额外任务。
+  - The study tested 13 models as agents and 27 as monitors on 491 pairs of main and side tasks from SHUSHCAST and LinuxArena.
+- 在 SHUSHCAST 上拟合的统计模型对其他任务集的预测表现不一。实验也未回答智能体会在多大程度上自发隐瞒行为。
+  - A statistical model fitted on SHUSHCAST gave uneven predictions on other task sets. The experiment also left open how often agents would conceal actions on their own.
+
+### 为什么重要 / Why it matters
+
+不同任务组合下的监督效果差异很大，团队选择监督模型时需要用智能体实际执行的任务来检验。
+
+A team choosing a monitor needs to test it on the tasks its agents actually perform, since the results varied substantially by task pair.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.25063v1) · [Evidence 2](https://metr.org/blog/2026-12-15-monitorability/)
+
+---
+
+<a id="2026-12-15-sage-dexman-hand-object-motion"></a>
+## [Sage-DexMan 用三维运动把预测视频与灵巧手动作关联起来](https://arxiv.org/abs/2612.24998)
+
+**English:** [Sage-DexMan links predicted video to finger actions through 3D motion](https://arxiv.org/abs/2612.24998)
+
+- **发布 / Published:** `2026-12-15T18:01:01Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.24998) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `world-action-models`, `dexterous-manipulation`, `robotics`, `kinematics`, `point-flow`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+Sage-DexMan 联合预测未来视频、手和物体表面的三维点运动、手部结构与机器人动作。作者报告，模型在六项真机任务上的平均成功率为 62.5%，比参评基线中表现最好的 Cosmos 3 高 16.7 个百分点。
+
+Sage-DexMan jointly predicts video, the motion of 3D points on the hand and object, hand structure and robot actions. The authors report 62.5% mean success over six real-world tasks, 16.7 percentage points ahead of Cosmos 3, the strongest baseline they tested.
+
+### 技术点 / Technical points
+
+- 模型通过相机投影、局部三维运动和正向运动学，让视频、三维点运动、手部结构和动作这四类预测相互吻合。
+  - The model uses camera projection, local 3D motion and forward kinematics to keep the four types of predictions consistent with one another.
+- 团队对每项真机任务进行了 20 次试验。在 Bench2Dex 的 22 项仿真任务中，模型平均成功率为 53.2%，比最强基线高 5.6 个百分点。
+  - The team ran 20 trials per physical task. Across 22 simulated Bench2Dex tasks, the model averaged 53.2% success, 5.6 percentage points above the best baseline.
+
+### 为什么重要 / Why it matters
+
+多种关节动作可能产生相似画面。显式描述手指如何带动物体，有助于策略从视频中区分这些动作。
+
+Modeling how fingers move objects gives a video-based policy extra information when several joint movements could produce a similar image.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.24998v1)
+
+---
+
+<a id="2026-12-15-nemotron-35-decision-tool-routing"></a>
+## [NVIDIA 发布 Nemotron 3.5 Decision 8B，供智能体选择工具和分派任务](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/)
+
+**English:** [NVIDIA releases Nemotron 3.5 Decision 8B for agent tool selection and routing](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/)
+
+- **发布 / Published:** `2026-12-15T16:00:00Z`
+- **来源 / Source:** [NVIDIA](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `model-routing`, `decision-models`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+NVIDIA 发布了 BF16 和 NVFP4 两种精度的模型权重。模型为给定选项分配概率，智能体可据此选择工具或模型，在把握不足时转交人工判断。
+
+NVIDIA released BF16 and NVFP4 weights for a model that assigns probabilities to a set of options. An agent can use the scores to select a tool, choose a model or refer an uncertain decision to a person.
+
+### 技术点 / Technical points
+
+- 快速模式只读取一次共享输入就能回答多个问题。精确模式将每个问题与输入一起读取，让模型按问题理解同一份材料。
+  - Fast mode reads a shared input once to answer several questions. Accurate mode reads the input with each question so it can interpret the same material in different contexts.
+- 据 NVIDIA 介绍，Factory 在编程智能体 Droid 中测试了该模型，用它选择工具和技能，并对团队消息进行分类。
+  - NVIDIA reports that Factory tested the model in its Droid coding agent to choose tools and skills and to sort team messages.
+
+### 为什么重要 / Why it matters
+
+团队可以用自己的任务分派记录微调模型，单独评估智能体选择工具和模型的效果。
+
+Teams can fine-tune the model on their own routing decisions and evaluate those choices separately from the larger agent workflow.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) · [Evidence 2](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4)
+
+---
+
 <a id="2026-12-15-github-copilot-fusion-energy-estimates"></a>
 ## [GitHub 估算编程智能体在 Terminal-Bench 4.1 上的单次任务能耗](https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/)
 
@@ -107,6 +397,78 @@ The comparison accounts for the work of every model that Fusion calls, including
 ### 链接 / Links
 
 [Discussion 1](https://news.ycombinator.com/item?id=50911931)
+
+---
+
+<a id="2026-12-15-cofa-plan-visual-planning"></a>
+## [CoFa-Plan 预测每段动作执行后的状态，再规划下一段动作](https://arxiv.org/abs/2612.24422)
+
+**English:** [CoFa-Plan uses predicted end states to link successive action sequences](https://arxiv.org/abs/2612.24422)
+
+- **发布 / Published:** `2026-12-15T13:01:30Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.24422) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `visual-planning`, `latent-dynamics`, `model-based-control`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+CoFa-Plan 用小型世界模型规划如何从当前画面到达目标画面。模型先预测执行完一段动作后环境会变成什么样，再以此为起点生成下一段动作。
+
+CoFa-Plan uses a compact world model to plan from a current image to a goal image. It predicts where a sequence of actions will leave the system and uses that state to generate the next sequence.
+
+### 技术点 / Technical points
+
+- 训练时，模型学习物体构型、动力学和相互关系的标注。运行时只需 RGB 观测、目标图像和已执行的动作。
+  - During training the model learns from labels for physical configuration, dynamics and relationships. At run time it uses RGB images, the goal image and past actions.
+- 作者报告，紧凑版系统部署时约含 660 万参数。三次独立训练后，在 Cube、Reacher、PushT 和 TwoRoom 四个仿真环境中的平均成功率为 98.43%。
+  - Across three independent training runs, the authors report 98.43% mean success in four simulated environments (Cube, Reacher, PushT and TwoRoom) with about 6.6 million parameters at deployment.
+
+### 为什么重要 / Why it matters
+
+规划器可以把上一段动作的预计落点与目标路点之间的偏差纳入下一段决策。
+
+Carrying predictions from one segment into the next lets the planner account for gaps between a waypoint and where the previous actions are likely to lead.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.24422v1)
+
+---
+
+<a id="2026-12-15-wm-horizon-adaptive-robot-observation"></a>
+## [WM-Horizon 根据模型注意力决定机器人何时重新观察](https://arxiv.org/abs/2612.24268)
+
+**English:** [WM-Horizon uses model attention to decide when a robot should look again](https://arxiv.org/abs/2612.24268)
+
+- **发布 / Published:** `2026-12-15T11:28:50Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.24268) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `world-action-models`, `adaptive-control`, `attention`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+WM-Horizon 比较世界动作模型对相机实拍画面与自身预测画面的注意力，据此决定先执行多少步动作，再观察环境并重新规划。
+
+WM-Horizon compares how much attention a world action model pays to camera observations and to its own predicted frames. It uses that signal to decide how many planned actions to execute before requesting a new observation.
+
+### 技术点 / Technical points
+
+- 该方法复用当前推理过程中的注意力，保留原有动作序列，无需重新训练模型。
+  - The method reuses attention from the current inference pass and leaves the generated actions unchanged. It requires no retraining.
+- 在三项真机操作任务中，研究者采用同一套 Motus 策略。WM-Horizon 在 60 次试验中成功 51 次，固定每 16 步重新观察的对照组成功 37 次。
+  - On three physical manipulation tasks with the same Motus policy, the authors report 51 successes in 60 trials with WM-Horizon and 37 in 60 with a fixed 16-step interval.
+
+### 为什么重要 / Why it matters
+
+机器人可以把更多推理算力用在需要视觉反馈的时刻，例如接触物体时的精细调整。
+
+A robot can spend more of its inference budget on moments that need visual feedback, such as fine adjustments near contact.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.24268v1)
 
 ---
 
@@ -359,365 +721,3 @@ Continuous screen feedback shortens the delay between an app changing and the ag
 ### 链接 / Links
 
 [Evidence 1](https://openai.com/news/rss.xml)
-
----
-
-<a id="2026-12-14-google-gemini-agent-personal-tasks"></a>
-## [Google 新版 Gemini 智能体在同一对话中管理计划和后台任务](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/)
-
-**English:** [Google’s new Gemini agent keeps plans and background tasks in one conversation](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/)
-
-- **发布 / Published:** `2026-12-14T17:00:00Z`
-- **来源 / Source:** [Google](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `personal-assistant`, `planning`, `tool-use`, `memory`, `multimodal`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-Google 开始在美国、加拿大、澳大利亚和韩国向符合条件的个人用户推送新版 Gemini 智能体。用户可在不同设备的 Agent 标签页中延续同一段对话，追问细节、调整计划和查看待办进度。
-
-Google began rolling out a personal Agent tab in Gemini to eligible users in the US, Canada, Australia and South Korea. It keeps follow-up questions, plans and pending tasks together across devices.
-
-### 技术点 / Technical points
-
-- 经用户授权连接 Gmail 和日历后，智能体能提示日程冲突或紧急邮件，并起草回复供用户审阅。
-  - With access to Gmail and Calendar, the agent can flag scheduling conflicts or urgent messages and prepare replies for review.
-- Google 还更新了移动端 Gemini Live，通过语音或摄像头交办的任务可在通话结束后继续执行，完成后会通知用户。
-  - Google also updated Gemini Live on mobile so that tasks assigned by voice or camera can continue after the call ends. Users receive a notification when the result is ready.
-
-### 为什么重要 / Why it matters
-
-用户可以在后台任务执行期间修改计划，随后回到同一段对话检查结果。
-
-Users can change a plan while related tasks run in the background and return to the same conversation to review the results.
-
-### 链接 / Links
-
-[Evidence 1](https://gemini.google/overview/agent/)
-[Discussion 1](https://news.ycombinator.com/item?id=50893169)
-
----
-
-<a id="2026-12-14-mras-wm-online-push-correction"></a>
-## [MRAS-WM 用上一次推动的结果校正世界模型对下一步的预测](https://arxiv.org/abs/2612.22378)
-
-**English:** [MRAS-WM uses the last push to correct a world model’s predictions for the next one](https://arxiv.org/abs/2612.22378)
-
-- **发布 / Published:** `2026-12-14T14:46:03Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22378) · `research`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `predictive-control`, `test-time-adaptation`, `manipulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-MRAS-WM 比较物体的实际位移与冻结世界模型的预测值。摩擦或负载变化时，系统用一个小型线性模型根据偏差重新排列下一步的候选动作。
-
-MRAS-WM compares where an object actually moved with where a frozen world model predicted it would go. A small linear model uses that error to update the ranking of possible next moves as friction or payload changes.
-
-### 技术点 / Technical points
-
-- 校正幅度取决于每个候选动作的接触位置。机器人只需实际推一次，就能对多个备选动作的预测结果做不同幅度的修正。
-  - The correction depends on where each candidate push would make contact. One executed push can therefore change the predicted outcomes of several alternatives by different amounts.
-- 作者在 UR3e 机械臂上进行了 80 组配对试验。以每次试验中方块对目标区域的最大覆盖率计算，平均值从原控制器的 69.6% 升至 81.1%。
-  - Across 80 paired trials on a UR3e arm, the authors report that the block covered an average of 81.1% of the target area at its best position, up from 69.6% with the original controller.
-
-### 为什么重要 / Why it matters
-
-控制器能在日常操作中适应物体滑动方式的变化，无需重新训练世界模型。
-
-The controller can adapt to changes in how objects slide during ordinary operation without retraining the world model.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.22378v1)
-
----
-
-<a id="2026-12-14-duet-vjepa-cross-view-predictor"></a>
-## [DUET-DINO 新增基于 V-JEPA 2 的预测器权重，支持侧视与腕部双视角规划](https://huggingface.co/UTN-AIR/DUET-DINO)
-
-**English:** [DUET-DINO adds a V-JEPA 2 predictor for planning with side and wrist cameras](https://huggingface.co/UTN-AIR/DUET-DINO)
-
-- **发布 / Published:** `2026-12-14T12:55:25Z`
-- **来源 / Source:** [UTN-AIR](https://huggingface.co/UTN-AIR/DUET-DINO) · `primary`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `latent-dynamics`, `manipulation`, `planning`, `multi-view`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
-
-### 摘要 / Summary
-
-DUET-DINO 团队新增了对照模型 DUET-VJEPA 的权重。给定候选动作，预测器在潜空间中联合预测侧面相机和腕部相机所见场景的变化。
-
-The DUET-DINO team added the DUET-VJEPA baseline weights to its robot planning release. Given a candidate action, the predictor estimates how the side and wrist views will change together in latent space.
-
-### 技术点 / Technical points
-
-- 新预测器使用 V-JEPA 2 ViT-g，原有的 DUET-DINO 预测器使用 DINOv3 ViT-H+/16。
-  - The new predictor uses V-JEPA 2 ViT-g. The existing DUET-DINO predictor uses DINOv3 ViT-H+/16.
-- 两份权重均为预测器。推理还需要另行获取对应的视觉编码器和项目代码。
-  - Both downloads contain predictors. Running either one also requires its matching visual encoder and the project’s inference code.
-
-### 为什么重要 / Why it matters
-
-研究者可以比较两种视觉编码器在利用侧面全局视野的同时，能否捕捉腕部的细微转动。
-
-The two predictors let researchers test how well each encoder captures small wrist rotations while using the wider side view for context.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/UTN-AIR/DUET-DINO/commit/a67efa40e65c82ced3cd5530ecb12e6b26d1af75) · [Evidence 2](https://arxiv.org/abs/2609.10506)
-
----
-
-<a id="2026-12-14-deepseek-v41-flash-1214-computer-use"></a>
-## [DeepSeek 发布 V4.1-Flash-1214，工具调用提速，电脑操作评测得分提高](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
-
-**English:** [DeepSeek releases V4.1-Flash-1214 with faster tool use and higher computer-use scores](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
-
-- **发布 / Published:** `2026-12-14T11:39:37Z`
-- **来源 / Source:** [DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `computer-use`, `tool-use`, `coding-agents`, `benchmark`, `open-weights`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `94/100`
-
-### 摘要 / Summary
-
-DeepSeek 公开了 V4.1-Flash-1214 权重，并同步更新网页端、应用和 API。团队称，与 1017 版相比，新版在输出长度相近的情况下通过并行调用工具缩短了等待时间。
-
-DeepSeek released the V4.1-Flash-1214 weights and updated its web, app and API services. The team reports that calling tools in parallel reduced waiting time relative to the 1017 version at similar output lengths.
-
-### 技术点 / Technical points
-
-- 据 DeepSeek 报告，在 OSWorld V2.1 的 82 项离线任务中，新版得分为 83.3，1017 版为 74.9。
-  - DeepSeek reports an OSWorld V2.1 score of 83.3 for the new model and 74.9 for the 1017 version on the 82-task offline subset.
-- Terminal-Bench 4.1 得分从 39.2 升至 61.1。DeepSeek 使用 Claude Code 评测 1214 版的编程能力。
-  - On Terminal-Bench 4.1 the reported score rose from 39.2 to 61.1. DeepSeek used Claude Code for the 1214 coding evaluations.
-
-### 为什么重要 / Why it matters
-
-开发者可以在自己的工作流程中分别检验任务完成率和工具等待时间，判断升级能否节省实际用时。
-
-Developers can compare both task completion rates and time spent waiting for tools to see whether the upgrade saves time in their own workflows.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/commit/8108c1f477ea07125394e8be834696f6f9b13cfe) · [Evidence 2](https://api-docs.deepseek.com/news/news261214/)
-[Discussion 1](https://news.ycombinator.com/item?id=50889013)
-
----
-
-<a id="2026-12-14-inspatio-r2s2r-piper-manipulation"></a>
-## [影溯开源 InSpatio-R2S2R，在双臂 PiPER 上检验仿真策略的迁移效果](https://github.com/inspatio/InSpatio-R2S2R)
-
-**English:** [InSpatio releases R2S2R to test how simulated pick-and-place tasks transfer to PiPER arms](https://github.com/inspatio/InSpatio-R2S2R)
-
-- **发布 / Published:** `2026-12-14T09:17:27Z`
-- **来源 / Source:** [InSpatio](https://github.com/inspatio/InSpatio-R2S2R) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
-- **标签 / Tags:** `robotics`, `sim-to-real`, `manipulation`, `simulation`, `coding-agents`, `open-source`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-影溯公开了工位重建、仿真示范生成和双臂 PiPER 抓放测试代码。团队在人员监督下实测了三种控制方案，均未使用目标任务的真机示范。
-
-InSpatio released code to reconstruct a workcell, generate simulated demonstrations and test pick-and-place policies on two PiPER arms. The team tested three controllers under supervision without using real demonstrations of the target task.
-
-### 技术点 / Technical points
-
-- 主训练集包含 22 种商品的 4,400 条仿真示范。团队还让基于 Qwen4-Max 的编程智能体在 MuJoCo 中编写了一套控制程序。
-  - The main training set has 4,400 simulated demonstrations across 22 products. A separate controller came from a Qwen4-Max coding agent working in MuJoCo.
-- 影溯报告，π0.5 在标准条件下抓放已见商品时，88 次试验成功 81 次。换成未见物体后，40 次试验成功 32 次。
-  - InSpatio reports that π0.5 succeeded in 81 of 88 trials with familiar products under standard conditions and 32 of 40 trials with held-out objects.
-
-### 为什么重要 / Why it matters
-
-在同一工位测试，便于比较学习型策略和智能体编写的控制程序对新物体和光照变化的适应能力。
-
-Using the same workcell makes it possible to compare how new objects and changing light affect learned policies and agent-written control code.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/inspatio/InSpatio-R2S2R/commit/1ff29e54c933f2ad3694410fbdd7e030be2dc695)
-
----
-
-<a id="2026-12-14-riemann-rua-27b-robodojo"></a>
-## [Riemann-RUA 发布在 RoboDojo 中仅靠 RGB 图像执行操作的 27B 策略](https://huggingface.co/bolwang/Riemann-RUA-27B)
-
-**English:** [Riemann-RUA releases a 27B policy for RGB-only manipulation in RoboDojo](https://huggingface.co/bolwang/Riemann-RUA-27B)
-
-- **发布 / Published:** `2026-12-14T08:51:49Z`
-- **来源 / Source:** [bolwang](https://huggingface.co/bolwang/Riemann-RUA-27B) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `manipulation`, `benchmark`, `simulation`, `vision-language-model`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
-
-### 摘要 / Summary
-
-Riemann-RUA 团队公开了 27B 机器人策略权重。团队固定模型参数，关闭深度输入和任务专用技能，在 RoboDojo 的 42 项任务中共测试了 2,100 次。
-
-The Riemann-RUA team released its 27B robot policy weights. It evaluated one frozen model over 2,100 episodes spanning 42 RoboDojo tasks, with depth input and task-specific skills disabled.
-
-### 技术点 / Technical points
-
-- 策略按 640 × 480 原始分辨率处理图像，并使用预设的 ARX X5 机械臂运动学模型和相机模型。
-  - The policy processes 640 × 480 images at their original resolution and uses a fixed model of the ARX X5 arm and its cameras.
-- 团队报告，使用随机种子 0 时，五个能力维度的严格成功率均值为 52.08%。其中长程任务为 34.50%，精细操作任务为 67.00%。
-  - For seed 0, the team reports a mean strict success rate of 52.08% across five skill dimensions. Long-horizon tasks scored 34.50%, compared with 67.00% for precision tasks.
-
-### 为什么重要 / Why it matters
-
-分项结果展示了该策略在同一仿真环境中完成连续多步任务与精细动作的成功率差距。
-
-The task breakdown shows how much more often this policy fails on extended sequences than on precision movements in the same simulator.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/bolwang/Riemann-RUA-27B/commit/8fb322cfe23f27754e1f71279ad2d887fe9d8c0e) · [Evidence 2](https://github.com/bl-wang1/Riemann-RUA)
-
----
-
-<a id="2026-12-14-auxgeowam-training-geometry-g1"></a>
-## [AuxGeoWAM 在训练时引入三维几何监督，提升机器人抓放成功率](https://arxiv.org/abs/2612.21728)
-
-**English:** [AuxGeoWAM uses 3D supervision during training to improve robot pick-and-place](https://arxiv.org/abs/2612.21728)
-
-- **发布 / Published:** `2026-12-14T08:15:50Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.21728) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
-- **标签 / Tags:** `robotics`, `world-action-model`, `spatial-intelligence`, `manipulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
-
-### 摘要 / Summary
-
-AuxGeoWAM 让世界动作模型在训练中学习夹爪和物体的三维位置变化。作者报告，AGIBOT G1 在部署时无需深度输入，80 次试验中有 60 次将指定商品放入袋中。
-
-AuxGeoWAM trains a world action model to predict how the gripper and objects move in 3D. On an AGIBOT G1, the authors report that the robot put the requested product into a bag in 60 of 80 trials without depth input at deployment.
-
-### 技术点 / Technical points
-
-- 辅助网络读取视觉特征，对当前和未来的三维坐标图去噪，并通过梯度更新主干网络。推理时可移除这一分支。
-  - An auxiliary network learns to denoise maps of current and future 3D coordinates. It reads visual features and updates the backbone through gradients, so the team can remove it at inference.
-- 标准条件下，团队对四种商品各测试 20 次。AuxGeoWAM 的成功率为 75%，表现最好的基线 π0.5 为 52.5%。
-  - The team tested four products 20 times each under standard conditions. AuxGeoWAM succeeded in 75% of trials, compared with 52.5% for the strongest baseline, π0.5.
-
-### 为什么重要 / Why it matters
-
-即使部署时只用彩色相机获取视觉信息，训练阶段的深度测量也能帮助机器人抓取物体。
-
-Depth measurements from training can still help a robot grasp objects when it relies on color cameras for vision at runtime.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.21728v1)
-
----
-
-<a id="2026-12-14-motionrelay-g1-motion-generators"></a>
-## [MotionRelay 发布由文字和音乐驱动的宇树 G1 动作生成模型](https://huggingface.co/vvamanda/MotionRelay)
-
-**English:** [MotionRelay releases models that turn text or music into motion for Unitree G1](https://huggingface.co/vvamanda/MotionRelay)
-
-- **发布 / Published:** `2026-12-14T07:10:10Z`
-- **来源 / Source:** [Yuwei Gui et al.](https://huggingface.co/vvamanda/MotionRelay) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `humanoid`, `robotics`, `motion-generation`, `distillation`, `flow-matching`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
-
-### 摘要 / Summary
-
-MotionRelay 团队公开了两款模型，可将文本或音乐转换为宇树 G1 人形机器人的参考动作。发布包还包含动作自编码器和归一化统计量，真机所需的跟踪策略和部署软件需另行准备。
-
-The MotionRelay team released two models that turn text or music into reference motions for the Unitree G1 humanoid. The package includes a motion autoencoder and normalization statistics. Robot tracking and deployment software are separate.
-
-### 技术点 / Technical points
-
-- 两个模型每次最多生成 250 帧、频率为 50 Hz 的动作。团队将 50 步教师模型蒸馏为四步学生模型。
-  - Both models generate up to 250 frames at 50 Hz per request. The team distilled the 50-step teacher into a four-step student.
-- 团队测得，每块 GPU 并发处理 8 个请求时，学生模型处理单次文本和音乐请求的延迟分别为 117 毫秒和 191 毫秒。
-  - With eight requests running concurrently per GPU, the team measured 117 ms per text request and 191 ms per music request for the student.
-
-### 为什么重要 / Why it matters
-
-有了这两套权重，研究者就能比较机器人中途切换指令时，生成速度的变化对动作质量有何影响。
-
-The two sets of weights let researchers test how faster generation affects motion quality when a robot changes commands mid-sequence.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/vvamanda/MotionRelay/commit/e4f8518d35018fb6fce6eaae39b2f246a0597b91) · [Evidence 2](https://github.com/vvamanda/MotionRelay)
-
----
-
-<a id="2026-12-14-pcm-world-point-cloud-memory"></a>
-## [PCM-World 发布利用点云记忆保持场景一致性的模型权重](https://huggingface.co/KCS97/PCM-world)
-
-**English:** [PCM-World releases weights that use point clouds to preserve scenes across camera moves](https://huggingface.co/KCS97/PCM-world)
-
-- **发布 / Published:** `2026-12-14T04:35:20Z`
-- **来源 / Source:** [KCS97](https://huggingface.co/KCS97/PCM-world) · `primary`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `spatial-intelligence`, `point-cloud`, `memory`, `camera-control`, `video-generation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
-
-### 摘要 / Summary
-
-PCM-World 在生成视频的同时构建三维点云。每次生成新片段前，模型从下一视角渲染已记录的场景，帮助镜头回到原处时还原先前的画面。
-
-PCM-World builds a 3D point cloud as it generates video. It renders that memory from the next viewpoint to guide each new clip when the camera returns to a familiar spot.
-
-### 技术点 / Technical points
-
-- 发布内容包括 40 步模型的 LoRA 权重、四步学生模型适配器，以及从按键预测相机轨迹的运动先验。
-  - The release includes LoRA weights for the 40-step model, a four-step student adapter and a learned mapping from keystrokes to camera motion.
-- 作者报告，在 100 个重访场景的测试中，四步模型的匹配准确率为 74.5%，公开的 Spatia 基线为 31.1%。
-  - Across 100 revisit cases, the author reports a match accuracy of 74.5% for the four-step model and 31.1% for the public Spatia baseline.
-
-### 为什么重要 / Why it matters
-
-让镜头回到原处，可以检验物体离开画面后，模型还能否保留原有的空间布局。
-
-Returning the camera to an earlier location tests how well the model preserves layout after objects leave the frame.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/KCS97/PCM-world/commit/94070b82783da1447999fae3db594bf96bdd5bb9)
-
----
-
-<a id="2026-12-13-imitative-autonomous-play-world-models"></a>
-## [Imitative Autonomous Play 公开 18 份机器人操作世界模型权重](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints)
-
-**English:** [Imitative Autonomous Play releases 18 world model checkpoints for robot manipulation](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints)
-
-- **发布 / Published:** `2026-12-13T21:51:46Z`
-- **来源 / Source:** [Albert J. Zhai et al.](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints) · `primary`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `dataset`, `imitation-learning`, `video-prediction`, `diffusion-models`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
-
-### 摘要 / Summary
-
-团队公开了 18 份以动作为条件的世界模型权重，以及让机器人自主探索、采集更多训练数据的策略。实验涵盖三项仿真任务和一项真机搅拌任务。
-
-The team released 18 action-conditioned world model checkpoints alongside policies that collect more training data through autonomous play. The collection covers three simulated tasks and a stirring task on a physical robot.
-
-### 技术点 / Technical points
-
-- 这些潜空间扩散模型覆盖杯子操作、瓶子操作、清扫和搅拌。团队还提供了分别处理俯视和腕部画面的编码器。
-  - The latent diffusion models cover mug handling, bottle handling, sweeping and stirring. The release also includes separate encoders for overhead and wrist views.
-- 在搅拌任务中，一个模型使用两小时人类操作数据，另一个使用一小时人类操作数据和一小时机器人自主探索数据。
-  - For stirring, one model uses two hours of human data and another uses one hour each of human and autonomous data.
-
-### 为什么重要 / Why it matters
-
-在总录制时长相同的条件下，研究者可以比较两组模型的预测质量，评估机器人自主探索数据能否替代部分人类操作数据。
-
-With the total recording time held constant, researchers can test how replacing some human data with autonomous trials affects prediction quality.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/ajzhai/imitative-auto-play-checkpoints/commit/b9a12815283c122dd52a0657b9620707574f0190) · [Evidence 2](https://huggingface.co/datasets/ajzhai/imitative-auto-play-data)

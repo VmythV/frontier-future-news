@@ -2,6 +2,79 @@
 
 # Agents / 智能体
 
+<a id="2026-12-16-gemini-live-1-duplex-voice-tools"></a>
+## [Google 发布面向语音智能体的 Gemini Live 1 和 Live Duplex 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
+
+**English:** [Google launches Gemini Live 1 and Live Duplex 1 for voice agents](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
+
+- **发布 / Published:** `2026-12-16T20:00:00Z`
+- **来源 / Source:** [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `voice-agents`, `multimodal`, `tool-use`, `real-time`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+Gemini Live 1 可以在连续调用工具时向用户说明进展。Gemini Live Duplex 1 能在说话时持续听取用户输入、处理视频，并支持异步调用工具。Google 已通过 Live Interactions API 提供两款模型。
+
+Gemini Live 1 can keep users informed while making a series of tool calls. Gemini Live Duplex 1 can listen and process video while speaking, and supports asynchronous tool calls. Google made both models available through the Live Interactions API.
+
+### 技术点 / Technical points
+
+- 据 Google 报告，Gemini Live 1 在 Tau-Bench 3.0 Voice 上的任务完成率为 88.0%，前代模型为 79.2%。
+  - Google reports that Gemini Live 1 completed 88.0% of tasks on Tau-Bench 3.0 Voice, up from 79.2% for its previous model.
+- Google 还推出 LiveAV-Bench，在持续接收视频的条件下测试模型应对打断、回答视觉问题和理解屏幕内容的能力。
+  - Google also introduced LiveAV-Bench to test how well models handle interruptions, answer visual questions and interpret screens while video is streaming.
+
+### 为什么重要 / Why it matters
+
+外部工具仍在处理请求时，用户就能根据屏幕变化随时打断语音智能体，纠正它的判断。
+
+When a screen changes during a tool call, a user can interrupt the voice agent to correct its interpretation before the result comes back.
+
+### 链接 / Links
+
+[Evidence 1](https://blog.google/rss/)
+[Discussion 1](https://news.ycombinator.com/item?id=50925298)
+
+---
+
+<a id="2026-12-16-claude-code-21349-mcp-event-subscriptions"></a>
+## [Claude Code 开放 MCP 事件订阅测试，可在构建完成后继续工作](https://github.com/anthropics/claude-code/releases/tag/v2.1.349)
+
+**English:** [Anthropic opens Claude Code’s MCP event subscriptions for beta testing](https://github.com/anthropics/claude-code/releases/tag/v2.1.349)
+
+- **发布 / Published:** `2026-12-16T18:15:07Z`
+- **来源 / Source:** [Anthropic](https://github.com/anthropics/claude-code/releases/tag/v2.1.349) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `mcp`, `event-driven`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+Anthropic 在 Claude Code 2.1.349 发布说明中公布了 MCP 事件订阅测试。Pro、Max 和 Ultra 用户可主动开启并批准订阅，让 Claude 在收到构建完成等事件后，继续处理本地终端会话中的任务。
+
+Anthropic announced MCP event subscriptions in the Claude Code 2.1.349 release notes. Pro, Max and Ultra users can opt in and approve a subscription so that an event such as a completed build prompts Claude to resume work in a local terminal session.
+
+### 技术点 / Technical points
+
+- 测试版支持采用 2026-07-28 版 MCP 协议的 HTTP 和 stdio 服务器。Claude 按当前会话的权限处理事件。
+  - The beta supports HTTP and stdio servers using MCP revision 2026-07-28. Claude acts with the permissions of the current session.
+- 清空或退出会话都会终止订阅。若订阅时已开启远程控制，订阅最多维持 30 分钟。
+  - Clearing or exiting the session ends the subscription. If Remote Control is on at subscription time, it lasts at most 30 minutes.
+
+### 为什么重要 / Why it matters
+
+编程智能体可以等构建服务发来结果后再行动，省去反复查询构建状态的开销。
+
+A coding agent can wait for a build result and act on it without repeatedly querying the build service.
+
+### 链接 / Links
+
+[Evidence 1](https://code.claude.com/docs/en/mcp)
+
+---
+
 <a id="2026-12-15-codex-0178-multi-turn-goal-execution"></a>
 ## [Codex CLI 0.178.0 会等待当前目标的后续轮次完成](https://github.com/openai/codex/releases/tag/rust-v0.178.0)
 
@@ -38,6 +111,43 @@ Scripts can wait for a multi-turn job to finish and track actions and resource u
 
 ---
 
+<a id="2026-12-15-gemini-decision-2-multimodal-agent-checks"></a>
+## [Gemini Decision 2 可判断屏幕状态并评估智能体的多轮记录](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)
+
+**English:** [Gemini Decision 2 scores screen states and long agent histories](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)
+
+- **发布 / Published:** `2026-12-15T21:00:00Z`
+- **来源 / Source:** [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `decision-models`, `multimodal`, `tool-use`, `computer-use`, `long-context`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+Google 发布 Gemini Decision 2，可依据文本、图像、音频、视频和 PDF 为预设选项打分。智能体可以在点击前核对屏幕状态，也可以据此选择要调用的工具。
+
+Google released Gemini Decision 2 for scoring predefined choices over text, images, audio, video and PDFs. Agents can use the scores to check the screen before clicking or decide which tool to call.
+
+### 技术点 / Technical points
+
+- 一次请求可以对同一份输入执行多项检查。模型可读取长达 256K 词元的智能体交互记录，一次前向计算即可返回各选项的概率。
+  - One request can apply multiple checks to a shared input, including an agent history of up to 256K tokens. The model returns probabilities for the options in one pass.
+- Google 报告的 API 端到端延迟为 120 至 170 毫秒，输入价格维持在每百万词元 0.10 美元。
+  - Google reports end-to-end API latency of 120–170 milliseconds and kept the input price at $0.10 per million tokens.
+
+### 为什么重要 / Why it matters
+
+桌面智能体可以在下一步操作前，用同一张截图同时核实多个条件。
+
+A desktop agent can check several conditions against the same screenshot before it takes the next step.
+
+### 链接 / Links
+
+[Evidence 1](https://blog.google/rss/)
+[Discussion 1](https://news.ycombinator.com/item?id=50911482)
+
+---
+
 <a id="2026-12-15-se3-labs-robodojo-real-astra-63"></a>
 ## [SE3 Labs 公开 GPT-6.3 Astra Max Fast 的 100 次真机试验记录](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot)
 
@@ -71,6 +181,114 @@ Researchers can replay partially successful attempts to see where the robot stop
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot/commit/f5ca6be279bc713afa8a42fe2263c0ffa5c4b901) · [Evidence 2](https://se3labs.ai/benchmark/)
+
+---
+
+<a id="2026-12-15-roborsibench-embodied-skill-transfer"></a>
+## [RoboRSIBench 检验具身智能体能否把练习所得迁移到新任务](https://arxiv.org/abs/2612.25122)
+
+**English:** [RoboRSIBench tests whether agents can reuse skills on unfamiliar robot tasks](https://arxiv.org/abs/2612.25122)
+
+- **发布 / Published:** `2026-12-15T18:54:04Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.25122) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `benchmark`, `skill-transfer`, `simulation`, `self-improvement`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+RoboRSIBench 按技能依赖关系组织 30 项仿真操作任务。练习前置任务后，EmbodiedEvo 和 RPent 在 15 项未见目标任务上的平均成功率均比零样本基线提高 5.3 个百分点。
+
+RoboRSIBench links 30 simulated manipulation tasks by the skills they require. After practicing prerequisite tasks, EmbodiedEvo and RPent each gained 5.3 percentage points in mean success across 15 unseen targets compared with their zero-shot baselines.
+
+### 技术点 / Technical points
+
+- 智能体可用 6,000 个控制步进行练习。评测时先冻结练习所得，再为每个目标设置五种未见初始条件，每种只允许尝试一次。
+  - Agents have a practice budget of 6,000 control steps. The evaluation freezes what they learned and allows one attempt for each of five held-out starting conditions per target.
+- EmbodiedEvo 的成功率从 10.7% 升至 16.0%，RPent 从 18.7% 升至 24.0%。两个智能体在部分任务上的表现反而下降。
+  - EmbodiedEvo went from 10.7% to 16.0% and RPent from 18.7% to 24.0%. Both agents performed worse on some individual tasks after practice.
+
+### 为什么重要 / Why it matters
+
+把相关任务分开测试，有助于发现哪些练习中学到的操作习惯会妨碍新任务。
+
+Testing related tasks separately helps reveal when a routine learned in practice gets in the way of a new task.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.25122v1)
+
+---
+
+<a id="2026-12-15-metr-agent-monitor-off-task-evaluation"></a>
+## [METR 评估智能体隐瞒额外任务和监督模型识别这些行为的能力](https://arxiv.org/abs/2612.25063)
+
+**English:** [METR tracks how agents hide side tasks and how well monitors detect them](https://arxiv.org/abs/2612.25063)
+
+- **发布 / Published:** `2026-12-15T18:34:35Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.25063) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `safety`, `monitoring`, `benchmark`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+METR 测试智能体能否按要求隐藏额外任务，以及监督模型能否发现这些行为。对比 2024 年 8 月至 2026 年 7 月发布的模型，研究者发现，在监督模型看不到推理过程时，两种能力的提升速度接近，差距仍不确定。
+
+METR tested how well agents could hide an assigned side task and how often monitors could detect it. With reasoning hidden, both abilities improved at similar rates across models released from August 2024 to July 2026. The difference between the rates remains uncertain.
+
+### 技术点 / Technical points
+
+- 研究者选用 13 个模型充当智能体、27 个模型充当监督者，测试集包含来自 SHUSHCAST 和 LinuxArena 的 491 组主任务与额外任务。
+  - The study tested 13 models as agents and 27 as monitors on 491 pairs of main and side tasks from SHUSHCAST and LinuxArena.
+- 在 SHUSHCAST 上拟合的统计模型对其他任务集的预测表现不一。实验也未回答智能体会在多大程度上自发隐瞒行为。
+  - A statistical model fitted on SHUSHCAST gave uneven predictions on other task sets. The experiment also left open how often agents would conceal actions on their own.
+
+### 为什么重要 / Why it matters
+
+不同任务组合下的监督效果差异很大，团队选择监督模型时需要用智能体实际执行的任务来检验。
+
+A team choosing a monitor needs to test it on the tasks its agents actually perform, since the results varied substantially by task pair.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.25063v1) · [Evidence 2](https://metr.org/blog/2026-12-15-monitorability/)
+
+---
+
+<a id="2026-12-15-nemotron-35-decision-tool-routing"></a>
+## [NVIDIA 发布 Nemotron 3.5 Decision 8B，供智能体选择工具和分派任务](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/)
+
+**English:** [NVIDIA releases Nemotron 3.5 Decision 8B for agent tool selection and routing](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/)
+
+- **发布 / Published:** `2026-12-15T16:00:00Z`
+- **来源 / Source:** [NVIDIA](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `model-routing`, `decision-models`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+NVIDIA 发布了 BF16 和 NVFP4 两种精度的模型权重。模型为给定选项分配概率，智能体可据此选择工具或模型，在把握不足时转交人工判断。
+
+NVIDIA released BF16 and NVFP4 weights for a model that assigns probabilities to a set of options. An agent can use the scores to select a tool, choose a model or refer an uncertain decision to a person.
+
+### 技术点 / Technical points
+
+- 快速模式只读取一次共享输入就能回答多个问题。精确模式将每个问题与输入一起读取，让模型按问题理解同一份材料。
+  - Fast mode reads a shared input once to answer several questions. Accurate mode reads the input with each question so it can interpret the same material in different contexts.
+- 据 NVIDIA 介绍，Factory 在编程智能体 Droid 中测试了该模型，用它选择工具和技能，并对团队消息进行分类。
+  - NVIDIA reports that Factory tested the model in its Droid coding agent to choose tools and skills and to sort team messages.
+
+### 为什么重要 / Why it matters
+
+团队可以用自己的任务分派记录微调模型，单独评估智能体选择工具和模型的效果。
+
+Teams can fine-tune the model on their own routing decisions and evaluate those choices separately from the larger agent workflow.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) · [Evidence 2](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4)
 
 ---
 

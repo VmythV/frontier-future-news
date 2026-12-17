@@ -2,6 +2,42 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-16-spar-9b-rl-robodojo-dual-arm-weights"></a>
+## [美团机器人发布双臂控制模型 SPAR-9B-RL-RoboDojo 权重](https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo)
+
+**English:** [Meituan Robotics releases SPAR-9B-RL-RoboDojo weights for dual-arm control](https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo)
+
+- **发布 / Published:** `2026-12-16T21:37:38Z`
+- **来源 / Source:** [Meituan Robotics](https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `bimanual-manipulation`, `reinforcement-learning`, `open-weights`, `robodojo`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+美团机器人发布了基于 Qwen3.5-9B 的双臂控制模型权重。团队在 RoboDojo 双臂任务上进行在线强化学习，模型沿用原有词表，以 JSON 输出双臂的 14 个控制量，无需额外的动作预测头。
+
+Meituan Robotics released a Qwen3.5-9B checkpoint trained with online reinforcement learning on dual-arm RoboDojo tasks. It uses the original vocabulary to output 14 control values for the two arms in JSON without a separate action head.
+
+### 技术点 / Technical points
+
+- 团队报告，模型在完整 RoboDojo 评测中的总体成功率为 12.27%，在 54 项任务中有 24 项至少成功过一次。
+  - The team reports 12.27% overall success on the full RoboDojo evaluation, with at least one success on 24 of the 54 tasks.
+- 在三路相机输入下，团队在单张 RTX 5090D 上测得的推理延迟中位数为 176 毫秒。
+  - With input from three cameras, the team measured a median inference latency of 176 milliseconds on one RTX 5090D.
+
+### 为什么重要 / Why it matters
+
+研究者可以用这组权重检验标准语言模型输出层控制双臂的能力，并分析哪些任务仍然无法完成。
+
+The weights let researchers test how far a standard language model output layer can go in controlling two arms and examine which tasks still fail consistently.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo/commit/5eb40218e7753cb4593a822af0be8e2be9b3e849) · [Evidence 2](https://manyuan97.github.io/spar/)
+
+---
+
 <a id="2026-12-15-se3-labs-robodojo-real-astra-63"></a>
 ## [SE3 Labs 公开 GPT-6.3 Astra Max Fast 的 100 次真机试验记录](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot)
 
@@ -35,6 +71,114 @@ Researchers can replay partially successful attempts to see where the robot stop
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/datasets/se3labs/real-robodojo-eval-gpt-6-3-astra-zeroshot/commit/f5ca6be279bc713afa8a42fe2263c0ffa5c4b901) · [Evidence 2](https://se3labs.ai/benchmark/)
+
+---
+
+<a id="2026-12-15-roborsibench-embodied-skill-transfer"></a>
+## [RoboRSIBench 检验具身智能体能否把练习所得迁移到新任务](https://arxiv.org/abs/2612.25122)
+
+**English:** [RoboRSIBench tests whether agents can reuse skills on unfamiliar robot tasks](https://arxiv.org/abs/2612.25122)
+
+- **发布 / Published:** `2026-12-15T18:54:04Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.25122) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `benchmark`, `skill-transfer`, `simulation`, `self-improvement`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+RoboRSIBench 按技能依赖关系组织 30 项仿真操作任务。练习前置任务后，EmbodiedEvo 和 RPent 在 15 项未见目标任务上的平均成功率均比零样本基线提高 5.3 个百分点。
+
+RoboRSIBench links 30 simulated manipulation tasks by the skills they require. After practicing prerequisite tasks, EmbodiedEvo and RPent each gained 5.3 percentage points in mean success across 15 unseen targets compared with their zero-shot baselines.
+
+### 技术点 / Technical points
+
+- 智能体可用 6,000 个控制步进行练习。评测时先冻结练习所得，再为每个目标设置五种未见初始条件，每种只允许尝试一次。
+  - Agents have a practice budget of 6,000 control steps. The evaluation freezes what they learned and allows one attempt for each of five held-out starting conditions per target.
+- EmbodiedEvo 的成功率从 10.7% 升至 16.0%，RPent 从 18.7% 升至 24.0%。两个智能体在部分任务上的表现反而下降。
+  - EmbodiedEvo went from 10.7% to 16.0% and RPent from 18.7% to 24.0%. Both agents performed worse on some individual tasks after practice.
+
+### 为什么重要 / Why it matters
+
+把相关任务分开测试，有助于发现哪些练习中学到的操作习惯会妨碍新任务。
+
+Testing related tasks separately helps reveal when a routine learned in practice gets in the way of a new task.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.25122v1)
+
+---
+
+<a id="2026-12-15-sage-dexman-hand-object-motion"></a>
+## [Sage-DexMan 用三维运动把预测视频与灵巧手动作关联起来](https://arxiv.org/abs/2612.24998)
+
+**English:** [Sage-DexMan links predicted video to finger actions through 3D motion](https://arxiv.org/abs/2612.24998)
+
+- **发布 / Published:** `2026-12-15T18:01:01Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.24998) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `world-action-models`, `dexterous-manipulation`, `robotics`, `kinematics`, `point-flow`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+Sage-DexMan 联合预测未来视频、手和物体表面的三维点运动、手部结构与机器人动作。作者报告，模型在六项真机任务上的平均成功率为 62.5%，比参评基线中表现最好的 Cosmos 3 高 16.7 个百分点。
+
+Sage-DexMan jointly predicts video, the motion of 3D points on the hand and object, hand structure and robot actions. The authors report 62.5% mean success over six real-world tasks, 16.7 percentage points ahead of Cosmos 3, the strongest baseline they tested.
+
+### 技术点 / Technical points
+
+- 模型通过相机投影、局部三维运动和正向运动学，让视频、三维点运动、手部结构和动作这四类预测相互吻合。
+  - The model uses camera projection, local 3D motion and forward kinematics to keep the four types of predictions consistent with one another.
+- 团队对每项真机任务进行了 20 次试验。在 Bench2Dex 的 22 项仿真任务中，模型平均成功率为 53.2%，比最强基线高 5.6 个百分点。
+  - The team ran 20 trials per physical task. Across 22 simulated Bench2Dex tasks, the model averaged 53.2% success, 5.6 percentage points above the best baseline.
+
+### 为什么重要 / Why it matters
+
+多种关节动作可能产生相似画面。显式描述手指如何带动物体，有助于策略从视频中区分这些动作。
+
+Modeling how fingers move objects gives a video-based policy extra information when several joint movements could produce a similar image.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.24998v1)
+
+---
+
+<a id="2026-12-15-wm-horizon-adaptive-robot-observation"></a>
+## [WM-Horizon 根据模型注意力决定机器人何时重新观察](https://arxiv.org/abs/2612.24268)
+
+**English:** [WM-Horizon uses model attention to decide when a robot should look again](https://arxiv.org/abs/2612.24268)
+
+- **发布 / Published:** `2026-12-15T11:28:50Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.24268) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `world-action-models`, `adaptive-control`, `attention`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+WM-Horizon 比较世界动作模型对相机实拍画面与自身预测画面的注意力，据此决定先执行多少步动作，再观察环境并重新规划。
+
+WM-Horizon compares how much attention a world action model pays to camera observations and to its own predicted frames. It uses that signal to decide how many planned actions to execute before requesting a new observation.
+
+### 技术点 / Technical points
+
+- 该方法复用当前推理过程中的注意力，保留原有动作序列，无需重新训练模型。
+  - The method reuses attention from the current inference pass and leaves the generated actions unchanged. It requires no retraining.
+- 在三项真机操作任务中，研究者采用同一套 Motus 策略。WM-Horizon 在 60 次试验中成功 51 次，固定每 16 步重新观察的对照组成功 37 次。
+  - On three physical manipulation tasks with the same Motus policy, the authors report 51 successes in 60 trials with WM-Horizon and 37 in 60 with a fixed 16-step interval.
+
+### 为什么重要 / Why it matters
+
+机器人可以把更多推理算力用在需要视觉反馈的时刻，例如接触物体时的精细调整。
+
+A robot can spend more of its inference budget on moments that need visual feedback, such as fine adjustments near contact.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.24268v1)
 
 ---
 

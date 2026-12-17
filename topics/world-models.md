@@ -2,6 +2,114 @@
 
 # World models / 世界模型
 
+<a id="2026-12-15-sage-dexman-hand-object-motion"></a>
+## [Sage-DexMan 用三维运动把预测视频与灵巧手动作关联起来](https://arxiv.org/abs/2612.24998)
+
+**English:** [Sage-DexMan links predicted video to finger actions through 3D motion](https://arxiv.org/abs/2612.24998)
+
+- **发布 / Published:** `2026-12-15T18:01:01Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.24998) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `world-action-models`, `dexterous-manipulation`, `robotics`, `kinematics`, `point-flow`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+Sage-DexMan 联合预测未来视频、手和物体表面的三维点运动、手部结构与机器人动作。作者报告，模型在六项真机任务上的平均成功率为 62.5%，比参评基线中表现最好的 Cosmos 3 高 16.7 个百分点。
+
+Sage-DexMan jointly predicts video, the motion of 3D points on the hand and object, hand structure and robot actions. The authors report 62.5% mean success over six real-world tasks, 16.7 percentage points ahead of Cosmos 3, the strongest baseline they tested.
+
+### 技术点 / Technical points
+
+- 模型通过相机投影、局部三维运动和正向运动学，让视频、三维点运动、手部结构和动作这四类预测相互吻合。
+  - The model uses camera projection, local 3D motion and forward kinematics to keep the four types of predictions consistent with one another.
+- 团队对每项真机任务进行了 20 次试验。在 Bench2Dex 的 22 项仿真任务中，模型平均成功率为 53.2%，比最强基线高 5.6 个百分点。
+  - The team ran 20 trials per physical task. Across 22 simulated Bench2Dex tasks, the model averaged 53.2% success, 5.6 percentage points above the best baseline.
+
+### 为什么重要 / Why it matters
+
+多种关节动作可能产生相似画面。显式描述手指如何带动物体，有助于策略从视频中区分这些动作。
+
+Modeling how fingers move objects gives a video-based policy extra information when several joint movements could produce a similar image.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.24998v1)
+
+---
+
+<a id="2026-12-15-cofa-plan-visual-planning"></a>
+## [CoFa-Plan 预测每段动作执行后的状态，再规划下一段动作](https://arxiv.org/abs/2612.24422)
+
+**English:** [CoFa-Plan uses predicted end states to link successive action sequences](https://arxiv.org/abs/2612.24422)
+
+- **发布 / Published:** `2026-12-15T13:01:30Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.24422) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `visual-planning`, `latent-dynamics`, `model-based-control`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+CoFa-Plan 用小型世界模型规划如何从当前画面到达目标画面。模型先预测执行完一段动作后环境会变成什么样，再以此为起点生成下一段动作。
+
+CoFa-Plan uses a compact world model to plan from a current image to a goal image. It predicts where a sequence of actions will leave the system and uses that state to generate the next sequence.
+
+### 技术点 / Technical points
+
+- 训练时，模型学习物体构型、动力学和相互关系的标注。运行时只需 RGB 观测、目标图像和已执行的动作。
+  - During training the model learns from labels for physical configuration, dynamics and relationships. At run time it uses RGB images, the goal image and past actions.
+- 作者报告，紧凑版系统部署时约含 660 万参数。三次独立训练后，在 Cube、Reacher、PushT 和 TwoRoom 四个仿真环境中的平均成功率为 98.43%。
+  - Across three independent training runs, the authors report 98.43% mean success in four simulated environments (Cube, Reacher, PushT and TwoRoom) with about 6.6 million parameters at deployment.
+
+### 为什么重要 / Why it matters
+
+规划器可以把上一段动作的预计落点与目标路点之间的偏差纳入下一段决策。
+
+Carrying predictions from one segment into the next lets the planner account for gaps between a waypoint and where the previous actions are likely to lead.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.24422v1)
+
+---
+
+<a id="2026-12-15-wm-horizon-adaptive-robot-observation"></a>
+## [WM-Horizon 根据模型注意力决定机器人何时重新观察](https://arxiv.org/abs/2612.24268)
+
+**English:** [WM-Horizon uses model attention to decide when a robot should look again](https://arxiv.org/abs/2612.24268)
+
+- **发布 / Published:** `2026-12-15T11:28:50Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.24268) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `world-action-models`, `adaptive-control`, `attention`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+WM-Horizon 比较世界动作模型对相机实拍画面与自身预测画面的注意力，据此决定先执行多少步动作，再观察环境并重新规划。
+
+WM-Horizon compares how much attention a world action model pays to camera observations and to its own predicted frames. It uses that signal to decide how many planned actions to execute before requesting a new observation.
+
+### 技术点 / Technical points
+
+- 该方法复用当前推理过程中的注意力，保留原有动作序列，无需重新训练模型。
+  - The method reuses attention from the current inference pass and leaves the generated actions unchanged. It requires no retraining.
+- 在三项真机操作任务中，研究者采用同一套 Motus 策略。WM-Horizon 在 60 次试验中成功 51 次，固定每 16 步重新观察的对照组成功 37 次。
+  - On three physical manipulation tasks with the same Motus policy, the authors report 51 successes in 60 trials with WM-Horizon and 37 in 60 with a fixed 16-step interval.
+
+### 为什么重要 / Why it matters
+
+机器人可以把更多推理算力用在需要视觉反馈的时刻，例如接触物体时的精细调整。
+
+A robot can spend more of its inference budget on moments that need visual feedback, such as fine adjustments near contact.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.24268v1)
+
+---
+
 <a id="2026-12-14-jit-world-offscreen-dynamics"></a>
 ## [JiT-World 让虚拟角色在镜头移开后继续行动](https://arxiv.org/abs/2612.22951)
 
