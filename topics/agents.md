@@ -2,6 +2,42 @@
 
 # Agents / 智能体
 
+<a id="2026-12-17-claude-code-21352-stacked-review-mcp-rules"></a>
+## [Claude Code 2.1.352 支持审查堆叠分支并按 MCP 参数设置调用规则](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)
+
+**English:** [Claude Code 2.1.352 reviews stacked branches and checks individual MCP arguments](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)
+
+- **发布 / Published:** `2026-12-17T18:35:15Z`
+- **来源 / Source:** [Anthropic](https://github.com/anthropics/claude-code/releases/tag/v2.1.352) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `code-review`, `mcp`, `tool-use`, `permissions`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+Anthropic 为 Claude Code 2.1.352 增加了审查模式，可一次检查当前分支及其依赖的各层分支。团队还可以根据 MCP 工具的单个参数值，要求确认或阻止调用。
+
+Anthropic added a review mode to Claude Code that checks a branch and the chain of branches it builds on. Version 2.1.352 also lets teams require confirmation or block an MCP tool call based on the value of one argument.
+
+### 技术点 / Technical points
+
+- 运行 `/code-review --stack` 后，审查结果按分支分组。加上 `--comment` 后，每条意见会发到对应的拉取请求。
+  - The `/code-review --stack` command groups findings by branch. With `--comment`, Claude Code posts each finding to the corresponding pull request.
+- 规则可以匹配拉取请求的目标仓库，让同一个 MCP 工具在访问不同仓库时遵循不同的审批要求。
+  - A rule can match the target repository of a pull request, so the same MCP tool can require different handling for different repositories.
+
+### 为什么重要 / Why it matters
+
+审查者可以同时了解各项改动的依赖关系，并在对应的拉取请求中跟进每个问题。
+
+Reviewers can see how dependent changes fit together and keep each discussion attached to the pull request where the change belongs.
+
+### 链接 / Links
+
+[Evidence 1](https://api.github.com/repos/anthropics/claude-code/releases/tags/v2.1.352)
+
+---
+
 <a id="2026-12-16-gemini-live-1-duplex-voice-tools"></a>
 ## [Google 发布面向语音智能体的 Gemini Live 1 和 Live Duplex 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
 
@@ -72,6 +108,114 @@ A coding agent can wait for a build result and act on it without repeatedly quer
 ### 链接 / Links
 
 [Evidence 1](https://code.claude.com/docs/en/mcp)
+
+---
+
+<a id="2026-12-16-physical-intelligence-pi1-long-horizon-manipulation"></a>
+## [Physical Intelligence 发布能规划并执行多步操作的机器人模型 π₁](https://www.pi.website/blog/pi1)
+
+**English:** [Physical Intelligence introduces π₁ for planning and executing multi-step robot tasks](https://www.pi.website/blog/pi1)
+
+- **发布 / Published:** `2026-12-16T15:08:51Z`
+- **来源 / Source:** [Physical Intelligence](https://www.pi.website/blog/pi1) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `vla`, `manipulation`, `planning`, `long-horizon`, `multimodal`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
+
+### 摘要 / Summary
+
+Physical Intelligence 发布了机器人模型 π₁。团队以语言模型为起点，联合训练视觉和动作能力。π₁ 能把复杂指令拆成子任务，并在执行中调整动作。团队演示了如何用它调节咖啡研磨度、试做浓缩咖啡和组装线束。
+
+Physical Intelligence introduced π₁, a robot model that learns vision and action together starting from a language model. It breaks detailed requests into subtasks and adjusts its motions as it works. The team demonstrated it dialing in espresso and assembling wire harnesses.
+
+### 技术点 / Technical points
+
+- 预训练时，同一模块同时学习生成连续动作和预测后续视频，从而捕捉接触引起的场景变化。
+  - During pretraining, one module learns to generate continuous actions and predict future video, giving the model information about how contact changes a scene.
+- 团队用 300 条指令评测任务进度。据团队估计，面对专家遥操作需要 6 分 53 秒才能完成的任务，π₁ 可以完成约一半的步骤。
+  - Using expert teleoperation time to measure task length, the team estimates that π₁ reaches 50% progress on tasks lasting 6 minutes 53 seconds. The evaluation covered 300 prompts.
+
+### 为什么重要 / Why it matters
+
+这项评测可以衡量任务变长时机器人串联多项技能的能力，例如调节研磨度、萃取咖啡，再检查结果。
+
+The test measures how well a robot can chain skills as tasks get longer, for example adjusting a grinder, pulling a shot and checking the result.
+
+### 链接 / Links
+
+[Evidence 1](https://x.com/physical_int/status/2133217799464165405) · [Evidence 2](https://www.pi.website/download/pi1.pdf)
+
+---
+
+<a id="2026-12-16-blinkagent-on-device-android-actions"></a>
+## [BlinkAgent 在手机端根据屏幕特征直接预测操作](https://arxiv.org/abs/2612.26032)
+
+**English:** [BlinkAgent predicts phone actions directly from screen features](https://arxiv.org/abs/2612.26032)
+
+- **发布 / Published:** `2026-12-16T07:14:11Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.26032) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `mobile-agents`, `computer-use`, `android`, `on-device-inference`, `latency`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+BlinkAgent 在手机本地运行，借助 Android 无障碍服务提供的界面树，按控件归并视觉特征。模型一次前向计算就能预测点击等操作，只有在操作需要文字时才生成文本。
+
+BlinkAgent runs on a phone and uses Android’s accessibility tree to group visual features by interface element. It predicts actions such as taps in one pass and generates text only when an action requires it.
+
+### 技术点 / Technical points
+
+- 模型将每一步操作编码成少量代表历史信息的标记，后续决策时无需重新处理旧截图。
+  - A compact set of learned tokens represents each past step, so the agent can use its history without processing earlier screenshots again.
+- 研究者在 Galaxy S26 Ultra 上测试了三套基准，排除问答任务后，从收到截图到确定动作平均耗时 2.05 秒，平均任务成功率为 49.33%。
+  - On a Galaxy S26 Ultra, the authors report an average of 2.05 seconds from screenshot to action and 49.33% task success across three benchmarks that excluded question-answering tasks.
+
+### 为什么重要 / Why it matters
+
+这组结果让开发者能同时评估直接预测操作的速度收益，以及手机智能体完成整项任务的可靠性。
+
+Developers can weigh the speed gains from direct action prediction against the likelihood of completing a task on the phone.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.26032v1)
+
+---
+
+<a id="2026-12-16-lifearcbench-personal-agent-memory"></a>
+## [LifeArcBench 测试个人智能体如何利用数月积累的家庭记录](https://arxiv.org/abs/2612.26010)
+
+**English:** [LifeArcBench tests how personal agents use months of household records](https://arxiv.org/abs/2612.26010)
+
+- **发布 / Published:** `2026-12-16T06:54:46Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.26010) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `memory`, `personal-agents`, `tool-use`, `long-horizon`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+LifeArcBench 为中国八座城市的十名虚拟用户设计了 600 个日常委托。智能体可能需要翻查旧对话、核对账单，还要判断用户是否已授权交易。
+
+LifeArcBench asks personal agents to handle 600 everyday requests for ten fictional users in eight Chinese cities. An agent may need to look up a past conversation, check a bill and determine whether the user has authorized a transaction.
+
+### 技术点 / Technical points
+
+- 研究团队对 12 个模型共进行了 7,200 次测试，最高总体成功率为 78%。
+  - The authors tested 12 models across 7,200 runs. The best overall success rate was 78%.
+- 在 60 项需要旧信息但没有提示去查找的任务中，Qwen4-Max 使用关键词检索时的成功率为 13.3%，直接获得相关记录时为 70%。
+  - On 60 tasks requiring older information without a reminder to look it up, Qwen4-Max succeeded 13.3% of the time with keyword search and 70% when given the relevant records directly.
+
+### 为什么重要 / Why it matters
+
+直接给出相关记录，有助于区分智能体是没找到依据，还是拿到依据后仍然算错了折扣。
+
+Giving an agent the right records lets evaluators separate failures to find evidence from mistakes in applying it, such as miscalculating a discount.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.26010v1)
 
 ---
 

@@ -2,6 +2,114 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-17-claude-code-21352-stacked-review-mcp-rules"></a>
+## [Claude Code 2.1.352 支持审查堆叠分支并按 MCP 参数设置调用规则](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)
+
+**English:** [Claude Code 2.1.352 reviews stacked branches and checks individual MCP arguments](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)
+
+- **发布 / Published:** `2026-12-17T18:35:15Z`
+- **来源 / Source:** [Anthropic](https://github.com/anthropics/claude-code/releases/tag/v2.1.352) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `code-review`, `mcp`, `tool-use`, `permissions`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+Anthropic 为 Claude Code 2.1.352 增加了审查模式，可一次检查当前分支及其依赖的各层分支。团队还可以根据 MCP 工具的单个参数值，要求确认或阻止调用。
+
+Anthropic added a review mode to Claude Code that checks a branch and the chain of branches it builds on. Version 2.1.352 also lets teams require confirmation or block an MCP tool call based on the value of one argument.
+
+### 技术点 / Technical points
+
+- 运行 `/code-review --stack` 后，审查结果按分支分组。加上 `--comment` 后，每条意见会发到对应的拉取请求。
+  - The `/code-review --stack` command groups findings by branch. With `--comment`, Claude Code posts each finding to the corresponding pull request.
+- 规则可以匹配拉取请求的目标仓库，让同一个 MCP 工具在访问不同仓库时遵循不同的审批要求。
+  - A rule can match the target repository of a pull request, so the same MCP tool can require different handling for different repositories.
+
+### 为什么重要 / Why it matters
+
+审查者可以同时了解各项改动的依赖关系，并在对应的拉取请求中跟进每个问题。
+
+Reviewers can see how dependent changes fit together and keep each discussion attached to the pull request where the change belongs.
+
+### 链接 / Links
+
+[Evidence 1](https://api.github.com/repos/anthropics/claude-code/releases/tags/v2.1.352)
+
+---
+
+<a id="2026-12-17-baai-tac-vla-tactile-fusion-code"></a>
+## [智源研究院发布 Tac-VLA 指尖触觉融合代码](https://huggingface.co/BAAI/Tac-vla)
+
+**English:** [BAAI publishes Tac-VLA code for incorporating fingertip contact into robot actions](https://huggingface.co/BAAI/Tac-vla)
+
+- **发布 / Published:** `2026-12-17T09:01:57Z`
+- **来源 / Source:** [BAAI](https://huggingface.co/BAAI/Tac-vla) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `vla`, `tactile-sensing`, `sensor-fusion`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
+
+### 摘要 / Summary
+
+智源研究院发布了 Tac-VLA 的触觉融合模块、示例和测试。该模块利用指尖接触区域的三维点云，调整机器人根据视觉和语言信息预测的动作。
+
+BAAI published the tactile fusion module, examples and tests for Tac-VLA. The module uses a 3D point cloud of fingertip contact to adjust robot action predictions made from vision and language.
+
+### 技术点 / Technical points
+
+- 模块在每轮规划时只编码一次点云，随后通过门控机制逐通道调节触觉信息对动作特征的影响。
+  - The module encodes the point cloud once per planning cycle. A gate then adjusts the contribution of touch separately for each action feature channel.
+- 无效或过期的观测不会改变原始预测。代码也能区分“确认没有接触”和“缺少传感器数据”。
+  - Invalid or stale readings leave the original prediction unchanged. The code also distinguishes a valid reading of no contact from missing sensor data.
+
+### 为什么重要 / Why it matters
+
+开发者可以对比门控融合、直接相加和关闭触觉输入三种设置，观察接触信息何时会改变机器人动作。
+
+Developers can compare gated fusion with direct addition or turn touch off to see when contact information changes the robot’s actions.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/BAAI/Tac-vla/commit/d40448f89ef33fa6df288833cbda018a9d70cbe8)
+
+---
+
+<a id="2026-12-17-roboforcing-four-step-video-weights"></a>
+## [RoboForcing 发布面向人手和机器人操作的四步视频预测权重](https://huggingface.co/rickchains/RoboForcing)
+
+**English:** [RoboForcing releases four-step video prediction weights for human and robot manipulation](https://huggingface.co/rickchains/RoboForcing)
+
+- **发布 / Published:** `2026-12-17T06:20:41Z`
+- **来源 / Source:** [RoboForcing Team](https://huggingface.co/rickchains/RoboForcing) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `action-conditioned`, `video-prediction`, `distillation`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+RoboForcing 团队发布了视频世界模型的 BF16 权重，用于预测人手和机器人夹爪运动引起的场景变化。团队使用 7,227 小时的操作视频训练模型，并通过蒸馏将去噪过程缩短到四步。
+
+The RoboForcing team released BF16 weights for a video world model that predicts the effects of human hand and robot gripper movements. The team trained the model on 7,227 hours of manipulation footage and distilled it to four denoising steps.
+
+### 技术点 / Technical points
+
+- 模型用同一套含 42 个关键点位置的表示来描述人手和夹爪，并利用相机几何关系关联机器人头部和腕部的画面。
+  - The model uses the same 42-slot keypoint representation for hands and grippers. Camera geometry links views from the robot’s head and wrists.
+- 据团队报告，生成一段 81 帧的视频需要 101 次分块前向计算，原先的 40 步教师模型需要 1,621 次。
+  - The authors report that generating an 81-frame clip takes 101 block forward passes, down from 1,621 for the 40-step teacher.
+
+### 为什么重要 / Why it matters
+
+研究者可以用这组权重检验蒸馏后的同一模型在不同夹爪和相机视角下能否准确预测动作效果。
+
+The weights let researchers test how well a single model follows actions across different grippers and camera angles after distillation.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/rickchains/RoboForcing/commit/b49d819081959186e8f329bdb1a4bf0c277ef651) · [Evidence 2](https://unia0735.github.io/roboforcing/)
+
+---
+
 <a id="2026-12-16-spar-9b-rl-robodojo-dual-arm-weights"></a>
 ## [美团机器人发布双臂控制模型 SPAR-9B-RL-RoboDojo 权重](https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo)
 
@@ -108,6 +216,258 @@ A coding agent can wait for a build result and act on it without repeatedly quer
 ### 链接 / Links
 
 [Evidence 1](https://code.claude.com/docs/en/mcp)
+
+---
+
+<a id="2026-12-16-etherwm-long-horizon-robot-rollouts"></a>
+## [EtherWM 用长时间跨度的视频预测筛选机器人运动轨迹](https://arxiv.org/abs/2612.26939)
+
+**English:** [EtherWM uses long video predictions to rank candidate robot trajectories](https://arxiv.org/abs/2612.26939)
+
+- **发布 / Published:** `2026-12-16T16:49:08Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.26939) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `video-prediction`, `planning`, `trajectory-ranking`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+EtherWM 根据近期观测和候选动作预测场景变化，用预测结果修正 MiniMax-H3 生成的视频，再据此从同一套 π₀.₅ 策略给出的轨迹中选择下一步动作。
+
+EtherWM uses recent observations and proposed robot motions to predict how a scene will change. It uses these predictions to correct video generated by MiniMax-H3 and to choose among trajectories proposed by the same π₀.₅ policy.
+
+### 技术点 / Technical points
+
+- 研究者用 DROID 和 AgiBot 中预留的 200 段序列测试模型。在第 90 至 110 秒，EtherWM 预测画面的峰值信噪比为 20.2 分贝，MiniWorld 为 17.6 分贝。
+  - On 200 held-out DROID and AgiBot episodes, the authors report a peak signal-to-noise ratio of 20.2 dB for seconds 90 to 110, compared with 17.6 dB for MiniWorld.
+- 在 Franka 机械臂上，将 MiniWorld 换为 EtherWM 后，20 次布料放置试验中的成功次数从 7 次增至 12 次，24 次桌面清理试验中则从 8 次增至 14 次。
+  - On a Franka arm, switching from MiniWorld to EtherWM raised successful cloth placements from 7 to 12 in 20 trials and successful tabletop cleanups from 8 to 14 in 24 trials.
+
+### 为什么重要 / Why it matters
+
+保持动作策略不变，研究者就能检验视频预测质量的提升能否帮助真机选出更好的动作。
+
+Keeping the action policy fixed lets researchers test whether better video predictions lead to better choices on a real robot.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.26939v1)
+
+---
+
+<a id="2026-12-16-physical-intelligence-pi1-long-horizon-manipulation"></a>
+## [Physical Intelligence 发布能规划并执行多步操作的机器人模型 π₁](https://www.pi.website/blog/pi1)
+
+**English:** [Physical Intelligence introduces π₁ for planning and executing multi-step robot tasks](https://www.pi.website/blog/pi1)
+
+- **发布 / Published:** `2026-12-16T15:08:51Z`
+- **来源 / Source:** [Physical Intelligence](https://www.pi.website/blog/pi1) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `vla`, `manipulation`, `planning`, `long-horizon`, `multimodal`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
+
+### 摘要 / Summary
+
+Physical Intelligence 发布了机器人模型 π₁。团队以语言模型为起点，联合训练视觉和动作能力。π₁ 能把复杂指令拆成子任务，并在执行中调整动作。团队演示了如何用它调节咖啡研磨度、试做浓缩咖啡和组装线束。
+
+Physical Intelligence introduced π₁, a robot model that learns vision and action together starting from a language model. It breaks detailed requests into subtasks and adjusts its motions as it works. The team demonstrated it dialing in espresso and assembling wire harnesses.
+
+### 技术点 / Technical points
+
+- 预训练时，同一模块同时学习生成连续动作和预测后续视频，从而捕捉接触引起的场景变化。
+  - During pretraining, one module learns to generate continuous actions and predict future video, giving the model information about how contact changes a scene.
+- 团队用 300 条指令评测任务进度。据团队估计，面对专家遥操作需要 6 分 53 秒才能完成的任务，π₁ 可以完成约一半的步骤。
+  - Using expert teleoperation time to measure task length, the team estimates that π₁ reaches 50% progress on tasks lasting 6 minutes 53 seconds. The evaluation covered 300 prompts.
+
+### 为什么重要 / Why it matters
+
+这项评测可以衡量任务变长时机器人串联多项技能的能力，例如调节研磨度、萃取咖啡，再检查结果。
+
+The test measures how well a robot can chain skills as tasks get longer, for example adjusting a grinder, pulling a shot and checking the result.
+
+### 链接 / Links
+
+[Evidence 1](https://x.com/physical_int/status/2133217799464165405) · [Evidence 2](https://www.pi.website/download/pi1.pdf)
+
+---
+
+<a id="2026-12-16-twintrial-robot-policy-evaluator-agreement"></a>
+## [TwinTrial 揭示世界模型评估机器人策略时的误判](https://arxiv.org/abs/2612.26425)
+
+**English:** [TwinTrial shows how correct robot policy rankings can hide prediction errors](https://arxiv.org/abs/2612.26425)
+
+- **发布 / Published:** `2026-12-16T11:52:18Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.26425) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `benchmark`, `policy-evaluation`, `simulation`, `reliability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+研究者在 Franka 机械臂上用三种策略进行了 419 次试验，再用 TwinTrial 逐次比对世界模型的预测与真机表现。回放实测动作时，Ego-100k 对三种策略的排名完全正确，但对单次试验成败的误判率达 46%。
+
+TwinTrial compares predictions from world models with 419 real trials of three robot policies on a Franka arm. In open-loop replay, Ego-100k ranked the policies in the correct order, yet its predictions disagreed with the real outcome in 46% of trials.
+
+### 技术点 / Technical points
+
+- 研究者用同一个评判模型检查真实视频和生成视频。在真机录像上，它与人工标注的一致率为 97.1%。
+  - The researchers used the same judge for real and generated videos. On the real recordings, its decisions agreed with human labels in 97.1% of trials.
+- 当策略根据生成的画面继续操作时，五个世界模型与真机结果的一致率为 47.5% 至 52.3%。在真机上重复试验，一致率为 71.4%。
+  - When policies acted on generated frames, the five world models agreed with real outcomes in 47.5% to 52.3% of trials. Repeated real trials agreed 71.4% of the time.
+
+### 为什么重要 / Why it matters
+
+世界模型可能复现了机械臂的运动，却没能预测物体随之移动。逐次核对结果有助于判断哪些仿真中的失败值得调整策略。
+
+A world model can reproduce arm motion yet miss the moment an object changes position. Checking individual outcomes helps teams decide which simulated failures warrant changes to a policy.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.26425v1)
+
+---
+
+<a id="2026-12-16-alayavista-camera-control-weights"></a>
+## [AlayaVista 发布从全景图生成可控视角视频的推理权重](https://huggingface.co/AlayaLab/AlayaVista)
+
+**English:** [AlayaVista releases weights for camera-controlled video from panoramas](https://huggingface.co/AlayaLab/AlayaVista)
+
+- **发布 / Published:** `2026-12-16T09:30:03Z`
+- **来源 / Source:** [AlayaLab](https://huggingface.co/AlayaLab/AlayaVista) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `panorama`, `camera-control`, `video-generation`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+AlayaLab 发布了 AlayaVista 的三套推理权重。这套推理流程以全景图、文本提示和相机控制信号为输入，持续更新全景场景，并生成相机当前视角下的视频。
+
+AlayaLab released three sets of AlayaVista inference weights. The inference pipeline takes a panorama, a text prompt and camera controls, updates the panoramic scene over time and renders video from the moving camera’s perspective.
+
+### 技术点 / Technical points
+
+- quality、ar50 和 fast4 三种配置共用渲染器和上采样器。模型卡标明输出视频的分辨率为 1024 × 576，帧率为每秒 16 帧。
+  - The quality, ar50 and fast4 configurations share a renderer and an upsampler. The model card specifies 1024 × 576 output at 16 frames per second.
+- 为衔接相邻视频片段，四步细化模型会在处理新片段时读取上一段末尾的四个隐空间切片。
+  - The four-step refiner uses the last four latent slices of the preceding video segment when processing the next one.
+
+### 为什么重要 / Why it matters
+
+研究者可以用三种配置重放同一条相机轨迹，检查镜头转回时物体是否还在原位。
+
+Researchers can replay the same camera path under three settings and check whether objects stay in place when the camera turns back.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/AlayaLab/AlayaVista/commit/8562b419d621e96d786830e49c2ea08a7ecf9e63) · [Evidence 2](https://github.com/AlayaLab/AlayaVista)
+
+---
+
+<a id="2026-12-16-blinkagent-on-device-android-actions"></a>
+## [BlinkAgent 在手机端根据屏幕特征直接预测操作](https://arxiv.org/abs/2612.26032)
+
+**English:** [BlinkAgent predicts phone actions directly from screen features](https://arxiv.org/abs/2612.26032)
+
+- **发布 / Published:** `2026-12-16T07:14:11Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.26032) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `mobile-agents`, `computer-use`, `android`, `on-device-inference`, `latency`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+BlinkAgent 在手机本地运行，借助 Android 无障碍服务提供的界面树，按控件归并视觉特征。模型一次前向计算就能预测点击等操作，只有在操作需要文字时才生成文本。
+
+BlinkAgent runs on a phone and uses Android’s accessibility tree to group visual features by interface element. It predicts actions such as taps in one pass and generates text only when an action requires it.
+
+### 技术点 / Technical points
+
+- 模型将每一步操作编码成少量代表历史信息的标记，后续决策时无需重新处理旧截图。
+  - A compact set of learned tokens represents each past step, so the agent can use its history without processing earlier screenshots again.
+- 研究者在 Galaxy S26 Ultra 上测试了三套基准，排除问答任务后，从收到截图到确定动作平均耗时 2.05 秒，平均任务成功率为 49.33%。
+  - On a Galaxy S26 Ultra, the authors report an average of 2.05 seconds from screenshot to action and 49.33% task success across three benchmarks that excluded question-answering tasks.
+
+### 为什么重要 / Why it matters
+
+这组结果让开发者能同时评估直接预测操作的速度收益，以及手机智能体完成整项任务的可靠性。
+
+Developers can weigh the speed gains from direct action prediction against the likelihood of completing a task on the phone.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.26032v1)
+
+---
+
+<a id="2026-12-16-lifearcbench-personal-agent-memory"></a>
+## [LifeArcBench 测试个人智能体如何利用数月积累的家庭记录](https://arxiv.org/abs/2612.26010)
+
+**English:** [LifeArcBench tests how personal agents use months of household records](https://arxiv.org/abs/2612.26010)
+
+- **发布 / Published:** `2026-12-16T06:54:46Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.26010) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `memory`, `personal-agents`, `tool-use`, `long-horizon`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+LifeArcBench 为中国八座城市的十名虚拟用户设计了 600 个日常委托。智能体可能需要翻查旧对话、核对账单，还要判断用户是否已授权交易。
+
+LifeArcBench asks personal agents to handle 600 everyday requests for ten fictional users in eight Chinese cities. An agent may need to look up a past conversation, check a bill and determine whether the user has authorized a transaction.
+
+### 技术点 / Technical points
+
+- 研究团队对 12 个模型共进行了 7,200 次测试，最高总体成功率为 78%。
+  - The authors tested 12 models across 7,200 runs. The best overall success rate was 78%.
+- 在 60 项需要旧信息但没有提示去查找的任务中，Qwen4-Max 使用关键词检索时的成功率为 13.3%，直接获得相关记录时为 70%。
+  - On 60 tasks requiring older information without a reminder to look it up, Qwen4-Max succeeded 13.3% of the time with keyword search and 70% when given the relevant records directly.
+
+### 为什么重要 / Why it matters
+
+直接给出相关记录，有助于区分智能体是没找到依据，还是拿到依据后仍然算错了折扣。
+
+Giving an agent the right records lets evaluators separate failures to find evidence from mistakes in applying it, such as miscalculating a discount.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.26010v1)
+
+---
+
+<a id="2026-12-16-libero-belt-moving-targets"></a>
+## [LIBERO-Belt 测试推理延迟如何影响机器人在传送带上抓放物体](https://arxiv.org/abs/2612.25945)
+
+**English:** [LIBERO-Belt measures how inference delays affect robot manipulation on moving conveyors](https://arxiv.org/abs/2612.25945)
+
+- **发布 / Published:** `2026-12-16T05:50:11Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.25945) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `vla`, `benchmark`, `manipulation`, `latency`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+在 LIBERO-Belt 仿真评测中，机器人策略计算下一步动作时，传送带仍在移动。研究者发现，把每个模型实测的推理耗时计入仿真后，视觉语言动作模型的排名发生了变化。
+
+LIBERO-Belt keeps a simulated conveyor moving while a robot policy computes its next action. The researchers found that accounting for each model’s measured inference time changed the ranking of vision-language-action models.
+
+### 技术点 / Technical points
+
+- 物体或目标容器以设定速度移动。部分场景要求反复搬运，指令中不写明次数。
+  - Either the object or its destination moves at a controlled speed. Some scenes require repeated transfers without specifying the count in the instruction.
+- 研究者为 π₀.₅ 加入两个图像差分通道进行微调，并优化推理流程。得到的 πΔ 在十种设置下的平均得分比双帧 π₀.₅ 基线高 13.7 分。
+  - Across ten settings, πΔ, a version of π₀.₅ fine-tuned with two image-difference channels and optimized for inference, averaged 13.7 points above the two-frame π₀.₅ baseline.
+
+### 为什么重要 / Why it matters
+
+研究团队可以测量推理提速带来的收益，判断夹爪能否在物体移出操作范围前抓住它。
+
+Teams can measure how much a faster inference pipeline helps a gripper reach an object before it moves out of range.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.25945v1)
 
 ---
 
@@ -361,363 +721,3 @@ Teams can fine-tune the model on their own routing decisions and evaluate those 
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) · [Evidence 2](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4)
-
----
-
-<a id="2026-12-15-github-copilot-fusion-energy-estimates"></a>
-## [GitHub 估算编程智能体在 Terminal-Bench 4.1 上的单次任务能耗](https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/)
-
-**English:** [GitHub estimates the energy used by coding agents on Terminal-Bench 4.1](https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/)
-
-- **发布 / Published:** `2026-12-15T16:00:00Z`
-- **来源 / Source:** [GitHub](https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `coding-agents`, `benchmark`, `model-routing`, `energy-efficiency`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `76/100`
-
-### 摘要 / Summary
-
-GitHub 与微软 AI for Good 实验室估算，在 Terminal-Bench 4.1 上，Copilot Fusion Max 每次尝试平均耗电 471 瓦时，搭配 Opus 5.5 Max 的 Claude Code 约为 800 瓦时，前者低约 41%。
-
-GitHub and Microsoft’s AI for Good Lab estimate that Copilot Fusion Max used 471 Wh per attempt on Terminal-Bench 4.1, about 41% less than the 800 Wh estimate for Claude Code with Opus 5.5 Max.
-
-### 技术点 / Technical points
-
-- 两种配置各执行 66 项任务，每项重复 5 次。在各自的 330 次尝试中，Copilot Fusion Max 成功 235 次，Claude Code 成功 217 次。平均能耗包含失败的尝试。
-  - Each configuration ran 66 tasks five times. Copilot Fusion Max succeeded in 235 of 330 attempts and Claude Code in 217. Energy averages include failed attempts.
-- 研究人员结合词元用量和同类模型部署的能耗数据进行估算，未直接测量两项服务的用电量。
-  - The researchers combined token counts with energy profiles from comparable model deployments. They did not directly meter the two services.
-
-### 为什么重要 / Why it matters
-
-这项比较计入了 Fusion 调用的所有模型的开销，包括复核其他模型草稿所消耗的电量。
-
-The comparison accounts for the work of every model that Fusion calls, including those that review another model’s draft.
-
-### 链接 / Links
-
-[Discussion 1](https://news.ycombinator.com/item?id=50911931)
-
----
-
-<a id="2026-12-15-cofa-plan-visual-planning"></a>
-## [CoFa-Plan 预测每段动作执行后的状态，再规划下一段动作](https://arxiv.org/abs/2612.24422)
-
-**English:** [CoFa-Plan uses predicted end states to link successive action sequences](https://arxiv.org/abs/2612.24422)
-
-- **发布 / Published:** `2026-12-15T13:01:30Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.24422) · `research`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `visual-planning`, `latent-dynamics`, `model-based-control`, `simulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
-
-### 摘要 / Summary
-
-CoFa-Plan 用小型世界模型规划如何从当前画面到达目标画面。模型先预测执行完一段动作后环境会变成什么样，再以此为起点生成下一段动作。
-
-CoFa-Plan uses a compact world model to plan from a current image to a goal image. It predicts where a sequence of actions will leave the system and uses that state to generate the next sequence.
-
-### 技术点 / Technical points
-
-- 训练时，模型学习物体构型、动力学和相互关系的标注。运行时只需 RGB 观测、目标图像和已执行的动作。
-  - During training the model learns from labels for physical configuration, dynamics and relationships. At run time it uses RGB images, the goal image and past actions.
-- 作者报告，紧凑版系统部署时约含 660 万参数。三次独立训练后，在 Cube、Reacher、PushT 和 TwoRoom 四个仿真环境中的平均成功率为 98.43%。
-  - Across three independent training runs, the authors report 98.43% mean success in four simulated environments (Cube, Reacher, PushT and TwoRoom) with about 6.6 million parameters at deployment.
-
-### 为什么重要 / Why it matters
-
-规划器可以把上一段动作的预计落点与目标路点之间的偏差纳入下一段决策。
-
-Carrying predictions from one segment into the next lets the planner account for gaps between a waypoint and where the previous actions are likely to lead.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.24422v1)
-
----
-
-<a id="2026-12-15-wm-horizon-adaptive-robot-observation"></a>
-## [WM-Horizon 根据模型注意力决定机器人何时重新观察](https://arxiv.org/abs/2612.24268)
-
-**English:** [WM-Horizon uses model attention to decide when a robot should look again](https://arxiv.org/abs/2612.24268)
-
-- **发布 / Published:** `2026-12-15T11:28:50Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.24268) · `research`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `world-action-models`, `adaptive-control`, `attention`, `manipulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-WM-Horizon 比较世界动作模型对相机实拍画面与自身预测画面的注意力，据此决定先执行多少步动作，再观察环境并重新规划。
-
-WM-Horizon compares how much attention a world action model pays to camera observations and to its own predicted frames. It uses that signal to decide how many planned actions to execute before requesting a new observation.
-
-### 技术点 / Technical points
-
-- 该方法复用当前推理过程中的注意力，保留原有动作序列，无需重新训练模型。
-  - The method reuses attention from the current inference pass and leaves the generated actions unchanged. It requires no retraining.
-- 在三项真机操作任务中，研究者采用同一套 Motus 策略。WM-Horizon 在 60 次试验中成功 51 次，固定每 16 步重新观察的对照组成功 37 次。
-  - On three physical manipulation tasks with the same Motus policy, the authors report 51 successes in 60 trials with WM-Horizon and 37 in 60 with a fixed 16-step interval.
-
-### 为什么重要 / Why it matters
-
-机器人可以把更多推理算力用在需要视觉反馈的时刻，例如接触物体时的精细调整。
-
-A robot can spend more of its inference budget on moments that need visual feedback, such as fine adjustments near contact.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.24268v1)
-
----
-
-<a id="2026-12-14-langgraph-checkpoint-440-transcripts"></a>
-## [LangGraph Checkpoint 4.4.0 支持以追加方式保存智能体对话历史](https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0)
-
-**English:** [LangGraph Checkpoint 4.4.0 adds append-only storage for agent conversation history](https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0)
-
-- **发布 / Published:** `2026-12-14T22:29:11Z`
-- **来源 / Source:** [LangChain](https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `memory`, `checkpointing`, `conversation-history`, `reliability`, `open-source`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
-
-### 摘要 / Summary
-
-LangChain 为 langgraph-checkpoint 增加了可选的对话记录接口。实现该接口的存储后端可将消息逐条追加到日志中，每个检查点只需记录日志标识和末条消息的位置。
-
-LangChain added an optional transcript interface to langgraph-checkpoint. Storage backends that implement it can append messages to a log and keep just the log identifier and the last message position in each checkpoint.
-
-### 技术点 / Technical points
-
-- 后端必须拒绝占用已有序号的写入，并在重放检查点时核对其引用的消息是否一致。
-  - A backend must reject a write that reuses an existing sequence number and verify that a replayed checkpoint references the same messages.
-- 从旧检查点分支后，后端读取分支点之前的消息时会查询父日志。团队还提供了检验这些存储规则的一致性测试。
-  - When a run branches from an earlier checkpoint, reads follow the parent log up to the branch point. The release includes conformance tests for these storage rules.
-
-### 为什么重要 / Why it matters
-
-存储后端可以保留恢复长程任务所需的历史记录，减少在每一步重复复制整段对话的开销。
-
-Storage providers can keep a recoverable history of a long agent run without copying the full conversation at every step.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/langchain-ai/langgraph/pull/10136) · [Evidence 2](https://github.com/langchain-ai/langgraph/pull/9725)
-
----
-
-<a id="2026-12-14-claude-code-21347-review-evals"></a>
-## [Claude Code 推出 /eval-builder，用历史缺陷测试代码审查规则](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)
-
-**English:** [Claude Code’s /eval-builder tests review rules against past bugs](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)
-
-- **发布 / Published:** `2026-12-14T19:55:28Z`
-- **来源 / Source:** [Anthropic](https://github.com/anthropics/claude-code/releases/tag/v2.1.347) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `coding-agents`, `evaluation`, `code-review`, `reliability`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
-
-### 摘要 / Summary
-
-Anthropic 在 2.1.347 的发布说明中公布了面向付费用户的 /eval-builder 测试版。团队可重新审查历史拉取请求，检验修改 REVIEW.md 后，/code-review 能否发现更多已知缺陷。
-
-Anthropic announced the /eval-builder beta for paid Claude plans in the 2.1.347 release notes. Teams can replay past pull requests to check whether edits to REVIEW.md improve the findings from /code-review.
-
-### 技术点 / Technical points
-
-- Claude 找出曾引入缺陷、后来有修复记录的拉取请求，再选取相似且没有已知缺陷的请求作为对照。用户确认后即可保存测试集。
-  - Claude pairs changes that introduced bugs later fixed with similar changes that have no known defects. The user checks the selection before saving the test set.
-- 报告统计查出的已知缺陷数，同时记录没有已知缺陷的拉取请求平均收到多少条审查意见。
-  - The report counts known bugs caught and tracks the average number of review comments on changes with no known bugs.
-
-### 为什么重要 / Why it matters
-
-团队可以判断新规则减少漏检的同时，是否也给维护者带来了更多无关评论。
-
-Teams can check whether a new review rule catches missed bugs at the cost of more noise for maintainers.
-
-### 链接 / Links
-
-[Evidence 1](https://code.claude.com/docs/en/eval-builder)
-
----
-
-<a id="2026-12-14-atomharness-robot-action-recovery"></a>
-## [AtomHarness 将机器人对语言模型的调用集中在规划和失败恢复上](https://arxiv.org/abs/2612.22959)
-
-**English:** [AtomHarness reserves language model calls for robot planning and recovery](https://arxiv.org/abs/2612.22959)
-
-- **发布 / Published:** `2026-12-14T18:59:36Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22959) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
-- **标签 / Tags:** `robotics`, `vla`, `manipulation`, `planning`, `error-recovery`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
-
-### 摘要 / Summary
-
-AtomHarness 把操作任务拆成一系列结果可验证的短动作。语言模型先安排执行顺序，随后只在动作失败时重新介入。
-
-AtomHarness breaks manipulation tasks into short actions whose outcomes the robot can check. A language model plans the sequence, then steps back in when an action fails.
-
-### 技术点 / Technical points
-
-- 系统把每个动作交给预先编写的运动程序或参数冻结的视觉语言动作模型。作者报告，在 LIBERO-PRO 上，组合方案的成功率为 92%，单用 π0.5 时为 44%。
-  - Each action goes to a programmed motion routine or a frozen vision-language-action model. On LIBERO-PRO, the authors report a 92% success rate with this combination versus 44% for π0.5 alone.
-- 在同一仿真基准上，AtomHarness 每回合平均调用语言模型 3.4 次，约为 Harness VLA 所报告调用次数的七分之一。
-  - On the same simulation benchmark, AtomHarness averaged 3.4 language model calls per episode, about one seventh of the count reported for Harness VLA.
-
-### 为什么重要 / Why it matters
-
-逐个检查动作结果，让机器人能在长任务中判断何时需要语言模型协助。
-
-Checking the outcome of each motion gives a robot a way to request help selectively during a long task.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.22959v1)
-
----
-
-<a id="2026-12-14-jit-world-offscreen-dynamics"></a>
-## [JiT-World 让虚拟角色在镜头移开后继续行动](https://arxiv.org/abs/2612.22951)
-
-**English:** [JiT-World keeps characters moving beyond the camera’s view](https://arxiv.org/abs/2612.22951)
-
-- **发布 / Published:** `2026-12-14T18:59:05Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22951) · `research`
-- **分类 / Categories:** World models / 世界模型, Agents / 智能体
-- **标签 / Tags:** `interactive-simulation`, `video-generation`, `coding-agents`, `spatial-memory`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-JiT-World 结合编程智能体和流式视频模型，随用户探索逐步构建环境。即使角色离开镜头，模拟引擎也会继续更新其状态。
-
-JiT-World pairs coding agents with a streaming video model to build an environment as a user explores it. A simulation engine continues to update characters outside the camera’s field of view.
-
-### 技术点 / Technical points
-
-- 智能体用三维包围框标出物体位置，并编写控制角色行为的程序。引擎将包围框投影到当前相机画面中，引导视频生成。
-  - Agents specify object locations with 3D boxes and write programs for character behavior. The engine projects those boxes onto the current camera view to guide video generation.
-- 模型按相机位姿检索过去的片段。在作者对比的历史检索方案中，这种方法在重访同一视角的四项视觉一致性指标上均得分最高。
-  - The model retrieves previous clips by camera pose. In the authors’ tests, this method scored highest on all four measures of visual consistency when revisiting a view.
-
-### 为什么重要 / Why it matters
-
-用户转回原来的视角时，既能认出熟悉的地标，也能看到角色在这段时间里移动到了哪里。
-
-When a user turns back, the scene can retain familiar landmarks while showing where moving characters have gone.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.22951v1)
-
----
-
-<a id="2026-12-14-zevo-multi-agent-training-experiments"></a>
-## [Zevo 让多个智能体协作开展多轮语言模型训练实验](https://arxiv.org/abs/2612.22933)
-
-**English:** [Zevo coordinates agents across repeated rounds of language model training](https://arxiv.org/abs/2612.22933)
-
-- **发布 / Published:** `2026-12-14T18:57:06Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22933) · `research`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `multi-agent`, `autonomous-research`, `evaluation`, `model-training`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
-
-### 摘要 / Summary
-
-Zevo 将训练和评测工作分配给专门的智能体。协调智能体根据验证结果选择下一轮实验方案、决定从哪个检查点继续训练，并判断何时停止。
-
-Zevo assigns training and evaluation work to specialist agents. A coordinator uses validation results to decide what to try next, which checkpoint to continue from and when to stop.
-
-### 技术点 / Technical points
-
-- ZevoBench 将用于反馈的 21 个验证集与 29 个留出测试集分开。作者在 14 次实验中共进行了 139 轮训练。
-  - ZevoBench separates 21 validation sets used for feedback from 29 held-out test sets. The authors ran 139 training iterations across 14 experiments.
-- 在留出测试集上，按验证表现选出的模型平均比人工训练的参考模型高 4.57 个百分点。每次实验均未预设固定算力预算。
-  - On held-out tests, the selected models averaged 4.57 percentage points above the human-trained references. The experiments had no fixed compute budget per run.
-
-### 为什么重要 / Why it matters
-
-独立测试能检验智能体在连续多轮实验中选出的改动，能否在未见过的样本上带来提升。
-
-The separate tests let researchers check whether changes chosen during a long sequence of experiments also help on unseen examples.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.22933v1)
-
----
-
-<a id="2026-12-14-constructionbench-team-scaling"></a>
-## [ConstructionBench 用拼图和积木测试增加智能体能节省多少时间](https://arxiv.org/abs/2612.22831)
-
-**English:** [ConstructionBench measures when adding agents speeds up a shared build](https://arxiv.org/abs/2612.22831)
-
-- **发布 / Published:** `2026-12-14T18:10:32Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.22831) · `research`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `multi-agent`, `benchmark`, `coordination`, `spatial-reasoning`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
-
-### 摘要 / Summary
-
-ConstructionBench 让多个智能体在同一张虚拟桌面上拼图或搭建立体积木。每个智能体按自己的节奏行动，既能并行分工，也可能互相干扰。
-
-ConstructionBench asks agents to assemble jigsaw puzzles and 3D brick structures on a shared virtual table. Each agent acts on its own schedule, so teammates can work in parallel or get in one another’s way.
-
-### 技术点 / Technical points
-
-- 作者测量了正确放好一半拼图块所需的时间。团队从 1 个智能体增至 2 个时，中位加速比为 1.69 倍，从 16 个增至 32 个时降至 1.22 倍。
-  - The authors timed how long teams took to place half the puzzle pieces correctly. The median speedup was 1.69× going from one agent to two, falling to 1.22× going from 16 to 32.
-- 需要合力搬运的重积木会拖慢搭建进度。与单个智能体能搬动所有积木的任务相比，这类任务更能从团队扩容中受益。
-  - Heavy bricks that required joint lifting slowed construction, but larger teams helped more on those builds than on versions where one agent could lift every brick.
-
-### 为什么重要 / Why it matters
-
-开发者可以根据任务规模和需要协作完成的动作，决定同时运行多少个智能体。
-
-Task size and the need for joint actions give developers concrete criteria for choosing how many agents to run.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.22831v1) · [Evidence 2](https://github.com/addisonwu05/ConstructionCollabBench)
-
----
-
-<a id="2026-12-14-openai-skydive-macos"></a>
-## [OpenAI 在 macOS 版 ChatGPT 中推出实时桌面操作功能 Skydive](https://openai.com/index/meet-skydive/)
-
-**English:** [OpenAI brings live desktop control to ChatGPT for macOS with Skydive](https://openai.com/index/meet-skydive/)
-
-- **发布 / Published:** `2026-12-14T18:00:00Z`
-- **来源 / Source:** [OpenAI](https://openai.com/index/meet-skydive/) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `computer-use`, `multimodal`, `real-time`, `human-agent-interaction`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
-
-### 摘要 / Summary
-
-OpenAI 开始向符合条件的 Pro 和 Business Premium 用户推送 Skydive。用户可以用语音或文字下达指令，观看 ChatGPT 跨 Mac 应用操作，并随时调整任务。
-
-OpenAI began rolling out Skydive to eligible Pro and Business Premium users. People can give instructions by voice or text, watch ChatGPT work across Mac apps and redirect it mid-task.
-
-### 技术点 / Technical points
-
-- 模型持续接收桌面视频流，在点击和输入过程中也能看到画面变化。用户移动鼠标就能接管操作。
-  - The model receives a continuous desktop video stream, including during clicks and typing. Users can take control by moving the mouse.
-- 在 OpenAI 使用 GPT-6.1 Terra 进行的 OSWorld 2.1 测试中，Skydive 每项任务耗时约 2 分钟，原有界面约为 11 分钟，两者准确率相近。
-  - In OpenAI’s OSWorld 2.1 tests with GPT-6.1 Terra, Skydive took about two minutes per task versus eleven for the previous interface, with similar accuracy.
-
-### 为什么重要 / Why it matters
-
-持续的画面反馈缩短了应用界面发生变化到智能体做出响应之间的等待时间。
-
-Continuous screen feedback shortens the delay between an app changing and the agent acting on what it sees.
-
-### 链接 / Links
-
-[Evidence 1](https://openai.com/news/rss.xml)

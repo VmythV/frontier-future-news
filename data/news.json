@@ -39023,6 +39023,493 @@
         "technical_depth": 14,
         "traction": 0
       }
+    },
+    {
+      "id": "2026-12-16-libero-belt-moving-targets",
+      "published_at": "2026-12-16T05:50:11Z",
+      "collected_at": "2026-12-18T00:10:10Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "vla",
+        "benchmark",
+        "manipulation",
+        "latency"
+      ],
+      "title_en": "LIBERO-Belt measures how inference delays affect robot manipulation on moving conveyors",
+      "title_zh": "LIBERO-Belt 测试推理延迟如何影响机器人在传送带上抓放物体",
+      "summary_en": "LIBERO-Belt keeps a simulated conveyor moving while a robot policy computes its next action. The researchers found that accounting for each model’s measured inference time changed the ranking of vision-language-action models.",
+      "summary_zh": "在 LIBERO-Belt 仿真评测中，机器人策略计算下一步动作时，传送带仍在移动。研究者发现，把每个模型实测的推理耗时计入仿真后，视觉语言动作模型的排名发生了变化。",
+      "tech_points_en": [
+        "Either the object or its destination moves at a controlled speed. Some scenes require repeated transfers without specifying the count in the instruction.",
+        "Across ten settings, πΔ, a version of π₀.₅ fine-tuned with two image-difference channels and optimized for inference, averaged 13.7 points above the two-frame π₀.₅ baseline."
+      ],
+      "tech_points_zh": [
+        "物体或目标容器以设定速度移动。部分场景要求反复搬运，指令中不写明次数。",
+        "研究者为 π₀.₅ 加入两个图像差分通道进行微调，并优化推理流程。得到的 πΔ 在十种设置下的平均得分比双帧 π₀.₅ 基线高 13.7 分。"
+      ],
+      "why_it_matters_en": "Teams can measure how much a faster inference pipeline helps a gripper reach an object before it moves out of range.",
+      "why_it_matters_zh": "研究团队可以测量推理提速带来的收益，判断夹爪能否在物体移出操作范围前抓住它。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.25945",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.25945v1"
+      ],
+      "confidence": "high",
+      "score": 85,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-16-lifearcbench-personal-agent-memory",
+      "published_at": "2026-12-16T06:54:46Z",
+      "collected_at": "2026-12-18T00:10:10Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "benchmark",
+        "memory",
+        "personal-agents",
+        "tool-use",
+        "long-horizon"
+      ],
+      "title_en": "LifeArcBench tests how personal agents use months of household records",
+      "title_zh": "LifeArcBench 测试个人智能体如何利用数月积累的家庭记录",
+      "summary_en": "LifeArcBench asks personal agents to handle 600 everyday requests for ten fictional users in eight Chinese cities. An agent may need to look up a past conversation, check a bill and determine whether the user has authorized a transaction.",
+      "summary_zh": "LifeArcBench 为中国八座城市的十名虚拟用户设计了 600 个日常委托。智能体可能需要翻查旧对话、核对账单，还要判断用户是否已授权交易。",
+      "tech_points_en": [
+        "The authors tested 12 models across 7,200 runs. The best overall success rate was 78%.",
+        "On 60 tasks requiring older information without a reminder to look it up, Qwen4-Max succeeded 13.3% of the time with keyword search and 70% when given the relevant records directly."
+      ],
+      "tech_points_zh": [
+        "研究团队对 12 个模型共进行了 7,200 次测试，最高总体成功率为 78%。",
+        "在 60 项需要旧信息但没有提示去查找的任务中，Qwen4-Max 使用关键词检索时的成功率为 13.3%，直接获得相关记录时为 70%。"
+      ],
+      "why_it_matters_en": "Giving an agent the right records lets evaluators separate failures to find evidence from mistakes in applying it, such as miscalculating a discount.",
+      "why_it_matters_zh": "直接给出相关记录，有助于区分智能体是没找到依据，还是拿到依据后仍然算错了折扣。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.26010",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.26010v1"
+      ],
+      "confidence": "high",
+      "score": 85,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-16-blinkagent-on-device-android-actions",
+      "published_at": "2026-12-16T07:14:11Z",
+      "collected_at": "2026-12-18T00:10:10Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "mobile-agents",
+        "computer-use",
+        "android",
+        "on-device-inference",
+        "latency"
+      ],
+      "title_en": "BlinkAgent predicts phone actions directly from screen features",
+      "title_zh": "BlinkAgent 在手机端根据屏幕特征直接预测操作",
+      "summary_en": "BlinkAgent runs on a phone and uses Android’s accessibility tree to group visual features by interface element. It predicts actions such as taps in one pass and generates text only when an action requires it.",
+      "summary_zh": "BlinkAgent 在手机本地运行，借助 Android 无障碍服务提供的界面树，按控件归并视觉特征。模型一次前向计算就能预测点击等操作，只有在操作需要文字时才生成文本。",
+      "tech_points_en": [
+        "A compact set of learned tokens represents each past step, so the agent can use its history without processing earlier screenshots again.",
+        "On a Galaxy S26 Ultra, the authors report an average of 2.05 seconds from screenshot to action and 49.33% task success across three benchmarks that excluded question-answering tasks."
+      ],
+      "tech_points_zh": [
+        "模型将每一步操作编码成少量代表历史信息的标记，后续决策时无需重新处理旧截图。",
+        "研究者在 Galaxy S26 Ultra 上测试了三套基准，排除问答任务后，从收到截图到确定动作平均耗时 2.05 秒，平均任务成功率为 49.33%。"
+      ],
+      "why_it_matters_en": "Developers can weigh the speed gains from direct action prediction against the likelihood of completing a task on the phone.",
+      "why_it_matters_zh": "这组结果让开发者能同时评估直接预测操作的速度收益，以及手机智能体完成整项任务的可靠性。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.26032",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.26032v1"
+      ],
+      "confidence": "high",
+      "score": 85,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-16-alayavista-camera-control-weights",
+      "published_at": "2026-12-16T09:30:03Z",
+      "collected_at": "2026-12-18T00:10:10Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "panorama",
+        "camera-control",
+        "video-generation",
+        "open-weights"
+      ],
+      "title_en": "AlayaVista releases weights for camera-controlled video from panoramas",
+      "title_zh": "AlayaVista 发布从全景图生成可控视角视频的推理权重",
+      "summary_en": "AlayaLab released three sets of AlayaVista inference weights. The inference pipeline takes a panorama, a text prompt and camera controls, updates the panoramic scene over time and renders video from the moving camera’s perspective.",
+      "summary_zh": "AlayaLab 发布了 AlayaVista 的三套推理权重。这套推理流程以全景图、文本提示和相机控制信号为输入，持续更新全景场景，并生成相机当前视角下的视频。",
+      "tech_points_en": [
+        "The quality, ar50 and fast4 configurations share a renderer and an upsampler. The model card specifies 1024 × 576 output at 16 frames per second.",
+        "The four-step refiner uses the last four latent slices of the preceding video segment when processing the next one."
+      ],
+      "tech_points_zh": [
+        "quality、ar50 和 fast4 三种配置共用渲染器和上采样器。模型卡标明输出视频的分辨率为 1024 × 576，帧率为每秒 16 帧。",
+        "为衔接相邻视频片段，四步细化模型会在处理新片段时读取上一段末尾的四个隐空间切片。"
+      ],
+      "why_it_matters_en": "Researchers can replay the same camera path under three settings and check whether objects stay in place when the camera turns back.",
+      "why_it_matters_zh": "研究者可以用三种配置重放同一条相机轨迹，检查镜头转回时物体是否还在原位。",
+      "source": {
+        "name": "AlayaLab",
+        "type": "primary",
+        "url": "https://huggingface.co/AlayaLab/AlayaVista",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/AlayaLab/AlayaVista/commit/8562b419d621e96d786830e49c2ea08a7ecf9e63",
+        "https://github.com/AlayaLab/AlayaVista"
+      ],
+      "confidence": "high",
+      "score": 82,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-16-twintrial-robot-policy-evaluator-agreement",
+      "published_at": "2026-12-16T11:52:18Z",
+      "collected_at": "2026-12-18T00:10:10Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "benchmark",
+        "policy-evaluation",
+        "simulation",
+        "reliability"
+      ],
+      "title_en": "TwinTrial shows how correct robot policy rankings can hide prediction errors",
+      "title_zh": "TwinTrial 揭示世界模型评估机器人策略时的误判",
+      "summary_en": "TwinTrial compares predictions from world models with 419 real trials of three robot policies on a Franka arm. In open-loop replay, Ego-100k ranked the policies in the correct order, yet its predictions disagreed with the real outcome in 46% of trials.",
+      "summary_zh": "研究者在 Franka 机械臂上用三种策略进行了 419 次试验，再用 TwinTrial 逐次比对世界模型的预测与真机表现。回放实测动作时，Ego-100k 对三种策略的排名完全正确，但对单次试验成败的误判率达 46%。",
+      "tech_points_en": [
+        "The researchers used the same judge for real and generated videos. On the real recordings, its decisions agreed with human labels in 97.1% of trials.",
+        "When policies acted on generated frames, the five world models agreed with real outcomes in 47.5% to 52.3% of trials. Repeated real trials agreed 71.4% of the time."
+      ],
+      "tech_points_zh": [
+        "研究者用同一个评判模型检查真实视频和生成视频。在真机录像上，它与人工标注的一致率为 97.1%。",
+        "当策略根据生成的画面继续操作时，五个世界模型与真机结果的一致率为 47.5% 至 52.3%。在真机上重复试验，一致率为 71.4%。"
+      ],
+      "why_it_matters_en": "A world model can reproduce arm motion yet miss the moment an object changes position. Checking individual outcomes helps teams decide which simulated failures warrant changes to a policy.",
+      "why_it_matters_zh": "世界模型可能复现了机械臂的运动，却没能预测物体随之移动。逐次核对结果有助于判断哪些仿真中的失败值得调整策略。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.26425",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.26425v1"
+      ],
+      "confidence": "high",
+      "score": 88,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-16-physical-intelligence-pi1-long-horizon-manipulation",
+      "published_at": "2026-12-16T15:08:51Z",
+      "collected_at": "2026-12-18T00:10:10Z",
+      "categories": [
+        "embodied-ai",
+        "agents"
+      ],
+      "tags": [
+        "robotics",
+        "vla",
+        "manipulation",
+        "planning",
+        "long-horizon",
+        "multimodal"
+      ],
+      "title_en": "Physical Intelligence introduces π₁ for planning and executing multi-step robot tasks",
+      "title_zh": "Physical Intelligence 发布能规划并执行多步操作的机器人模型 π₁",
+      "summary_en": "Physical Intelligence introduced π₁, a robot model that learns vision and action together starting from a language model. It breaks detailed requests into subtasks and adjusts its motions as it works. The team demonstrated it dialing in espresso and assembling wire harnesses.",
+      "summary_zh": "Physical Intelligence 发布了机器人模型 π₁。团队以语言模型为起点，联合训练视觉和动作能力。π₁ 能把复杂指令拆成子任务，并在执行中调整动作。团队演示了如何用它调节咖啡研磨度、试做浓缩咖啡和组装线束。",
+      "tech_points_en": [
+        "During pretraining, one module learns to generate continuous actions and predict future video, giving the model information about how contact changes a scene.",
+        "Using expert teleoperation time to measure task length, the team estimates that π₁ reaches 50% progress on tasks lasting 6 minutes 53 seconds. The evaluation covered 300 prompts."
+      ],
+      "tech_points_zh": [
+        "预训练时，同一模块同时学习生成连续动作和预测后续视频，从而捕捉接触引起的场景变化。",
+        "团队用 300 条指令评测任务进度。据团队估计，面对专家遥操作需要 6 分 53 秒才能完成的任务，π₁ 可以完成约一半的步骤。"
+      ],
+      "why_it_matters_en": "The test measures how well a robot can chain skills as tasks get longer, for example adjusting a grinder, pulling a shot and checking the result.",
+      "why_it_matters_zh": "这项评测可以衡量任务变长时机器人串联多项技能的能力，例如调节研磨度、萃取咖啡，再检查结果。",
+      "source": {
+        "name": "Physical Intelligence",
+        "type": "primary",
+        "url": "https://www.pi.website/blog/pi1",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://x.com/physical_int/status/2133217799464165405",
+        "https://www.pi.website/download/pi1.pdf"
+      ],
+      "confidence": "high",
+      "score": 89,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 19,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-16-etherwm-long-horizon-robot-rollouts",
+      "published_at": "2026-12-16T16:49:08Z",
+      "collected_at": "2026-12-18T00:10:10Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "video-prediction",
+        "planning",
+        "trajectory-ranking",
+        "manipulation"
+      ],
+      "title_en": "EtherWM uses long video predictions to rank candidate robot trajectories",
+      "title_zh": "EtherWM 用长时间跨度的视频预测筛选机器人运动轨迹",
+      "summary_en": "EtherWM uses recent observations and proposed robot motions to predict how a scene will change. It uses these predictions to correct video generated by MiniMax-H3 and to choose among trajectories proposed by the same π₀.₅ policy.",
+      "summary_zh": "EtherWM 根据近期观测和候选动作预测场景变化，用预测结果修正 MiniMax-H3 生成的视频，再据此从同一套 π₀.₅ 策略给出的轨迹中选择下一步动作。",
+      "tech_points_en": [
+        "On 200 held-out DROID and AgiBot episodes, the authors report a peak signal-to-noise ratio of 20.2 dB for seconds 90 to 110, compared with 17.6 dB for MiniWorld.",
+        "On a Franka arm, switching from MiniWorld to EtherWM raised successful cloth placements from 7 to 12 in 20 trials and successful tabletop cleanups from 8 to 14 in 24 trials."
+      ],
+      "tech_points_zh": [
+        "研究者用 DROID 和 AgiBot 中预留的 200 段序列测试模型。在第 90 至 110 秒，EtherWM 预测画面的峰值信噪比为 20.2 分贝，MiniWorld 为 17.6 分贝。",
+        "在 Franka 机械臂上，将 MiniWorld 换为 EtherWM 后，20 次布料放置试验中的成功次数从 7 次增至 12 次，24 次桌面清理试验中则从 8 次增至 14 次。"
+      ],
+      "why_it_matters_en": "Keeping the action policy fixed lets researchers test whether better video predictions lead to better choices on a real robot.",
+      "why_it_matters_zh": "保持动作策略不变，研究者就能检验视频预测质量的提升能否帮助真机选出更好的动作。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.26939",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.26939v1"
+      ],
+      "confidence": "high",
+      "score": 88,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-17-roboforcing-four-step-video-weights",
+      "published_at": "2026-12-17T06:20:41Z",
+      "collected_at": "2026-12-18T00:10:10Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "action-conditioned",
+        "video-prediction",
+        "distillation",
+        "open-weights"
+      ],
+      "title_en": "RoboForcing releases four-step video prediction weights for human and robot manipulation",
+      "title_zh": "RoboForcing 发布面向人手和机器人操作的四步视频预测权重",
+      "summary_en": "The RoboForcing team released BF16 weights for a video world model that predicts the effects of human hand and robot gripper movements. The team trained the model on 7,227 hours of manipulation footage and distilled it to four denoising steps.",
+      "summary_zh": "RoboForcing 团队发布了视频世界模型的 BF16 权重，用于预测人手和机器人夹爪运动引起的场景变化。团队使用 7,227 小时的操作视频训练模型，并通过蒸馏将去噪过程缩短到四步。",
+      "tech_points_en": [
+        "The model uses the same 42-slot keypoint representation for hands and grippers. Camera geometry links views from the robot’s head and wrists.",
+        "The authors report that generating an 81-frame clip takes 101 block forward passes, down from 1,621 for the 40-step teacher."
+      ],
+      "tech_points_zh": [
+        "模型用同一套含 42 个关键点位置的表示来描述人手和夹爪，并利用相机几何关系关联机器人头部和腕部的画面。",
+        "据团队报告，生成一段 81 帧的视频需要 101 次分块前向计算，原先的 40 步教师模型需要 1,621 次。"
+      ],
+      "why_it_matters_en": "The weights let researchers test how well a single model follows actions across different grippers and camera angles after distillation.",
+      "why_it_matters_zh": "研究者可以用这组权重检验蒸馏后的同一模型在不同夹爪和相机视角下能否准确预测动作效果。",
+      "source": {
+        "name": "RoboForcing Team",
+        "type": "primary",
+        "url": "https://huggingface.co/rickchains/RoboForcing",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/rickchains/RoboForcing/commit/b49d819081959186e8f329bdb1a4bf0c277ef651",
+        "https://unia0735.github.io/roboforcing/"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-17-baai-tac-vla-tactile-fusion-code",
+      "published_at": "2026-12-17T09:01:57Z",
+      "collected_at": "2026-12-18T00:10:10Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "vla",
+        "tactile-sensing",
+        "sensor-fusion",
+        "manipulation"
+      ],
+      "title_en": "BAAI publishes Tac-VLA code for incorporating fingertip contact into robot actions",
+      "title_zh": "智源研究院发布 Tac-VLA 指尖触觉融合代码",
+      "summary_en": "BAAI published the tactile fusion module, examples and tests for Tac-VLA. The module uses a 3D point cloud of fingertip contact to adjust robot action predictions made from vision and language.",
+      "summary_zh": "智源研究院发布了 Tac-VLA 的触觉融合模块、示例和测试。该模块利用指尖接触区域的三维点云，调整机器人根据视觉和语言信息预测的动作。",
+      "tech_points_en": [
+        "The module encodes the point cloud once per planning cycle. A gate then adjusts the contribution of touch separately for each action feature channel.",
+        "Invalid or stale readings leave the original prediction unchanged. The code also distinguishes a valid reading of no contact from missing sensor data."
+      ],
+      "tech_points_zh": [
+        "模块在每轮规划时只编码一次点云，随后通过门控机制逐通道调节触觉信息对动作特征的影响。",
+        "无效或过期的观测不会改变原始预测。代码也能区分“确认没有接触”和“缺少传感器数据”。"
+      ],
+      "why_it_matters_en": "Developers can compare gated fusion with direct addition or turn touch off to see when contact information changes the robot’s actions.",
+      "why_it_matters_zh": "开发者可以对比门控融合、直接相加和关闭触觉输入三种设置，观察接触信息何时会改变机器人动作。",
+      "source": {
+        "name": "BAAI",
+        "type": "primary",
+        "url": "https://huggingface.co/BAAI/Tac-vla",
+        "language": "zh"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/BAAI/Tac-vla/commit/d40448f89ef33fa6df288833cbda018a9d70cbe8"
+      ],
+      "confidence": "high",
+      "score": 79,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 24,
+        "novelty": 15,
+        "technical_depth": 12,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-17-claude-code-21352-stacked-review-mcp-rules",
+      "published_at": "2026-12-17T18:35:15Z",
+      "collected_at": "2026-12-18T00:10:10Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "coding-agents",
+        "code-review",
+        "mcp",
+        "tool-use",
+        "permissions"
+      ],
+      "title_en": "Claude Code 2.1.352 reviews stacked branches and checks individual MCP arguments",
+      "title_zh": "Claude Code 2.1.352 支持审查堆叠分支并按 MCP 参数设置调用规则",
+      "summary_en": "Anthropic added a review mode to Claude Code that checks a branch and the chain of branches it builds on. Version 2.1.352 also lets teams require confirmation or block an MCP tool call based on the value of one argument.",
+      "summary_zh": "Anthropic 为 Claude Code 2.1.352 增加了审查模式，可一次检查当前分支及其依赖的各层分支。团队还可以根据 MCP 工具的单个参数值，要求确认或阻止调用。",
+      "tech_points_en": [
+        "The `/code-review --stack` command groups findings by branch. With `--comment`, Claude Code posts each finding to the corresponding pull request.",
+        "A rule can match the target repository of a pull request, so the same MCP tool can require different handling for different repositories."
+      ],
+      "tech_points_zh": [
+        "运行 `/code-review --stack` 后，审查结果按分支分组。加上 `--comment` 后，每条意见会发到对应的拉取请求。",
+        "规则可以匹配拉取请求的目标仓库，让同一个 MCP 工具在访问不同仓库时遵循不同的审批要求。"
+      ],
+      "why_it_matters_en": "Reviewers can see how dependent changes fit together and keep each discussion attached to the pull request where the change belongs.",
+      "why_it_matters_zh": "审查者可以同时了解各项改动的依赖关系，并在对应的拉取请求中跟进每个问题。",
+      "source": {
+        "name": "Anthropic",
+        "type": "primary",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://api.github.com/repos/anthropics/claude-code/releases/tags/v2.1.352"
+      ],
+      "confidence": "high",
+      "score": 80,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 15,
+        "technical_depth": 12,
+        "traction": 0
+      }
     }
   ]
 }
