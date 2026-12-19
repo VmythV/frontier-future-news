@@ -39510,6 +39510,494 @@
         "technical_depth": 12,
         "traction": 0
       }
+    },
+    {
+      "id": "2026-12-17-grimodex-tactile-grasp-programs",
+      "published_at": "2026-12-17T10:24:57Z",
+      "collected_at": "2026-12-19T00:06:27Z",
+      "categories": [
+        "agents",
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "dexterous-manipulation",
+        "tactile-sensing",
+        "code-as-policy",
+        "simulation"
+      ],
+      "title_en": "GrimoDex uses touch to refine grasping programs for different robot hands",
+      "title_zh": "GrimoDex 借助触觉反馈为不同灵巧手改进抓取程序",
+      "summary_en": "GrimoDex agents write and test control programs in simulation, using contact signals to revise how the fingers grip an object. The authors report an 80.3% success rate on Bench2Dex across 26 bimanual tasks and 12 arm and hand configurations.",
+      "summary_zh": "GrimoDex 智能体在仿真中编写和测试控制程序，根据接触信号调整手指抓取物体的方式。作者在 Bench2Dex 上测试了 26 项双手操作任务和 12 种机械臂与灵巧手组合，报告的总体成功率为 80.3%。",
+      "tech_points_en": [
+        "The agents combine a shared set of gestures with the physical properties of each arm and hand to design grasps for specific objects.",
+        "Once the program is ready, it runs on its own at test time without demonstrations or language model calls."
+      ],
+      "tech_points_zh": [
+        "智能体结合通用手势和每套机械臂与灵巧手的物理特性，为不同物体设计抓取动作。",
+        "生成的程序在测试时可以独立运行，无需示范或调用语言模型。"
+      ],
+      "why_it_matters_en": "The programs let researchers trace a failed grasp to a particular finger movement and check whether a revision holds up across hand designs.",
+      "why_it_matters_zh": "研究人员可以从程序中追查哪一步手指动作导致抓取失败，再检验改进后的抓法能否适用于不同结构的灵巧手。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.28344",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.28344v1"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 24,
+        "novelty": 18,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-17-ura-humanoid-tracking-adaptation",
+      "published_at": "2026-12-17T16:18:22Z",
+      "collected_at": "2026-12-19T00:06:27Z",
+      "categories": [
+        "embodied-ai",
+        "world-models"
+      ],
+      "tags": [
+        "humanoid",
+        "sim-to-real",
+        "motion-tracking",
+        "model-based-learning"
+      ],
+      "title_en": "URA adapts humanoid motion trackers with 5 to 10 minutes of robot data",
+      "title_zh": "URA 用 5 至 10 分钟真机数据改进人形机器人动作跟踪",
+      "summary_en": "URA calibrates a world model with short recordings from a humanoid, then uses predicted motion to update existing controllers. On two Unitree G1 robots with different levels of wear, the authors measured a 5–21% reduction in global tracking error on motions held out of calibration.",
+      "summary_zh": "URA 用短时间采集的真机数据校准世界模型，再根据模型预测的运动更新已有控制器。作者在两台磨损程度不同的宇树 G1 上测试了未参与校准的动作，全局跟踪误差降低了 5% 至 21%。",
+      "tech_points_en": [
+        "A transformer pretrained across 61 humanoid designs estimates dynamics from the robot’s physical characteristics and recent proprioceptive signals.",
+        "Across 12 test settings, 5 to 10 minutes of real motion data improved tracking. Even a single walk provided useful calibration for other movements."
+      ],
+      "tech_points_zh": [
+        "团队在 61 种人形机器人上预训练 Transformer，让模型根据机器人的物理特性和近期本体感知信号估计动力学。",
+        "在 12 种测试设置下，采集 5 至 10 分钟的真机运动数据都能改善跟踪效果。即便只用一段连续行走数据校准，也能改善其他动作。"
+      ],
+      "why_it_matters_en": "A team adapting GEAR-SONIC or ScaleBFM to a particular robot could collect data for a few motions and test how far the improvements transfer to other skills.",
+      "why_it_matters_zh": "团队为具体机器人适配 GEAR-SONIC 或 ScaleBFM 时，可以先采集少量动作数据，再检验改进能覆盖哪些其他技能。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.29055",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.29055v1"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 24,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-17-worldatlas-long-horizon-control",
+      "published_at": "2026-12-17T17:43:42Z",
+      "collected_at": "2026-12-19T00:06:27Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "benchmark",
+        "interactive-simulation",
+        "memory",
+        "action-control",
+        "video-generation"
+      ],
+      "title_en": "WorldAtlas finds weaker action control in 18 of 19 models as tests double to 60 seconds",
+      "title_zh": "WorldAtlas 测试时长增至 60 秒，19 个模型中有 18 个动作准确率下降",
+      "summary_en": "WorldAtlas tests whether a generated scene responds to commands and retains its earlier appearance when the camera returns. In the paper’s longer tests, motion stayed about as smooth even as most models followed commands less accurately.",
+      "summary_zh": "WorldAtlas 测试生成场景能否响应操作指令，以及镜头回到原处时能否还原先前的画面。论文显示，延长测试后，画面运动的流畅度基本不变，但多数模型执行指令的准确率有所下降。",
+      "tech_points_en": [
+        "The authors adapted 5,000 image-based scenarios to different model interfaces, logged unsupported controls and evaluated the outputs as videos.",
+        "Of the 19 models tested at both durations, 18 scored lower on strict action accuracy at 60 seconds and 17 scored lower on visual recovery when revisiting a scene."
+      ],
+      "tech_points_zh": [
+        "作者将 5,000 个以图像为起点的场景适配到不同模型接口，记录各模型不支持的操作，再统一用视频评估输出。",
+        "对比 30 秒和 60 秒两组测试，19 个模型中有 18 个在更长测试中的严格动作准确率下降，17 个重访场景时的画面还原得分下降。"
+      ],
+      "why_it_matters_en": "Testing a return trip can reveal errors that are easy to miss when judging short clips by smoothness alone.",
+      "why_it_matters_zh": "让镜头走一圈再回到原处，可以发现只看短片是否流畅时容易漏掉的错误。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.29238",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.29238v1"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 24,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-17-swiftwam-async-bimanual-control",
+      "published_at": "2026-12-17T18:34:37Z",
+      "collected_at": "2026-12-19T00:06:27Z",
+      "categories": [
+        "embodied-ai",
+        "world-models"
+      ],
+      "tags": [
+        "robotics",
+        "world-action-model",
+        "real-time-control",
+        "bimanual-manipulation",
+        "open-source"
+      ],
+      "title_en": "SwiftWAM-Async controls two robot arms at 15–30 Hz on one RTX 4090",
+      "title_zh": "SwiftWAM-Async 在单张 RTX 4090 上实现 15 至 30 Hz 的双臂闭环控制",
+      "summary_en": "SwiftWAM predicts a robot’s near and distant future in a compact visual representation. On a COBOT MAGIC robot, the authors ran the 630-million-parameter asynchronous version at 15–30 Hz and reported success rates of 60.0% to 93.3% across three multi-stage tasks in 69 trials.",
+      "summary_zh": "SwiftWAM 在紧凑的视觉特征空间中预测机器人近期和远期的状态。作者在 COBOT MAGIC 双臂机器人上以 15 至 30 Hz 运行 6.3 亿参数的异步版本，三项多阶段任务共测试 69 次，各项成功率为 60.0% 至 93.3%。",
+      "tech_points_en": [
+        "The planner predicts the next eight steps in detail and samples more distant steps up to 64 steps ahead. Only the near-term plan goes to the action decoder.",
+        "The asynchronous version uses the cached plan for the current action, then updates the world model. The public repository includes training and inference code but omits the runtime used on the physical robot."
+      ],
+      "tech_points_zh": [
+        "规划器逐步预测接下来的 8 步，再稀疏预测更远的状态，最远到第 64 步。动作解码器只接收近期计划。",
+        "异步版本先根据缓存的计划发出当前动作，再更新世界模型。公开仓库包含训练和推理代码，尚未提供真机运行程序。"
+      ],
+      "why_it_matters_en": "The robot can respond to a new wrist-camera view without waiting for the world model to update the plan.",
+      "why_it_matters_zh": "机器人可以根据新的腕部相机画面调整动作，无需等待世界模型更新计划。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.29342",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.29342v1",
+        "https://github.com/DAGroup-PKU/SwiftWAM"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-17-wamology-video-loss-transfer",
+      "published_at": "2026-12-17T18:47:30Z",
+      "collected_at": "2026-12-19T00:06:27Z",
+      "categories": [
+        "embodied-ai",
+        "world-models"
+      ],
+      "tags": [
+        "robotics",
+        "world-action-model",
+        "video-prediction",
+        "generalization",
+        "benchmark"
+      ],
+      "title_en": "WAMology finds that predicting video matters far more on RoboLab than on standard LIBERO",
+      "title_zh": "WAMology 发现视频预测对 RoboLab 任务的影响远大于标准 LIBERO",
+      "summary_en": "The WAMology team trained more than 200 robot policies and ran over three million closed-loop trials. Removing video prediction from policy training barely changed success on standard LIBERO, but a policy trained on DROID lost most of its ability to complete RoboLab-120 tasks.",
+      "summary_zh": "WAMology 团队训练了 200 多个机器人策略，进行了超过 300 万次闭环试验。训练策略时去掉视频预测，标准 LIBERO 上的成功率变化很小，而用 DROID 训练的策略在 RoboLab-120 上的成功率大幅下降。",
+      "tech_points_en": [
+        "The ablation retained pretrained video weights but removed both the video loss and the predicted frames used to choose actions.",
+        "Success fell from 98.3% to 95.4% on standard LIBERO and from 38.4% to 2.6% on RoboLab-120 in the zero-shot transfer test."
+      ],
+      "tech_points_zh": [
+        "这组消融实验保留了预训练视频模型的权重，同时去掉视频损失和选择动作时使用的预测帧。",
+        "标准 LIBERO 上的成功率从 98.3% 降至 95.4%，RoboLab-120 零样本迁移测试中的成功率则从 38.4% 降至 2.6%。"
+      ],
+      "why_it_matters_en": "Testing transfer to unfamiliar tasks can show whether video prediction justifies its computational cost when a standard benchmark is already near 100% success.",
+      "why_it_matters_zh": "评估视频预测是否值得额外的计算成本时，团队可以同时测试陌生任务上的迁移效果，避免只看成功率已接近满分的基准。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.29375",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.29375v1"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 24,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-17-frontiercutbench-video-editing-agents",
+      "published_at": "2026-12-17T18:58:00Z",
+      "collected_at": "2026-12-19T00:06:27Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "benchmark",
+        "tool-use",
+        "video-editing",
+        "multimodal-agents"
+      ],
+      "title_en": "FrontierCutBench tests 13 agents on 225 video production tasks",
+      "title_zh": "FrontierCutBench 用 225 项视频制作任务评测 13 个智能体",
+      "summary_en": "FrontierCutBench asks agents to turn source material into finished videos, from cutting interviews to recreating motion graphics. All 13 agents scored below 60 out of 100 overall. The authors found that most did better at creating video with code than at editing recorded footage.",
+      "summary_zh": "FrontierCutBench 要求智能体将原始素材加工成成片，任务从采访剪辑到动态图形复刻。作者报告，13 个智能体的综合得分均未达到 60 分（满分 100 分）。多数智能体用代码生成视频的表现优于剪辑实拍素材。",
+      "tech_points_en": [
+        "The nine task categories use three grading methods, ranging from exact programmatic checks to reference comparisons and rubrics calibrated against human judgments.",
+        "The motion graphics task requires an editable project. The music editing task checks whether the soundtrack stays intact and aligned."
+      ],
+      "tech_points_zh": [
+        "9 类任务采用三种评分方式，分别是程序精确核对、参照样片比对，以及用人工判断校准的评分细则。",
+        "动态图形复刻要求交付可编辑的工程文件，配乐剪辑则检查音轨是否完整且同步。"
+      ],
+      "why_it_matters_en": "A polished preview can hide a project that another editor cannot revise. Checking the project file makes that failure visible.",
+      "why_it_matters_zh": "预览成片时很难看出其他剪辑师能否继续修改作品，检查工程文件可以发现这类交付问题。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.29424",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.29424v1"
+      ],
+      "confidence": "high",
+      "score": 84,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-18-openai-gpt-live-12-video-agents",
+      "published_at": "2026-12-18T08:00:00Z",
+      "collected_at": "2026-12-19T00:06:27Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "voice-agents",
+        "multimodal-agents",
+        "real-time-video",
+        "tool-use"
+      ],
+      "title_en": "OpenAI adds live video to GPT-Live-1.2 voice agents",
+      "title_zh": "OpenAI 让 GPT-Live-1.2 语音智能体在对话中实时处理视频",
+      "summary_en": "OpenAI released GPT-Live-1.2 through its API. Voice agents can follow a live camera feed or a shared screen while listening and speaking, so they can adjust instructions as a user works through a task.",
+      "summary_zh": "OpenAI 通过 API 发布 GPT-Live-1.2。语音智能体在听取用户描述和说话的同时，可以持续查看摄像头或共享屏幕画面，随着用户的操作调整指导步骤。",
+      "tech_points_en": [
+        "Developers can tune response timing with `speech_eagerness`. In ChatGPT, the model can delegate harder reasoning to another model while processing speech and video.",
+        "HubSpot reports that the model handed 79 of 80 spoken requests to Breeze for CRM actions in its own test. OpenAI cautions that the video model can overlook quick movements or skipped steps."
+      ],
+      "tech_points_zh": [
+        "开发者可用 `speech_eagerness` 调节响应时机。在 ChatGPT 中，模型处理语音和视频时还能将复杂推理交给其他模型。",
+        "HubSpot 在内部测试中发现，模型成功将 80 条口头请求中的 79 条转交给 Breeze 执行客户关系管理操作。OpenAI 提醒，模型可能漏看快速动作，或将用户跳过的步骤误判为已完成。"
+      ],
+      "why_it_matters_en": "A support agent can follow a changing screen during a call, but workflows that depend on a completed step still need a way to confirm it.",
+      "why_it_matters_zh": "客服智能体可以在通话中跟随屏幕变化提供帮助。对于必须完成某一步才能继续的流程，仍需设计确认机制。",
+      "source": {
+        "name": "OpenAI",
+        "type": "primary",
+        "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+        "language": "en"
+      },
+      "discussion_urls": [
+        "https://news.ycombinator.com/item?id=50953208"
+      ],
+      "evidence_urls": [
+        "https://openai.com/news/rss.xml"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 26,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 12,
+        "traction": 6
+      }
+    },
+    {
+      "id": "2026-12-18-openai-codex-research-oversight",
+      "published_at": "2026-12-18T11:30:00Z",
+      "collected_at": "2026-12-19T00:06:27Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "coding-agents",
+        "human-oversight",
+        "evaluation",
+        "research-agents"
+      ],
+      "title_en": "OpenAI tests how well researchers can identify decisions Codex made in their own sessions",
+      "title_zh": "OpenAI 测试研究人员对 Codex 代为做出的实验决策了解多少",
+      "summary_en": "OpenAI asked 94 researchers to identify design choices Codex had made during their recent work. On questions about decisions they rated most important, the researchers answered 51% of attempted questions correctly.",
+      "summary_zh": "OpenAI 请 94 名研究人员回顾 Codex 在近期工作中做出的实验设计选择。对于研究人员自评最重要的决策，他们在实际作答的题目中答对了 51%。",
+      "tech_points_en": [
+        "The survey covered 540 questions. Each offered three possible actions plus options to express uncertainty or confusion. Random selection among the three actions would yield about 33% accuracy.",
+        "In a separate analysis of October and November sessions, Codex disclosed just under half of its decisions at the methodological level or above in its final responses."
+      ],
+      "tech_points_zh": [
+        "研究人员共收到 540 道题。每题列出三种可能的做法，受访者也可以表示不确定或不理解题意。随机三选一的正确率约为 33%。",
+        "团队另行分析了 10 月和 11 月的会话。对于涉及研究方法及更高层次的决策，Codex 在最终答复中披露的比例略低于一半。"
+      ],
+      "why_it_matters_en": "Reviewers could use a record of changes to sampling rules, objectives and other experimental choices to check what an agent actually tested.",
+      "why_it_matters_zh": "如果智能体记录对采样规则、实验目标等关键设置的改动，审核者就更容易确认实验实际检验了什么。",
+      "source": {
+        "name": "OpenAI",
+        "type": "primary",
+        "url": "https://openai.com/index/human-oversight-of-ai-research/",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://openai.com/news/rss.xml"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-18-google-gemini-helium-parallel-subagents",
+      "published_at": "2026-12-18T16:00:00Z",
+      "collected_at": "2026-12-19T00:06:27Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "coding-agents",
+        "multi-agent",
+        "tool-use",
+        "evaluation"
+      ],
+      "title_en": "Google releases Gemini Helium for parallel coding agents and multi-step tool use",
+      "title_zh": "Google 发布 Gemini Helium，支持并行编程智能体和多步工具调用",
+      "summary_en": "Google made Gemini Helium available through the Gemini API and Google AI Studio. It demonstrated Gemini Neon assigning 25 Helium agents to test a game in parallel, then using their reports to fix four bugs and rerun browser checks.",
+      "summary_zh": "Google 在 Gemini API 和 Google AI Studio 上推出 Gemini Helium。演示中，Gemini Neon 指派 25 个 Helium 智能体并行测试一款游戏，再根据报告修复四个问题并重新运行浏览器检查。",
+      "tech_points_en": [
+        "Helium can batch tool calls in parallel and return structured results for tasks such as investigating a codebase or implementing a change.",
+        "In Google’s SWE-sweep tests at the xhigh reasoning setting, Helium scored 18.9% versus Hydrogen’s 13.5% with parallel subagents in the Antigravity CLI. With mini-SWE, the scores were 9.1% and 5.3%."
+      ],
+      "tech_points_zh": [
+        "Helium 可以并行批量调用工具，并为代码库调查、功能实现等任务返回结构化结果。",
+        "Google 在 xhigh 推理档位下测试 SWE-sweep。使用 Antigravity CLI 和并行子智能体时，Helium 与 Hydrogen 的得分分别为 18.9% 和 13.5%，换用 mini-SWE 后分别为 9.1% 和 5.3%。"
+      ],
+      "why_it_matters_en": "The two sets of scores show why teams comparing coding models need to specify how the surrounding software schedules work and makes tools available.",
+      "why_it_matters_zh": "两组得分的差异说明，比较编程模型时，需要同时交代运行环境如何分派任务、提供工具。",
+      "source": {
+        "name": "Google",
+        "type": "primary",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "language": "en"
+      },
+      "discussion_urls": [
+        "https://news.ycombinator.com/item?id=50953587",
+        "https://news.ycombinator.com/item?id=50953462"
+      ],
+      "evidence_urls": [
+        "https://blog.google/rss/"
+      ],
+      "confidence": "high",
+      "score": 90,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 13,
+        "traction": 7
+      }
+    },
+    {
+      "id": "2026-12-18-meituan-embodigrade-zero-shot",
+      "published_at": "2026-12-18T18:37:06Z",
+      "collected_at": "2026-12-19T00:06:27Z",
+      "categories": [
+        "agents",
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "benchmark",
+        "simulation",
+        "manipulation",
+        "zero-shot",
+        "open-source"
+      ],
+      "title_en": "Meituan releases 110 robot tasks in EmbodiGrade Zero-Shot 1.0",
+      "title_zh": "美团发布 EmbodiGrade 零样本评测 1.0，开放 110 项机器人任务",
+      "summary_en": "Meituan’s EmbodiGrade Zero-Shot 1.0 provides 60 basic skills and 50 tabletop tasks in simulation. Agents receive instructions and sometimes a reference image, with no task demonstrations or fine-tuning. Another 50 mobile manipulation tasks are still in development.",
+      "summary_zh": "美团 EmbodiGrade 零样本评测 1.0 提供 60 项基础技能和 50 项桌面操作仿真任务。智能体根据指令和部分任务提供的参考图操作，不使用任务示范，也不做微调。另有 50 项移动操作任务仍在开发中。",
+      "tech_points_en": [
+        "While the simulator is paused, agents can inspect camera views, query robot kinematics and plan. Each accepted move advances the simulation and consumes one action from the budget.",
+        "Basic tasks such as passing a plate between grippers allow 100 moves. Tabletop jobs such as packing an order allow 300."
+      ],
+      "tech_points_zh": [
+        "仿真暂停时，智能体可以查看相机画面、查询机器人运动学信息并制定计划。模拟器每接受一条移动指令，仿真就向前推进，剩余动作次数减一。",
+        "在两个夹爪之间传递盘子等基础任务限 100 次动作，打包订单等桌面任务限 300 次。"
+      ],
+      "why_it_matters_en": "Teams can compare a robot’s ability to perform a single skill with its ability to combine several skills to finish a job within a fixed action budget.",
+      "why_it_matters_zh": "团队可以将单项技能的测试结果与完整任务对照，检验机器人能否在限定动作次数内组合运用多项技能。",
+      "source": {
+        "name": "Meituan LongCat",
+        "type": "primary",
+        "url": "https://github.com/meituan-longcat/EmbodiGrade/commit/0270aca229256b91cf04bb4999120b6659f24453",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/meituan-longcat/EmbodiGrade",
+        "https://huggingface.co/datasets/meituan-longcat/EmbodiGrade"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
     }
   ]
 }

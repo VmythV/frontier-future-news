@@ -2,6 +2,186 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-18-meituan-embodigrade-zero-shot"></a>
+## [美团发布 EmbodiGrade 零样本评测 1.0，开放 110 项机器人任务](https://github.com/meituan-longcat/EmbodiGrade/commit/0270aca229256b91cf04bb4999120b6659f24453)
+
+**English:** [Meituan releases 110 robot tasks in EmbodiGrade Zero-Shot 1.0](https://github.com/meituan-longcat/EmbodiGrade/commit/0270aca229256b91cf04bb4999120b6659f24453)
+
+- **发布 / Published:** `2026-12-18T18:37:06Z`
+- **来源 / Source:** [Meituan LongCat](https://github.com/meituan-longcat/EmbodiGrade/commit/0270aca229256b91cf04bb4999120b6659f24453) · `primary`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `benchmark`, `simulation`, `manipulation`, `zero-shot`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+美团 EmbodiGrade 零样本评测 1.0 提供 60 项基础技能和 50 项桌面操作仿真任务。智能体根据指令和部分任务提供的参考图操作，不使用任务示范，也不做微调。另有 50 项移动操作任务仍在开发中。
+
+Meituan’s EmbodiGrade Zero-Shot 1.0 provides 60 basic skills and 50 tabletop tasks in simulation. Agents receive instructions and sometimes a reference image, with no task demonstrations or fine-tuning. Another 50 mobile manipulation tasks are still in development.
+
+### 技术点 / Technical points
+
+- 仿真暂停时，智能体可以查看相机画面、查询机器人运动学信息并制定计划。模拟器每接受一条移动指令，仿真就向前推进，剩余动作次数减一。
+  - While the simulator is paused, agents can inspect camera views, query robot kinematics and plan. Each accepted move advances the simulation and consumes one action from the budget.
+- 在两个夹爪之间传递盘子等基础任务限 100 次动作，打包订单等桌面任务限 300 次。
+  - Basic tasks such as passing a plate between grippers allow 100 moves. Tabletop jobs such as packing an order allow 300.
+
+### 为什么重要 / Why it matters
+
+团队可以将单项技能的测试结果与完整任务对照，检验机器人能否在限定动作次数内组合运用多项技能。
+
+Teams can compare a robot’s ability to perform a single skill with its ability to combine several skills to finish a job within a fixed action budget.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/meituan-longcat/EmbodiGrade) · [Evidence 2](https://huggingface.co/datasets/meituan-longcat/EmbodiGrade)
+
+---
+
+<a id="2026-12-17-wamology-video-loss-transfer"></a>
+## [WAMology 发现视频预测对 RoboLab 任务的影响远大于标准 LIBERO](https://arxiv.org/abs/2612.29375)
+
+**English:** [WAMology finds that predicting video matters far more on RoboLab than on standard LIBERO](https://arxiv.org/abs/2612.29375)
+
+- **发布 / Published:** `2026-12-17T18:47:30Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.29375) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `world-action-model`, `video-prediction`, `generalization`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+WAMology 团队训练了 200 多个机器人策略，进行了超过 300 万次闭环试验。训练策略时去掉视频预测，标准 LIBERO 上的成功率变化很小，而用 DROID 训练的策略在 RoboLab-120 上的成功率大幅下降。
+
+The WAMology team trained more than 200 robot policies and ran over three million closed-loop trials. Removing video prediction from policy training barely changed success on standard LIBERO, but a policy trained on DROID lost most of its ability to complete RoboLab-120 tasks.
+
+### 技术点 / Technical points
+
+- 这组消融实验保留了预训练视频模型的权重，同时去掉视频损失和选择动作时使用的预测帧。
+  - The ablation retained pretrained video weights but removed both the video loss and the predicted frames used to choose actions.
+- 标准 LIBERO 上的成功率从 98.3% 降至 95.4%，RoboLab-120 零样本迁移测试中的成功率则从 38.4% 降至 2.6%。
+  - Success fell from 98.3% to 95.4% on standard LIBERO and from 38.4% to 2.6% on RoboLab-120 in the zero-shot transfer test.
+
+### 为什么重要 / Why it matters
+
+评估视频预测是否值得额外的计算成本时，团队可以同时测试陌生任务上的迁移效果，避免只看成功率已接近满分的基准。
+
+Testing transfer to unfamiliar tasks can show whether video prediction justifies its computational cost when a standard benchmark is already near 100% success.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.29375v1)
+
+---
+
+<a id="2026-12-17-swiftwam-async-bimanual-control"></a>
+## [SwiftWAM-Async 在单张 RTX 4090 上实现 15 至 30 Hz 的双臂闭环控制](https://arxiv.org/abs/2612.29342)
+
+**English:** [SwiftWAM-Async controls two robot arms at 15–30 Hz on one RTX 4090](https://arxiv.org/abs/2612.29342)
+
+- **发布 / Published:** `2026-12-17T18:34:37Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.29342) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `world-action-model`, `real-time-control`, `bimanual-manipulation`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+SwiftWAM 在紧凑的视觉特征空间中预测机器人近期和远期的状态。作者在 COBOT MAGIC 双臂机器人上以 15 至 30 Hz 运行 6.3 亿参数的异步版本，三项多阶段任务共测试 69 次，各项成功率为 60.0% 至 93.3%。
+
+SwiftWAM predicts a robot’s near and distant future in a compact visual representation. On a COBOT MAGIC robot, the authors ran the 630-million-parameter asynchronous version at 15–30 Hz and reported success rates of 60.0% to 93.3% across three multi-stage tasks in 69 trials.
+
+### 技术点 / Technical points
+
+- 规划器逐步预测接下来的 8 步，再稀疏预测更远的状态，最远到第 64 步。动作解码器只接收近期计划。
+  - The planner predicts the next eight steps in detail and samples more distant steps up to 64 steps ahead. Only the near-term plan goes to the action decoder.
+- 异步版本先根据缓存的计划发出当前动作，再更新世界模型。公开仓库包含训练和推理代码，尚未提供真机运行程序。
+  - The asynchronous version uses the cached plan for the current action, then updates the world model. The public repository includes training and inference code but omits the runtime used on the physical robot.
+
+### 为什么重要 / Why it matters
+
+机器人可以根据新的腕部相机画面调整动作，无需等待世界模型更新计划。
+
+The robot can respond to a new wrist-camera view without waiting for the world model to update the plan.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.29342v1) · [Evidence 2](https://github.com/DAGroup-PKU/SwiftWAM)
+
+---
+
+<a id="2026-12-17-ura-humanoid-tracking-adaptation"></a>
+## [URA 用 5 至 10 分钟真机数据改进人形机器人动作跟踪](https://arxiv.org/abs/2612.29055)
+
+**English:** [URA adapts humanoid motion trackers with 5 to 10 minutes of robot data](https://arxiv.org/abs/2612.29055)
+
+- **发布 / Published:** `2026-12-17T16:18:22Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.29055) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `humanoid`, `sim-to-real`, `motion-tracking`, `model-based-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+URA 用短时间采集的真机数据校准世界模型，再根据模型预测的运动更新已有控制器。作者在两台磨损程度不同的宇树 G1 上测试了未参与校准的动作，全局跟踪误差降低了 5% 至 21%。
+
+URA calibrates a world model with short recordings from a humanoid, then uses predicted motion to update existing controllers. On two Unitree G1 robots with different levels of wear, the authors measured a 5–21% reduction in global tracking error on motions held out of calibration.
+
+### 技术点 / Technical points
+
+- 团队在 61 种人形机器人上预训练 Transformer，让模型根据机器人的物理特性和近期本体感知信号估计动力学。
+  - A transformer pretrained across 61 humanoid designs estimates dynamics from the robot’s physical characteristics and recent proprioceptive signals.
+- 在 12 种测试设置下，采集 5 至 10 分钟的真机运动数据都能改善跟踪效果。即便只用一段连续行走数据校准，也能改善其他动作。
+  - Across 12 test settings, 5 to 10 minutes of real motion data improved tracking. Even a single walk provided useful calibration for other movements.
+
+### 为什么重要 / Why it matters
+
+团队为具体机器人适配 GEAR-SONIC 或 ScaleBFM 时，可以先采集少量动作数据，再检验改进能覆盖哪些其他技能。
+
+A team adapting GEAR-SONIC or ScaleBFM to a particular robot could collect data for a few motions and test how far the improvements transfer to other skills.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.29055v1)
+
+---
+
+<a id="2026-12-17-grimodex-tactile-grasp-programs"></a>
+## [GrimoDex 借助触觉反馈为不同灵巧手改进抓取程序](https://arxiv.org/abs/2612.28344)
+
+**English:** [GrimoDex uses touch to refine grasping programs for different robot hands](https://arxiv.org/abs/2612.28344)
+
+- **发布 / Published:** `2026-12-17T10:24:57Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.28344) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `tactile-sensing`, `code-as-policy`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+GrimoDex 智能体在仿真中编写和测试控制程序，根据接触信号调整手指抓取物体的方式。作者在 Bench2Dex 上测试了 26 项双手操作任务和 12 种机械臂与灵巧手组合，报告的总体成功率为 80.3%。
+
+GrimoDex agents write and test control programs in simulation, using contact signals to revise how the fingers grip an object. The authors report an 80.3% success rate on Bench2Dex across 26 bimanual tasks and 12 arm and hand configurations.
+
+### 技术点 / Technical points
+
+- 智能体结合通用手势和每套机械臂与灵巧手的物理特性，为不同物体设计抓取动作。
+  - The agents combine a shared set of gestures with the physical properties of each arm and hand to design grasps for specific objects.
+- 生成的程序在测试时可以独立运行，无需示范或调用语言模型。
+  - Once the program is ready, it runs on its own at test time without demonstrations or language model calls.
+
+### 为什么重要 / Why it matters
+
+研究人员可以从程序中追查哪一步手指动作导致抓取失败，再检验改进后的抓法能否适用于不同结构的灵巧手。
+
+The programs let researchers trace a failed grasp to a particular finger movement and check whether a revision holds up across hand designs.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.28344v1)
+
+---
+
 <a id="2026-12-17-baai-tac-vla-tactile-fusion-code"></a>
 ## [智源研究院发布 Tac-VLA 指尖触觉融合代码](https://huggingface.co/BAAI/Tac-vla)
 

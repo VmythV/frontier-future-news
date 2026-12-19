@@ -2,6 +2,188 @@
 
 # Agents / 智能体
 
+<a id="2026-12-18-meituan-embodigrade-zero-shot"></a>
+## [美团发布 EmbodiGrade 零样本评测 1.0，开放 110 项机器人任务](https://github.com/meituan-longcat/EmbodiGrade/commit/0270aca229256b91cf04bb4999120b6659f24453)
+
+**English:** [Meituan releases 110 robot tasks in EmbodiGrade Zero-Shot 1.0](https://github.com/meituan-longcat/EmbodiGrade/commit/0270aca229256b91cf04bb4999120b6659f24453)
+
+- **发布 / Published:** `2026-12-18T18:37:06Z`
+- **来源 / Source:** [Meituan LongCat](https://github.com/meituan-longcat/EmbodiGrade/commit/0270aca229256b91cf04bb4999120b6659f24453) · `primary`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `benchmark`, `simulation`, `manipulation`, `zero-shot`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+美团 EmbodiGrade 零样本评测 1.0 提供 60 项基础技能和 50 项桌面操作仿真任务。智能体根据指令和部分任务提供的参考图操作，不使用任务示范，也不做微调。另有 50 项移动操作任务仍在开发中。
+
+Meituan’s EmbodiGrade Zero-Shot 1.0 provides 60 basic skills and 50 tabletop tasks in simulation. Agents receive instructions and sometimes a reference image, with no task demonstrations or fine-tuning. Another 50 mobile manipulation tasks are still in development.
+
+### 技术点 / Technical points
+
+- 仿真暂停时，智能体可以查看相机画面、查询机器人运动学信息并制定计划。模拟器每接受一条移动指令，仿真就向前推进，剩余动作次数减一。
+  - While the simulator is paused, agents can inspect camera views, query robot kinematics and plan. Each accepted move advances the simulation and consumes one action from the budget.
+- 在两个夹爪之间传递盘子等基础任务限 100 次动作，打包订单等桌面任务限 300 次。
+  - Basic tasks such as passing a plate between grippers allow 100 moves. Tabletop jobs such as packing an order allow 300.
+
+### 为什么重要 / Why it matters
+
+团队可以将单项技能的测试结果与完整任务对照，检验机器人能否在限定动作次数内组合运用多项技能。
+
+Teams can compare a robot’s ability to perform a single skill with its ability to combine several skills to finish a job within a fixed action budget.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/meituan-longcat/EmbodiGrade) · [Evidence 2](https://huggingface.co/datasets/meituan-longcat/EmbodiGrade)
+
+---
+
+<a id="2026-12-18-google-gemini-helium-parallel-subagents"></a>
+## [Google 发布 Gemini Helium，支持并行编程智能体和多步工具调用](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
+
+**English:** [Google releases Gemini Helium for parallel coding agents and multi-step tool use](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
+
+- **发布 / Published:** `2026-12-18T16:00:00Z`
+- **来源 / Source:** [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `multi-agent`, `tool-use`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
+
+### 摘要 / Summary
+
+Google 在 Gemini API 和 Google AI Studio 上推出 Gemini Helium。演示中，Gemini Neon 指派 25 个 Helium 智能体并行测试一款游戏，再根据报告修复四个问题并重新运行浏览器检查。
+
+Google made Gemini Helium available through the Gemini API and Google AI Studio. It demonstrated Gemini Neon assigning 25 Helium agents to test a game in parallel, then using their reports to fix four bugs and rerun browser checks.
+
+### 技术点 / Technical points
+
+- Helium 可以并行批量调用工具，并为代码库调查、功能实现等任务返回结构化结果。
+  - Helium can batch tool calls in parallel and return structured results for tasks such as investigating a codebase or implementing a change.
+- Google 在 xhigh 推理档位下测试 SWE-sweep。使用 Antigravity CLI 和并行子智能体时，Helium 与 Hydrogen 的得分分别为 18.9% 和 13.5%，换用 mini-SWE 后分别为 9.1% 和 5.3%。
+  - In Google’s SWE-sweep tests at the xhigh reasoning setting, Helium scored 18.9% versus Hydrogen’s 13.5% with parallel subagents in the Antigravity CLI. With mini-SWE, the scores were 9.1% and 5.3%.
+
+### 为什么重要 / Why it matters
+
+两组得分的差异说明，比较编程模型时，需要同时交代运行环境如何分派任务、提供工具。
+
+The two sets of scores show why teams comparing coding models need to specify how the surrounding software schedules work and makes tools available.
+
+### 链接 / Links
+
+[Evidence 1](https://blog.google/rss/)
+[Discussion 1](https://news.ycombinator.com/item?id=50953587) · [Discussion 2](https://news.ycombinator.com/item?id=50953462)
+
+---
+
+<a id="2026-12-18-openai-codex-research-oversight"></a>
+## [OpenAI 测试研究人员对 Codex 代为做出的实验决策了解多少](https://openai.com/index/human-oversight-of-ai-research/)
+
+**English:** [OpenAI tests how well researchers can identify decisions Codex made in their own sessions](https://openai.com/index/human-oversight-of-ai-research/)
+
+- **发布 / Published:** `2026-12-18T11:30:00Z`
+- **来源 / Source:** [OpenAI](https://openai.com/index/human-oversight-of-ai-research/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `human-oversight`, `evaluation`, `research-agents`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+OpenAI 请 94 名研究人员回顾 Codex 在近期工作中做出的实验设计选择。对于研究人员自评最重要的决策，他们在实际作答的题目中答对了 51%。
+
+OpenAI asked 94 researchers to identify design choices Codex had made during their recent work. On questions about decisions they rated most important, the researchers answered 51% of attempted questions correctly.
+
+### 技术点 / Technical points
+
+- 研究人员共收到 540 道题。每题列出三种可能的做法，受访者也可以表示不确定或不理解题意。随机三选一的正确率约为 33%。
+  - The survey covered 540 questions. Each offered three possible actions plus options to express uncertainty or confusion. Random selection among the three actions would yield about 33% accuracy.
+- 团队另行分析了 10 月和 11 月的会话。对于涉及研究方法及更高层次的决策，Codex 在最终答复中披露的比例略低于一半。
+  - In a separate analysis of October and November sessions, Codex disclosed just under half of its decisions at the methodological level or above in its final responses.
+
+### 为什么重要 / Why it matters
+
+如果智能体记录对采样规则、实验目标等关键设置的改动，审核者就更容易确认实验实际检验了什么。
+
+Reviewers could use a record of changes to sampling rules, objectives and other experimental choices to check what an agent actually tested.
+
+### 链接 / Links
+
+[Evidence 1](https://openai.com/news/rss.xml)
+
+---
+
+<a id="2026-12-18-openai-gpt-live-12-video-agents"></a>
+## [OpenAI 让 GPT-Live-1.2 语音智能体在对话中实时处理视频](https://openai.com/index/introducing-gpt-live-1-2/)
+
+**English:** [OpenAI adds live video to GPT-Live-1.2 voice agents](https://openai.com/index/introducing-gpt-live-1-2/)
+
+- **发布 / Published:** `2026-12-18T08:00:00Z`
+- **来源 / Source:** [OpenAI](https://openai.com/index/introducing-gpt-live-1-2/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `voice-agents`, `multimodal-agents`, `real-time-video`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+OpenAI 通过 API 发布 GPT-Live-1.2。语音智能体在听取用户描述和说话的同时，可以持续查看摄像头或共享屏幕画面，随着用户的操作调整指导步骤。
+
+OpenAI released GPT-Live-1.2 through its API. Voice agents can follow a live camera feed or a shared screen while listening and speaking, so they can adjust instructions as a user works through a task.
+
+### 技术点 / Technical points
+
+- 开发者可用 `speech_eagerness` 调节响应时机。在 ChatGPT 中，模型处理语音和视频时还能将复杂推理交给其他模型。
+  - Developers can tune response timing with `speech_eagerness`. In ChatGPT, the model can delegate harder reasoning to another model while processing speech and video.
+- HubSpot 在内部测试中发现，模型成功将 80 条口头请求中的 79 条转交给 Breeze 执行客户关系管理操作。OpenAI 提醒，模型可能漏看快速动作，或将用户跳过的步骤误判为已完成。
+  - HubSpot reports that the model handed 79 of 80 spoken requests to Breeze for CRM actions in its own test. OpenAI cautions that the video model can overlook quick movements or skipped steps.
+
+### 为什么重要 / Why it matters
+
+客服智能体可以在通话中跟随屏幕变化提供帮助。对于必须完成某一步才能继续的流程，仍需设计确认机制。
+
+A support agent can follow a changing screen during a call, but workflows that depend on a completed step still need a way to confirm it.
+
+### 链接 / Links
+
+[Evidence 1](https://openai.com/news/rss.xml)
+[Discussion 1](https://news.ycombinator.com/item?id=50953208)
+
+---
+
+<a id="2026-12-17-frontiercutbench-video-editing-agents"></a>
+## [FrontierCutBench 用 225 项视频制作任务评测 13 个智能体](https://arxiv.org/abs/2612.29424)
+
+**English:** [FrontierCutBench tests 13 agents on 225 video production tasks](https://arxiv.org/abs/2612.29424)
+
+- **发布 / Published:** `2026-12-17T18:58:00Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.29424) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `tool-use`, `video-editing`, `multimodal-agents`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+FrontierCutBench 要求智能体将原始素材加工成成片，任务从采访剪辑到动态图形复刻。作者报告，13 个智能体的综合得分均未达到 60 分（满分 100 分）。多数智能体用代码生成视频的表现优于剪辑实拍素材。
+
+FrontierCutBench asks agents to turn source material into finished videos, from cutting interviews to recreating motion graphics. All 13 agents scored below 60 out of 100 overall. The authors found that most did better at creating video with code than at editing recorded footage.
+
+### 技术点 / Technical points
+
+- 9 类任务采用三种评分方式，分别是程序精确核对、参照样片比对，以及用人工判断校准的评分细则。
+  - The nine task categories use three grading methods, ranging from exact programmatic checks to reference comparisons and rubrics calibrated against human judgments.
+- 动态图形复刻要求交付可编辑的工程文件，配乐剪辑则检查音轨是否完整且同步。
+  - The motion graphics task requires an editable project. The music editing task checks whether the soundtrack stays intact and aligned.
+
+### 为什么重要 / Why it matters
+
+预览成片时很难看出其他剪辑师能否继续修改作品，检查工程文件可以发现这类交付问题。
+
+A polished preview can hide a project that another editor cannot revise. Checking the project file makes that failure visible.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.29424v1)
+
+---
+
 <a id="2026-12-17-claude-code-21352-stacked-review-mcp-rules"></a>
 ## [Claude Code 2.1.352 支持审查堆叠分支并按 MCP 参数设置调用规则](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)
 
@@ -35,6 +217,42 @@ Reviewers can see how dependent changes fit together and keep each discussion at
 ### 链接 / Links
 
 [Evidence 1](https://api.github.com/repos/anthropics/claude-code/releases/tags/v2.1.352)
+
+---
+
+<a id="2026-12-17-grimodex-tactile-grasp-programs"></a>
+## [GrimoDex 借助触觉反馈为不同灵巧手改进抓取程序](https://arxiv.org/abs/2612.28344)
+
+**English:** [GrimoDex uses touch to refine grasping programs for different robot hands](https://arxiv.org/abs/2612.28344)
+
+- **发布 / Published:** `2026-12-17T10:24:57Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.28344) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `tactile-sensing`, `code-as-policy`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+GrimoDex 智能体在仿真中编写和测试控制程序，根据接触信号调整手指抓取物体的方式。作者在 Bench2Dex 上测试了 26 项双手操作任务和 12 种机械臂与灵巧手组合，报告的总体成功率为 80.3%。
+
+GrimoDex agents write and test control programs in simulation, using contact signals to revise how the fingers grip an object. The authors report an 80.3% success rate on Bench2Dex across 26 bimanual tasks and 12 arm and hand configurations.
+
+### 技术点 / Technical points
+
+- 智能体结合通用手势和每套机械臂与灵巧手的物理特性，为不同物体设计抓取动作。
+  - The agents combine a shared set of gestures with the physical properties of each arm and hand to design grasps for specific objects.
+- 生成的程序在测试时可以独立运行，无需示范或调用语言模型。
+  - Once the program is ready, it runs on its own at test time without demonstrations or language model calls.
+
+### 为什么重要 / Why it matters
+
+研究人员可以从程序中追查哪一步手指动作导致抓取失败，再检验改进后的抓法能否适用于不同结构的灵巧手。
+
+The programs let researchers trace a failed grasp to a particular finger movement and check whether a revision holds up across hand designs.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.28344v1)
 
 ---
 
