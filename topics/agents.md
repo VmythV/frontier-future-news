@@ -2,6 +2,116 @@
 
 # Agents / 智能体
 
+<a id="2026-12-18-mcp-python-sdk-240-agent-skills"></a>
+## [MCP Python SDK 2.4.0 初步支持分发和读取智能体技能](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0)
+
+**English:** [MCP Python SDK 2.4.0 adds provisional support for serving and reading Agent Skills](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0)
+
+- **发布 / Published:** `2026-12-18T23:33:21Z`
+- **来源 / Source:** [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `mcp`, `agent-skills`, `tool-use`, `middleware`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+MCP Python SDK 现在允许服务器随工具一起提供技能。智能体可先查看技能名称和简介，执行具体任务时再读取操作说明和参考文件。技能接口仍处于试行阶段，后续 2.x 版本可能调整。
+
+The MCP Python SDK now lets servers offer skills alongside tools. An agent can see the names and descriptions first, then fetch the instructions and reference files for a particular job. The Skills API is provisional and may change in a 2.x update.
+
+### 技术点 / Technical points
+
+- 服务器可以从目录加载技能，也可以用 Python 定义技能。对于附带摘要的文件，客户端会核对文件大小和 SHA-256 值。
+  - Servers can read skills from directories or define them in Python. For files with a published digest, the client checks both the file size and the SHA-256 value.
+- 客户端中间件可以检查、修改或拒绝发出的请求。服务器可以为工具调用等具体方法单独设置处理逻辑。
+  - Client middleware can inspect, change or reject outgoing requests. Servers can attach handlers to individual methods such as tool calls.
+
+### 为什么重要 / Why it matters
+
+智能体用到某个工具时才需加载详细流程，可以减少初始上下文中与当前任务无关的指令。
+
+An agent can load a detailed procedure only when it needs the associated tool, keeping unrelated instructions out of its initial context.
+
+### 链接 / Links
+
+[Evidence 1](https://py.sdk.modelcontextprotocol.io/advanced/skills/)
+
+---
+
+<a id="2026-12-18-nvidia-nemotron-labs-cascade-3-coding"></a>
+## [NVIDIA 发布面向编程智能体的 Nemotron-Labs Cascade-3](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B)
+
+**English:** [NVIDIA releases Nemotron-Labs Cascade-3 for coding agents](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B)
+
+- **发布 / Published:** `2026-12-18T23:14:08Z`
+- **来源 / Source:** [NVIDIA](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `tool-use`, `reinforcement-learning`, `distillation`, `mixture-of-experts`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
+
+### 摘要 / Summary
+
+NVIDIA 开放了混合专家模型 Nemotron-Labs Cascade-3-30B-A3B 的权重，模型生成每个词元时约激活 30 亿参数。团队构建的训练环境与任务合计近百万个，覆盖软件维护、终端操作等场景。
+
+NVIDIA released Nemotron-Labs Cascade-3-30B-A3B, a mixture-of-experts model that activates about 3 billion parameters per token. The team built nearly a million environments and tasks for training agents on work such as software maintenance and terminal use.
+
+### 技术点 / Technical points
+
+- 团队沿用 Cascade-2 的基础模型，在后训练中结合 Cascade 强化学习与多领域同策略蒸馏。
+  - The team combined Cascade reinforcement learning with multi-domain on-policy distillation on the same base model used for Cascade-2.
+- NVIDIA 报告的 DeepSWE v1.1 和 Terminal Bench 4.1 得分分别为 55.4 和 18.5。终端评测使用了 mini-swe-agent 2.4.6 和 Claude Code 2.1.332。
+  - NVIDIA reports 55.4 on DeepSWE v1.1 and 18.5 on Terminal Bench 4.1. Its terminal evaluations used mini-swe-agent 2.4.6 and Claude Code 2.1.332.
+
+### 为什么重要 / Why it matters
+
+两个版本共用基础模型，研究者可以比较不同后训练方案对智能体修改代码和使用终端的影响。
+
+The shared base model lets researchers compare how two post-training recipes affect an agent’s ability to edit code and work in a terminal.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/commit/6598d93a669a652e2bf48e651adb8e2e45bd227c) · [Evidence 2](https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/)
+[Discussion 1](https://www.reddit.com/r/LocalLLaMA/comments/1yo94bb/nvidianemotronlabscascade330ba3b_hugging_face/)
+
+---
+
+<a id="2026-12-18-meta-muse-glimmer-15-local-agents"></a>
+## [Meta 发布 Muse Glimmer 1.5 权重，支持本地编程和电脑操作](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
+
+**English:** [Meta releases Muse Glimmer 1.5 weights for local coding and computer use](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
+
+- **发布 / Published:** `2026-12-18T21:07:25Z`
+- **来源 / Source:** [Meta Superintelligence Labs](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `computer-use`, `tool-use`, `coding-agents`, `multimodal`, `open-weights`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `93/100`
+
+### 摘要 / Summary
+
+Meta 开放了 Muse Glimmer 1.5 的 BF16 权重。这款 300 亿参数的稠密模型可接收文本、图像和视频，沿用 1.0 版架构，支持超过 100 万个词元的上下文，供智能体处理长任务。
+
+Meta released the BF16 weights of Muse Glimmer 1.5, a 30B dense model that accepts text, images and video. It retains the architecture of version 1.0 and supports over a million tokens of context for long tasks.
+
+### 技术点 / Technical points
+
+- 据 Meta 报告，推理强度设为 xhigh 时，模型在 AutomationBench-AA 和 OSWorld v2.1 上分别得到 65.0 分和 32.1 分。
+  - Meta reports scores of 65.0 on AutomationBench-AA and 32.1 on OSWorld v2.1 with reasoning effort set to xhigh.
+- 同表中的 1.0 版使用 high 档，得分分别为 6.8 和 1.9。比较两版成绩时，需要考虑推理强度的差异。
+  - Version 1.0 scored 6.8 and 1.9 in the same table. Meta ran it at high, so the comparison also reflects a difference in reasoning settings.
+
+### 为什么重要 / Why it matters
+
+有了公开权重，开发者可以在自己的电脑上测试本地智能体能否读懂截图、连续调用工具并完成一项任务。
+
+The open weights let developers test whether a local agent can follow a workflow from a screenshot through several tool calls on their own desktop.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/commit/e1a4fc2f5a3efc1f167d4146ce521a2ecf64c48a) · [Evidence 2](https://research.meta.ai/blog/muse-glimmer-1-5)
+[Discussion 1](https://news.ycombinator.com/item?id=50957517) · [Discussion 2](https://www.reddit.com/r/LocalLLaMA/comments/1yo6cp1/museglimmer15/)
+
+---
+
 <a id="2026-12-18-meituan-embodigrade-zero-shot"></a>
 ## [美团发布 EmbodiGrade 零样本评测 1.0，开放 110 项机器人任务](https://github.com/meituan-longcat/EmbodiGrade/commit/0270aca229256b91cf04bb4999120b6659f24453)
 
@@ -35,6 +145,42 @@ Teams can compare a robot’s ability to perform a single skill with its ability
 ### 链接 / Links
 
 [Evidence 1](https://github.com/meituan-longcat/EmbodiGrade) · [Evidence 2](https://huggingface.co/datasets/meituan-longcat/EmbodiGrade)
+
+---
+
+<a id="2026-12-18-openai-agents-python-028-a2a-tool-approval"></a>
+## [OpenAI Agents SDK Python 版 0.28.0 新增 A2A 客户端，支持按智能体审批 MCP 调用](https://github.com/openai/openai-agents-python/releases/tag/v0.28.0)
+
+**English:** [OpenAI Agents SDK for Python 0.28.0 adds an A2A client and per-agent MCP approvals](https://github.com/openai/openai-agents-python/releases/tag/v0.28.0)
+
+- **发布 / Published:** `2026-12-18T17:02:54Z`
+- **来源 / Source:** [OpenAI Agents SDK](https://github.com/openai/openai-agents-python/releases/tag/v0.28.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `a2a`, `mcp`, `tool-use`, `approval`, `reliability`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+新版 Python SDK 提供可选的 Agent2Agent 客户端，用于向远端智能体发送请求并跟踪任务。共用同一个本地 MCP 服务器的智能体可以分别设置哪些工具调用需要审批。
+
+The Python SDK now offers an optional Agent2Agent client for sending requests to remote agents and tracking their tasks. Agents that share a local MCP server can set separate rules for which tool calls need approval.
+
+### 技术点 / Technical points
+
+- 如果响应丢失且执行结果不明，客户端会标记这一状态，由应用决定是否重试。
+  - If a reply is lost and the outcome is uncertain, the client flags that uncertainty and leaves retries to the application.
+- 每次批准只对一次调用有效。恢复运行时，SDK 会重新核对工具定义，服务器的审批规则仍然生效。
+  - Each approval covers one call. The SDK checks the tool definition again when a run resumes, and server approval rules still apply.
+
+### 为什么重要 / Why it matters
+
+应用可以先查明远端智能体是否已完成预订，降低重复下单的风险。
+
+An application can check whether a remote agent has already completed a booking before risking a duplicate request.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/openai/openai-agents-python/pull/6725) · [Evidence 2](https://github.com/openai/openai-agents-python/pull/6660)
 
 ---
 

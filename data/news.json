@@ -39998,6 +39998,517 @@
         "technical_depth": 14,
         "traction": 0
       }
+    },
+    {
+      "id": "2026-12-18-cosmos3-h-dreams-quantized-streaming",
+      "published_at": "2026-12-18T10:02:28Z",
+      "collected_at": "2026-12-20T00:08:05Z",
+      "categories": [
+        "embodied-ai",
+        "world-models"
+      ],
+      "tags": [
+        "robotics",
+        "simulation",
+        "world-model",
+        "video-generation",
+        "quantization",
+        "inference"
+      ],
+      "title_en": "Cosmos3-H-Dreams adds FP8 and NVFP4 inference for interactive robot simulation",
+      "title_zh": "Cosmos3-H-Dreams 支持 FP8 和 NVFP4 推理，加快机器人交互仿真",
+      "summary_en": "NVIDIA updated the Cosmos3-H-Dreams runtime to stream simulated endoscopic video as a user moves robotic instruments. It now supports FP8, NVFP4 and a mix of the two, and adjusts playback timing for headsets.",
+      "summary_zh": "NVIDIA 更新了 Cosmos3-H-Dreams 推理代码。用户操控机器人器械时，模型会连续生成模拟内窥镜画面。新版支持 FP8、NVFP4 及两者混合精度，并能自动调整头显播放节奏。",
+      "tech_points_en": [
+        "The model starts with one image and predicts successive video segments from the commands sent to both arms.",
+        "On an RTX PRO 6000 Blackwell at 832 × 480 with four diffusion steps, the team measured 39.6 frames per second with FP8 and 48.9 with NVFP4."
+      ],
+      "tech_points_zh": [
+        "模型以一张图像为起点，根据双臂控制指令逐段预测后续视频。",
+        "团队在 RTX PRO 6000 Blackwell 上以 832 × 480 分辨率、四步扩散进行测试，FP8 和 NVFP4 的推理速度分别为每秒 39.6 帧和 48.9 帧。"
+      ],
+      "why_it_matters_en": "Developers can replay the same instrument movements at several precision settings to check how much rendering time each setting saves.",
+      "why_it_matters_zh": "开发者可以在不同精度下回放同一组器械动作，比较生成每段画面所需的时间。",
+      "source": {
+        "name": "NVIDIA",
+        "type": "primary",
+        "url": "https://github.com/isaac-for-healthcare/cosmos3-h-dreams/commit/659026ad10ddb7ca34f9affc1c48d713efb83f6c",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/isaac-for-healthcare/cosmos3-h-dreams/pull/6",
+        "https://huggingface.co/nvidia/Cosmos3-H-Dreams"
+      ],
+      "confidence": "high",
+      "score": 82,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 14,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-18-baai-innata-0-hand-reconstruction",
+      "published_at": "2026-12-18T11:10:47Z",
+      "collected_at": "2026-12-20T00:08:05Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "hand-tracking",
+        "egocentric-video",
+        "imitation-learning",
+        "open-weights"
+      ],
+      "title_en": "BAAI releases Innata-0-Hand weights for reconstructing hand motion from video",
+      "title_zh": "智源发布 Innata-0-Hand 权重，从第一视角视频重建手部运动",
+      "summary_en": "BAAI released the hand reconstruction model used to turn first-person demonstrations into training signals for Innata-0. It estimates joint positions in camera coordinates, hand articulation and shape, and camera intrinsics.",
+      "summary_zh": "智源研究院开放了 Innata-0 的手部重建模型。模型从第一视角示范视频中估计相机坐标系下的关节位置、手指姿态、手形和相机内参，为机器人学习提供动作监督信号。",
+      "tech_points_en": [
+        "The Innata team trained the model on 13 datasets and used a bidirectional decoder to combine spatial and temporal information.",
+        "The download includes the reconstruction network, video encoder and a fixed conditioning tensor. The two MANO hand models require separate downloads."
+      ],
+      "tech_points_zh": [
+        "Innata 团队使用 13 个数据集训练模型，通过双向解码器融合空间和时间信息。",
+        "发布包包含重建网络、视频编码器和固定条件张量。两个 MANO 手部模型需另行获取。"
+      ],
+      "why_it_matters_en": "Researchers can use the recovered joints to separate a demonstrator’s wrist motion from changes in the camera viewpoint before training a robot.",
+      "why_it_matters_zh": "研究人员可以利用重建的关节位置，在训练机器人之前区分示范者的手腕运动与相机视角变化。",
+      "source": {
+        "name": "BAAI",
+        "type": "primary",
+        "url": "https://huggingface.co/BAAI/Innata-0-Hand",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/BAAI/Innata-0-Hand/commit/050e65f7cb1b3bcc2561bd652926b0e25fbf27dd",
+        "https://arxiv.org/html/2611.30254v1#S10.SS1"
+      ],
+      "confidence": "high",
+      "score": 78,
+      "score_breakdown": {
+        "relevance": 27,
+        "evidence": 24,
+        "novelty": 14,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-18-openai-agents-python-028-a2a-tool-approval",
+      "published_at": "2026-12-18T17:02:54Z",
+      "collected_at": "2026-12-20T00:08:05Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "multi-agent",
+        "a2a",
+        "mcp",
+        "tool-use",
+        "approval",
+        "reliability",
+        "open-source"
+      ],
+      "title_en": "OpenAI Agents SDK for Python 0.28.0 adds an A2A client and per-agent MCP approvals",
+      "title_zh": "OpenAI Agents SDK Python 版 0.28.0 新增 A2A 客户端，支持按智能体审批 MCP 调用",
+      "summary_en": "The Python SDK now offers an optional Agent2Agent client for sending requests to remote agents and tracking their tasks. Agents that share a local MCP server can set separate rules for which tool calls need approval.",
+      "summary_zh": "新版 Python SDK 提供可选的 Agent2Agent 客户端，用于向远端智能体发送请求并跟踪任务。共用同一个本地 MCP 服务器的智能体可以分别设置哪些工具调用需要审批。",
+      "tech_points_en": [
+        "If a reply is lost and the outcome is uncertain, the client flags that uncertainty and leaves retries to the application.",
+        "Each approval covers one call. The SDK checks the tool definition again when a run resumes, and server approval rules still apply."
+      ],
+      "tech_points_zh": [
+        "如果响应丢失且执行结果不明，客户端会标记这一状态，由应用决定是否重试。",
+        "每次批准只对一次调用有效。恢复运行时，SDK 会重新核对工具定义，服务器的审批规则仍然生效。"
+      ],
+      "why_it_matters_en": "An application can check whether a remote agent has already completed a booking before risking a duplicate request.",
+      "why_it_matters_zh": "应用可以先查明远端智能体是否已完成预订，降低重复下单的风险。",
+      "source": {
+        "name": "OpenAI Agents SDK",
+        "type": "primary",
+        "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/openai/openai-agents-python/pull/6725",
+        "https://github.com/openai/openai-agents-python/pull/6660"
+      ],
+      "confidence": "high",
+      "score": 83,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 15,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-18-m-wam-robotwin-libero-3d-motion-data",
+      "published_at": "2026-12-18T18:44:26Z",
+      "collected_at": "2026-12-20T00:08:05Z",
+      "categories": [
+        "embodied-ai",
+        "world-models"
+      ],
+      "tags": [
+        "robotics",
+        "manipulation",
+        "dataset",
+        "3d-motion",
+        "simulation",
+        "spatial-intelligence"
+      ],
+      "title_en": "M-WAM releases RoboTwin and LIBERO training data for predicting 3D motion",
+      "title_zh": "M-WAM 开放 RoboTwin 和 LIBERO 三维运动预测训练数据",
+      "summary_en": "The M-WAM team released 27,497 dual-arm demonstrations across 50 RoboTwin 2.0 tasks and three renderings of each of 2,000 LIBERO demonstrations. Both datasets include the geometry needed to recover how objects move between frames.",
+      "summary_zh": "M-WAM 团队公开了覆盖 RoboTwin 2.0 中 50 项任务的 27,497 条双臂操作示范，还为 2,000 条 LIBERO 示范各提供了三个渲染版本。两套数据都可用于还原物体在不同帧之间的运动。",
+      "tech_points_en": [
+        "Depth, camera parameters, per-pixel rigid body IDs and body poses let researchers compute dense 3D displacements between any two frames on demand.",
+        "LIBERO pairs each original rendering with two variants that change the viewpoint, lighting or surface textures while preserving the demonstration."
+      ],
+      "tech_points_zh": [
+        "研究人员可利用深度、相机参数、逐像素刚体编号和刚体位姿，按需计算任意两帧之间的稠密三维位移。",
+        "LIBERO 为每条示范保留原始渲染，并提供两个改变视角、光照或表面纹理的版本，示范动作保持一致。"
+      ],
+      "why_it_matters_en": "Teams can train a predictor at different time horizons and test whether it tracks the same motion when a scene’s appearance changes.",
+      "why_it_matters_zh": "团队可以训练模型预测不同时间跨度的运动，再检验场景外观改变后，模型能否追踪同一段动作。",
+      "source": {
+        "name": "WURO-AI",
+        "type": "primary",
+        "url": "https://huggingface.co/datasets/WURO-AI/M-WAM-RoboTwin",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/datasets/WURO-AI/M-WAM-RoboTwin/commit/671da9607cc0929a23e33fd59bb377149ba52489",
+        "https://huggingface.co/datasets/WURO-AI/M-WAM-LIBERO",
+        "https://huggingface.co/datasets/WURO-AI/M-WAM-LIBERO/commit/51b064dba65deb45986ab9e0c656ac1d6e668bdd",
+        "https://github.com/WURO-AI/M-WAM"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-18-meta-muse-glimmer-15-local-agents",
+      "published_at": "2026-12-18T21:07:25Z",
+      "collected_at": "2026-12-20T00:08:05Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "computer-use",
+        "tool-use",
+        "coding-agents",
+        "multimodal",
+        "open-weights",
+        "benchmark"
+      ],
+      "title_en": "Meta releases Muse Glimmer 1.5 weights for local coding and computer use",
+      "title_zh": "Meta 发布 Muse Glimmer 1.5 权重，支持本地编程和电脑操作",
+      "summary_en": "Meta released the BF16 weights of Muse Glimmer 1.5, a 30B dense model that accepts text, images and video. It retains the architecture of version 1.0 and supports over a million tokens of context for long tasks.",
+      "summary_zh": "Meta 开放了 Muse Glimmer 1.5 的 BF16 权重。这款 300 亿参数的稠密模型可接收文本、图像和视频，沿用 1.0 版架构，支持超过 100 万个词元的上下文，供智能体处理长任务。",
+      "tech_points_en": [
+        "Meta reports scores of 65.0 on AutomationBench-AA and 32.1 on OSWorld v2.1 with reasoning effort set to xhigh.",
+        "Version 1.0 scored 6.8 and 1.9 in the same table. Meta ran it at high, so the comparison also reflects a difference in reasoning settings."
+      ],
+      "tech_points_zh": [
+        "据 Meta 报告，推理强度设为 xhigh 时，模型在 AutomationBench-AA 和 OSWorld v2.1 上分别得到 65.0 分和 32.1 分。",
+        "同表中的 1.0 版使用 high 档，得分分别为 6.8 和 1.9。比较两版成绩时，需要考虑推理强度的差异。"
+      ],
+      "why_it_matters_en": "The open weights let developers test whether a local agent can follow a workflow from a screenshot through several tool calls on their own desktop.",
+      "why_it_matters_zh": "有了公开权重，开发者可以在自己的电脑上测试本地智能体能否读懂截图、连续调用工具并完成一项任务。",
+      "source": {
+        "name": "Meta Superintelligence Labs",
+        "type": "primary",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+        "language": "en"
+      },
+      "discussion_urls": [
+        "https://news.ycombinator.com/item?id=50957517",
+        "https://www.reddit.com/r/LocalLLaMA/comments/1yo6cp1/museglimmer15/"
+      ],
+      "evidence_urls": [
+        "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/commit/e1a4fc2f5a3efc1f167d4146ce521a2ecf64c48a",
+        "https://research.meta.ai/blog/muse-glimmer-1-5"
+      ],
+      "confidence": "high",
+      "score": 93,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 8
+      }
+    },
+    {
+      "id": "2026-12-18-nvidia-nemotron-labs-cascade-3-coding",
+      "published_at": "2026-12-18T23:14:08Z",
+      "collected_at": "2026-12-20T00:08:05Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "coding-agents",
+        "tool-use",
+        "reinforcement-learning",
+        "distillation",
+        "mixture-of-experts",
+        "open-weights"
+      ],
+      "title_en": "NVIDIA releases Nemotron-Labs Cascade-3 for coding agents",
+      "title_zh": "NVIDIA 发布面向编程智能体的 Nemotron-Labs Cascade-3",
+      "summary_en": "NVIDIA released Nemotron-Labs Cascade-3-30B-A3B, a mixture-of-experts model that activates about 3 billion parameters per token. The team built nearly a million environments and tasks for training agents on work such as software maintenance and terminal use.",
+      "summary_zh": "NVIDIA 开放了混合专家模型 Nemotron-Labs Cascade-3-30B-A3B 的权重，模型生成每个词元时约激活 30 亿参数。团队构建的训练环境与任务合计近百万个，覆盖软件维护、终端操作等场景。",
+      "tech_points_en": [
+        "The team combined Cascade reinforcement learning with multi-domain on-policy distillation on the same base model used for Cascade-2.",
+        "NVIDIA reports 55.4 on DeepSWE v1.1 and 18.5 on Terminal Bench 4.1. Its terminal evaluations used mini-swe-agent 2.4.6 and Claude Code 2.1.332."
+      ],
+      "tech_points_zh": [
+        "团队沿用 Cascade-2 的基础模型，在后训练中结合 Cascade 强化学习与多领域同策略蒸馏。",
+        "NVIDIA 报告的 DeepSWE v1.1 和 Terminal Bench 4.1 得分分别为 55.4 和 18.5。终端评测使用了 mini-swe-agent 2.4.6 和 Claude Code 2.1.332。"
+      ],
+      "why_it_matters_en": "The shared base model lets researchers compare how two post-training recipes affect an agent’s ability to edit code and work in a terminal.",
+      "why_it_matters_zh": "两个版本共用基础模型，研究者可以比较不同后训练方案对智能体修改代码和使用终端的影响。",
+      "source": {
+        "name": "NVIDIA",
+        "type": "primary",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+        "language": "en"
+      },
+      "discussion_urls": [
+        "https://www.reddit.com/r/LocalLLaMA/comments/1yo94bb/nvidianemotronlabscascade330ba3b_hugging_face/"
+      ],
+      "evidence_urls": [
+        "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/commit/6598d93a669a652e2bf48e651adb8e2e45bd227c",
+        "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+      ],
+      "confidence": "high",
+      "score": 90,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 6
+      }
+    },
+    {
+      "id": "2026-12-18-mcp-python-sdk-240-agent-skills",
+      "published_at": "2026-12-18T23:33:21Z",
+      "collected_at": "2026-12-20T00:08:05Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "mcp",
+        "agent-skills",
+        "tool-use",
+        "middleware",
+        "open-source"
+      ],
+      "title_en": "MCP Python SDK 2.4.0 adds provisional support for serving and reading Agent Skills",
+      "title_zh": "MCP Python SDK 2.4.0 初步支持分发和读取智能体技能",
+      "summary_en": "The MCP Python SDK now lets servers offer skills alongside tools. An agent can see the names and descriptions first, then fetch the instructions and reference files for a particular job. The Skills API is provisional and may change in a 2.x update.",
+      "summary_zh": "MCP Python SDK 现在允许服务器随工具一起提供技能。智能体可先查看技能名称和简介，执行具体任务时再读取操作说明和参考文件。技能接口仍处于试行阶段，后续 2.x 版本可能调整。",
+      "tech_points_en": [
+        "Servers can read skills from directories or define them in Python. For files with a published digest, the client checks both the file size and the SHA-256 value.",
+        "Client middleware can inspect, change or reject outgoing requests. Servers can attach handlers to individual methods such as tool calls."
+      ],
+      "tech_points_zh": [
+        "服务器可以从目录加载技能，也可以用 Python 定义技能。对于附带摘要的文件，客户端会核对文件大小和 SHA-256 值。",
+        "客户端中间件可以检查、修改或拒绝发出的请求。服务器可以为工具调用等具体方法单独设置处理逻辑。"
+      ],
+      "why_it_matters_en": "An agent can load a detailed procedure only when it needs the associated tool, keeping unrelated instructions out of its initial context.",
+      "why_it_matters_zh": "智能体用到某个工具时才需加载详细流程，可以减少初始上下文中与当前任务无关的指令。",
+      "source": {
+        "name": "MCP Python SDK",
+        "type": "primary",
+        "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://py.sdk.modelcontextprotocol.io/advanced/skills/"
+      ],
+      "confidence": "high",
+      "score": 82,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 15,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-19-robotdlss-rt-sim-to-real-rendering",
+      "published_at": "2026-12-19T09:40:07Z",
+      "collected_at": "2026-12-20T00:08:05Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "sim-to-real",
+        "simulation",
+        "neural-rendering",
+        "distillation",
+        "open-weights"
+      ],
+      "title_en": "RobotDLSS-RT releases three sets of rendering weights for live robot simulation",
+      "title_zh": "RobotDLSS-RT 开放三档实时渲染权重，用于机器人仿真",
+      "summary_en": "RobotDLSS-RT released three distilled models that turn simulator camera feeds into 512 × 512 images styled after reference photos. The renderer accepts RGB alone and can also use depth and camera pose when available.",
+      "summary_zh": "RobotDLSS-RT 发布三档蒸馏模型，可参照真实照片的外观，将仿真相机画面逐帧渲染成 512 × 512 图像。模型可仅使用 RGB 图像，也能利用额外的深度和相机位姿信息。",
+      "tech_points_en": [
+        "On one RTX 4090 with LIBERO inputs, the team measured 34.0, 49.5 and 89.1 frames per second for the three models after warm-up.",
+        "Across 19 clips from 14 benchmarks, the slowest model scored 27.23 dB in peak signal-to-noise ratio against the teacher’s images. The fastest scored 23.57 dB."
+      ],
+      "tech_points_zh": [
+        "团队在单张 RTX 4090 上使用 LIBERO 输入，预热后三档模型的实测速度分别为每秒 34.0、49.5 和 89.1 帧。",
+        "团队以教师模型的图像为参照，在 14 个基准的 19 段视频上测试。最慢和最快两档的峰值信噪比分别为 27.23 dB 和 23.57 dB。"
+      ],
+      "why_it_matters_en": "Robotics teams can choose a renderer that meets a control loop’s timing requirements and measure how much its output diverges from the teacher’s images.",
+      "why_it_matters_zh": "机器人团队可以根据控制循环的时间要求选择渲染速度，并量化输出图像与教师模型之间的差异。",
+      "source": {
+        "name": "RobotDLSS-RT",
+        "type": "primary",
+        "url": "https://huggingface.co/HUANGYIFEI/RobotDLSS-RT",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/HUANGYIFEI/RobotDLSS-RT/commit/143282d2c4687b85837bb7213d8ddf0051c4fbb8",
+        "https://github.com/hyf3513OneGO/RobotDLSS-RT"
+      ],
+      "confidence": "high",
+      "score": 80,
+      "score_breakdown": {
+        "relevance": 27,
+        "evidence": 24,
+        "novelty": 15,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-19-dawn-robotltx-simulation-weights",
+      "published_at": "2026-12-19T14:29:24Z",
+      "collected_at": "2026-12-20T00:08:05Z",
+      "categories": [
+        "embodied-ai",
+        "world-models"
+      ],
+      "tags": [
+        "robotics",
+        "manipulation",
+        "vla",
+        "distillation",
+        "simulation",
+        "open-weights"
+      ],
+      "title_en": "DAWN releases LIBERO and RoboTwin policies alongside RobotLTX weights",
+      "title_zh": "DAWN 发布 LIBERO 和 RoboTwin 操作策略及 RobotLTX 权重",
+      "summary_en": "The DAWN team released two simulation policies and the RobotLTX video and world action models. During training, the policies learn how scenes change from a video teacher. At inference, Qwen3-VL and an action head generate a sequence of robot movements on their own.",
+      "summary_zh": "DAWN 团队开放了两套仿真操作策略，以及 RobotLTX 视频模型和世界动作模型。训练时，策略从视频教师模型中学习场景如何变化。推理时，仅用 Qwen3-VL 和动作预测头就能生成一段机器人动作。",
+      "tech_points_en": [
+        "The LIBERO policy predicts eight steps with seven values per step. The RoboTwin policy also reads joint and gripper states and predicts 50 steps with 14 values each.",
+        "The separate RobotLTX world action model needs task-specific fine-tuning and normalization before it can control a simulated robot."
+      ],
+      "tech_points_zh": [
+        "LIBERO 策略每次预测 8 步，每步 7 个数值。RoboTwin 策略还会读取关节和夹爪状态，每次预测 50 步，每步 14 个数值。",
+        "独立的 RobotLTX 世界动作模型仍需针对具体任务微调并设置归一化参数，才能控制仿真机器人。"
+      ],
+      "why_it_matters_en": "Researchers can test how much the policy learned about motion from video while keeping the video teacher out of the robot’s control loop.",
+      "why_it_matters_zh": "研究人员可以在推理时关闭视频教师模型，检验操作策略保留了多少从视频中学到的运动规律。",
+      "source": {
+        "name": "DAWN",
+        "type": "primary",
+        "url": "https://huggingface.co/zbzzbz/DAWN",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/zbzzbz/DAWN/commit/0cf1bd45e9bfbf56fcfd39bca7e588b5aa65248c",
+        "https://github.com/LogosIntelligenceLab/DAWN",
+        "https://arxiv.org/abs/2612.23828"
+      ],
+      "confidence": "high",
+      "score": 85,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-19-echo-roboworld-fast-lora-bimanual-video",
+      "published_at": "2026-12-19T21:08:47Z",
+      "collected_at": "2026-12-20T00:08:05Z",
+      "categories": [
+        "embodied-ai",
+        "world-models"
+      ],
+      "tags": [
+        "robotics",
+        "video-generation",
+        "manipulation",
+        "action-conditioning",
+        "lora",
+        "distillation"
+      ],
+      "title_en": "Echo-RoboWorld releases an eight-step LoRA adapter for video prediction from dual-arm trajectories",
+      "title_zh": "Echo-RoboWorld 发布八步 LoRA 适配器，根据双臂轨迹预测视频",
+      "summary_en": "The Echo-RoboWorld team released a compact adapter for MiniMax-H3. Given an initial head-camera image, a scene description and synchronized trajectories for both robot arms, the model predicts the subsequent view from the same camera.",
+      "summary_zh": "Echo-RoboWorld 团队发布了适用于 MiniMax-H3 的轻量适配器。给定头部相机的首帧图像、场景描述和机器人双臂的同步运动轨迹，模型可预测同一相机随后看到的画面。",
+      "tech_points_en": [
+        "The adapter combines sparse video attention with distillation for eight-step generation. A separate encoder maps the two end effectors’ movements into spatial inputs.",
+        "The package is under 100 MB and requires the MiniMax-H3 base model. The default configuration specifies 243 frames at 24 frames per second."
+      ],
+      "tech_points_zh": [
+        "适配器结合视频稀疏注意力和蒸馏技术，将生成过程压缩到八步。独立编码器把两个末端执行器的运动转换为空间条件输入。",
+        "适配器包小于 100 MB，需搭配 MiniMax-H3 基础模型使用。默认配置生成 243 帧视频，帧率为每秒 24 帧。"
+      ],
+      "why_it_matters_en": "Teams that already have MiniMax-H3 can preview how different arm trajectories might change a scene without downloading another full video model.",
+      "why_it_matters_zh": "已有 MiniMax-H3 的团队可以预览不同双臂轨迹可能引起的场景变化，省去再次下载完整视频模型的开销。",
+      "source": {
+        "name": "Echo-RoboWorld",
+        "type": "primary",
+        "url": "https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA/commit/2ff27c3019b46810cacf9d8defa9384ce2e75f2b",
+        "https://github.com/WayneJin0918/Echo-RoboWorld",
+        "https://arxiv.org/abs/2612.18985"
+      ],
+      "confidence": "high",
+      "score": 82,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 14,
+        "technical_depth": 14,
+        "traction": 0
+      }
     }
   ]
 }

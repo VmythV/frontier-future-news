@@ -2,6 +2,260 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-19-echo-roboworld-fast-lora-bimanual-video"></a>
+## [Echo-RoboWorld 发布八步 LoRA 适配器，根据双臂轨迹预测视频](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA)
+
+**English:** [Echo-RoboWorld releases an eight-step LoRA adapter for video prediction from dual-arm trajectories](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA)
+
+- **发布 / Published:** `2026-12-19T21:08:47Z`
+- **来源 / Source:** [Echo-RoboWorld](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `video-generation`, `manipulation`, `action-conditioning`, `lora`, `distillation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+Echo-RoboWorld 团队发布了适用于 MiniMax-H3 的轻量适配器。给定头部相机的首帧图像、场景描述和机器人双臂的同步运动轨迹，模型可预测同一相机随后看到的画面。
+
+The Echo-RoboWorld team released a compact adapter for MiniMax-H3. Given an initial head-camera image, a scene description and synchronized trajectories for both robot arms, the model predicts the subsequent view from the same camera.
+
+### 技术点 / Technical points
+
+- 适配器结合视频稀疏注意力和蒸馏技术，将生成过程压缩到八步。独立编码器把两个末端执行器的运动转换为空间条件输入。
+  - The adapter combines sparse video attention with distillation for eight-step generation. A separate encoder maps the two end effectors’ movements into spatial inputs.
+- 适配器包小于 100 MB，需搭配 MiniMax-H3 基础模型使用。默认配置生成 243 帧视频，帧率为每秒 24 帧。
+  - The package is under 100 MB and requires the MiniMax-H3 base model. The default configuration specifies 243 frames at 24 frames per second.
+
+### 为什么重要 / Why it matters
+
+已有 MiniMax-H3 的团队可以预览不同双臂轨迹可能引起的场景变化，省去再次下载完整视频模型的开销。
+
+Teams that already have MiniMax-H3 can preview how different arm trajectories might change a scene without downloading another full video model.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA/commit/2ff27c3019b46810cacf9d8defa9384ce2e75f2b) · [Evidence 2](https://github.com/WayneJin0918/Echo-RoboWorld) · [Evidence 3](https://arxiv.org/abs/2612.18985)
+
+---
+
+<a id="2026-12-19-dawn-robotltx-simulation-weights"></a>
+## [DAWN 发布 LIBERO 和 RoboTwin 操作策略及 RobotLTX 权重](https://huggingface.co/zbzzbz/DAWN)
+
+**English:** [DAWN releases LIBERO and RoboTwin policies alongside RobotLTX weights](https://huggingface.co/zbzzbz/DAWN)
+
+- **发布 / Published:** `2026-12-19T14:29:24Z`
+- **来源 / Source:** [DAWN](https://huggingface.co/zbzzbz/DAWN) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `vla`, `distillation`, `simulation`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+DAWN 团队开放了两套仿真操作策略，以及 RobotLTX 视频模型和世界动作模型。训练时，策略从视频教师模型中学习场景如何变化。推理时，仅用 Qwen3-VL 和动作预测头就能生成一段机器人动作。
+
+The DAWN team released two simulation policies and the RobotLTX video and world action models. During training, the policies learn how scenes change from a video teacher. At inference, Qwen3-VL and an action head generate a sequence of robot movements on their own.
+
+### 技术点 / Technical points
+
+- LIBERO 策略每次预测 8 步，每步 7 个数值。RoboTwin 策略还会读取关节和夹爪状态，每次预测 50 步，每步 14 个数值。
+  - The LIBERO policy predicts eight steps with seven values per step. The RoboTwin policy also reads joint and gripper states and predicts 50 steps with 14 values each.
+- 独立的 RobotLTX 世界动作模型仍需针对具体任务微调并设置归一化参数，才能控制仿真机器人。
+  - The separate RobotLTX world action model needs task-specific fine-tuning and normalization before it can control a simulated robot.
+
+### 为什么重要 / Why it matters
+
+研究人员可以在推理时关闭视频教师模型，检验操作策略保留了多少从视频中学到的运动规律。
+
+Researchers can test how much the policy learned about motion from video while keeping the video teacher out of the robot’s control loop.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/zbzzbz/DAWN/commit/0cf1bd45e9bfbf56fcfd39bca7e588b5aa65248c) · [Evidence 2](https://github.com/LogosIntelligenceLab/DAWN) · [Evidence 3](https://arxiv.org/abs/2612.23828)
+
+---
+
+<a id="2026-12-19-robotdlss-rt-sim-to-real-rendering"></a>
+## [RobotDLSS-RT 开放三档实时渲染权重，用于机器人仿真](https://huggingface.co/HUANGYIFEI/RobotDLSS-RT)
+
+**English:** [RobotDLSS-RT releases three sets of rendering weights for live robot simulation](https://huggingface.co/HUANGYIFEI/RobotDLSS-RT)
+
+- **发布 / Published:** `2026-12-19T09:40:07Z`
+- **来源 / Source:** [RobotDLSS-RT](https://huggingface.co/HUANGYIFEI/RobotDLSS-RT) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `sim-to-real`, `simulation`, `neural-rendering`, `distillation`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+RobotDLSS-RT 发布三档蒸馏模型，可参照真实照片的外观，将仿真相机画面逐帧渲染成 512 × 512 图像。模型可仅使用 RGB 图像，也能利用额外的深度和相机位姿信息。
+
+RobotDLSS-RT released three distilled models that turn simulator camera feeds into 512 × 512 images styled after reference photos. The renderer accepts RGB alone and can also use depth and camera pose when available.
+
+### 技术点 / Technical points
+
+- 团队在单张 RTX 4090 上使用 LIBERO 输入，预热后三档模型的实测速度分别为每秒 34.0、49.5 和 89.1 帧。
+  - On one RTX 4090 with LIBERO inputs, the team measured 34.0, 49.5 and 89.1 frames per second for the three models after warm-up.
+- 团队以教师模型的图像为参照，在 14 个基准的 19 段视频上测试。最慢和最快两档的峰值信噪比分别为 27.23 dB 和 23.57 dB。
+  - Across 19 clips from 14 benchmarks, the slowest model scored 27.23 dB in peak signal-to-noise ratio against the teacher’s images. The fastest scored 23.57 dB.
+
+### 为什么重要 / Why it matters
+
+机器人团队可以根据控制循环的时间要求选择渲染速度，并量化输出图像与教师模型之间的差异。
+
+Robotics teams can choose a renderer that meets a control loop’s timing requirements and measure how much its output diverges from the teacher’s images.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/HUANGYIFEI/RobotDLSS-RT/commit/143282d2c4687b85837bb7213d8ddf0051c4fbb8) · [Evidence 2](https://github.com/hyf3513OneGO/RobotDLSS-RT)
+
+---
+
+<a id="2026-12-18-mcp-python-sdk-240-agent-skills"></a>
+## [MCP Python SDK 2.4.0 初步支持分发和读取智能体技能](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0)
+
+**English:** [MCP Python SDK 2.4.0 adds provisional support for serving and reading Agent Skills](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0)
+
+- **发布 / Published:** `2026-12-18T23:33:21Z`
+- **来源 / Source:** [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `mcp`, `agent-skills`, `tool-use`, `middleware`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+MCP Python SDK 现在允许服务器随工具一起提供技能。智能体可先查看技能名称和简介，执行具体任务时再读取操作说明和参考文件。技能接口仍处于试行阶段，后续 2.x 版本可能调整。
+
+The MCP Python SDK now lets servers offer skills alongside tools. An agent can see the names and descriptions first, then fetch the instructions and reference files for a particular job. The Skills API is provisional and may change in a 2.x update.
+
+### 技术点 / Technical points
+
+- 服务器可以从目录加载技能，也可以用 Python 定义技能。对于附带摘要的文件，客户端会核对文件大小和 SHA-256 值。
+  - Servers can read skills from directories or define them in Python. For files with a published digest, the client checks both the file size and the SHA-256 value.
+- 客户端中间件可以检查、修改或拒绝发出的请求。服务器可以为工具调用等具体方法单独设置处理逻辑。
+  - Client middleware can inspect, change or reject outgoing requests. Servers can attach handlers to individual methods such as tool calls.
+
+### 为什么重要 / Why it matters
+
+智能体用到某个工具时才需加载详细流程，可以减少初始上下文中与当前任务无关的指令。
+
+An agent can load a detailed procedure only when it needs the associated tool, keeping unrelated instructions out of its initial context.
+
+### 链接 / Links
+
+[Evidence 1](https://py.sdk.modelcontextprotocol.io/advanced/skills/)
+
+---
+
+<a id="2026-12-18-nvidia-nemotron-labs-cascade-3-coding"></a>
+## [NVIDIA 发布面向编程智能体的 Nemotron-Labs Cascade-3](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B)
+
+**English:** [NVIDIA releases Nemotron-Labs Cascade-3 for coding agents](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B)
+
+- **发布 / Published:** `2026-12-18T23:14:08Z`
+- **来源 / Source:** [NVIDIA](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `tool-use`, `reinforcement-learning`, `distillation`, `mixture-of-experts`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
+
+### 摘要 / Summary
+
+NVIDIA 开放了混合专家模型 Nemotron-Labs Cascade-3-30B-A3B 的权重，模型生成每个词元时约激活 30 亿参数。团队构建的训练环境与任务合计近百万个，覆盖软件维护、终端操作等场景。
+
+NVIDIA released Nemotron-Labs Cascade-3-30B-A3B, a mixture-of-experts model that activates about 3 billion parameters per token. The team built nearly a million environments and tasks for training agents on work such as software maintenance and terminal use.
+
+### 技术点 / Technical points
+
+- 团队沿用 Cascade-2 的基础模型，在后训练中结合 Cascade 强化学习与多领域同策略蒸馏。
+  - The team combined Cascade reinforcement learning with multi-domain on-policy distillation on the same base model used for Cascade-2.
+- NVIDIA 报告的 DeepSWE v1.1 和 Terminal Bench 4.1 得分分别为 55.4 和 18.5。终端评测使用了 mini-swe-agent 2.4.6 和 Claude Code 2.1.332。
+  - NVIDIA reports 55.4 on DeepSWE v1.1 and 18.5 on Terminal Bench 4.1. Its terminal evaluations used mini-swe-agent 2.4.6 and Claude Code 2.1.332.
+
+### 为什么重要 / Why it matters
+
+两个版本共用基础模型，研究者可以比较不同后训练方案对智能体修改代码和使用终端的影响。
+
+The shared base model lets researchers compare how two post-training recipes affect an agent’s ability to edit code and work in a terminal.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/commit/6598d93a669a652e2bf48e651adb8e2e45bd227c) · [Evidence 2](https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/)
+[Discussion 1](https://www.reddit.com/r/LocalLLaMA/comments/1yo94bb/nvidianemotronlabscascade330ba3b_hugging_face/)
+
+---
+
+<a id="2026-12-18-meta-muse-glimmer-15-local-agents"></a>
+## [Meta 发布 Muse Glimmer 1.5 权重，支持本地编程和电脑操作](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
+
+**English:** [Meta releases Muse Glimmer 1.5 weights for local coding and computer use](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
+
+- **发布 / Published:** `2026-12-18T21:07:25Z`
+- **来源 / Source:** [Meta Superintelligence Labs](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `computer-use`, `tool-use`, `coding-agents`, `multimodal`, `open-weights`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `93/100`
+
+### 摘要 / Summary
+
+Meta 开放了 Muse Glimmer 1.5 的 BF16 权重。这款 300 亿参数的稠密模型可接收文本、图像和视频，沿用 1.0 版架构，支持超过 100 万个词元的上下文，供智能体处理长任务。
+
+Meta released the BF16 weights of Muse Glimmer 1.5, a 30B dense model that accepts text, images and video. It retains the architecture of version 1.0 and supports over a million tokens of context for long tasks.
+
+### 技术点 / Technical points
+
+- 据 Meta 报告，推理强度设为 xhigh 时，模型在 AutomationBench-AA 和 OSWorld v2.1 上分别得到 65.0 分和 32.1 分。
+  - Meta reports scores of 65.0 on AutomationBench-AA and 32.1 on OSWorld v2.1 with reasoning effort set to xhigh.
+- 同表中的 1.0 版使用 high 档，得分分别为 6.8 和 1.9。比较两版成绩时，需要考虑推理强度的差异。
+  - Version 1.0 scored 6.8 and 1.9 in the same table. Meta ran it at high, so the comparison also reflects a difference in reasoning settings.
+
+### 为什么重要 / Why it matters
+
+有了公开权重，开发者可以在自己的电脑上测试本地智能体能否读懂截图、连续调用工具并完成一项任务。
+
+The open weights let developers test whether a local agent can follow a workflow from a screenshot through several tool calls on their own desktop.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/commit/e1a4fc2f5a3efc1f167d4146ce521a2ecf64c48a) · [Evidence 2](https://research.meta.ai/blog/muse-glimmer-1-5)
+[Discussion 1](https://news.ycombinator.com/item?id=50957517) · [Discussion 2](https://www.reddit.com/r/LocalLLaMA/comments/1yo6cp1/museglimmer15/)
+
+---
+
+<a id="2026-12-18-m-wam-robotwin-libero-3d-motion-data"></a>
+## [M-WAM 开放 RoboTwin 和 LIBERO 三维运动预测训练数据](https://huggingface.co/datasets/WURO-AI/M-WAM-RoboTwin)
+
+**English:** [M-WAM releases RoboTwin and LIBERO training data for predicting 3D motion](https://huggingface.co/datasets/WURO-AI/M-WAM-RoboTwin)
+
+- **发布 / Published:** `2026-12-18T18:44:26Z`
+- **来源 / Source:** [WURO-AI](https://huggingface.co/datasets/WURO-AI/M-WAM-RoboTwin) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `dataset`, `3d-motion`, `simulation`, `spatial-intelligence`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+M-WAM 团队公开了覆盖 RoboTwin 2.0 中 50 项任务的 27,497 条双臂操作示范，还为 2,000 条 LIBERO 示范各提供了三个渲染版本。两套数据都可用于还原物体在不同帧之间的运动。
+
+The M-WAM team released 27,497 dual-arm demonstrations across 50 RoboTwin 2.0 tasks and three renderings of each of 2,000 LIBERO demonstrations. Both datasets include the geometry needed to recover how objects move between frames.
+
+### 技术点 / Technical points
+
+- 研究人员可利用深度、相机参数、逐像素刚体编号和刚体位姿，按需计算任意两帧之间的稠密三维位移。
+  - Depth, camera parameters, per-pixel rigid body IDs and body poses let researchers compute dense 3D displacements between any two frames on demand.
+- LIBERO 为每条示范保留原始渲染，并提供两个改变视角、光照或表面纹理的版本，示范动作保持一致。
+  - LIBERO pairs each original rendering with two variants that change the viewpoint, lighting or surface textures while preserving the demonstration.
+
+### 为什么重要 / Why it matters
+
+团队可以训练模型预测不同时间跨度的运动，再检验场景外观改变后，模型能否追踪同一段动作。
+
+Teams can train a predictor at different time horizons and test whether it tracks the same motion when a scene’s appearance changes.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/WURO-AI/M-WAM-RoboTwin/commit/671da9607cc0929a23e33fd59bb377149ba52489) · [Evidence 2](https://huggingface.co/datasets/WURO-AI/M-WAM-LIBERO) · [Evidence 3](https://huggingface.co/datasets/WURO-AI/M-WAM-LIBERO/commit/51b064dba65deb45986ab9e0c656ac1d6e668bdd) · [Evidence 4](https://github.com/WURO-AI/M-WAM)
+
+---
+
 <a id="2026-12-18-meituan-embodigrade-zero-shot"></a>
 ## [美团发布 EmbodiGrade 零样本评测 1.0，开放 110 项机器人任务](https://github.com/meituan-longcat/EmbodiGrade/commit/0270aca229256b91cf04bb4999120b6659f24453)
 
@@ -35,6 +289,42 @@ Teams can compare a robot’s ability to perform a single skill with its ability
 ### 链接 / Links
 
 [Evidence 1](https://github.com/meituan-longcat/EmbodiGrade) · [Evidence 2](https://huggingface.co/datasets/meituan-longcat/EmbodiGrade)
+
+---
+
+<a id="2026-12-18-openai-agents-python-028-a2a-tool-approval"></a>
+## [OpenAI Agents SDK Python 版 0.28.0 新增 A2A 客户端，支持按智能体审批 MCP 调用](https://github.com/openai/openai-agents-python/releases/tag/v0.28.0)
+
+**English:** [OpenAI Agents SDK for Python 0.28.0 adds an A2A client and per-agent MCP approvals](https://github.com/openai/openai-agents-python/releases/tag/v0.28.0)
+
+- **发布 / Published:** `2026-12-18T17:02:54Z`
+- **来源 / Source:** [OpenAI Agents SDK](https://github.com/openai/openai-agents-python/releases/tag/v0.28.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `a2a`, `mcp`, `tool-use`, `approval`, `reliability`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+新版 Python SDK 提供可选的 Agent2Agent 客户端，用于向远端智能体发送请求并跟踪任务。共用同一个本地 MCP 服务器的智能体可以分别设置哪些工具调用需要审批。
+
+The Python SDK now offers an optional Agent2Agent client for sending requests to remote agents and tracking their tasks. Agents that share a local MCP server can set separate rules for which tool calls need approval.
+
+### 技术点 / Technical points
+
+- 如果响应丢失且执行结果不明，客户端会标记这一状态，由应用决定是否重试。
+  - If a reply is lost and the outcome is uncertain, the client flags that uncertainty and leaves retries to the application.
+- 每次批准只对一次调用有效。恢复运行时，SDK 会重新核对工具定义，服务器的审批规则仍然生效。
+  - Each approval covers one call. The SDK checks the tool definition again when a run resumes, and server approval rules still apply.
+
+### 为什么重要 / Why it matters
+
+应用可以先查明远端智能体是否已完成预订，降低重复下单的风险。
+
+An application can check whether a remote agent has already completed a booking before risking a duplicate request.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/openai/openai-agents-python/pull/6725) · [Evidence 2](https://github.com/openai/openai-agents-python/pull/6660)
 
 ---
 
@@ -108,6 +398,78 @@ Reviewers could use a record of changes to sampling rules, objectives and other 
 ### 链接 / Links
 
 [Evidence 1](https://openai.com/news/rss.xml)
+
+---
+
+<a id="2026-12-18-baai-innata-0-hand-reconstruction"></a>
+## [智源发布 Innata-0-Hand 权重，从第一视角视频重建手部运动](https://huggingface.co/BAAI/Innata-0-Hand)
+
+**English:** [BAAI releases Innata-0-Hand weights for reconstructing hand motion from video](https://huggingface.co/BAAI/Innata-0-Hand)
+
+- **发布 / Published:** `2026-12-18T11:10:47Z`
+- **来源 / Source:** [BAAI](https://huggingface.co/BAAI/Innata-0-Hand) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `hand-tracking`, `egocentric-video`, `imitation-learning`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `78/100`
+
+### 摘要 / Summary
+
+智源研究院开放了 Innata-0 的手部重建模型。模型从第一视角示范视频中估计相机坐标系下的关节位置、手指姿态、手形和相机内参，为机器人学习提供动作监督信号。
+
+BAAI released the hand reconstruction model used to turn first-person demonstrations into training signals for Innata-0. It estimates joint positions in camera coordinates, hand articulation and shape, and camera intrinsics.
+
+### 技术点 / Technical points
+
+- Innata 团队使用 13 个数据集训练模型，通过双向解码器融合空间和时间信息。
+  - The Innata team trained the model on 13 datasets and used a bidirectional decoder to combine spatial and temporal information.
+- 发布包包含重建网络、视频编码器和固定条件张量。两个 MANO 手部模型需另行获取。
+  - The download includes the reconstruction network, video encoder and a fixed conditioning tensor. The two MANO hand models require separate downloads.
+
+### 为什么重要 / Why it matters
+
+研究人员可以利用重建的关节位置，在训练机器人之前区分示范者的手腕运动与相机视角变化。
+
+Researchers can use the recovered joints to separate a demonstrator’s wrist motion from changes in the camera viewpoint before training a robot.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/BAAI/Innata-0-Hand/commit/050e65f7cb1b3bcc2561bd652926b0e25fbf27dd) · [Evidence 2](https://arxiv.org/html/2611.30254v1#S10.SS1)
+
+---
+
+<a id="2026-12-18-cosmos3-h-dreams-quantized-streaming"></a>
+## [Cosmos3-H-Dreams 支持 FP8 和 NVFP4 推理，加快机器人交互仿真](https://github.com/isaac-for-healthcare/cosmos3-h-dreams/commit/659026ad10ddb7ca34f9affc1c48d713efb83f6c)
+
+**English:** [Cosmos3-H-Dreams adds FP8 and NVFP4 inference for interactive robot simulation](https://github.com/isaac-for-healthcare/cosmos3-h-dreams/commit/659026ad10ddb7ca34f9affc1c48d713efb83f6c)
+
+- **发布 / Published:** `2026-12-18T10:02:28Z`
+- **来源 / Source:** [NVIDIA](https://github.com/isaac-for-healthcare/cosmos3-h-dreams/commit/659026ad10ddb7ca34f9affc1c48d713efb83f6c) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `simulation`, `world-model`, `video-generation`, `quantization`, `inference`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+NVIDIA 更新了 Cosmos3-H-Dreams 推理代码。用户操控机器人器械时，模型会连续生成模拟内窥镜画面。新版支持 FP8、NVFP4 及两者混合精度，并能自动调整头显播放节奏。
+
+NVIDIA updated the Cosmos3-H-Dreams runtime to stream simulated endoscopic video as a user moves robotic instruments. It now supports FP8, NVFP4 and a mix of the two, and adjusts playback timing for headsets.
+
+### 技术点 / Technical points
+
+- 模型以一张图像为起点，根据双臂控制指令逐段预测后续视频。
+  - The model starts with one image and predicts successive video segments from the commands sent to both arms.
+- 团队在 RTX PRO 6000 Blackwell 上以 832 × 480 分辨率、四步扩散进行测试，FP8 和 NVFP4 的推理速度分别为每秒 39.6 帧和 48.9 帧。
+  - On an RTX PRO 6000 Blackwell at 832 × 480 with four diffusion steps, the team measured 39.6 frames per second with FP8 and 48.9 with NVFP4.
+
+### 为什么重要 / Why it matters
+
+开发者可以在不同精度下回放同一组器械动作，比较生成每段画面所需的时间。
+
+Developers can replay the same instrument movements at several precision settings to check how much rendering time each setting saves.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/isaac-for-healthcare/cosmos3-h-dreams/pull/6) · [Evidence 2](https://huggingface.co/nvidia/Cosmos3-H-Dreams)
 
 ---
 
@@ -361,364 +723,3 @@ A team adapting GEAR-SONIC or ScaleBFM to a particular robot could collect data 
 ### 链接 / Links
 
 [Evidence 1](https://arxiv.org/html/2612.29055v1)
-
----
-
-<a id="2026-12-17-grimodex-tactile-grasp-programs"></a>
-## [GrimoDex 借助触觉反馈为不同灵巧手改进抓取程序](https://arxiv.org/abs/2612.28344)
-
-**English:** [GrimoDex uses touch to refine grasping programs for different robot hands](https://arxiv.org/abs/2612.28344)
-
-- **发布 / Published:** `2026-12-17T10:24:57Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.28344) · `research`
-- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `tactile-sensing`, `code-as-policy`, `simulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-GrimoDex 智能体在仿真中编写和测试控制程序，根据接触信号调整手指抓取物体的方式。作者在 Bench2Dex 上测试了 26 项双手操作任务和 12 种机械臂与灵巧手组合，报告的总体成功率为 80.3%。
-
-GrimoDex agents write and test control programs in simulation, using contact signals to revise how the fingers grip an object. The authors report an 80.3% success rate on Bench2Dex across 26 bimanual tasks and 12 arm and hand configurations.
-
-### 技术点 / Technical points
-
-- 智能体结合通用手势和每套机械臂与灵巧手的物理特性，为不同物体设计抓取动作。
-  - The agents combine a shared set of gestures with the physical properties of each arm and hand to design grasps for specific objects.
-- 生成的程序在测试时可以独立运行，无需示范或调用语言模型。
-  - Once the program is ready, it runs on its own at test time without demonstrations or language model calls.
-
-### 为什么重要 / Why it matters
-
-研究人员可以从程序中追查哪一步手指动作导致抓取失败，再检验改进后的抓法能否适用于不同结构的灵巧手。
-
-The programs let researchers trace a failed grasp to a particular finger movement and check whether a revision holds up across hand designs.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.28344v1)
-
----
-
-<a id="2026-12-17-baai-tac-vla-tactile-fusion-code"></a>
-## [智源研究院发布 Tac-VLA 指尖触觉融合代码](https://huggingface.co/BAAI/Tac-vla)
-
-**English:** [BAAI publishes Tac-VLA code for incorporating fingertip contact into robot actions](https://huggingface.co/BAAI/Tac-vla)
-
-- **发布 / Published:** `2026-12-17T09:01:57Z`
-- **来源 / Source:** [BAAI](https://huggingface.co/BAAI/Tac-vla) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `vla`, `tactile-sensing`, `sensor-fusion`, `manipulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `79/100`
-
-### 摘要 / Summary
-
-智源研究院发布了 Tac-VLA 的触觉融合模块、示例和测试。该模块利用指尖接触区域的三维点云，调整机器人根据视觉和语言信息预测的动作。
-
-BAAI published the tactile fusion module, examples and tests for Tac-VLA. The module uses a 3D point cloud of fingertip contact to adjust robot action predictions made from vision and language.
-
-### 技术点 / Technical points
-
-- 模块在每轮规划时只编码一次点云，随后通过门控机制逐通道调节触觉信息对动作特征的影响。
-  - The module encodes the point cloud once per planning cycle. A gate then adjusts the contribution of touch separately for each action feature channel.
-- 无效或过期的观测不会改变原始预测。代码也能区分“确认没有接触”和“缺少传感器数据”。
-  - Invalid or stale readings leave the original prediction unchanged. The code also distinguishes a valid reading of no contact from missing sensor data.
-
-### 为什么重要 / Why it matters
-
-开发者可以对比门控融合、直接相加和关闭触觉输入三种设置，观察接触信息何时会改变机器人动作。
-
-Developers can compare gated fusion with direct addition or turn touch off to see when contact information changes the robot’s actions.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/BAAI/Tac-vla/commit/d40448f89ef33fa6df288833cbda018a9d70cbe8)
-
----
-
-<a id="2026-12-17-roboforcing-four-step-video-weights"></a>
-## [RoboForcing 发布面向人手和机器人操作的四步视频预测权重](https://huggingface.co/rickchains/RoboForcing)
-
-**English:** [RoboForcing releases four-step video prediction weights for human and robot manipulation](https://huggingface.co/rickchains/RoboForcing)
-
-- **发布 / Published:** `2026-12-17T06:20:41Z`
-- **来源 / Source:** [RoboForcing Team](https://huggingface.co/rickchains/RoboForcing) · `primary`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `action-conditioned`, `video-prediction`, `distillation`, `open-weights`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-RoboForcing 团队发布了视频世界模型的 BF16 权重，用于预测人手和机器人夹爪运动引起的场景变化。团队使用 7,227 小时的操作视频训练模型，并通过蒸馏将去噪过程缩短到四步。
-
-The RoboForcing team released BF16 weights for a video world model that predicts the effects of human hand and robot gripper movements. The team trained the model on 7,227 hours of manipulation footage and distilled it to four denoising steps.
-
-### 技术点 / Technical points
-
-- 模型用同一套含 42 个关键点位置的表示来描述人手和夹爪，并利用相机几何关系关联机器人头部和腕部的画面。
-  - The model uses the same 42-slot keypoint representation for hands and grippers. Camera geometry links views from the robot’s head and wrists.
-- 据团队报告，生成一段 81 帧的视频需要 101 次分块前向计算，原先的 40 步教师模型需要 1,621 次。
-  - The authors report that generating an 81-frame clip takes 101 block forward passes, down from 1,621 for the 40-step teacher.
-
-### 为什么重要 / Why it matters
-
-研究者可以用这组权重检验蒸馏后的同一模型在不同夹爪和相机视角下能否准确预测动作效果。
-
-The weights let researchers test how well a single model follows actions across different grippers and camera angles after distillation.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/rickchains/RoboForcing/commit/b49d819081959186e8f329bdb1a4bf0c277ef651) · [Evidence 2](https://unia0735.github.io/roboforcing/)
-
----
-
-<a id="2026-12-16-spar-9b-rl-robodojo-dual-arm-weights"></a>
-## [美团机器人发布双臂控制模型 SPAR-9B-RL-RoboDojo 权重](https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo)
-
-**English:** [Meituan Robotics releases SPAR-9B-RL-RoboDojo weights for dual-arm control](https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo)
-
-- **发布 / Published:** `2026-12-16T21:37:38Z`
-- **来源 / Source:** [Meituan Robotics](https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `bimanual-manipulation`, `reinforcement-learning`, `open-weights`, `robodojo`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
-
-### 摘要 / Summary
-
-美团机器人发布了基于 Qwen3.5-9B 的双臂控制模型权重。团队在 RoboDojo 双臂任务上进行在线强化学习，模型沿用原有词表，以 JSON 输出双臂的 14 个控制量，无需额外的动作预测头。
-
-Meituan Robotics released a Qwen3.5-9B checkpoint trained with online reinforcement learning on dual-arm RoboDojo tasks. It uses the original vocabulary to output 14 control values for the two arms in JSON without a separate action head.
-
-### 技术点 / Technical points
-
-- 团队报告，模型在完整 RoboDojo 评测中的总体成功率为 12.27%，在 54 项任务中有 24 项至少成功过一次。
-  - The team reports 12.27% overall success on the full RoboDojo evaluation, with at least one success on 24 of the 54 tasks.
-- 在三路相机输入下，团队在单张 RTX 5090D 上测得的推理延迟中位数为 176 毫秒。
-  - With input from three cameras, the team measured a median inference latency of 176 milliseconds on one RTX 5090D.
-
-### 为什么重要 / Why it matters
-
-研究者可以用这组权重检验标准语言模型输出层控制双臂的能力，并分析哪些任务仍然无法完成。
-
-The weights let researchers test how far a standard language model output layer can go in controlling two arms and examine which tasks still fail consistently.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/manyuan97/SPAR-9B-RL-RoboDojo/commit/5eb40218e7753cb4593a822af0be8e2be9b3e849) · [Evidence 2](https://manyuan97.github.io/spar/)
-
----
-
-<a id="2026-12-16-gemini-live-1-duplex-voice-tools"></a>
-## [Google 发布面向语音智能体的 Gemini Live 1 和 Live Duplex 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
-
-**English:** [Google launches Gemini Live 1 and Live Duplex 1 for voice agents](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
-
-- **发布 / Published:** `2026-12-16T20:00:00Z`
-- **来源 / Source:** [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `voice-agents`, `multimodal`, `tool-use`, `real-time`, `benchmark`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
-
-### 摘要 / Summary
-
-Gemini Live 1 可以在连续调用工具时向用户说明进展。Gemini Live Duplex 1 能在说话时持续听取用户输入、处理视频，并支持异步调用工具。Google 已通过 Live Interactions API 提供两款模型。
-
-Gemini Live 1 can keep users informed while making a series of tool calls. Gemini Live Duplex 1 can listen and process video while speaking, and supports asynchronous tool calls. Google made both models available through the Live Interactions API.
-
-### 技术点 / Technical points
-
-- 据 Google 报告，Gemini Live 1 在 Tau-Bench 3.0 Voice 上的任务完成率为 88.0%，前代模型为 79.2%。
-  - Google reports that Gemini Live 1 completed 88.0% of tasks on Tau-Bench 3.0 Voice, up from 79.2% for its previous model.
-- Google 还推出 LiveAV-Bench，在持续接收视频的条件下测试模型应对打断、回答视觉问题和理解屏幕内容的能力。
-  - Google also introduced LiveAV-Bench to test how well models handle interruptions, answer visual questions and interpret screens while video is streaming.
-
-### 为什么重要 / Why it matters
-
-外部工具仍在处理请求时，用户就能根据屏幕变化随时打断语音智能体，纠正它的判断。
-
-When a screen changes during a tool call, a user can interrupt the voice agent to correct its interpretation before the result comes back.
-
-### 链接 / Links
-
-[Evidence 1](https://blog.google/rss/)
-[Discussion 1](https://news.ycombinator.com/item?id=50925298)
-
----
-
-<a id="2026-12-16-claude-code-21349-mcp-event-subscriptions"></a>
-## [Claude Code 开放 MCP 事件订阅测试，可在构建完成后继续工作](https://github.com/anthropics/claude-code/releases/tag/v2.1.349)
-
-**English:** [Anthropic opens Claude Code’s MCP event subscriptions for beta testing](https://github.com/anthropics/claude-code/releases/tag/v2.1.349)
-
-- **发布 / Published:** `2026-12-16T18:15:07Z`
-- **来源 / Source:** [Anthropic](https://github.com/anthropics/claude-code/releases/tag/v2.1.349) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `coding-agents`, `mcp`, `event-driven`, `tool-use`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
-
-### 摘要 / Summary
-
-Anthropic 在 Claude Code 2.1.349 发布说明中公布了 MCP 事件订阅测试。Pro、Max 和 Ultra 用户可主动开启并批准订阅，让 Claude 在收到构建完成等事件后，继续处理本地终端会话中的任务。
-
-Anthropic announced MCP event subscriptions in the Claude Code 2.1.349 release notes. Pro, Max and Ultra users can opt in and approve a subscription so that an event such as a completed build prompts Claude to resume work in a local terminal session.
-
-### 技术点 / Technical points
-
-- 测试版支持采用 2026-07-28 版 MCP 协议的 HTTP 和 stdio 服务器。Claude 按当前会话的权限处理事件。
-  - The beta supports HTTP and stdio servers using MCP revision 2026-07-28. Claude acts with the permissions of the current session.
-- 清空或退出会话都会终止订阅。若订阅时已开启远程控制，订阅最多维持 30 分钟。
-  - Clearing or exiting the session ends the subscription. If Remote Control is on at subscription time, it lasts at most 30 minutes.
-
-### 为什么重要 / Why it matters
-
-编程智能体可以等构建服务发来结果后再行动，省去反复查询构建状态的开销。
-
-A coding agent can wait for a build result and act on it without repeatedly querying the build service.
-
-### 链接 / Links
-
-[Evidence 1](https://code.claude.com/docs/en/mcp)
-
----
-
-<a id="2026-12-16-etherwm-long-horizon-robot-rollouts"></a>
-## [EtherWM 用长时间跨度的视频预测筛选机器人运动轨迹](https://arxiv.org/abs/2612.26939)
-
-**English:** [EtherWM uses long video predictions to rank candidate robot trajectories](https://arxiv.org/abs/2612.26939)
-
-- **发布 / Published:** `2026-12-16T16:49:08Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.26939) · `research`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `video-prediction`, `planning`, `trajectory-ranking`, `manipulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
-
-### 摘要 / Summary
-
-EtherWM 根据近期观测和候选动作预测场景变化，用预测结果修正 MiniMax-H3 生成的视频，再据此从同一套 π₀.₅ 策略给出的轨迹中选择下一步动作。
-
-EtherWM uses recent observations and proposed robot motions to predict how a scene will change. It uses these predictions to correct video generated by MiniMax-H3 and to choose among trajectories proposed by the same π₀.₅ policy.
-
-### 技术点 / Technical points
-
-- 研究者用 DROID 和 AgiBot 中预留的 200 段序列测试模型。在第 90 至 110 秒，EtherWM 预测画面的峰值信噪比为 20.2 分贝，MiniWorld 为 17.6 分贝。
-  - On 200 held-out DROID and AgiBot episodes, the authors report a peak signal-to-noise ratio of 20.2 dB for seconds 90 to 110, compared with 17.6 dB for MiniWorld.
-- 在 Franka 机械臂上，将 MiniWorld 换为 EtherWM 后，20 次布料放置试验中的成功次数从 7 次增至 12 次，24 次桌面清理试验中则从 8 次增至 14 次。
-  - On a Franka arm, switching from MiniWorld to EtherWM raised successful cloth placements from 7 to 12 in 20 trials and successful tabletop cleanups from 8 to 14 in 24 trials.
-
-### 为什么重要 / Why it matters
-
-保持动作策略不变，研究者就能检验视频预测质量的提升能否帮助真机选出更好的动作。
-
-Keeping the action policy fixed lets researchers test whether better video predictions lead to better choices on a real robot.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.26939v1)
-
----
-
-<a id="2026-12-16-physical-intelligence-pi1-long-horizon-manipulation"></a>
-## [Physical Intelligence 发布能规划并执行多步操作的机器人模型 π₁](https://www.pi.website/blog/pi1)
-
-**English:** [Physical Intelligence introduces π₁ for planning and executing multi-step robot tasks](https://www.pi.website/blog/pi1)
-
-- **发布 / Published:** `2026-12-16T15:08:51Z`
-- **来源 / Source:** [Physical Intelligence](https://www.pi.website/blog/pi1) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
-- **标签 / Tags:** `robotics`, `vla`, `manipulation`, `planning`, `long-horizon`, `multimodal`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
-
-### 摘要 / Summary
-
-Physical Intelligence 发布了机器人模型 π₁。团队以语言模型为起点，联合训练视觉和动作能力。π₁ 能把复杂指令拆成子任务，并在执行中调整动作。团队演示了如何用它调节咖啡研磨度、试做浓缩咖啡和组装线束。
-
-Physical Intelligence introduced π₁, a robot model that learns vision and action together starting from a language model. It breaks detailed requests into subtasks and adjusts its motions as it works. The team demonstrated it dialing in espresso and assembling wire harnesses.
-
-### 技术点 / Technical points
-
-- 预训练时，同一模块同时学习生成连续动作和预测后续视频，从而捕捉接触引起的场景变化。
-  - During pretraining, one module learns to generate continuous actions and predict future video, giving the model information about how contact changes a scene.
-- 团队用 300 条指令评测任务进度。据团队估计，面对专家遥操作需要 6 分 53 秒才能完成的任务，π₁ 可以完成约一半的步骤。
-  - Using expert teleoperation time to measure task length, the team estimates that π₁ reaches 50% progress on tasks lasting 6 minutes 53 seconds. The evaluation covered 300 prompts.
-
-### 为什么重要 / Why it matters
-
-这项评测可以衡量任务变长时机器人串联多项技能的能力，例如调节研磨度、萃取咖啡，再检查结果。
-
-The test measures how well a robot can chain skills as tasks get longer, for example adjusting a grinder, pulling a shot and checking the result.
-
-### 链接 / Links
-
-[Evidence 1](https://x.com/physical_int/status/2133217799464165405) · [Evidence 2](https://www.pi.website/download/pi1.pdf)
-
----
-
-<a id="2026-12-16-twintrial-robot-policy-evaluator-agreement"></a>
-## [TwinTrial 揭示世界模型评估机器人策略时的误判](https://arxiv.org/abs/2612.26425)
-
-**English:** [TwinTrial shows how correct robot policy rankings can hide prediction errors](https://arxiv.org/abs/2612.26425)
-
-- **发布 / Published:** `2026-12-16T11:52:18Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.26425) · `research`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `benchmark`, `policy-evaluation`, `simulation`, `reliability`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
-
-### 摘要 / Summary
-
-研究者在 Franka 机械臂上用三种策略进行了 419 次试验，再用 TwinTrial 逐次比对世界模型的预测与真机表现。回放实测动作时，Ego-100k 对三种策略的排名完全正确，但对单次试验成败的误判率达 46%。
-
-TwinTrial compares predictions from world models with 419 real trials of three robot policies on a Franka arm. In open-loop replay, Ego-100k ranked the policies in the correct order, yet its predictions disagreed with the real outcome in 46% of trials.
-
-### 技术点 / Technical points
-
-- 研究者用同一个评判模型检查真实视频和生成视频。在真机录像上，它与人工标注的一致率为 97.1%。
-  - The researchers used the same judge for real and generated videos. On the real recordings, its decisions agreed with human labels in 97.1% of trials.
-- 当策略根据生成的画面继续操作时，五个世界模型与真机结果的一致率为 47.5% 至 52.3%。在真机上重复试验，一致率为 71.4%。
-  - When policies acted on generated frames, the five world models agreed with real outcomes in 47.5% to 52.3% of trials. Repeated real trials agreed 71.4% of the time.
-
-### 为什么重要 / Why it matters
-
-世界模型可能复现了机械臂的运动，却没能预测物体随之移动。逐次核对结果有助于判断哪些仿真中的失败值得调整策略。
-
-A world model can reproduce arm motion yet miss the moment an object changes position. Checking individual outcomes helps teams decide which simulated failures warrant changes to a policy.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.26425v1)
-
----
-
-<a id="2026-12-16-alayavista-camera-control-weights"></a>
-## [AlayaVista 发布从全景图生成可控视角视频的推理权重](https://huggingface.co/AlayaLab/AlayaVista)
-
-**English:** [AlayaVista releases weights for camera-controlled video from panoramas](https://huggingface.co/AlayaLab/AlayaVista)
-
-- **发布 / Published:** `2026-12-16T09:30:03Z`
-- **来源 / Source:** [AlayaLab](https://huggingface.co/AlayaLab/AlayaVista) · `primary`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `panorama`, `camera-control`, `video-generation`, `open-weights`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
-
-### 摘要 / Summary
-
-AlayaLab 发布了 AlayaVista 的三套推理权重。这套推理流程以全景图、文本提示和相机控制信号为输入，持续更新全景场景，并生成相机当前视角下的视频。
-
-AlayaLab released three sets of AlayaVista inference weights. The inference pipeline takes a panorama, a text prompt and camera controls, updates the panoramic scene over time and renders video from the moving camera’s perspective.
-
-### 技术点 / Technical points
-
-- quality、ar50 和 fast4 三种配置共用渲染器和上采样器。模型卡标明输出视频的分辨率为 1024 × 576，帧率为每秒 16 帧。
-  - The quality, ar50 and fast4 configurations share a renderer and an upsampler. The model card specifies 1024 × 576 output at 16 frames per second.
-- 为衔接相邻视频片段，四步细化模型会在处理新片段时读取上一段末尾的四个隐空间切片。
-  - The four-step refiner uses the last four latent slices of the preceding video segment when processing the next one.
-
-### 为什么重要 / Why it matters
-
-研究者可以用三种配置重放同一条相机轨迹，检查镜头转回时物体是否还在原位。
-
-Researchers can replay the same camera path under three settings and check whether objects stay in place when the camera turns back.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/AlayaLab/AlayaVista/commit/8562b419d621e96d786830e49c2ea08a7ecf9e63) · [Evidence 2](https://github.com/AlayaLab/AlayaVista)

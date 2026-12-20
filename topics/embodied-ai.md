@@ -2,6 +2,150 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-19-echo-roboworld-fast-lora-bimanual-video"></a>
+## [Echo-RoboWorld 发布八步 LoRA 适配器，根据双臂轨迹预测视频](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA)
+
+**English:** [Echo-RoboWorld releases an eight-step LoRA adapter for video prediction from dual-arm trajectories](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA)
+
+- **发布 / Published:** `2026-12-19T21:08:47Z`
+- **来源 / Source:** [Echo-RoboWorld](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `video-generation`, `manipulation`, `action-conditioning`, `lora`, `distillation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+Echo-RoboWorld 团队发布了适用于 MiniMax-H3 的轻量适配器。给定头部相机的首帧图像、场景描述和机器人双臂的同步运动轨迹，模型可预测同一相机随后看到的画面。
+
+The Echo-RoboWorld team released a compact adapter for MiniMax-H3. Given an initial head-camera image, a scene description and synchronized trajectories for both robot arms, the model predicts the subsequent view from the same camera.
+
+### 技术点 / Technical points
+
+- 适配器结合视频稀疏注意力和蒸馏技术，将生成过程压缩到八步。独立编码器把两个末端执行器的运动转换为空间条件输入。
+  - The adapter combines sparse video attention with distillation for eight-step generation. A separate encoder maps the two end effectors’ movements into spatial inputs.
+- 适配器包小于 100 MB，需搭配 MiniMax-H3 基础模型使用。默认配置生成 243 帧视频，帧率为每秒 24 帧。
+  - The package is under 100 MB and requires the MiniMax-H3 base model. The default configuration specifies 243 frames at 24 frames per second.
+
+### 为什么重要 / Why it matters
+
+已有 MiniMax-H3 的团队可以预览不同双臂轨迹可能引起的场景变化，省去再次下载完整视频模型的开销。
+
+Teams that already have MiniMax-H3 can preview how different arm trajectories might change a scene without downloading another full video model.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA/commit/2ff27c3019b46810cacf9d8defa9384ce2e75f2b) · [Evidence 2](https://github.com/WayneJin0918/Echo-RoboWorld) · [Evidence 3](https://arxiv.org/abs/2612.18985)
+
+---
+
+<a id="2026-12-19-dawn-robotltx-simulation-weights"></a>
+## [DAWN 发布 LIBERO 和 RoboTwin 操作策略及 RobotLTX 权重](https://huggingface.co/zbzzbz/DAWN)
+
+**English:** [DAWN releases LIBERO and RoboTwin policies alongside RobotLTX weights](https://huggingface.co/zbzzbz/DAWN)
+
+- **发布 / Published:** `2026-12-19T14:29:24Z`
+- **来源 / Source:** [DAWN](https://huggingface.co/zbzzbz/DAWN) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `vla`, `distillation`, `simulation`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
+
+### 摘要 / Summary
+
+DAWN 团队开放了两套仿真操作策略，以及 RobotLTX 视频模型和世界动作模型。训练时，策略从视频教师模型中学习场景如何变化。推理时，仅用 Qwen3-VL 和动作预测头就能生成一段机器人动作。
+
+The DAWN team released two simulation policies and the RobotLTX video and world action models. During training, the policies learn how scenes change from a video teacher. At inference, Qwen3-VL and an action head generate a sequence of robot movements on their own.
+
+### 技术点 / Technical points
+
+- LIBERO 策略每次预测 8 步，每步 7 个数值。RoboTwin 策略还会读取关节和夹爪状态，每次预测 50 步，每步 14 个数值。
+  - The LIBERO policy predicts eight steps with seven values per step. The RoboTwin policy also reads joint and gripper states and predicts 50 steps with 14 values each.
+- 独立的 RobotLTX 世界动作模型仍需针对具体任务微调并设置归一化参数，才能控制仿真机器人。
+  - The separate RobotLTX world action model needs task-specific fine-tuning and normalization before it can control a simulated robot.
+
+### 为什么重要 / Why it matters
+
+研究人员可以在推理时关闭视频教师模型，检验操作策略保留了多少从视频中学到的运动规律。
+
+Researchers can test how much the policy learned about motion from video while keeping the video teacher out of the robot’s control loop.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/zbzzbz/DAWN/commit/0cf1bd45e9bfbf56fcfd39bca7e588b5aa65248c) · [Evidence 2](https://github.com/LogosIntelligenceLab/DAWN) · [Evidence 3](https://arxiv.org/abs/2612.23828)
+
+---
+
+<a id="2026-12-19-robotdlss-rt-sim-to-real-rendering"></a>
+## [RobotDLSS-RT 开放三档实时渲染权重，用于机器人仿真](https://huggingface.co/HUANGYIFEI/RobotDLSS-RT)
+
+**English:** [RobotDLSS-RT releases three sets of rendering weights for live robot simulation](https://huggingface.co/HUANGYIFEI/RobotDLSS-RT)
+
+- **发布 / Published:** `2026-12-19T09:40:07Z`
+- **来源 / Source:** [RobotDLSS-RT](https://huggingface.co/HUANGYIFEI/RobotDLSS-RT) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `sim-to-real`, `simulation`, `neural-rendering`, `distillation`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+RobotDLSS-RT 发布三档蒸馏模型，可参照真实照片的外观，将仿真相机画面逐帧渲染成 512 × 512 图像。模型可仅使用 RGB 图像，也能利用额外的深度和相机位姿信息。
+
+RobotDLSS-RT released three distilled models that turn simulator camera feeds into 512 × 512 images styled after reference photos. The renderer accepts RGB alone and can also use depth and camera pose when available.
+
+### 技术点 / Technical points
+
+- 团队在单张 RTX 4090 上使用 LIBERO 输入，预热后三档模型的实测速度分别为每秒 34.0、49.5 和 89.1 帧。
+  - On one RTX 4090 with LIBERO inputs, the team measured 34.0, 49.5 and 89.1 frames per second for the three models after warm-up.
+- 团队以教师模型的图像为参照，在 14 个基准的 19 段视频上测试。最慢和最快两档的峰值信噪比分别为 27.23 dB 和 23.57 dB。
+  - Across 19 clips from 14 benchmarks, the slowest model scored 27.23 dB in peak signal-to-noise ratio against the teacher’s images. The fastest scored 23.57 dB.
+
+### 为什么重要 / Why it matters
+
+机器人团队可以根据控制循环的时间要求选择渲染速度，并量化输出图像与教师模型之间的差异。
+
+Robotics teams can choose a renderer that meets a control loop’s timing requirements and measure how much its output diverges from the teacher’s images.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/HUANGYIFEI/RobotDLSS-RT/commit/143282d2c4687b85837bb7213d8ddf0051c4fbb8) · [Evidence 2](https://github.com/hyf3513OneGO/RobotDLSS-RT)
+
+---
+
+<a id="2026-12-18-m-wam-robotwin-libero-3d-motion-data"></a>
+## [M-WAM 开放 RoboTwin 和 LIBERO 三维运动预测训练数据](https://huggingface.co/datasets/WURO-AI/M-WAM-RoboTwin)
+
+**English:** [M-WAM releases RoboTwin and LIBERO training data for predicting 3D motion](https://huggingface.co/datasets/WURO-AI/M-WAM-RoboTwin)
+
+- **发布 / Published:** `2026-12-18T18:44:26Z`
+- **来源 / Source:** [WURO-AI](https://huggingface.co/datasets/WURO-AI/M-WAM-RoboTwin) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `dataset`, `3d-motion`, `simulation`, `spatial-intelligence`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+M-WAM 团队公开了覆盖 RoboTwin 2.0 中 50 项任务的 27,497 条双臂操作示范，还为 2,000 条 LIBERO 示范各提供了三个渲染版本。两套数据都可用于还原物体在不同帧之间的运动。
+
+The M-WAM team released 27,497 dual-arm demonstrations across 50 RoboTwin 2.0 tasks and three renderings of each of 2,000 LIBERO demonstrations. Both datasets include the geometry needed to recover how objects move between frames.
+
+### 技术点 / Technical points
+
+- 研究人员可利用深度、相机参数、逐像素刚体编号和刚体位姿，按需计算任意两帧之间的稠密三维位移。
+  - Depth, camera parameters, per-pixel rigid body IDs and body poses let researchers compute dense 3D displacements between any two frames on demand.
+- LIBERO 为每条示范保留原始渲染，并提供两个改变视角、光照或表面纹理的版本，示范动作保持一致。
+  - LIBERO pairs each original rendering with two variants that change the viewpoint, lighting or surface textures while preserving the demonstration.
+
+### 为什么重要 / Why it matters
+
+团队可以训练模型预测不同时间跨度的运动，再检验场景外观改变后，模型能否追踪同一段动作。
+
+Teams can train a predictor at different time horizons and test whether it tracks the same motion when a scene’s appearance changes.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/WURO-AI/M-WAM-RoboTwin/commit/671da9607cc0929a23e33fd59bb377149ba52489) · [Evidence 2](https://huggingface.co/datasets/WURO-AI/M-WAM-LIBERO) · [Evidence 3](https://huggingface.co/datasets/WURO-AI/M-WAM-LIBERO/commit/51b064dba65deb45986ab9e0c656ac1d6e668bdd) · [Evidence 4](https://github.com/WURO-AI/M-WAM)
+
+---
+
 <a id="2026-12-18-meituan-embodigrade-zero-shot"></a>
 ## [美团发布 EmbodiGrade 零样本评测 1.0，开放 110 项机器人任务](https://github.com/meituan-longcat/EmbodiGrade/commit/0270aca229256b91cf04bb4999120b6659f24453)
 
@@ -35,6 +179,78 @@ Teams can compare a robot’s ability to perform a single skill with its ability
 ### 链接 / Links
 
 [Evidence 1](https://github.com/meituan-longcat/EmbodiGrade) · [Evidence 2](https://huggingface.co/datasets/meituan-longcat/EmbodiGrade)
+
+---
+
+<a id="2026-12-18-baai-innata-0-hand-reconstruction"></a>
+## [智源发布 Innata-0-Hand 权重，从第一视角视频重建手部运动](https://huggingface.co/BAAI/Innata-0-Hand)
+
+**English:** [BAAI releases Innata-0-Hand weights for reconstructing hand motion from video](https://huggingface.co/BAAI/Innata-0-Hand)
+
+- **发布 / Published:** `2026-12-18T11:10:47Z`
+- **来源 / Source:** [BAAI](https://huggingface.co/BAAI/Innata-0-Hand) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `hand-tracking`, `egocentric-video`, `imitation-learning`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `78/100`
+
+### 摘要 / Summary
+
+智源研究院开放了 Innata-0 的手部重建模型。模型从第一视角示范视频中估计相机坐标系下的关节位置、手指姿态、手形和相机内参，为机器人学习提供动作监督信号。
+
+BAAI released the hand reconstruction model used to turn first-person demonstrations into training signals for Innata-0. It estimates joint positions in camera coordinates, hand articulation and shape, and camera intrinsics.
+
+### 技术点 / Technical points
+
+- Innata 团队使用 13 个数据集训练模型，通过双向解码器融合空间和时间信息。
+  - The Innata team trained the model on 13 datasets and used a bidirectional decoder to combine spatial and temporal information.
+- 发布包包含重建网络、视频编码器和固定条件张量。两个 MANO 手部模型需另行获取。
+  - The download includes the reconstruction network, video encoder and a fixed conditioning tensor. The two MANO hand models require separate downloads.
+
+### 为什么重要 / Why it matters
+
+研究人员可以利用重建的关节位置，在训练机器人之前区分示范者的手腕运动与相机视角变化。
+
+Researchers can use the recovered joints to separate a demonstrator’s wrist motion from changes in the camera viewpoint before training a robot.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/BAAI/Innata-0-Hand/commit/050e65f7cb1b3bcc2561bd652926b0e25fbf27dd) · [Evidence 2](https://arxiv.org/html/2611.30254v1#S10.SS1)
+
+---
+
+<a id="2026-12-18-cosmos3-h-dreams-quantized-streaming"></a>
+## [Cosmos3-H-Dreams 支持 FP8 和 NVFP4 推理，加快机器人交互仿真](https://github.com/isaac-for-healthcare/cosmos3-h-dreams/commit/659026ad10ddb7ca34f9affc1c48d713efb83f6c)
+
+**English:** [Cosmos3-H-Dreams adds FP8 and NVFP4 inference for interactive robot simulation](https://github.com/isaac-for-healthcare/cosmos3-h-dreams/commit/659026ad10ddb7ca34f9affc1c48d713efb83f6c)
+
+- **发布 / Published:** `2026-12-18T10:02:28Z`
+- **来源 / Source:** [NVIDIA](https://github.com/isaac-for-healthcare/cosmos3-h-dreams/commit/659026ad10ddb7ca34f9affc1c48d713efb83f6c) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `simulation`, `world-model`, `video-generation`, `quantization`, `inference`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+NVIDIA 更新了 Cosmos3-H-Dreams 推理代码。用户操控机器人器械时，模型会连续生成模拟内窥镜画面。新版支持 FP8、NVFP4 及两者混合精度，并能自动调整头显播放节奏。
+
+NVIDIA updated the Cosmos3-H-Dreams runtime to stream simulated endoscopic video as a user moves robotic instruments. It now supports FP8, NVFP4 and a mix of the two, and adjusts playback timing for headsets.
+
+### 技术点 / Technical points
+
+- 模型以一张图像为起点，根据双臂控制指令逐段预测后续视频。
+  - The model starts with one image and predicts successive video segments from the commands sent to both arms.
+- 团队在 RTX PRO 6000 Blackwell 上以 832 × 480 分辨率、四步扩散进行测试，FP8 和 NVFP4 的推理速度分别为每秒 39.6 帧和 48.9 帧。
+  - On an RTX PRO 6000 Blackwell at 832 × 480 with four diffusion steps, the team measured 39.6 frames per second with FP8 and 48.9 with NVFP4.
+
+### 为什么重要 / Why it matters
+
+开发者可以在不同精度下回放同一组器械动作，比较生成每段画面所需的时间。
+
+Developers can replay the same instrument movements at several precision settings to check how much rendering time each setting saves.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/isaac-for-healthcare/cosmos3-h-dreams/pull/6) · [Evidence 2](https://huggingface.co/nvidia/Cosmos3-H-Dreams)
 
 ---
 
