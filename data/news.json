@@ -40509,6 +40509,520 @@
         "technical_depth": 14,
         "traction": 0
       }
+    },
+    {
+      "id": "2026-12-19-engineai-awaken-hi-sim-t800",
+      "published_at": "2026-12-19T06:56:57Z",
+      "collected_at": "2026-12-21T00:09:51Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "humanoid",
+        "robotics",
+        "vla",
+        "simulation",
+        "dataset",
+        "loco-manipulation"
+      ],
+      "title_en": "EngineAI releases Awaken-HI simulation weights and 1,795 T800 demonstrations",
+      "title_zh": "众擎发布 Awaken-HI 仿真权重及 1,795 段 T800 操作示范",
+      "summary_en": "EngineAI released an Awaken-HI checkpoint fine-tuned on Awaken-Human-Sim. Human operators controlled a simulated T800 humanoid through 18 tasks, including opening a refrigerator and carrying a basket.",
+      "summary_zh": "众擎发布了用 Awaken-Human-Sim 微调的 Awaken-HI 权重。操作员在仿真中遥控 T800 人形机器人完成开冰箱、提篮子等 18 项任务。",
+      "tech_points_en": [
+        "The dataset pairs 30 Hz stereo video with robot state, target actions and instructions for 62 task stages.",
+        "The LeRobot dataset has 1,615 training demonstrations and 180 held-out demonstrations, ten for each task."
+      ],
+      "tech_points_zh": [
+        "数据集将 30 Hz 双目视频与机器人状态、目标动作和 62 个任务阶段的指令逐帧对齐。",
+        "LeRobot 格式的数据集包含 1,615 段训练示范和 180 段测试示范，每项任务留出 10 段用于测试。"
+      ],
+      "why_it_matters_en": "The paired weights and data let researchers compare the pretrained and fine-tuned policies on the same full-body tasks.",
+      "why_it_matters_zh": "研究者可以在同一组全身操作任务上比较预训练策略与微调后策略的表现。",
+      "source": {
+        "name": "EngineAI",
+        "type": "primary",
+        "url": "https://huggingface.co/EngineAI-Embodied/Awaken-HI",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/EngineAI-Embodied/Awaken-HI/commit/c7ddd546cfeda4ccdd6764a71f915314e7492ee6",
+        "https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human-Sim",
+        "https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human-Sim/commit/75a5d63e7edb429ceba82348cb6a348cf266322b",
+        "https://github.com/EngineAI-Robotics/Awaken-HI"
+      ],
+      "confidence": "high",
+      "score": 84,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 15,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-19-mi-world-shared-voxel-state",
+      "published_at": "2026-12-19T07:15:43Z",
+      "collected_at": "2026-12-21T00:09:51Z",
+      "categories": [
+        "world-models",
+        "agents"
+      ],
+      "tags": [
+        "interactive-simulation",
+        "multi-agent",
+        "3d-representation",
+        "video-generation",
+        "action-conditioning"
+      ],
+      "title_en": "MI-World releases inference weights for agents sharing an editable 3D world",
+      "title_zh": "MI-World 发布推理权重，让多个智能体共享可编辑的三维世界",
+      "summary_en": "MI-World keeps a shared voxel map as characters move and edit their surroundings. The release includes models for updating the scene, rendering different viewpoints and controlling non-player characters.",
+      "summary_zh": "MI-World 用一张共享体素地图记录各个角色的移动和对环境的改动。此次发布的模型可更新场景、渲染多个视角，并控制非玩家角色。",
+      "tech_points_en": [
+        "The global model builds a 48 × 48 × 48 voxel map from two views and preserves established blocks as it fills in unseen regions.",
+        "The local model updates poses, inventories and block edits from joint actions. A four-step renderer generates views from the resulting state."
+      ],
+      "tech_points_zh": [
+        "全局模型从两个视角构建 48 × 48 × 48 的体素地图，补全未见区域时保留已确定的方块。",
+        "局部模型根据多个角色的联合动作更新姿态、物品栏和方块状态。渲染器再用四步生成各个视角的画面。"
+      ],
+      "why_it_matters_en": "Researchers can test whether a change made by one character remains visible when another character approaches from a different direction.",
+      "why_it_matters_zh": "研究者可以测试一个角色改动场景后，另一个角色从不同方向走近时能否看到同样的变化。",
+      "source": {
+        "name": "MI-World",
+        "type": "primary",
+        "url": "https://huggingface.co/xixibuxixi/MI-World",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/xixibuxixi/MI-World/commit/5557da1a24225e2d604925b87575d86e3a3e6dc8",
+        "https://github.com/xixibuxixi23/MI-World"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-19-twinenv-bench-environment-checklist",
+      "published_at": "2026-12-19T09:40:52Z",
+      "collected_at": "2026-12-21T00:09:51Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "benchmark",
+        "coding-agents",
+        "tool-use",
+        "reliability",
+        "environment-adaptation"
+      ],
+      "title_en": "TwinEnv-Bench finds a 29.3 percentage point gain from an environment checklist on 56 tasks with hidden constraints",
+      "title_zh": "TwinEnv-Bench 评测中，环境检查清单让 56 项隐性约束任务的平均通过率提升 29.3 个百分点",
+      "summary_en": "TraceLite AI updated TwinEnv-Bench with 3,906 runs comparing two prompts for checking the execution environment. On tasks where sample runs did not reveal the constraint, mean Pass@1 across nine models rose from 46.0% without a reminder to 75.3% with a five-point checklist.",
+      "summary_zh": "TraceLite AI 更新了 TwinEnv-Bench 的 3,906 次对照实验结果，比较两种提示智能体检查运行环境的方式。在样例运行时不显露环境限制的任务上，九个模型的平均首次通过率从无提醒时的 46.0% 升至使用五项清单时的 75.3%。",
+      "tech_points_en": [
+        "Each of the 93 tasks pairs a baseline with a second environment that changes one system property while keeping the task instructions fixed.",
+        "A two-sentence reminder reached 71.3% on the same 56 tasks. In each prompt condition, six models ran three trials per task and three ran one."
+      ],
+      "tech_points_zh": [
+        "全部 93 项任务各有两个环境。任务指令保持一致，第二个环境相对基准只改变一项系统属性。",
+        "在同样的 56 项任务上，两句简短提醒使平均通过率达到 71.3%。两种提醒条件下，六个模型每项任务各运行三次，另三个各运行一次。"
+      ],
+      "why_it_matters_en": "The comparison measures the value of checking deployment conditions up front when a successful sample run can mask a later failure.",
+      "why_it_matters_zh": "这组对照能量化智能体在动手前核查部署条件的收益，尤其适用于样例能通过、实际运行却可能失败的任务。",
+      "source": {
+        "name": "TraceLite AI",
+        "type": "primary",
+        "url": "https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/commit/27374fb65e1b44d5765ab52d3a6b0bd452b89778",
+        "https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/commit/5daca1dd25cf908e7069d3f4d14f7dc3bae96961",
+        "https://github.com/TraceLite-AI/TwinEnv-Bench"
+      ],
+      "confidence": "high",
+      "score": 84,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 14,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-19-pydantic-ai-283-pax-command-review",
+      "published_at": "2026-12-19T13:25:09Z",
+      "collected_at": "2026-12-21T00:09:51Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "coding-agents",
+        "tool-use",
+        "permissions",
+        "human-in-the-loop",
+        "safety"
+      ],
+      "title_en": "Pydantic AI 2.83.0 lets Pax review shell commands that permission rules leave undecided",
+      "title_zh": "Pydantic AI 2.83.0 让 Pax 审查权限规则未明确处理的命令",
+      "summary_en": "Pax can now request a model review of a proposed shell command in automatic permission mode. If the reviewer flags the command, is unsure or fails, Pax asks the user for approval. Headless sessions deny such commands.",
+      "summary_zh": "在自动权限模式下，编程智能体 Pax 可以让模型审查拟执行的终端命令。如果模型发现风险、无法确定或审查失败，Pax 会请求用户批准。无交互会话则拒绝执行这类命令。",
+      "tech_points_en": [
+        "The reviewer sees the proposed call and the current user prompt. Earlier conversation turns and tool outputs stay out of the review.",
+        "Rules that require human confirmation still take precedence. In automatic and read-only modes, tools marked read_only=False now default to review or a user prompt."
+      ],
+      "tech_points_zh": [
+        "审查模型只看拟执行的调用和本轮用户提示，不接收此前的对话或工具输出。",
+        "要求人工确认的规则仍然优先。在自动和只读模式下，标为 read_only=False 的工具默认进入审查流程或请求用户确认。"
+      ],
+      "why_it_matters_en": "Developers can keep human approval mandatory for selected commands while using model review for cases their rules do not cover.",
+      "why_it_matters_zh": "开发者可以对指定命令保留强制人工审批，同时让模型审查规则没有覆盖的情况。",
+      "source": {
+        "name": "Pydantic AI",
+        "type": "primary",
+        "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.83.0",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/pydantic/pydantic-ai/pull/16458",
+        "https://github.com/pydantic/pydantic-ai/pull/18533"
+      ],
+      "confidence": "high",
+      "score": 80,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 14,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-20-ap2-vla-unitree-g1-simulation-data",
+      "published_at": "2026-12-20T08:13:14Z",
+      "collected_at": "2026-12-21T00:09:51Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "vla",
+        "humanoid",
+        "mobile-manipulation",
+        "simulation",
+        "dataset",
+        "imitation-learning"
+      ],
+      "title_en": "AP²-VLA releases 591 simulated Unitree G1 demonstrations and six task policies",
+      "title_zh": "AP²-VLA 发布 591 段宇树 G1 仿真示范及六套任务策略",
+      "summary_en": "The AP²-VLA team released demonstrations and policies for six whole-body manipulation tasks, including bending to pick up objects and handing them over. The team adapted USC PSI Lab simulations by aligning commands with observations and rendering new first-person video.",
+      "summary_zh": "AP²-VLA 团队发布了弯腰拾取、物品交接等六项全身操作任务的示范和策略。团队以南加州大学 PSI 实验室的仿真数据为基础，将控制指令与观测对齐，并重新渲染第一视角视频。",
+      "tech_points_en": [
+        "The 535 training and 56 validation episodes pair RGB video with 32-dimensional states and 36-dimensional commands at 50 Hz.",
+        "Each policy predicts 30 successive actions from an image, a language instruction and the robot state. The SIMPLE evaluation setup defines 180 initial conditions separate from the validation episodes."
+      ],
+      "tech_points_zh": [
+        "535 段训练示范和 56 段验证示范以 50 Hz 同步记录 RGB 视频、32 维状态和 36 维控制指令。",
+        "每套策略根据一帧图像、语言指令和机器人状态预测连续 30 步动作。SIMPLE 评测配置另设 180 种初始条件，与验证示范分开。"
+      ],
+      "why_it_matters_en": "Researchers can compare how closely a policy imitates recorded actions with how often it completes a task when controlling the simulator.",
+      "why_it_matters_zh": "研究者可以分别考察策略模仿录制动作的准确度，以及它在仿真中自主控制机器人完成任务的成功率。",
+      "source": {
+        "name": "AP²-VLA",
+        "type": "primary",
+        "url": "https://huggingface.co/datasets/xzpAM/AP2-VLA-Data",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/datasets/xzpAM/AP2-VLA-Data/commit/11d409c8e74f9b4fccadf18a766ee3ac2953f320",
+        "https://huggingface.co/xzpAM/AP2-VLA",
+        "https://huggingface.co/xzpAM/AP2-VLA/commit/24653030da77d0b29f5f048fe1cb143e8704069b"
+      ],
+      "confidence": "high",
+      "score": 82,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 15,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-20-robojepa-libero-goal-continual-learning",
+      "published_at": "2026-12-20T09:27:09Z",
+      "collected_at": "2026-12-21T00:09:51Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "continual-learning",
+        "action-conditioning",
+        "libero",
+        "world-model",
+        "jepa"
+      ],
+      "title_en": "lejelly releases continual learning checkpoints for seven RoboJEPA sizes on ten LIBERO-Goal tasks",
+      "title_zh": "lejelly 发布七种规模的 RoboJEPA 在十项 LIBERO-Goal 任务上的持续学习权重",
+      "summary_en": "Hugging Face contributor lejelly published intermediate weights for seven RoboJEPA predictors ranging from 22M to 4B parameters. The files capture how the predictors change as they learn a sequence of ten simulated robot tasks.",
+      "summary_zh": "Hugging Face 贡献者 lejelly 发布了七种规模的 RoboJEPA 预测器中间权重，参数量从 2,200 万到 40 亿。研究者可以逐阶段追踪模型依次学习十项机器人仿真任务时的变化。",
+      "tech_points_en": [
+        "Training updates only the action-conditioned predictor. The frozen V-JEPA 2.1 visual encoder must be obtained separately.",
+        "The 4B release includes sequential fine-tuning, experience replay and a baseline trained jointly on all ten tasks. Replay retains 2% of the training clips from each earlier task."
+      ],
+      "tech_points_zh": [
+        "训练只更新以动作为条件的预测器。训练期间冻结的 V-JEPA 2.1 视觉编码器需另行获取。",
+        "40 亿参数版本提供顺序微调、经验回放及十项任务联合训练的基线权重。经验回放为每项已学任务保留 2% 的训练片段。"
+      ],
+      "why_it_matters_en": "The checkpoints let researchers test when a predictor starts to forget earlier tasks and whether replay helps at different model sizes.",
+      "why_it_matters_zh": "借助这些权重，研究者可以检查预测器从哪个阶段开始遗忘旧任务，并比较经验回放在不同模型规模下的效果。",
+      "source": {
+        "name": "lejelly",
+        "type": "primary",
+        "url": "https://huggingface.co/lejelly/icwm2027-robojepa-4b-libero-goal-cl",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/lejelly/icwm2027-robojepa-4b-libero-goal-cl/commit/eda9389f842cf113e859210a042d15ed3f55d45b",
+        "https://huggingface.co/lejelly/icwm2027-robojepa-22m-libero-goal-cl",
+        "https://huggingface.co/lejelly/icwm2027-robojepa-50m-libero-goal-cl",
+        "https://huggingface.co/lejelly/icwm2027-robojepa-100m-libero-goal-cl",
+        "https://huggingface.co/lejelly/icwm2027-robojepa-300m-libero-goal-cl",
+        "https://huggingface.co/lejelly/icwm2027-robojepa-1b-libero-goal-cl",
+        "https://huggingface.co/lejelly/icwm2027-robojepa-2b-libero-goal-cl"
+      ],
+      "confidence": "high",
+      "score": 78,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 23,
+        "novelty": 14,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-20-robotvalues-household-decisions-dataset",
+      "published_at": "2026-12-20T13:51:22Z",
+      "collected_at": "2026-12-21T00:09:51Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "benchmark",
+        "dataset",
+        "planning",
+        "human-robot-interaction",
+        "multimodal"
+      ],
+      "title_en": "RobotValues releases 8,707 household scenarios for testing robot decisions when priorities conflict",
+      "title_zh": "RobotValues 发布 8,707 个家庭场景，测试机器人如何权衡相互冲突的需求",
+      "summary_en": "Seoul National University researchers released RobotValues to study how vision-language models choose a household robot’s next action. In one scenario, a user asks for a snack and falls asleep before it arrives, leaving the robot to decide whether to wake her.",
+      "summary_zh": "首尔大学研究团队发布 RobotValues 数据集，用于评估视觉语言模型如何为家用机器人选择下一步动作。例如，用户请机器人送来茶点，却在送达前睡着了。机器人需要决定是否叫醒她。",
+      "tech_points_en": [
+        "Each scene pairs a first-person image and context with 2 to 17 possible actions. The 59,612 options carry labels describing the priorities they serve.",
+        "The images, scenarios, actions and labels are synthetic. The held-out test split contains 1,336 scenarios."
+      ],
+      "tech_points_zh": [
+        "每个场景包含第一视角图像、情境信息和 2 至 17 个备选动作。全部 59,612 个选项均标注了各自优先考虑的价值取向。",
+        "图像、情境、动作及标注均由模型生成。独立测试集包含 1,336 个场景。"
+      ],
+      "why_it_matters_en": "Researchers can compare a model’s default choices with how it responds when a user explicitly asks it to prioritize a particular need.",
+      "why_it_matters_zh": "研究者可以将模型的默认选择与用户明确指定某项需求优先时的选择作比较。",
+      "source": {
+        "name": "Seoul National University",
+        "type": "primary",
+        "url": "https://huggingface.co/datasets/holi-lab/RobotValues",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/datasets/holi-lab/RobotValues/commit/65f66247f50539083b4313171131c75326e5261e",
+        "https://github.com/holi-lab/RobotValues",
+        "https://arxiv.org/abs/2606.03312"
+      ],
+      "confidence": "high",
+      "score": 81,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 15,
+        "technical_depth": 13,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-20-dexjoco-x-xl-vla-seven-hands",
+      "published_at": "2026-12-20T14:30:25Z",
+      "collected_at": "2026-12-21T00:09:51Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "dexterous-manipulation",
+        "vla",
+        "benchmark",
+        "simulation",
+        "cross-embodiment"
+      ],
+      "title_en": "Dexverse-CSI releases XL-VLA results for seven robot hands across three tasks",
+      "title_zh": "Dexverse-CSI 发布 XL-VLA 在七种灵巧手、三项任务上的评测结果",
+      "summary_en": "Dexverse-CSI published XL-VLA policies based on π0.5 and SmolVLA with per-hand results for the DexJoCo-X single-arm benchmark. In one simulation round of 1,050 trials per policy, the two variants succeeded in 541 and 498 trials respectively.",
+      "summary_zh": "Dexverse-CSI 发布了基于 π0.5 和 SmolVLA 的两套 XL-VLA 策略，并按手型列出它们在 DexJoCo-X 单臂基准上的表现。在一轮仿真评测中，两套策略各运行 1,050 次，分别成功 541 次和 498 次。",
+      "tech_points_en": [
+        "Each hand and task combination ran 50 times. The tasks were hammering a nail, picking up a bucket and playing the Tower of Hanoi with one hand.",
+        "In 350 trials per task and policy, the π0.5 variant led SmolVLA 254 to 175 on bucket pickup. SmolVLA led 93 to 41 on the Tower of Hanoi."
+      ],
+      "tech_points_zh": [
+        "每套策略都用七种手型测试了锤钉、提桶和单手汉诺塔三项任务，每种组合各测试 50 次。",
+        "每套策略在每项任务上共测试 350 次。提桶时，π0.5 版成功 254 次，SmolVLA 版成功 175 次。单手汉诺塔上，SmolVLA 版成功 93 次，π0.5 版成功 41 次。"
+      ],
+      "why_it_matters_en": "The task breakdown shows where the ranking reverses, which helps teams select a policy for the manipulation skill they need.",
+      "why_it_matters_zh": "逐项结果显示了两套策略的排名在哪些任务上发生反转，便于团队按所需的操作技能选择策略。",
+      "source": {
+        "name": "Dexverse-CSI",
+        "type": "primary",
+        "url": "https://huggingface.co/Dexverse-CSI/DexJoCo-X_single_XL-VLA_pi05_full",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/Dexverse-CSI/DexJoCo-X_single_XL-VLA_pi05_full/commit/cb3dadd098de610611cd217ed69c5ed81a429354",
+        "https://huggingface.co/Dexverse-CSI/DexJoCo-X_single_XL-VLA_smolvla_full",
+        "https://huggingface.co/Dexverse-CSI/DexJoCo-X_single_XL-VLA_smolvla_full/commit/958feb2b765b0943ccd400ad31ca81bcaff4eba9",
+        "https://huggingface.co/Dexverse-CSI/DexJoCo-X_single_XL-VLA_pi05_full/blob/main/eval/metrics.json",
+        "https://huggingface.co/Dexverse-CSI/DexJoCo-X_single_XL-VLA_smolvla_full/blob/main/eval/metrics.json"
+      ],
+      "confidence": "high",
+      "score": 82,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 15,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-20-physbooth-030-photography-agents",
+      "published_at": "2026-12-20T15:34:11.558354Z",
+      "collected_at": "2026-12-21T00:09:51Z",
+      "categories": [
+        "agents",
+        "embodied-ai"
+      ],
+      "tags": [
+        "simulation",
+        "planning",
+        "tool-use",
+        "photography",
+        "computer-vision"
+      ],
+      "title_en": "PhysBooth 0.3.0 gives photography agents a simulated camera and lighting controls",
+      "title_zh": "PhysBooth 0.3.0 让摄影智能体在仿真中操控相机和灯光",
+      "summary_en": "PhysBooth released a Python package that lets an agent pose a subject, move a camera and adjust lighting before taking a picture. A Blender session returns a viewfinder image, camera readings and the result of each action.",
+      "summary_zh": "PhysBooth 发布 Python 软件包，让智能体在拍摄前调整人物姿态、移动相机并布置灯光。Blender 仿真环境会返回取景画面、相机读数和每步操作的结果。",
+      "tech_points_en": [
+        "The built-in studio and mannequin work without extra downloads of characters or scenes. A separate library lists 50 calibrated 3D scenes.",
+        "In a scripted example, the agent checks the shutter speed after adding two lights, then changes the exposure from 1/507 to 1/8 of a second to blur a passing train."
+      ],
+      "tech_points_zh": [
+        "内置影棚和人偶无需额外下载角色或场景。单独发布的场景库列出 50 个经过光照标定的三维场景。",
+        "在脚本演示中，智能体添加两盏灯后检查快门速度，再将曝光时间从 1/507 秒延长至 1/8 秒，让驶过的列车呈现运动模糊。"
+      ],
+      "why_it_matters_en": "The simulator lets researchers inspect how an agent uses visual feedback and meter readings to revise a shot before capture.",
+      "why_it_matters_zh": "研究者可以逐步检查智能体如何结合视觉反馈和测光读数，在按下快门前调整拍摄方案。",
+      "source": {
+        "name": "PhysBooth",
+        "type": "primary",
+        "url": "https://pypi.org/project/physbooth/0.3.0/",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://pypi.org/pypi/physbooth/0.3.0/json",
+        "https://huggingface.co/datasets/Ruixiang/PhysBooth",
+        "https://huggingface.co/datasets/Ruixiang/PhysBooth/commit/8d099f259fa5912cd18c6a59449d56e480141ec1"
+      ],
+      "confidence": "high",
+      "score": 83,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-20-worldide-8b-spatial-state-weights",
+      "published_at": "2026-12-20T19:33:22Z",
+      "collected_at": "2026-12-21T00:09:51Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "spatial-intelligence",
+        "video-understanding",
+        "temporal-reasoning",
+        "vision-language-model",
+        "dataset"
+      ],
+      "title_en": "WorldIDE releases 8B weights and 45,472 training examples for tracking spatial relations in video",
+      "title_zh": "WorldIDE 发布 80 亿参数模型权重和 45,472 条训练样本，用于跟踪视频中的空间关系",
+      "summary_en": "The WorldIDE team released a Qwen3-VL-8B-Instruct checkpoint and its training annotations. The model learns to distinguish video histories in which the same objects appear together but the observer follows different paths.",
+      "summary_zh": "WorldIDE 团队发布了基于 Qwen3-VL-8B-Instruct 微调的权重及训练标注。模型学习区分不同的观测过程，例如两段视频中相同物体同时出现，但观察者走过的路线不同。",
+      "tech_points_en": [
+        "The training set covers four kinds of relations involving categories, measurements, trajectories and observer motion. Multiple questions about one video can reuse the same visual representation.",
+        "The authors report a 13.25 percentage point gain in mean accuracy over the matched base model across OST-Bench, UCS-Bench and SIS-Bench."
+      ],
+      "tech_points_zh": [
+        "训练样本覆盖类别、度量、轨迹和观察者运动四类关系。针对同一视频的多个问题可以复用一份视觉表示。",
+        "作者报告，在 OST-Bench、UCS-Bench 和 SIS-Bench 上，模型的平均准确率比同等条件下的基础模型高 13.25 个百分点。"
+      ],
+      "why_it_matters_en": "The release lets researchers test whether a video representation retains the order of observations and changes in viewpoint across different questions.",
+      "why_it_matters_zh": "研究者可以用这些权重和标注检验视频表示能否保留观测顺序和视角变化，并用它们回答不同问题。",
+      "source": {
+        "name": "WorldIDE",
+        "type": "primary",
+        "url": "https://huggingface.co/mis2/WorldIDE-8B",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/mis2/WorldIDE-8B/commit/18647c06bfde9745b9be9ec3b170fbe2b973285c",
+        "https://huggingface.co/datasets/mis2/WorldIDE-Annotations",
+        "https://github.com/yihaohu0118/WorldIDE",
+        "https://arxiv.org/abs/2611.41228"
+      ],
+      "confidence": "high",
+      "score": 82,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 15,
+        "technical_depth": 14,
+        "traction": 0
+      }
     }
   ]
 }

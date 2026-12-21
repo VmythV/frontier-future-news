@@ -2,6 +2,150 @@
 
 # Agents / 智能体
 
+<a id="2026-12-20-physbooth-030-photography-agents"></a>
+## [PhysBooth 0.3.0 让摄影智能体在仿真中操控相机和灯光](https://pypi.org/project/physbooth/0.3.0/)
+
+**English:** [PhysBooth 0.3.0 gives photography agents a simulated camera and lighting controls](https://pypi.org/project/physbooth/0.3.0/)
+
+- **发布 / Published:** `2026-12-20T15:34:11.558354Z`
+- **来源 / Source:** [PhysBooth](https://pypi.org/project/physbooth/0.3.0/) · `primary`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `simulation`, `planning`, `tool-use`, `photography`, `computer-vision`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+PhysBooth 发布 Python 软件包，让智能体在拍摄前调整人物姿态、移动相机并布置灯光。Blender 仿真环境会返回取景画面、相机读数和每步操作的结果。
+
+PhysBooth released a Python package that lets an agent pose a subject, move a camera and adjust lighting before taking a picture. A Blender session returns a viewfinder image, camera readings and the result of each action.
+
+### 技术点 / Technical points
+
+- 内置影棚和人偶无需额外下载角色或场景。单独发布的场景库列出 50 个经过光照标定的三维场景。
+  - The built-in studio and mannequin work without extra downloads of characters or scenes. A separate library lists 50 calibrated 3D scenes.
+- 在脚本演示中，智能体添加两盏灯后检查快门速度，再将曝光时间从 1/507 秒延长至 1/8 秒，让驶过的列车呈现运动模糊。
+  - In a scripted example, the agent checks the shutter speed after adding two lights, then changes the exposure from 1/507 to 1/8 of a second to blur a passing train.
+
+### 为什么重要 / Why it matters
+
+研究者可以逐步检查智能体如何结合视觉反馈和测光读数，在按下快门前调整拍摄方案。
+
+The simulator lets researchers inspect how an agent uses visual feedback and meter readings to revise a shot before capture.
+
+### 链接 / Links
+
+[Evidence 1](https://pypi.org/pypi/physbooth/0.3.0/json) · [Evidence 2](https://huggingface.co/datasets/Ruixiang/PhysBooth) · [Evidence 3](https://huggingface.co/datasets/Ruixiang/PhysBooth/commit/8d099f259fa5912cd18c6a59449d56e480141ec1)
+
+---
+
+<a id="2026-12-19-pydantic-ai-283-pax-command-review"></a>
+## [Pydantic AI 2.83.0 让 Pax 审查权限规则未明确处理的命令](https://github.com/pydantic/pydantic-ai/releases/tag/v2.83.0)
+
+**English:** [Pydantic AI 2.83.0 lets Pax review shell commands that permission rules leave undecided](https://github.com/pydantic/pydantic-ai/releases/tag/v2.83.0)
+
+- **发布 / Published:** `2026-12-19T13:25:09Z`
+- **来源 / Source:** [Pydantic AI](https://github.com/pydantic/pydantic-ai/releases/tag/v2.83.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `tool-use`, `permissions`, `human-in-the-loop`, `safety`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+在自动权限模式下，编程智能体 Pax 可以让模型审查拟执行的终端命令。如果模型发现风险、无法确定或审查失败，Pax 会请求用户批准。无交互会话则拒绝执行这类命令。
+
+Pax can now request a model review of a proposed shell command in automatic permission mode. If the reviewer flags the command, is unsure or fails, Pax asks the user for approval. Headless sessions deny such commands.
+
+### 技术点 / Technical points
+
+- 审查模型只看拟执行的调用和本轮用户提示，不接收此前的对话或工具输出。
+  - The reviewer sees the proposed call and the current user prompt. Earlier conversation turns and tool outputs stay out of the review.
+- 要求人工确认的规则仍然优先。在自动和只读模式下，标为 read_only=False 的工具默认进入审查流程或请求用户确认。
+  - Rules that require human confirmation still take precedence. In automatic and read-only modes, tools marked read_only=False now default to review or a user prompt.
+
+### 为什么重要 / Why it matters
+
+开发者可以对指定命令保留强制人工审批，同时让模型审查规则没有覆盖的情况。
+
+Developers can keep human approval mandatory for selected commands while using model review for cases their rules do not cover.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/pydantic/pydantic-ai/pull/16458) · [Evidence 2](https://github.com/pydantic/pydantic-ai/pull/18533)
+
+---
+
+<a id="2026-12-19-twinenv-bench-environment-checklist"></a>
+## [TwinEnv-Bench 评测中，环境检查清单让 56 项隐性约束任务的平均通过率提升 29.3 个百分点](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench)
+
+**English:** [TwinEnv-Bench finds a 29.3 percentage point gain from an environment checklist on 56 tasks with hidden constraints](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench)
+
+- **发布 / Published:** `2026-12-19T09:40:52Z`
+- **来源 / Source:** [TraceLite AI](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `coding-agents`, `tool-use`, `reliability`, `environment-adaptation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+TraceLite AI 更新了 TwinEnv-Bench 的 3,906 次对照实验结果，比较两种提示智能体检查运行环境的方式。在样例运行时不显露环境限制的任务上，九个模型的平均首次通过率从无提醒时的 46.0% 升至使用五项清单时的 75.3%。
+
+TraceLite AI updated TwinEnv-Bench with 3,906 runs comparing two prompts for checking the execution environment. On tasks where sample runs did not reveal the constraint, mean Pass@1 across nine models rose from 46.0% without a reminder to 75.3% with a five-point checklist.
+
+### 技术点 / Technical points
+
+- 全部 93 项任务各有两个环境。任务指令保持一致，第二个环境相对基准只改变一项系统属性。
+  - Each of the 93 tasks pairs a baseline with a second environment that changes one system property while keeping the task instructions fixed.
+- 在同样的 56 项任务上，两句简短提醒使平均通过率达到 71.3%。两种提醒条件下，六个模型每项任务各运行三次，另三个各运行一次。
+  - A two-sentence reminder reached 71.3% on the same 56 tasks. In each prompt condition, six models ran three trials per task and three ran one.
+
+### 为什么重要 / Why it matters
+
+这组对照能量化智能体在动手前核查部署条件的收益，尤其适用于样例能通过、实际运行却可能失败的任务。
+
+The comparison measures the value of checking deployment conditions up front when a successful sample run can mask a later failure.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/commit/27374fb65e1b44d5765ab52d3a6b0bd452b89778) · [Evidence 2](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/commit/5daca1dd25cf908e7069d3f4d14f7dc3bae96961) · [Evidence 3](https://github.com/TraceLite-AI/TwinEnv-Bench)
+
+---
+
+<a id="2026-12-19-mi-world-shared-voxel-state"></a>
+## [MI-World 发布推理权重，让多个智能体共享可编辑的三维世界](https://huggingface.co/xixibuxixi/MI-World)
+
+**English:** [MI-World releases inference weights for agents sharing an editable 3D world](https://huggingface.co/xixibuxixi/MI-World)
+
+- **发布 / Published:** `2026-12-19T07:15:43Z`
+- **来源 / Source:** [MI-World](https://huggingface.co/xixibuxixi/MI-World) · `primary`
+- **分类 / Categories:** World models / 世界模型, Agents / 智能体
+- **标签 / Tags:** `interactive-simulation`, `multi-agent`, `3d-representation`, `video-generation`, `action-conditioning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+MI-World 用一张共享体素地图记录各个角色的移动和对环境的改动。此次发布的模型可更新场景、渲染多个视角，并控制非玩家角色。
+
+MI-World keeps a shared voxel map as characters move and edit their surroundings. The release includes models for updating the scene, rendering different viewpoints and controlling non-player characters.
+
+### 技术点 / Technical points
+
+- 全局模型从两个视角构建 48 × 48 × 48 的体素地图，补全未见区域时保留已确定的方块。
+  - The global model builds a 48 × 48 × 48 voxel map from two views and preserves established blocks as it fills in unseen regions.
+- 局部模型根据多个角色的联合动作更新姿态、物品栏和方块状态。渲染器再用四步生成各个视角的画面。
+  - The local model updates poses, inventories and block edits from joint actions. A four-step renderer generates views from the resulting state.
+
+### 为什么重要 / Why it matters
+
+研究者可以测试一个角色改动场景后，另一个角色从不同方向走近时能否看到同样的变化。
+
+Researchers can test whether a change made by one character remains visible when another character approaches from a different direction.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/xixibuxixi/MI-World/commit/5557da1a24225e2d604925b87575d86e3a3e6dc8) · [Evidence 2](https://github.com/xixibuxixi23/MI-World)
+
+---
+
 <a id="2026-12-18-mcp-python-sdk-240-agent-skills"></a>
 ## [MCP Python SDK 2.4.0 初步支持分发和读取智能体技能](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0)
 

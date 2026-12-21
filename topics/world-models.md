@@ -2,6 +2,78 @@
 
 # World models / 世界模型
 
+<a id="2026-12-20-worldide-8b-spatial-state-weights"></a>
+## [WorldIDE 发布 80 亿参数模型权重和 45,472 条训练样本，用于跟踪视频中的空间关系](https://huggingface.co/mis2/WorldIDE-8B)
+
+**English:** [WorldIDE releases 8B weights and 45,472 training examples for tracking spatial relations in video](https://huggingface.co/mis2/WorldIDE-8B)
+
+- **发布 / Published:** `2026-12-20T19:33:22Z`
+- **来源 / Source:** [WorldIDE](https://huggingface.co/mis2/WorldIDE-8B) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `spatial-intelligence`, `video-understanding`, `temporal-reasoning`, `vision-language-model`, `dataset`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+WorldIDE 团队发布了基于 Qwen3-VL-8B-Instruct 微调的权重及训练标注。模型学习区分不同的观测过程，例如两段视频中相同物体同时出现，但观察者走过的路线不同。
+
+The WorldIDE team released a Qwen3-VL-8B-Instruct checkpoint and its training annotations. The model learns to distinguish video histories in which the same objects appear together but the observer follows different paths.
+
+### 技术点 / Technical points
+
+- 训练样本覆盖类别、度量、轨迹和观察者运动四类关系。针对同一视频的多个问题可以复用一份视觉表示。
+  - The training set covers four kinds of relations involving categories, measurements, trajectories and observer motion. Multiple questions about one video can reuse the same visual representation.
+- 作者报告，在 OST-Bench、UCS-Bench 和 SIS-Bench 上，模型的平均准确率比同等条件下的基础模型高 13.25 个百分点。
+  - The authors report a 13.25 percentage point gain in mean accuracy over the matched base model across OST-Bench, UCS-Bench and SIS-Bench.
+
+### 为什么重要 / Why it matters
+
+研究者可以用这些权重和标注检验视频表示能否保留观测顺序和视角变化，并用它们回答不同问题。
+
+The release lets researchers test whether a video representation retains the order of observations and changes in viewpoint across different questions.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/mis2/WorldIDE-8B/commit/18647c06bfde9745b9be9ec3b170fbe2b973285c) · [Evidence 2](https://huggingface.co/datasets/mis2/WorldIDE-Annotations) · [Evidence 3](https://github.com/yihaohu0118/WorldIDE) · [Evidence 4](https://arxiv.org/abs/2611.41228)
+
+---
+
+<a id="2026-12-20-robojepa-libero-goal-continual-learning"></a>
+## [lejelly 发布七种规模的 RoboJEPA 在十项 LIBERO-Goal 任务上的持续学习权重](https://huggingface.co/lejelly/icwm2027-robojepa-4b-libero-goal-cl)
+
+**English:** [lejelly releases continual learning checkpoints for seven RoboJEPA sizes on ten LIBERO-Goal tasks](https://huggingface.co/lejelly/icwm2027-robojepa-4b-libero-goal-cl)
+
+- **发布 / Published:** `2026-12-20T09:27:09Z`
+- **来源 / Source:** [lejelly](https://huggingface.co/lejelly/icwm2027-robojepa-4b-libero-goal-cl) · `primary`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `continual-learning`, `action-conditioning`, `libero`, `world-model`, `jepa`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `78/100`
+
+### 摘要 / Summary
+
+Hugging Face 贡献者 lejelly 发布了七种规模的 RoboJEPA 预测器中间权重，参数量从 2,200 万到 40 亿。研究者可以逐阶段追踪模型依次学习十项机器人仿真任务时的变化。
+
+Hugging Face contributor lejelly published intermediate weights for seven RoboJEPA predictors ranging from 22M to 4B parameters. The files capture how the predictors change as they learn a sequence of ten simulated robot tasks.
+
+### 技术点 / Technical points
+
+- 训练只更新以动作为条件的预测器。训练期间冻结的 V-JEPA 2.1 视觉编码器需另行获取。
+  - Training updates only the action-conditioned predictor. The frozen V-JEPA 2.1 visual encoder must be obtained separately.
+- 40 亿参数版本提供顺序微调、经验回放及十项任务联合训练的基线权重。经验回放为每项已学任务保留 2% 的训练片段。
+  - The 4B release includes sequential fine-tuning, experience replay and a baseline trained jointly on all ten tasks. Replay retains 2% of the training clips from each earlier task.
+
+### 为什么重要 / Why it matters
+
+借助这些权重，研究者可以检查预测器从哪个阶段开始遗忘旧任务，并比较经验回放在不同模型规模下的效果。
+
+The checkpoints let researchers test when a predictor starts to forget earlier tasks and whether replay helps at different model sizes.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/lejelly/icwm2027-robojepa-4b-libero-goal-cl/commit/eda9389f842cf113e859210a042d15ed3f55d45b) · [Evidence 2](https://huggingface.co/lejelly/icwm2027-robojepa-22m-libero-goal-cl) · [Evidence 3](https://huggingface.co/lejelly/icwm2027-robojepa-50m-libero-goal-cl) · [Evidence 4](https://huggingface.co/lejelly/icwm2027-robojepa-100m-libero-goal-cl) · [Evidence 5](https://huggingface.co/lejelly/icwm2027-robojepa-300m-libero-goal-cl) · [Evidence 6](https://huggingface.co/lejelly/icwm2027-robojepa-1b-libero-goal-cl) · [Evidence 7](https://huggingface.co/lejelly/icwm2027-robojepa-2b-libero-goal-cl)
+
+---
+
 <a id="2026-12-19-echo-roboworld-fast-lora-bimanual-video"></a>
 ## [Echo-RoboWorld 发布八步 LoRA 适配器，根据双臂轨迹预测视频](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA)
 
@@ -71,6 +143,42 @@ Researchers can test how much the policy learned about motion from video while k
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/zbzzbz/DAWN/commit/0cf1bd45e9bfbf56fcfd39bca7e588b5aa65248c) · [Evidence 2](https://github.com/LogosIntelligenceLab/DAWN) · [Evidence 3](https://arxiv.org/abs/2612.23828)
+
+---
+
+<a id="2026-12-19-mi-world-shared-voxel-state"></a>
+## [MI-World 发布推理权重，让多个智能体共享可编辑的三维世界](https://huggingface.co/xixibuxixi/MI-World)
+
+**English:** [MI-World releases inference weights for agents sharing an editable 3D world](https://huggingface.co/xixibuxixi/MI-World)
+
+- **发布 / Published:** `2026-12-19T07:15:43Z`
+- **来源 / Source:** [MI-World](https://huggingface.co/xixibuxixi/MI-World) · `primary`
+- **分类 / Categories:** World models / 世界模型, Agents / 智能体
+- **标签 / Tags:** `interactive-simulation`, `multi-agent`, `3d-representation`, `video-generation`, `action-conditioning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+MI-World 用一张共享体素地图记录各个角色的移动和对环境的改动。此次发布的模型可更新场景、渲染多个视角，并控制非玩家角色。
+
+MI-World keeps a shared voxel map as characters move and edit their surroundings. The release includes models for updating the scene, rendering different viewpoints and controlling non-player characters.
+
+### 技术点 / Technical points
+
+- 全局模型从两个视角构建 48 × 48 × 48 的体素地图，补全未见区域时保留已确定的方块。
+  - The global model builds a 48 × 48 × 48 voxel map from two views and preserves established blocks as it fills in unseen regions.
+- 局部模型根据多个角色的联合动作更新姿态、物品栏和方块状态。渲染器再用四步生成各个视角的画面。
+  - The local model updates poses, inventories and block edits from joint actions. A four-step renderer generates views from the resulting state.
+
+### 为什么重要 / Why it matters
+
+研究者可以测试一个角色改动场景后，另一个角色从不同方向走近时能否看到同样的变化。
+
+Researchers can test whether a change made by one character remains visible when another character approaches from a different direction.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/xixibuxixi/MI-World/commit/5557da1a24225e2d604925b87575d86e3a3e6dc8) · [Evidence 2](https://github.com/xixibuxixi23/MI-World)
 
 ---
 
