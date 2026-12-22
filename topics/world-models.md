@@ -2,6 +2,150 @@
 
 # World models / 世界模型
 
+<a id="2026-12-21-phyground-verified-physics-ratings"></a>
+## [PhyGround-Verified 修正 16 条提示，公开 2,452 段视频及人工评分](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified)
+
+**English:** [PhyGround-Verified corrects 16 prompts and publishes human ratings for 2,452 videos](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified)
+
+- **发布 / Published:** `2026-12-21T20:59:52Z`
+- **来源 / Source:** [PhyGround](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `benchmark`, `dataset`, `physical-reasoning`, `video-generation`, `human-evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+PhyGround 团队更新了包含 250 个样例的视频物理推理测试集，并公开了十种生成配置的输出视频及 389 人提供的 4,628 份标注。
+
+The PhyGround team updated its 250-case physical reasoning benchmark for video generators and published clips from ten generation configurations. The release includes 4,628 annotations from 389 people.
+
+### 技术点 / Technical points
+
+- 团队修正了与首帧或真实视频矛盾的指令，并更换了三张首帧图像。每条修订都保留了原始文本。
+  - The team corrected instructions that conflicted with the opening frame or the real video. It also replaced three opening frames and retained the original text for each revision.
+- 评分既覆盖视频的整体表现，也逐项评价物理定律的遵循情况。其中三种配置缺少修订后的 16 个样例，各有 234 段视频。
+  - The ratings cover general video properties and individual physical laws. Three configurations have 234 clips each because they omit the 16 corrected cases.
+
+### 为什么重要 / Why it matters
+
+评测者可以利用修订标记区分题目错误与模型错误，并在各模型共同覆盖的样例上比较表现。
+
+The revision flags let evaluators separate prompt errors from model errors and compare generators on the cases they share.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified/commit/865b596bb6e41f1db22e571638f1321317908712) · [Evidence 2](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified-task) · [Evidence 3](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified-task/commit/c04431abb4750458424fa84691e1e61f65a2a05d) · [Evidence 4](https://arxiv.org/abs/2605.10806)
+
+---
+
+<a id="2026-12-21-hidream-a1-physics-iq-videos"></a>
+## [HiDream.ai 公开 HiDream-A1 在 Physics-IQ Verified 上的 990 段评测视频](https://huggingface.co/datasets/HiDream-ai/HiDream-A1-Physics-IQ-Verified)
+
+**English:** [HiDream.ai releases 990 videos from HiDream-A1 evaluations on Physics-IQ Verified](https://huggingface.co/datasets/HiDream-ai/HiDream-A1-Physics-IQ-Verified)
+
+- **发布 / Published:** `2026-12-21T13:36:27Z`
+- **来源 / Source:** [HiDream.ai](https://huggingface.co/datasets/HiDream-ai/HiDream-A1-Physics-IQ-Verified) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `benchmark`, `physical-reasoning`, `video-generation`, `simulation`, `dataset`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
+
+### 摘要 / Summary
+
+HiDream.ai 公开了五轮评测的输出视频，覆盖 66 个物理实验的三个拍摄视角，每段预测接下来五秒的运动。HiDream-A1 先由编程智能体搭建三维场景，再用物理引擎算出的运动轨迹和碰撞时刻引导视频生成。
+
+HiDream.ai published five sets of five-second predictions covering 66 physical experiments from three camera angles. In HiDream-A1, a coding agent builds a 3D scene and a physics engine supplies trajectories and collision timing to guide video generation.
+
+### 技术点 / Technical points
+
+- 每个样例只生成一个候选视频时，四轮评测共得到 792 段视频。团队报告的 Physics-IQ Verified 平均分为 56.09，样本标准差为 0.44。
+  - Four runs with one candidate per case produced 792 clips. The team reports a mean Physics-IQ Verified score of 56.09 with a sample standard deviation of 0.44.
+- 另一轮评测结合 WMReward 和运动掩码的一致性，从每个样例的八个候选中选出一个，得分为 57.29。团队公开了这轮入选的 198 段视频。
+  - A separate run scored 57.29. It selected one of eight candidates per case using WMReward and agreement between motion masks, yielding 198 published clips.
+
+### 为什么重要 / Why it matters
+
+研究者可以按文件名匹配同一实验和视角下的视频，查看候选筛选如何影响预测的运动过程。
+
+Matching filenames let researchers inspect how candidate selection changes the predicted motion for the same experiment and viewpoint.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/HiDream-ai/HiDream-A1-Physics-IQ-Verified/commit/bb1b6374685140e302e946d2ed656680198874c9) · [Evidence 2](https://arxiv.org/abs/2612.22396) · [Evidence 3](https://github.com/HiDream-ai/API-World)
+
+---
+
+<a id="2026-12-21-baai-innata-0-robocasa-quantization"></a>
+## [智源发布 Innata-0 RoboCasa365 世界动作模型的 W4A8 和 FP8 权重](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ)
+
+**English:** [BAAI releases W4A8 and FP8 weights for the Innata-0 RoboCasa365 world action model](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ)
+
+- **发布 / Published:** `2026-12-21T12:35:59Z`
+- **来源 / Source:** [BAAI](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `world-action-model`, `quantization`, `manipulation`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+智源为 RoboCasa365 中的语言指令操作任务发布了两套量化权重。两种方案都对 Innata-0 理解、视频和动作三个分支中的 324 个前馈线性层进行量化。
+
+BAAI published two quantized checkpoints for language-guided manipulation in RoboCasa365. Both recipes quantize 324 feed-forward layers across the understanding, video and action branches of Innata-0.
+
+### 技术点 / Technical points
+
+- 智源报告，在 Target50 闭环仿真中，每种配置各测试 2,500 个回合，BF16、FP8 和 W4A8 的成功率依次为 57.32%、57.00% 和 55.36%。量化组在启动时转换权重。
+  - In 2,500 Target50 simulation episodes per configuration, BAAI reports success rates of 57.32% for BF16, 57.00% for FP8 and 55.36% for W4A8. The quantized runs converted weights at startup.
+- 在单独的 H100 回放测试中，直接加载预打包的 W4A8 权重将启动显存峰值从 34,567 MiB 降至 17,535 MiB，全部 6,912 个动作输出值都与启动时转换权重的结果一致。
+  - In a separate H100 replay, loading packed W4A8 weights cut peak startup memory from 34,567 to 17,535 MiB. All 6,912 action values matched those from conversion at startup.
+
+### 为什么重要 / Why it matters
+
+部署团队可以结合启动显存需求和仿真任务成功率，为不同硬件选择量化方案。
+
+Teams can compare how much memory they save at startup with how often each precision setting completes a simulated task.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ/commit/1dd11ce0f956c019a44636b24d7280c9d54fb184) · [Evidence 2](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-FP8-SmoothQuant) · [Evidence 3](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-FP8-SmoothQuant/commit/2b07d3e55bcdeb8ef93373f932df123e3c513fb9) · [Evidence 4](https://github.com/baai-eai/innata-framework-inference/blob/0316af8e3efefcf91bbc82d45c94f3a37d9b31c4/docs/quantization.md)
+
+---
+
+<a id="2026-12-21-as2-supermimic-flight-dynamics"></a>
+## [AS2-SuperMimic 开源四足机器人世界模型，校正起跳、腾空和落地预测](https://github.com/Appendix41/as2-supermimic/commit/5e8162936c387ec30a3bcd6b864efd5f6b4a0643)
+
+**English:** [AS2-SuperMimic releases a world model with a flight correction for quadruped motion](https://github.com/Appendix41/as2-supermimic/commit/5e8162936c387ec30a3bcd6b864efd5f6b4a0643)
+
+- **发布 / Published:** `2026-12-21T11:02:15Z`
+- **来源 / Source:** [AS2-SuperMimic (Appendix41)](https://github.com/Appendix41/as2-supermimic/commit/5e8162936c387ec30a3bcd6b864efd5f6b4a0643) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `quadruped`, `locomotion`, `dynamics-model`, `simulation`, `imitation-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+AS2-SuperMimic 公开了宇树 AS2 控制器的训练代码、权重和 MuJoCo 数据。团队用可微动力学模型训练同一个策略跟踪多种参考动作，并为起跳、腾空和落地增加了预测校正。
+
+The AS2-SuperMimic project released training code, weights and MuJoCo data for a Unitree AS2 controller. A differentiable dynamics model helps train a single policy to track different reference motions, with an extra correction for takeoff, flight and landing.
+
+### 技术点 / Technical points
+
+- 作者在 225 段留出的高速运动序列上使用记录的控制输入，报告 640 毫秒后的关节角均方根误差为 0.02691 弧度，比去掉校正项时低 91.3%。
+  - With recorded controls on 225 held-out high-speed sequences, the authors report a joint-angle RMSE of 0.02691 radians at 640 ms, down 91.3% from the model without the correction.
+- 策略以 50 Hz 运行，执行时无需调用世界模型。在闭环仿真中，策略通过 600 条路线中的 524 条，与使用比例微分控制的脚本基线持平。
+  - The policy runs at 50 Hz without the world model. In closed-loop simulation it passed 524 of 600 routes, matching the scripted baseline with proportional-derivative control.
+
+### 为什么重要 / Why it matters
+
+两项测试表明，运动预测误差大幅下降时，整体任务通过率仍可能保持不变。真机表现尚待验证。
+
+The results distinguish more accurate motion prediction from better task performance. The controller has only been evaluated in simulation.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/Appendix41/as2-supermimic/tree/main/as2-world-model) · [Evidence 2](https://huggingface.co/Appendix41/AS2-World-Model) · [Evidence 3](https://huggingface.co/datasets/Appendix41/AS2-Motion-53)
+
+---
+
 <a id="2026-12-20-worldide-8b-spatial-state-weights"></a>
 ## [WorldIDE 发布 80 亿参数模型权重和 45,472 条训练样本，用于跟踪视频中的空间关系](https://huggingface.co/mis2/WorldIDE-8B)
 

@@ -2,6 +2,187 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-21-openai-voyager-gpt-ada"></a>
+## [OpenAI 通过 Voyager 向合作机构开放 GPT-Ada，公布多智能体优化与机器人实测结果](https://openai.com/index/voyager/)
+
+**English:** [OpenAI introduces GPT-Ada through Voyager and reports multi-agent and robotics results](https://openai.com/index/voyager/)
+
+- **发布 / Published:** `2026-12-21T14:00:00Z`
+- **来源 / Source:** [OpenAI](https://openai.com/index/voyager/) · `primary`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `multi-agent`, `coding-agents`, `robotics`, `manipulation`, `inference-optimization`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `95/100`
+
+### 摘要 / Summary
+
+OpenAI 通过 Voyager 向合作机构开放 GPT-Ada，并展示了模型如何协调多个编程智能体优化推理，以及如何在仿真环境和实验室中控制机器人。
+
+OpenAI is giving Voyager partners access to GPT-Ada. It described how the model coordinates coding agents to optimize inference and how it controls robots in simulated and physical environments.
+
+### 技术点 / Technical points
+
+- OpenAI 报告，GPT-Ada 智能体团队在延迟相近的条件下，将 Codex 中 GPT-6.3 Astra 的吞吐量提高了 30% 以上。在另一项 Kimi K3.1-Pro 测试中，多个智能体并行试验了不同的 GPU 内核实现与调度方式。
+  - OpenAI reports that a GPT-Ada agent team raised GPT-6.3 Astra throughput in Codex by over 30% at comparable latency. In a separate Kimi K3.1-Pro test, agents rewrote GPU kernels and varied their scheduling in parallel experiments.
+- 内部机器人评测在仿真和真机上使用同一组 50 项任务。一次演示中，机器人用空闲机械臂上的腕部相机观察花瓶，引导另一条机械臂将花瓶扶正。
+  - The internal robotics evaluation used the same 50 tasks in simulation and on hardware. In one demonstration, the robot used a wrist camera on its free arm to guide the other arm as it straightened a vase.
+
+### 为什么重要 / Why it matters
+
+配对的机器人任务有助于研究者比较同一策略在仿真和真机上处理相同操作问题时的差异。
+
+The paired robotics tasks give researchers a way to compare how a policy handles the same manipulation problem in simulation and on hardware.
+
+### 链接 / Links
+
+[Evidence 1](https://openai.com/news/rss.xml)
+[Discussion 1](https://news.ycombinator.com/item?id=50990681)
+
+---
+
+<a id="2026-12-21-baai-innata-0-robocasa-quantization"></a>
+## [智源发布 Innata-0 RoboCasa365 世界动作模型的 W4A8 和 FP8 权重](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ)
+
+**English:** [BAAI releases W4A8 and FP8 weights for the Innata-0 RoboCasa365 world action model](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ)
+
+- **发布 / Published:** `2026-12-21T12:35:59Z`
+- **来源 / Source:** [BAAI](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `world-action-model`, `quantization`, `manipulation`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+智源为 RoboCasa365 中的语言指令操作任务发布了两套量化权重。两种方案都对 Innata-0 理解、视频和动作三个分支中的 324 个前馈线性层进行量化。
+
+BAAI published two quantized checkpoints for language-guided manipulation in RoboCasa365. Both recipes quantize 324 feed-forward layers across the understanding, video and action branches of Innata-0.
+
+### 技术点 / Technical points
+
+- 智源报告，在 Target50 闭环仿真中，每种配置各测试 2,500 个回合，BF16、FP8 和 W4A8 的成功率依次为 57.32%、57.00% 和 55.36%。量化组在启动时转换权重。
+  - In 2,500 Target50 simulation episodes per configuration, BAAI reports success rates of 57.32% for BF16, 57.00% for FP8 and 55.36% for W4A8. The quantized runs converted weights at startup.
+- 在单独的 H100 回放测试中，直接加载预打包的 W4A8 权重将启动显存峰值从 34,567 MiB 降至 17,535 MiB，全部 6,912 个动作输出值都与启动时转换权重的结果一致。
+  - In a separate H100 replay, loading packed W4A8 weights cut peak startup memory from 34,567 to 17,535 MiB. All 6,912 action values matched those from conversion at startup.
+
+### 为什么重要 / Why it matters
+
+部署团队可以结合启动显存需求和仿真任务成功率，为不同硬件选择量化方案。
+
+Teams can compare how much memory they save at startup with how often each precision setting completes a simulated task.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ/commit/1dd11ce0f956c019a44636b24d7280c9d54fb184) · [Evidence 2](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-FP8-SmoothQuant) · [Evidence 3](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-FP8-SmoothQuant/commit/2b07d3e55bcdeb8ef93373f932df123e3c513fb9) · [Evidence 4](https://github.com/baai-eai/innata-framework-inference/blob/0316af8e3efefcf91bbc82d45c94f3a37d9b31c4/docs/quantization.md)
+
+---
+
+<a id="2026-12-21-as2-supermimic-flight-dynamics"></a>
+## [AS2-SuperMimic 开源四足机器人世界模型，校正起跳、腾空和落地预测](https://github.com/Appendix41/as2-supermimic/commit/5e8162936c387ec30a3bcd6b864efd5f6b4a0643)
+
+**English:** [AS2-SuperMimic releases a world model with a flight correction for quadruped motion](https://github.com/Appendix41/as2-supermimic/commit/5e8162936c387ec30a3bcd6b864efd5f6b4a0643)
+
+- **发布 / Published:** `2026-12-21T11:02:15Z`
+- **来源 / Source:** [AS2-SuperMimic (Appendix41)](https://github.com/Appendix41/as2-supermimic/commit/5e8162936c387ec30a3bcd6b864efd5f6b4a0643) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `quadruped`, `locomotion`, `dynamics-model`, `simulation`, `imitation-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+AS2-SuperMimic 公开了宇树 AS2 控制器的训练代码、权重和 MuJoCo 数据。团队用可微动力学模型训练同一个策略跟踪多种参考动作，并为起跳、腾空和落地增加了预测校正。
+
+The AS2-SuperMimic project released training code, weights and MuJoCo data for a Unitree AS2 controller. A differentiable dynamics model helps train a single policy to track different reference motions, with an extra correction for takeoff, flight and landing.
+
+### 技术点 / Technical points
+
+- 作者在 225 段留出的高速运动序列上使用记录的控制输入，报告 640 毫秒后的关节角均方根误差为 0.02691 弧度，比去掉校正项时低 91.3%。
+  - With recorded controls on 225 held-out high-speed sequences, the authors report a joint-angle RMSE of 0.02691 radians at 640 ms, down 91.3% from the model without the correction.
+- 策略以 50 Hz 运行，执行时无需调用世界模型。在闭环仿真中，策略通过 600 条路线中的 524 条，与使用比例微分控制的脚本基线持平。
+  - The policy runs at 50 Hz without the world model. In closed-loop simulation it passed 524 of 600 routes, matching the scripted baseline with proportional-derivative control.
+
+### 为什么重要 / Why it matters
+
+两项测试表明，运动预测误差大幅下降时，整体任务通过率仍可能保持不变。真机表现尚待验证。
+
+The results distinguish more accurate motion prediction from better task performance. The controller has only been evaluated in simulation.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/Appendix41/as2-supermimic/tree/main/as2-world-model) · [Evidence 2](https://huggingface.co/Appendix41/AS2-World-Model) · [Evidence 3](https://huggingface.co/datasets/Appendix41/AS2-Motion-53)
+
+---
+
+<a id="2026-12-21-unitdata-oxt-tactile-teleoperation"></a>
+## [UniTdata_OXT 为 550 个触觉示范回合补齐遥操作目标值](https://huggingface.co/datasets/Zhengtongxu/UniTdata_OXT)
+
+**English:** [UniTdata_OXT pairs tactile demonstrations with teleoperation targets in 550 episodes](https://huggingface.co/datasets/Zhengtongxu/UniTdata_OXT)
+
+- **发布 / Published:** `2026-12-21T04:46:03Z`
+- **来源 / Source:** [Zhengtong Xu (UniT)](https://huggingface.co/datasets/Zhengtongxu/UniTdata_OXT) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `tactile-sensing`, `teleoperation`, `manipulation`, `dataset`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `78/100`
+
+### 摘要 / Summary
+
+UniTdata_OXT 1.1.0 将触觉示范中的关节实测值与原始遥操作目标对齐，并恢复了原始时间戳。这份面向 Open-X-Tactile 的数据覆盖三项任务，共 134,833 帧。
+
+UniTdata_OXT 1.1.0 restores the original timestamps and commanded joint positions for a set of tactile demonstrations. The Open-X-Tactile contribution covers 134,833 frames across three tasks.
+
+### 技术点 / Technical points
+
+- 每条参与操作的机械臂都配有 GelSight Mini 传感器。数据以 10 Hz 采集，涵盖单臂和双臂操作。
+  - Each active arm carries a GelSight Mini sensor. The 10 Hz recordings cover both single-arm and dual-arm manipulation.
+- 转换后的数据逐帧配对关节实测值与控制器平滑处理前的绝对目标值，保留原始采样时刻，不做时间平移或插值。
+  - The conversion pairs measured joints with absolute targets recorded before controller smoothing, without shifting samples or interpolating between them.
+
+### 为什么重要 / Why it matters
+
+研究者可以对照这两组信号，观察接触状态变化时夹爪的实际运动与遥操作指令相差多少。
+
+The paired signals let researchers measure how a gripper’s actual motion departs from the operator’s command as contact changes.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/Zhengtongxu/UniTdata_OXT/commit/2ce95929ddbdb026570a34e61947cb65b849bbef) · [Evidence 2](https://zhengtongxu.github.io/unit-website/)
+
+---
+
+<a id="2026-12-21-dataengine-x5-six-tasks"></a>
+## [DataEngine X5 公开六项双臂任务共 21,405 个仿真回合的数据](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Classify-Objects-By-Language-10K)
+
+**English:** [DataEngine X5 releases 21,405 simulated episodes across six dual-arm tasks](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Classify-Objects-By-Language-10K)
+
+- **发布 / Published:** `2026-12-21T02:27:13Z`
+- **来源 / Source:** [DataEngine X5 (pufanyi)](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Classify-Objects-By-Language-10K) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `dataset`, `bimanual-manipulation`, `simulation`, `contact-dynamics`, `lerobot`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+DataEngine X5 提供六项 ARX X5 双臂仿真任务，涵盖按语言指令分类物体、投币、按指定次数触发按钮和三项积木操作。六份最终清单共计 10,853,752 帧，采样频率为 25 Hz。
+
+Six DataEngine X5 datasets capture simulated ARX X5 arms sorting objects by language instruction, inserting coins, pressing buttons a specified number of times and manipulating blocks. Their final manifests total 10,853,752 frames at 25 Hz.
+
+### 技术点 / Technical points
+
+- 每个回合将三个同步相机视角与关节和夹爪的 14 维状态、动作向量对齐。
+  - Each episode pairs three synchronized camera views with 14-dimensional state and action vectors for the joints and grippers.
+- 标注把物体位姿、手指接触冲量与技能起止时间及抓取、释放等事件关联起来。
+  - The annotations link object poses and finger contact impulses to skill intervals and events such as grasping and releasing an object.
+
+### 为什么重要 / Why it matters
+
+研究者可以定位操作失败时的接触或松爪动作，并对照当时的控制指令分析原因。
+
+Researchers can locate the contact or release that caused a manipulation failure and compare it with the policy’s actions at that instant.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Classify-Objects-By-Language-10K/commit/50186119385e00cabbfd78e0558d03947efb2c24) · [Evidence 2](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Deposit-Coin-10K) · [Evidence 3](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Align-Blocks-10K) · [Evidence 4](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Cover-Blocks-10K) · [Evidence 5](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Swap-Blocks-10K) · [Evidence 6](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Press-By-Number-10K)
+
+---
+
 <a id="2026-12-20-physbooth-030-photography-agents"></a>
 ## [PhysBooth 0.3.0 让摄影智能体在仿真中操控相机和灯光](https://pypi.org/project/physbooth/0.3.0/)
 

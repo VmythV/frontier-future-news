@@ -2,6 +2,369 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-21-openai-agents-python-029-a2a-executor"></a>
+## [OpenAI Agents SDK for Python 0.29.0 支持通过 A2A 提供智能体服务](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0)
+
+**English:** [OpenAI Agents SDK for Python 0.29.0 lets applications serve agents over A2A](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0)
+
+- **发布 / Published:** `2026-12-21T21:11:58Z`
+- **来源 / Source:** [OpenAI](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `agent2agent`, `tool-use`, `human-in-the-loop`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+新版 Python SDK 增加了可选的 A2AExecutor，应用可通过 Agent2Agent 请求处理器将现有智能体发布为服务，向调用方发送任务进度和成果，并在本地管控审批。
+
+The Python SDK now includes an optional A2AExecutor that exposes an existing agent through the Agent2Agent request handler. Applications can publish progress and completed artifacts while retaining control over approvals.
+
+### 技术点 / Technical points
+
+- 工具需要审批时，应用会保存私有运行状态。恢复任务须由应用核实审批决定，客户端消息本身不能授予权限。
+  - When a tool needs approval, the application saves the private run state. Resuming the task requires a trusted application decision, and a client message alone cannot grant approval.
+- 非流式任务支持协作式取消。SDK 分别跟踪主任务和托管的智能体工具，等资源清理完成后再传递取消信号。
+  - For non-streaming runs, cooperative cancellation tracks the parent run and SDK-managed agent tools separately and waits for resource cleanup before propagating cancellation.
+
+### 为什么重要 / Why it matters
+
+远端调用方可以持续跟踪长任务，托管智能体的服务则保留决定何时恢复操作的权限。
+
+A remote caller can follow a long-running task while the service hosting the agent decides when a paused action may proceed.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/openai/openai-agents-python/pull/6670) · [Evidence 2](https://github.com/openai/openai-agents-python/pull/6778)
+
+---
+
+<a id="2026-12-21-phyground-verified-physics-ratings"></a>
+## [PhyGround-Verified 修正 16 条提示，公开 2,452 段视频及人工评分](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified)
+
+**English:** [PhyGround-Verified corrects 16 prompts and publishes human ratings for 2,452 videos](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified)
+
+- **发布 / Published:** `2026-12-21T20:59:52Z`
+- **来源 / Source:** [PhyGround](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `benchmark`, `dataset`, `physical-reasoning`, `video-generation`, `human-evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+PhyGround 团队更新了包含 250 个样例的视频物理推理测试集，并公开了十种生成配置的输出视频及 389 人提供的 4,628 份标注。
+
+The PhyGround team updated its 250-case physical reasoning benchmark for video generators and published clips from ten generation configurations. The release includes 4,628 annotations from 389 people.
+
+### 技术点 / Technical points
+
+- 团队修正了与首帧或真实视频矛盾的指令，并更换了三张首帧图像。每条修订都保留了原始文本。
+  - The team corrected instructions that conflicted with the opening frame or the real video. It also replaced three opening frames and retained the original text for each revision.
+- 评分既覆盖视频的整体表现，也逐项评价物理定律的遵循情况。其中三种配置缺少修订后的 16 个样例，各有 234 段视频。
+  - The ratings cover general video properties and individual physical laws. Three configurations have 234 clips each because they omit the 16 corrected cases.
+
+### 为什么重要 / Why it matters
+
+评测者可以利用修订标记区分题目错误与模型错误，并在各模型共同覆盖的样例上比较表现。
+
+The revision flags let evaluators separate prompt errors from model errors and compare generators on the cases they share.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified/commit/865b596bb6e41f1db22e571638f1321317908712) · [Evidence 2](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified-task) · [Evidence 3](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified-task/commit/c04431abb4750458424fa84691e1e61f65a2a05d) · [Evidence 4](https://arxiv.org/abs/2605.10806)
+
+---
+
+<a id="2026-12-21-claude-code-21354-opus-sonnet-56"></a>
+## [Claude Code 2.1.354 接入 Opus 5.6 和 Sonnet 5.6，均支持百万词元上下文](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)
+
+**English:** [Claude Code 2.1.354 adds Opus 5.6 and Sonnet 5.6 with million-token context windows](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)
+
+- **发布 / Published:** `2026-12-21T19:35:06Z`
+- **来源 / Source:** [Anthropic](https://github.com/anthropics/claude-code/releases/tag/v2.1.354) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `computer-use`, `benchmark`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `96/100`
+
+### 摘要 / Summary
+
+Anthropic 在 Claude Code 中加入了 Claude Opus 5.6 和 Sonnet 5.6。两款模型的推理强度默认为中等，用户为 5.5 版保存的推理强度设置不会自动沿用。
+
+Anthropic added Claude Opus 5.6 and Sonnet 5.6 to Claude Code. Both start at medium reasoning effort, and saved effort settings from the 5.5 models do not carry over.
+
+### 技术点 / Technical points
+
+- 据 Anthropic 报告，Opus 5.6 和 Sonnet 5.6 在 Terminal-Bench 4.1 上分别得分 73.0% 和 67.9%，在 Terminal-Bench-Science 0.1 上分别为 79.3% 和 74.9%。
+  - Anthropic reports Terminal-Bench 4.1 scores of 73.0% for Opus 5.6 and 67.9% for Sonnet 5.6. On Terminal-Bench-Science 0.1, it reports 79.3% and 74.9%, respectively.
+- 在大多数套餐和服务商上，两款新模型成为各自系列的默认版本。Claude Code 会保留设置中明确指定的模型 ID，企业版需要管理员先启用新版本。
+  - On most plans and providers the new versions become the defaults for their model families. Claude Code keeps explicit model IDs in settings, and Enterprise administrators must enable the new versions.
+
+### 为什么重要 / Why it matters
+
+团队在记录任务结果时一并保存模型 ID 和推理强度，有助于在版本切换后复现编程智能体评测。
+
+Recording the model ID and reasoning effort alongside task results helps teams reproduce coding-agent evaluations across the rollout.
+
+### 链接 / Links
+
+[Evidence 1](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
+[Discussion 1](https://news.ycombinator.com/item?id=50995718)
+
+---
+
+<a id="2026-12-21-earendil-pi-roam-public-alpha"></a>
+## [Pi Roam 开启公开 Alpha 测试，支持自托管的多人智能体工作区](https://earendil.com/posts/announcing-roam-and-seed/)
+
+**English:** [Pi Roam opens its public alpha for shared, self-hosted agent workspaces](https://earendil.com/posts/announcing-roam-and-seed/)
+
+- **发布 / Published:** `2026-12-21T17:00:00Z`
+- **来源 / Source:** [Earendil](https://earendil.com/posts/announcing-roam-and-seed/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `collaboration`, `agent-runtime`, `permissions`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
+
+### 摘要 / Summary
+
+Earendil 开放了 Pi Roam 的 Alpha 测试。用户可在自己的机器上运行这套开源环境，邀请他人通过浏览器或桌面应用进入同一工作区，共同构建和使用智能体应用。
+
+Earendil opened the public alpha of Pi Roam, an open-source environment for building and sharing agent applications. The owner runs the server on their own machine and can invite others to work in the same space from a browser or desktop app.
+
+### 技术点 / Technical points
+
+- 每个会话有一个主智能体，还可以启动拥有独立对话的子智能体。应用、工具和模型服务都由插件提供。
+  - A session has a main agent and can start subagents with separate conversations. A plugin system supplies applications, tools and model providers.
+- 智能体在自己的会话中拥有编辑者权限。对于从上级工作区继承的资源，权限最高为参与者。
+  - Agents have the Editor role in their own session. Their inherited role on resources from a parent workspace is capped at Participant.
+
+### 为什么重要 / Why it matters
+
+团队可以共享工具和项目背景，同时限制某次会话中的智能体能修改哪些资源。
+
+Teams can share tools and project context while limiting which resources an agent can change in a particular session.
+
+### 链接 / Links
+
+[Evidence 1](https://earendil.com/posts/feed.atom) · [Evidence 2](https://earendil.com/posts/pi-roam/) · [Evidence 3](https://pi.dev/roam) · [Evidence 4](https://docs.earendil.com/pi/latest/roam)
+[Discussion 1](https://news.ycombinator.com/item?id=50993391)
+
+---
+
+<a id="2026-12-21-openai-voyager-gpt-ada"></a>
+## [OpenAI 通过 Voyager 向合作机构开放 GPT-Ada，公布多智能体优化与机器人实测结果](https://openai.com/index/voyager/)
+
+**English:** [OpenAI introduces GPT-Ada through Voyager and reports multi-agent and robotics results](https://openai.com/index/voyager/)
+
+- **发布 / Published:** `2026-12-21T14:00:00Z`
+- **来源 / Source:** [OpenAI](https://openai.com/index/voyager/) · `primary`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `multi-agent`, `coding-agents`, `robotics`, `manipulation`, `inference-optimization`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `95/100`
+
+### 摘要 / Summary
+
+OpenAI 通过 Voyager 向合作机构开放 GPT-Ada，并展示了模型如何协调多个编程智能体优化推理，以及如何在仿真环境和实验室中控制机器人。
+
+OpenAI is giving Voyager partners access to GPT-Ada. It described how the model coordinates coding agents to optimize inference and how it controls robots in simulated and physical environments.
+
+### 技术点 / Technical points
+
+- OpenAI 报告，GPT-Ada 智能体团队在延迟相近的条件下，将 Codex 中 GPT-6.3 Astra 的吞吐量提高了 30% 以上。在另一项 Kimi K3.1-Pro 测试中，多个智能体并行试验了不同的 GPU 内核实现与调度方式。
+  - OpenAI reports that a GPT-Ada agent team raised GPT-6.3 Astra throughput in Codex by over 30% at comparable latency. In a separate Kimi K3.1-Pro test, agents rewrote GPU kernels and varied their scheduling in parallel experiments.
+- 内部机器人评测在仿真和真机上使用同一组 50 项任务。一次演示中，机器人用空闲机械臂上的腕部相机观察花瓶，引导另一条机械臂将花瓶扶正。
+  - The internal robotics evaluation used the same 50 tasks in simulation and on hardware. In one demonstration, the robot used a wrist camera on its free arm to guide the other arm as it straightened a vase.
+
+### 为什么重要 / Why it matters
+
+配对的机器人任务有助于研究者比较同一策略在仿真和真机上处理相同操作问题时的差异。
+
+The paired robotics tasks give researchers a way to compare how a policy handles the same manipulation problem in simulation and on hardware.
+
+### 链接 / Links
+
+[Evidence 1](https://openai.com/news/rss.xml)
+[Discussion 1](https://news.ycombinator.com/item?id=50990681)
+
+---
+
+<a id="2026-12-21-hidream-a1-physics-iq-videos"></a>
+## [HiDream.ai 公开 HiDream-A1 在 Physics-IQ Verified 上的 990 段评测视频](https://huggingface.co/datasets/HiDream-ai/HiDream-A1-Physics-IQ-Verified)
+
+**English:** [HiDream.ai releases 990 videos from HiDream-A1 evaluations on Physics-IQ Verified](https://huggingface.co/datasets/HiDream-ai/HiDream-A1-Physics-IQ-Verified)
+
+- **发布 / Published:** `2026-12-21T13:36:27Z`
+- **来源 / Source:** [HiDream.ai](https://huggingface.co/datasets/HiDream-ai/HiDream-A1-Physics-IQ-Verified) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `benchmark`, `physical-reasoning`, `video-generation`, `simulation`, `dataset`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
+
+### 摘要 / Summary
+
+HiDream.ai 公开了五轮评测的输出视频，覆盖 66 个物理实验的三个拍摄视角，每段预测接下来五秒的运动。HiDream-A1 先由编程智能体搭建三维场景，再用物理引擎算出的运动轨迹和碰撞时刻引导视频生成。
+
+HiDream.ai published five sets of five-second predictions covering 66 physical experiments from three camera angles. In HiDream-A1, a coding agent builds a 3D scene and a physics engine supplies trajectories and collision timing to guide video generation.
+
+### 技术点 / Technical points
+
+- 每个样例只生成一个候选视频时，四轮评测共得到 792 段视频。团队报告的 Physics-IQ Verified 平均分为 56.09，样本标准差为 0.44。
+  - Four runs with one candidate per case produced 792 clips. The team reports a mean Physics-IQ Verified score of 56.09 with a sample standard deviation of 0.44.
+- 另一轮评测结合 WMReward 和运动掩码的一致性，从每个样例的八个候选中选出一个，得分为 57.29。团队公开了这轮入选的 198 段视频。
+  - A separate run scored 57.29. It selected one of eight candidates per case using WMReward and agreement between motion masks, yielding 198 published clips.
+
+### 为什么重要 / Why it matters
+
+研究者可以按文件名匹配同一实验和视角下的视频，查看候选筛选如何影响预测的运动过程。
+
+Matching filenames let researchers inspect how candidate selection changes the predicted motion for the same experiment and viewpoint.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/HiDream-ai/HiDream-A1-Physics-IQ-Verified/commit/bb1b6374685140e302e946d2ed656680198874c9) · [Evidence 2](https://arxiv.org/abs/2612.22396) · [Evidence 3](https://github.com/HiDream-ai/API-World)
+
+---
+
+<a id="2026-12-21-baai-innata-0-robocasa-quantization"></a>
+## [智源发布 Innata-0 RoboCasa365 世界动作模型的 W4A8 和 FP8 权重](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ)
+
+**English:** [BAAI releases W4A8 and FP8 weights for the Innata-0 RoboCasa365 world action model](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ)
+
+- **发布 / Published:** `2026-12-21T12:35:59Z`
+- **来源 / Source:** [BAAI](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `world-action-model`, `quantization`, `manipulation`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+智源为 RoboCasa365 中的语言指令操作任务发布了两套量化权重。两种方案都对 Innata-0 理解、视频和动作三个分支中的 324 个前馈线性层进行量化。
+
+BAAI published two quantized checkpoints for language-guided manipulation in RoboCasa365. Both recipes quantize 324 feed-forward layers across the understanding, video and action branches of Innata-0.
+
+### 技术点 / Technical points
+
+- 智源报告，在 Target50 闭环仿真中，每种配置各测试 2,500 个回合，BF16、FP8 和 W4A8 的成功率依次为 57.32%、57.00% 和 55.36%。量化组在启动时转换权重。
+  - In 2,500 Target50 simulation episodes per configuration, BAAI reports success rates of 57.32% for BF16, 57.00% for FP8 and 55.36% for W4A8. The quantized runs converted weights at startup.
+- 在单独的 H100 回放测试中，直接加载预打包的 W4A8 权重将启动显存峰值从 34,567 MiB 降至 17,535 MiB，全部 6,912 个动作输出值都与启动时转换权重的结果一致。
+  - In a separate H100 replay, loading packed W4A8 weights cut peak startup memory from 34,567 to 17,535 MiB. All 6,912 action values matched those from conversion at startup.
+
+### 为什么重要 / Why it matters
+
+部署团队可以结合启动显存需求和仿真任务成功率，为不同硬件选择量化方案。
+
+Teams can compare how much memory they save at startup with how often each precision setting completes a simulated task.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ/commit/1dd11ce0f956c019a44636b24d7280c9d54fb184) · [Evidence 2](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-FP8-SmoothQuant) · [Evidence 3](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-FP8-SmoothQuant/commit/2b07d3e55bcdeb8ef93373f932df123e3c513fb9) · [Evidence 4](https://github.com/baai-eai/innata-framework-inference/blob/0316af8e3efefcf91bbc82d45c94f3a37d9b31c4/docs/quantization.md)
+
+---
+
+<a id="2026-12-21-as2-supermimic-flight-dynamics"></a>
+## [AS2-SuperMimic 开源四足机器人世界模型，校正起跳、腾空和落地预测](https://github.com/Appendix41/as2-supermimic/commit/5e8162936c387ec30a3bcd6b864efd5f6b4a0643)
+
+**English:** [AS2-SuperMimic releases a world model with a flight correction for quadruped motion](https://github.com/Appendix41/as2-supermimic/commit/5e8162936c387ec30a3bcd6b864efd5f6b4a0643)
+
+- **发布 / Published:** `2026-12-21T11:02:15Z`
+- **来源 / Source:** [AS2-SuperMimic (Appendix41)](https://github.com/Appendix41/as2-supermimic/commit/5e8162936c387ec30a3bcd6b864efd5f6b4a0643) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `quadruped`, `locomotion`, `dynamics-model`, `simulation`, `imitation-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+AS2-SuperMimic 公开了宇树 AS2 控制器的训练代码、权重和 MuJoCo 数据。团队用可微动力学模型训练同一个策略跟踪多种参考动作，并为起跳、腾空和落地增加了预测校正。
+
+The AS2-SuperMimic project released training code, weights and MuJoCo data for a Unitree AS2 controller. A differentiable dynamics model helps train a single policy to track different reference motions, with an extra correction for takeoff, flight and landing.
+
+### 技术点 / Technical points
+
+- 作者在 225 段留出的高速运动序列上使用记录的控制输入，报告 640 毫秒后的关节角均方根误差为 0.02691 弧度，比去掉校正项时低 91.3%。
+  - With recorded controls on 225 held-out high-speed sequences, the authors report a joint-angle RMSE of 0.02691 radians at 640 ms, down 91.3% from the model without the correction.
+- 策略以 50 Hz 运行，执行时无需调用世界模型。在闭环仿真中，策略通过 600 条路线中的 524 条，与使用比例微分控制的脚本基线持平。
+  - The policy runs at 50 Hz without the world model. In closed-loop simulation it passed 524 of 600 routes, matching the scripted baseline with proportional-derivative control.
+
+### 为什么重要 / Why it matters
+
+两项测试表明，运动预测误差大幅下降时，整体任务通过率仍可能保持不变。真机表现尚待验证。
+
+The results distinguish more accurate motion prediction from better task performance. The controller has only been evaluated in simulation.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/Appendix41/as2-supermimic/tree/main/as2-world-model) · [Evidence 2](https://huggingface.co/Appendix41/AS2-World-Model) · [Evidence 3](https://huggingface.co/datasets/Appendix41/AS2-Motion-53)
+
+---
+
+<a id="2026-12-21-unitdata-oxt-tactile-teleoperation"></a>
+## [UniTdata_OXT 为 550 个触觉示范回合补齐遥操作目标值](https://huggingface.co/datasets/Zhengtongxu/UniTdata_OXT)
+
+**English:** [UniTdata_OXT pairs tactile demonstrations with teleoperation targets in 550 episodes](https://huggingface.co/datasets/Zhengtongxu/UniTdata_OXT)
+
+- **发布 / Published:** `2026-12-21T04:46:03Z`
+- **来源 / Source:** [Zhengtong Xu (UniT)](https://huggingface.co/datasets/Zhengtongxu/UniTdata_OXT) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `tactile-sensing`, `teleoperation`, `manipulation`, `dataset`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `78/100`
+
+### 摘要 / Summary
+
+UniTdata_OXT 1.1.0 将触觉示范中的关节实测值与原始遥操作目标对齐，并恢复了原始时间戳。这份面向 Open-X-Tactile 的数据覆盖三项任务，共 134,833 帧。
+
+UniTdata_OXT 1.1.0 restores the original timestamps and commanded joint positions for a set of tactile demonstrations. The Open-X-Tactile contribution covers 134,833 frames across three tasks.
+
+### 技术点 / Technical points
+
+- 每条参与操作的机械臂都配有 GelSight Mini 传感器。数据以 10 Hz 采集，涵盖单臂和双臂操作。
+  - Each active arm carries a GelSight Mini sensor. The 10 Hz recordings cover both single-arm and dual-arm manipulation.
+- 转换后的数据逐帧配对关节实测值与控制器平滑处理前的绝对目标值，保留原始采样时刻，不做时间平移或插值。
+  - The conversion pairs measured joints with absolute targets recorded before controller smoothing, without shifting samples or interpolating between them.
+
+### 为什么重要 / Why it matters
+
+研究者可以对照这两组信号，观察接触状态变化时夹爪的实际运动与遥操作指令相差多少。
+
+The paired signals let researchers measure how a gripper’s actual motion departs from the operator’s command as contact changes.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/Zhengtongxu/UniTdata_OXT/commit/2ce95929ddbdb026570a34e61947cb65b849bbef) · [Evidence 2](https://zhengtongxu.github.io/unit-website/)
+
+---
+
+<a id="2026-12-21-dataengine-x5-six-tasks"></a>
+## [DataEngine X5 公开六项双臂任务共 21,405 个仿真回合的数据](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Classify-Objects-By-Language-10K)
+
+**English:** [DataEngine X5 releases 21,405 simulated episodes across six dual-arm tasks](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Classify-Objects-By-Language-10K)
+
+- **发布 / Published:** `2026-12-21T02:27:13Z`
+- **来源 / Source:** [DataEngine X5 (pufanyi)](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Classify-Objects-By-Language-10K) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `dataset`, `bimanual-manipulation`, `simulation`, `contact-dynamics`, `lerobot`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+DataEngine X5 提供六项 ARX X5 双臂仿真任务，涵盖按语言指令分类物体、投币、按指定次数触发按钮和三项积木操作。六份最终清单共计 10,853,752 帧，采样频率为 25 Hz。
+
+Six DataEngine X5 datasets capture simulated ARX X5 arms sorting objects by language instruction, inserting coins, pressing buttons a specified number of times and manipulating blocks. Their final manifests total 10,853,752 frames at 25 Hz.
+
+### 技术点 / Technical points
+
+- 每个回合将三个同步相机视角与关节和夹爪的 14 维状态、动作向量对齐。
+  - Each episode pairs three synchronized camera views with 14-dimensional state and action vectors for the joints and grippers.
+- 标注把物体位姿、手指接触冲量与技能起止时间及抓取、释放等事件关联起来。
+  - The annotations link object poses and finger contact impulses to skill intervals and events such as grasping and releasing an object.
+
+### 为什么重要 / Why it matters
+
+研究者可以定位操作失败时的接触或松爪动作，并对照当时的控制指令分析原因。
+
+Researchers can locate the contact or release that caused a manipulation failure and compare it with the policy’s actions at that instant.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Classify-Objects-By-Language-10K/commit/50186119385e00cabbfd78e0558d03947efb2c24) · [Evidence 2](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Deposit-Coin-10K) · [Evidence 3](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Align-Blocks-10K) · [Evidence 4](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Cover-Blocks-10K) · [Evidence 5](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Swap-Blocks-10K) · [Evidence 6](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Press-By-Number-10K)
+
+---
+
 <a id="2026-12-20-worldide-8b-spatial-state-weights"></a>
 ## [WorldIDE 发布 80 亿参数模型权重和 45,472 条训练样本，用于跟踪视频中的空间关系](https://huggingface.co/mis2/WorldIDE-8B)
 
@@ -359,366 +722,3 @@ The comparison measures the value of checking deployment conditions up front whe
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/commit/27374fb65e1b44d5765ab52d3a6b0bd452b89778) · [Evidence 2](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/commit/5daca1dd25cf908e7069d3f4d14f7dc3bae96961) · [Evidence 3](https://github.com/TraceLite-AI/TwinEnv-Bench)
-
----
-
-<a id="2026-12-19-robotdlss-rt-sim-to-real-rendering"></a>
-## [RobotDLSS-RT 开放三档实时渲染权重，用于机器人仿真](https://huggingface.co/HUANGYIFEI/RobotDLSS-RT)
-
-**English:** [RobotDLSS-RT releases three sets of rendering weights for live robot simulation](https://huggingface.co/HUANGYIFEI/RobotDLSS-RT)
-
-- **发布 / Published:** `2026-12-19T09:40:07Z`
-- **来源 / Source:** [RobotDLSS-RT](https://huggingface.co/HUANGYIFEI/RobotDLSS-RT) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `sim-to-real`, `simulation`, `neural-rendering`, `distillation`, `open-weights`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
-
-### 摘要 / Summary
-
-RobotDLSS-RT 发布三档蒸馏模型，可参照真实照片的外观，将仿真相机画面逐帧渲染成 512 × 512 图像。模型可仅使用 RGB 图像，也能利用额外的深度和相机位姿信息。
-
-RobotDLSS-RT released three distilled models that turn simulator camera feeds into 512 × 512 images styled after reference photos. The renderer accepts RGB alone and can also use depth and camera pose when available.
-
-### 技术点 / Technical points
-
-- 团队在单张 RTX 4090 上使用 LIBERO 输入，预热后三档模型的实测速度分别为每秒 34.0、49.5 和 89.1 帧。
-  - On one RTX 4090 with LIBERO inputs, the team measured 34.0, 49.5 and 89.1 frames per second for the three models after warm-up.
-- 团队以教师模型的图像为参照，在 14 个基准的 19 段视频上测试。最慢和最快两档的峰值信噪比分别为 27.23 dB 和 23.57 dB。
-  - Across 19 clips from 14 benchmarks, the slowest model scored 27.23 dB in peak signal-to-noise ratio against the teacher’s images. The fastest scored 23.57 dB.
-
-### 为什么重要 / Why it matters
-
-机器人团队可以根据控制循环的时间要求选择渲染速度，并量化输出图像与教师模型之间的差异。
-
-Robotics teams can choose a renderer that meets a control loop’s timing requirements and measure how much its output diverges from the teacher’s images.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/HUANGYIFEI/RobotDLSS-RT/commit/143282d2c4687b85837bb7213d8ddf0051c4fbb8) · [Evidence 2](https://github.com/hyf3513OneGO/RobotDLSS-RT)
-
----
-
-<a id="2026-12-19-mi-world-shared-voxel-state"></a>
-## [MI-World 发布推理权重，让多个智能体共享可编辑的三维世界](https://huggingface.co/xixibuxixi/MI-World)
-
-**English:** [MI-World releases inference weights for agents sharing an editable 3D world](https://huggingface.co/xixibuxixi/MI-World)
-
-- **发布 / Published:** `2026-12-19T07:15:43Z`
-- **来源 / Source:** [MI-World](https://huggingface.co/xixibuxixi/MI-World) · `primary`
-- **分类 / Categories:** World models / 世界模型, Agents / 智能体
-- **标签 / Tags:** `interactive-simulation`, `multi-agent`, `3d-representation`, `video-generation`, `action-conditioning`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-MI-World 用一张共享体素地图记录各个角色的移动和对环境的改动。此次发布的模型可更新场景、渲染多个视角，并控制非玩家角色。
-
-MI-World keeps a shared voxel map as characters move and edit their surroundings. The release includes models for updating the scene, rendering different viewpoints and controlling non-player characters.
-
-### 技术点 / Technical points
-
-- 全局模型从两个视角构建 48 × 48 × 48 的体素地图，补全未见区域时保留已确定的方块。
-  - The global model builds a 48 × 48 × 48 voxel map from two views and preserves established blocks as it fills in unseen regions.
-- 局部模型根据多个角色的联合动作更新姿态、物品栏和方块状态。渲染器再用四步生成各个视角的画面。
-  - The local model updates poses, inventories and block edits from joint actions. A four-step renderer generates views from the resulting state.
-
-### 为什么重要 / Why it matters
-
-研究者可以测试一个角色改动场景后，另一个角色从不同方向走近时能否看到同样的变化。
-
-Researchers can test whether a change made by one character remains visible when another character approaches from a different direction.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/xixibuxixi/MI-World/commit/5557da1a24225e2d604925b87575d86e3a3e6dc8) · [Evidence 2](https://github.com/xixibuxixi23/MI-World)
-
----
-
-<a id="2026-12-19-engineai-awaken-hi-sim-t800"></a>
-## [众擎发布 Awaken-HI 仿真权重及 1,795 段 T800 操作示范](https://huggingface.co/EngineAI-Embodied/Awaken-HI)
-
-**English:** [EngineAI releases Awaken-HI simulation weights and 1,795 T800 demonstrations](https://huggingface.co/EngineAI-Embodied/Awaken-HI)
-
-- **发布 / Published:** `2026-12-19T06:56:57Z`
-- **来源 / Source:** [EngineAI](https://huggingface.co/EngineAI-Embodied/Awaken-HI) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `humanoid`, `robotics`, `vla`, `simulation`, `dataset`, `loco-manipulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
-
-### 摘要 / Summary
-
-众擎发布了用 Awaken-Human-Sim 微调的 Awaken-HI 权重。操作员在仿真中遥控 T800 人形机器人完成开冰箱、提篮子等 18 项任务。
-
-EngineAI released an Awaken-HI checkpoint fine-tuned on Awaken-Human-Sim. Human operators controlled a simulated T800 humanoid through 18 tasks, including opening a refrigerator and carrying a basket.
-
-### 技术点 / Technical points
-
-- 数据集将 30 Hz 双目视频与机器人状态、目标动作和 62 个任务阶段的指令逐帧对齐。
-  - The dataset pairs 30 Hz stereo video with robot state, target actions and instructions for 62 task stages.
-- LeRobot 格式的数据集包含 1,615 段训练示范和 180 段测试示范，每项任务留出 10 段用于测试。
-  - The LeRobot dataset has 1,615 training demonstrations and 180 held-out demonstrations, ten for each task.
-
-### 为什么重要 / Why it matters
-
-研究者可以在同一组全身操作任务上比较预训练策略与微调后策略的表现。
-
-The paired weights and data let researchers compare the pretrained and fine-tuned policies on the same full-body tasks.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/EngineAI-Embodied/Awaken-HI/commit/c7ddd546cfeda4ccdd6764a71f915314e7492ee6) · [Evidence 2](https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human-Sim) · [Evidence 3](https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human-Sim/commit/75a5d63e7edb429ceba82348cb6a348cf266322b) · [Evidence 4](https://github.com/EngineAI-Robotics/Awaken-HI)
-
----
-
-<a id="2026-12-18-mcp-python-sdk-240-agent-skills"></a>
-## [MCP Python SDK 2.4.0 初步支持分发和读取智能体技能](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0)
-
-**English:** [MCP Python SDK 2.4.0 adds provisional support for serving and reading Agent Skills](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0)
-
-- **发布 / Published:** `2026-12-18T23:33:21Z`
-- **来源 / Source:** [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `mcp`, `agent-skills`, `tool-use`, `middleware`, `open-source`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
-
-### 摘要 / Summary
-
-MCP Python SDK 现在允许服务器随工具一起提供技能。智能体可先查看技能名称和简介，执行具体任务时再读取操作说明和参考文件。技能接口仍处于试行阶段，后续 2.x 版本可能调整。
-
-The MCP Python SDK now lets servers offer skills alongside tools. An agent can see the names and descriptions first, then fetch the instructions and reference files for a particular job. The Skills API is provisional and may change in a 2.x update.
-
-### 技术点 / Technical points
-
-- 服务器可以从目录加载技能，也可以用 Python 定义技能。对于附带摘要的文件，客户端会核对文件大小和 SHA-256 值。
-  - Servers can read skills from directories or define them in Python. For files with a published digest, the client checks both the file size and the SHA-256 value.
-- 客户端中间件可以检查、修改或拒绝发出的请求。服务器可以为工具调用等具体方法单独设置处理逻辑。
-  - Client middleware can inspect, change or reject outgoing requests. Servers can attach handlers to individual methods such as tool calls.
-
-### 为什么重要 / Why it matters
-
-智能体用到某个工具时才需加载详细流程，可以减少初始上下文中与当前任务无关的指令。
-
-An agent can load a detailed procedure only when it needs the associated tool, keeping unrelated instructions out of its initial context.
-
-### 链接 / Links
-
-[Evidence 1](https://py.sdk.modelcontextprotocol.io/advanced/skills/)
-
----
-
-<a id="2026-12-18-nvidia-nemotron-labs-cascade-3-coding"></a>
-## [NVIDIA 发布面向编程智能体的 Nemotron-Labs Cascade-3](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B)
-
-**English:** [NVIDIA releases Nemotron-Labs Cascade-3 for coding agents](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B)
-
-- **发布 / Published:** `2026-12-18T23:14:08Z`
-- **来源 / Source:** [NVIDIA](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `coding-agents`, `tool-use`, `reinforcement-learning`, `distillation`, `mixture-of-experts`, `open-weights`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
-
-### 摘要 / Summary
-
-NVIDIA 开放了混合专家模型 Nemotron-Labs Cascade-3-30B-A3B 的权重，模型生成每个词元时约激活 30 亿参数。团队构建的训练环境与任务合计近百万个，覆盖软件维护、终端操作等场景。
-
-NVIDIA released Nemotron-Labs Cascade-3-30B-A3B, a mixture-of-experts model that activates about 3 billion parameters per token. The team built nearly a million environments and tasks for training agents on work such as software maintenance and terminal use.
-
-### 技术点 / Technical points
-
-- 团队沿用 Cascade-2 的基础模型，在后训练中结合 Cascade 强化学习与多领域同策略蒸馏。
-  - The team combined Cascade reinforcement learning with multi-domain on-policy distillation on the same base model used for Cascade-2.
-- NVIDIA 报告的 DeepSWE v1.1 和 Terminal Bench 4.1 得分分别为 55.4 和 18.5。终端评测使用了 mini-swe-agent 2.4.6 和 Claude Code 2.1.332。
-  - NVIDIA reports 55.4 on DeepSWE v1.1 and 18.5 on Terminal Bench 4.1. Its terminal evaluations used mini-swe-agent 2.4.6 and Claude Code 2.1.332.
-
-### 为什么重要 / Why it matters
-
-两个版本共用基础模型，研究者可以比较不同后训练方案对智能体修改代码和使用终端的影响。
-
-The shared base model lets researchers compare how two post-training recipes affect an agent’s ability to edit code and work in a terminal.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/commit/6598d93a669a652e2bf48e651adb8e2e45bd227c) · [Evidence 2](https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/)
-[Discussion 1](https://www.reddit.com/r/LocalLLaMA/comments/1yo94bb/nvidianemotronlabscascade330ba3b_hugging_face/)
-
----
-
-<a id="2026-12-18-meta-muse-glimmer-15-local-agents"></a>
-## [Meta 发布 Muse Glimmer 1.5 权重，支持本地编程和电脑操作](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
-
-**English:** [Meta releases Muse Glimmer 1.5 weights for local coding and computer use](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
-
-- **发布 / Published:** `2026-12-18T21:07:25Z`
-- **来源 / Source:** [Meta Superintelligence Labs](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `computer-use`, `tool-use`, `coding-agents`, `multimodal`, `open-weights`, `benchmark`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `93/100`
-
-### 摘要 / Summary
-
-Meta 开放了 Muse Glimmer 1.5 的 BF16 权重。这款 300 亿参数的稠密模型可接收文本、图像和视频，沿用 1.0 版架构，支持超过 100 万个词元的上下文，供智能体处理长任务。
-
-Meta released the BF16 weights of Muse Glimmer 1.5, a 30B dense model that accepts text, images and video. It retains the architecture of version 1.0 and supports over a million tokens of context for long tasks.
-
-### 技术点 / Technical points
-
-- 据 Meta 报告，推理强度设为 xhigh 时，模型在 AutomationBench-AA 和 OSWorld v2.1 上分别得到 65.0 分和 32.1 分。
-  - Meta reports scores of 65.0 on AutomationBench-AA and 32.1 on OSWorld v2.1 with reasoning effort set to xhigh.
-- 同表中的 1.0 版使用 high 档，得分分别为 6.8 和 1.9。比较两版成绩时，需要考虑推理强度的差异。
-  - Version 1.0 scored 6.8 and 1.9 in the same table. Meta ran it at high, so the comparison also reflects a difference in reasoning settings.
-
-### 为什么重要 / Why it matters
-
-有了公开权重，开发者可以在自己的电脑上测试本地智能体能否读懂截图、连续调用工具并完成一项任务。
-
-The open weights let developers test whether a local agent can follow a workflow from a screenshot through several tool calls on their own desktop.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/commit/e1a4fc2f5a3efc1f167d4146ce521a2ecf64c48a) · [Evidence 2](https://research.meta.ai/blog/muse-glimmer-1-5)
-[Discussion 1](https://news.ycombinator.com/item?id=50957517) · [Discussion 2](https://www.reddit.com/r/LocalLLaMA/comments/1yo6cp1/museglimmer15/)
-
----
-
-<a id="2026-12-18-m-wam-robotwin-libero-3d-motion-data"></a>
-## [M-WAM 开放 RoboTwin 和 LIBERO 三维运动预测训练数据](https://huggingface.co/datasets/WURO-AI/M-WAM-RoboTwin)
-
-**English:** [M-WAM releases RoboTwin and LIBERO training data for predicting 3D motion](https://huggingface.co/datasets/WURO-AI/M-WAM-RoboTwin)
-
-- **发布 / Published:** `2026-12-18T18:44:26Z`
-- **来源 / Source:** [WURO-AI](https://huggingface.co/datasets/WURO-AI/M-WAM-RoboTwin) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
-- **标签 / Tags:** `robotics`, `manipulation`, `dataset`, `3d-motion`, `simulation`, `spatial-intelligence`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
-
-### 摘要 / Summary
-
-M-WAM 团队公开了覆盖 RoboTwin 2.0 中 50 项任务的 27,497 条双臂操作示范，还为 2,000 条 LIBERO 示范各提供了三个渲染版本。两套数据都可用于还原物体在不同帧之间的运动。
-
-The M-WAM team released 27,497 dual-arm demonstrations across 50 RoboTwin 2.0 tasks and three renderings of each of 2,000 LIBERO demonstrations. Both datasets include the geometry needed to recover how objects move between frames.
-
-### 技术点 / Technical points
-
-- 研究人员可利用深度、相机参数、逐像素刚体编号和刚体位姿，按需计算任意两帧之间的稠密三维位移。
-  - Depth, camera parameters, per-pixel rigid body IDs and body poses let researchers compute dense 3D displacements between any two frames on demand.
-- LIBERO 为每条示范保留原始渲染，并提供两个改变视角、光照或表面纹理的版本，示范动作保持一致。
-  - LIBERO pairs each original rendering with two variants that change the viewpoint, lighting or surface textures while preserving the demonstration.
-
-### 为什么重要 / Why it matters
-
-团队可以训练模型预测不同时间跨度的运动，再检验场景外观改变后，模型能否追踪同一段动作。
-
-Teams can train a predictor at different time horizons and test whether it tracks the same motion when a scene’s appearance changes.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/WURO-AI/M-WAM-RoboTwin/commit/671da9607cc0929a23e33fd59bb377149ba52489) · [Evidence 2](https://huggingface.co/datasets/WURO-AI/M-WAM-LIBERO) · [Evidence 3](https://huggingface.co/datasets/WURO-AI/M-WAM-LIBERO/commit/51b064dba65deb45986ab9e0c656ac1d6e668bdd) · [Evidence 4](https://github.com/WURO-AI/M-WAM)
-
----
-
-<a id="2026-12-18-meituan-embodigrade-zero-shot"></a>
-## [美团发布 EmbodiGrade 零样本评测 1.0，开放 110 项机器人任务](https://github.com/meituan-longcat/EmbodiGrade/commit/0270aca229256b91cf04bb4999120b6659f24453)
-
-**English:** [Meituan releases 110 robot tasks in EmbodiGrade Zero-Shot 1.0](https://github.com/meituan-longcat/EmbodiGrade/commit/0270aca229256b91cf04bb4999120b6659f24453)
-
-- **发布 / Published:** `2026-12-18T18:37:06Z`
-- **来源 / Source:** [Meituan LongCat](https://github.com/meituan-longcat/EmbodiGrade/commit/0270aca229256b91cf04bb4999120b6659f24453) · `primary`
-- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `benchmark`, `simulation`, `manipulation`, `zero-shot`, `open-source`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-美团 EmbodiGrade 零样本评测 1.0 提供 60 项基础技能和 50 项桌面操作仿真任务。智能体根据指令和部分任务提供的参考图操作，不使用任务示范，也不做微调。另有 50 项移动操作任务仍在开发中。
-
-Meituan’s EmbodiGrade Zero-Shot 1.0 provides 60 basic skills and 50 tabletop tasks in simulation. Agents receive instructions and sometimes a reference image, with no task demonstrations or fine-tuning. Another 50 mobile manipulation tasks are still in development.
-
-### 技术点 / Technical points
-
-- 仿真暂停时，智能体可以查看相机画面、查询机器人运动学信息并制定计划。模拟器每接受一条移动指令，仿真就向前推进，剩余动作次数减一。
-  - While the simulator is paused, agents can inspect camera views, query robot kinematics and plan. Each accepted move advances the simulation and consumes one action from the budget.
-- 在两个夹爪之间传递盘子等基础任务限 100 次动作，打包订单等桌面任务限 300 次。
-  - Basic tasks such as passing a plate between grippers allow 100 moves. Tabletop jobs such as packing an order allow 300.
-
-### 为什么重要 / Why it matters
-
-团队可以将单项技能的测试结果与完整任务对照，检验机器人能否在限定动作次数内组合运用多项技能。
-
-Teams can compare a robot’s ability to perform a single skill with its ability to combine several skills to finish a job within a fixed action budget.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/meituan-longcat/EmbodiGrade) · [Evidence 2](https://huggingface.co/datasets/meituan-longcat/EmbodiGrade)
-
----
-
-<a id="2026-12-18-openai-agents-python-028-a2a-tool-approval"></a>
-## [OpenAI Agents SDK Python 版 0.28.0 新增 A2A 客户端，支持按智能体审批 MCP 调用](https://github.com/openai/openai-agents-python/releases/tag/v0.28.0)
-
-**English:** [OpenAI Agents SDK for Python 0.28.0 adds an A2A client and per-agent MCP approvals](https://github.com/openai/openai-agents-python/releases/tag/v0.28.0)
-
-- **发布 / Published:** `2026-12-18T17:02:54Z`
-- **来源 / Source:** [OpenAI Agents SDK](https://github.com/openai/openai-agents-python/releases/tag/v0.28.0) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `multi-agent`, `a2a`, `mcp`, `tool-use`, `approval`, `reliability`, `open-source`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
-
-### 摘要 / Summary
-
-新版 Python SDK 提供可选的 Agent2Agent 客户端，用于向远端智能体发送请求并跟踪任务。共用同一个本地 MCP 服务器的智能体可以分别设置哪些工具调用需要审批。
-
-The Python SDK now offers an optional Agent2Agent client for sending requests to remote agents and tracking their tasks. Agents that share a local MCP server can set separate rules for which tool calls need approval.
-
-### 技术点 / Technical points
-
-- 如果响应丢失且执行结果不明，客户端会标记这一状态，由应用决定是否重试。
-  - If a reply is lost and the outcome is uncertain, the client flags that uncertainty and leaves retries to the application.
-- 每次批准只对一次调用有效。恢复运行时，SDK 会重新核对工具定义，服务器的审批规则仍然生效。
-  - Each approval covers one call. The SDK checks the tool definition again when a run resumes, and server approval rules still apply.
-
-### 为什么重要 / Why it matters
-
-应用可以先查明远端智能体是否已完成预订，降低重复下单的风险。
-
-An application can check whether a remote agent has already completed a booking before risking a duplicate request.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/openai/openai-agents-python/pull/6725) · [Evidence 2](https://github.com/openai/openai-agents-python/pull/6660)
-
----
-
-<a id="2026-12-18-google-gemini-helium-parallel-subagents"></a>
-## [Google 发布 Gemini Helium，支持并行编程智能体和多步工具调用](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
-
-**English:** [Google releases Gemini Helium for parallel coding agents and multi-step tool use](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
-
-- **发布 / Published:** `2026-12-18T16:00:00Z`
-- **来源 / Source:** [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `coding-agents`, `multi-agent`, `tool-use`, `evaluation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
-
-### 摘要 / Summary
-
-Google 在 Gemini API 和 Google AI Studio 上推出 Gemini Helium。演示中，Gemini Neon 指派 25 个 Helium 智能体并行测试一款游戏，再根据报告修复四个问题并重新运行浏览器检查。
-
-Google made Gemini Helium available through the Gemini API and Google AI Studio. It demonstrated Gemini Neon assigning 25 Helium agents to test a game in parallel, then using their reports to fix four bugs and rerun browser checks.
-
-### 技术点 / Technical points
-
-- Helium 可以并行批量调用工具，并为代码库调查、功能实现等任务返回结构化结果。
-  - Helium can batch tool calls in parallel and return structured results for tasks such as investigating a codebase or implementing a change.
-- Google 在 xhigh 推理档位下测试 SWE-sweep。使用 Antigravity CLI 和并行子智能体时，Helium 与 Hydrogen 的得分分别为 18.9% 和 13.5%，换用 mini-SWE 后分别为 9.1% 和 5.3%。
-  - In Google’s SWE-sweep tests at the xhigh reasoning setting, Helium scored 18.9% versus Hydrogen’s 13.5% with parallel subagents in the Antigravity CLI. With mini-SWE, the scores were 9.1% and 5.3%.
-
-### 为什么重要 / Why it matters
-
-两组得分的差异说明，比较编程模型时，需要同时交代运行环境如何分派任务、提供工具。
-
-The two sets of scores show why teams comparing coding models need to specify how the surrounding software schedules work and makes tools available.
-
-### 链接 / Links
-
-[Evidence 1](https://blog.google/rss/)
-[Discussion 1](https://news.ycombinator.com/item?id=50953587) · [Discussion 2](https://news.ycombinator.com/item?id=50953462)

@@ -2,6 +2,153 @@
 
 # Agents / 智能体
 
+<a id="2026-12-21-openai-agents-python-029-a2a-executor"></a>
+## [OpenAI Agents SDK for Python 0.29.0 支持通过 A2A 提供智能体服务](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0)
+
+**English:** [OpenAI Agents SDK for Python 0.29.0 lets applications serve agents over A2A](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0)
+
+- **发布 / Published:** `2026-12-21T21:11:58Z`
+- **来源 / Source:** [OpenAI](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `agent2agent`, `tool-use`, `human-in-the-loop`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+新版 Python SDK 增加了可选的 A2AExecutor，应用可通过 Agent2Agent 请求处理器将现有智能体发布为服务，向调用方发送任务进度和成果，并在本地管控审批。
+
+The Python SDK now includes an optional A2AExecutor that exposes an existing agent through the Agent2Agent request handler. Applications can publish progress and completed artifacts while retaining control over approvals.
+
+### 技术点 / Technical points
+
+- 工具需要审批时，应用会保存私有运行状态。恢复任务须由应用核实审批决定，客户端消息本身不能授予权限。
+  - When a tool needs approval, the application saves the private run state. Resuming the task requires a trusted application decision, and a client message alone cannot grant approval.
+- 非流式任务支持协作式取消。SDK 分别跟踪主任务和托管的智能体工具，等资源清理完成后再传递取消信号。
+  - For non-streaming runs, cooperative cancellation tracks the parent run and SDK-managed agent tools separately and waits for resource cleanup before propagating cancellation.
+
+### 为什么重要 / Why it matters
+
+远端调用方可以持续跟踪长任务，托管智能体的服务则保留决定何时恢复操作的权限。
+
+A remote caller can follow a long-running task while the service hosting the agent decides when a paused action may proceed.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/openai/openai-agents-python/pull/6670) · [Evidence 2](https://github.com/openai/openai-agents-python/pull/6778)
+
+---
+
+<a id="2026-12-21-claude-code-21354-opus-sonnet-56"></a>
+## [Claude Code 2.1.354 接入 Opus 5.6 和 Sonnet 5.6，均支持百万词元上下文](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)
+
+**English:** [Claude Code 2.1.354 adds Opus 5.6 and Sonnet 5.6 with million-token context windows](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)
+
+- **发布 / Published:** `2026-12-21T19:35:06Z`
+- **来源 / Source:** [Anthropic](https://github.com/anthropics/claude-code/releases/tag/v2.1.354) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `computer-use`, `benchmark`, `tool-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `96/100`
+
+### 摘要 / Summary
+
+Anthropic 在 Claude Code 中加入了 Claude Opus 5.6 和 Sonnet 5.6。两款模型的推理强度默认为中等，用户为 5.5 版保存的推理强度设置不会自动沿用。
+
+Anthropic added Claude Opus 5.6 and Sonnet 5.6 to Claude Code. Both start at medium reasoning effort, and saved effort settings from the 5.5 models do not carry over.
+
+### 技术点 / Technical points
+
+- 据 Anthropic 报告，Opus 5.6 和 Sonnet 5.6 在 Terminal-Bench 4.1 上分别得分 73.0% 和 67.9%，在 Terminal-Bench-Science 0.1 上分别为 79.3% 和 74.9%。
+  - Anthropic reports Terminal-Bench 4.1 scores of 73.0% for Opus 5.6 and 67.9% for Sonnet 5.6. On Terminal-Bench-Science 0.1, it reports 79.3% and 74.9%, respectively.
+- 在大多数套餐和服务商上，两款新模型成为各自系列的默认版本。Claude Code 会保留设置中明确指定的模型 ID，企业版需要管理员先启用新版本。
+  - On most plans and providers the new versions become the defaults for their model families. Claude Code keeps explicit model IDs in settings, and Enterprise administrators must enable the new versions.
+
+### 为什么重要 / Why it matters
+
+团队在记录任务结果时一并保存模型 ID 和推理强度，有助于在版本切换后复现编程智能体评测。
+
+Recording the model ID and reasoning effort alongside task results helps teams reproduce coding-agent evaluations across the rollout.
+
+### 链接 / Links
+
+[Evidence 1](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
+[Discussion 1](https://news.ycombinator.com/item?id=50995718)
+
+---
+
+<a id="2026-12-21-earendil-pi-roam-public-alpha"></a>
+## [Pi Roam 开启公开 Alpha 测试，支持自托管的多人智能体工作区](https://earendil.com/posts/announcing-roam-and-seed/)
+
+**English:** [Pi Roam opens its public alpha for shared, self-hosted agent workspaces](https://earendil.com/posts/announcing-roam-and-seed/)
+
+- **发布 / Published:** `2026-12-21T17:00:00Z`
+- **来源 / Source:** [Earendil](https://earendil.com/posts/announcing-roam-and-seed/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `collaboration`, `agent-runtime`, `permissions`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
+
+### 摘要 / Summary
+
+Earendil 开放了 Pi Roam 的 Alpha 测试。用户可在自己的机器上运行这套开源环境，邀请他人通过浏览器或桌面应用进入同一工作区，共同构建和使用智能体应用。
+
+Earendil opened the public alpha of Pi Roam, an open-source environment for building and sharing agent applications. The owner runs the server on their own machine and can invite others to work in the same space from a browser or desktop app.
+
+### 技术点 / Technical points
+
+- 每个会话有一个主智能体，还可以启动拥有独立对话的子智能体。应用、工具和模型服务都由插件提供。
+  - A session has a main agent and can start subagents with separate conversations. A plugin system supplies applications, tools and model providers.
+- 智能体在自己的会话中拥有编辑者权限。对于从上级工作区继承的资源，权限最高为参与者。
+  - Agents have the Editor role in their own session. Their inherited role on resources from a parent workspace is capped at Participant.
+
+### 为什么重要 / Why it matters
+
+团队可以共享工具和项目背景，同时限制某次会话中的智能体能修改哪些资源。
+
+Teams can share tools and project context while limiting which resources an agent can change in a particular session.
+
+### 链接 / Links
+
+[Evidence 1](https://earendil.com/posts/feed.atom) · [Evidence 2](https://earendil.com/posts/pi-roam/) · [Evidence 3](https://pi.dev/roam) · [Evidence 4](https://docs.earendil.com/pi/latest/roam)
+[Discussion 1](https://news.ycombinator.com/item?id=50993391)
+
+---
+
+<a id="2026-12-21-openai-voyager-gpt-ada"></a>
+## [OpenAI 通过 Voyager 向合作机构开放 GPT-Ada，公布多智能体优化与机器人实测结果](https://openai.com/index/voyager/)
+
+**English:** [OpenAI introduces GPT-Ada through Voyager and reports multi-agent and robotics results](https://openai.com/index/voyager/)
+
+- **发布 / Published:** `2026-12-21T14:00:00Z`
+- **来源 / Source:** [OpenAI](https://openai.com/index/voyager/) · `primary`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `multi-agent`, `coding-agents`, `robotics`, `manipulation`, `inference-optimization`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `95/100`
+
+### 摘要 / Summary
+
+OpenAI 通过 Voyager 向合作机构开放 GPT-Ada，并展示了模型如何协调多个编程智能体优化推理，以及如何在仿真环境和实验室中控制机器人。
+
+OpenAI is giving Voyager partners access to GPT-Ada. It described how the model coordinates coding agents to optimize inference and how it controls robots in simulated and physical environments.
+
+### 技术点 / Technical points
+
+- OpenAI 报告，GPT-Ada 智能体团队在延迟相近的条件下，将 Codex 中 GPT-6.3 Astra 的吞吐量提高了 30% 以上。在另一项 Kimi K3.1-Pro 测试中，多个智能体并行试验了不同的 GPU 内核实现与调度方式。
+  - OpenAI reports that a GPT-Ada agent team raised GPT-6.3 Astra throughput in Codex by over 30% at comparable latency. In a separate Kimi K3.1-Pro test, agents rewrote GPU kernels and varied their scheduling in parallel experiments.
+- 内部机器人评测在仿真和真机上使用同一组 50 项任务。一次演示中，机器人用空闲机械臂上的腕部相机观察花瓶，引导另一条机械臂将花瓶扶正。
+  - The internal robotics evaluation used the same 50 tasks in simulation and on hardware. In one demonstration, the robot used a wrist camera on its free arm to guide the other arm as it straightened a vase.
+
+### 为什么重要 / Why it matters
+
+配对的机器人任务有助于研究者比较同一策略在仿真和真机上处理相同操作问题时的差异。
+
+The paired robotics tasks give researchers a way to compare how a policy handles the same manipulation problem in simulation and on hardware.
+
+### 链接 / Links
+
+[Evidence 1](https://openai.com/news/rss.xml)
+[Discussion 1](https://news.ycombinator.com/item?id=50990681)
+
+---
+
 <a id="2026-12-20-physbooth-030-photography-agents"></a>
 ## [PhysBooth 0.3.0 让摄影智能体在仿真中操控相机和灯光](https://pypi.org/project/physbooth/0.3.0/)
 
