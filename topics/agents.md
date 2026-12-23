@@ -2,6 +2,42 @@
 
 # Agents / 智能体
 
+<a id="2026-12-22-pydantic-ai-284-tool-withdrawal"></a>
+## [Pydantic AI 2.84.0 在压缩上下文后仍会阻止调用已撤下的工具](https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0)
+
+**English:** [Pydantic AI 2.84.0 keeps withdrawn tools unavailable after context compaction](https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0)
+
+- **发布 / Published:** `2026-12-22T23:46:34Z`
+- **来源 / Source:** [Pydantic AI](https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `context-management`, `agent-runtime`, `open-source`, `reliability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+Pydantic AI 现在会记录任务执行期间哪些工具变得不可用，通知模型并拒绝对这些工具的调用。应用卸载某项能力后，即使对话上下文经过压缩，对应工具也会保持停用。
+
+Pydantic AI now records when a tool becomes unavailable during a run, tells the model and rejects calls to that tool. When an application unloads a capability, its tools stay withdrawn through context compaction.
+
+### 技术点 / Technical points
+
+- tools_removed 字段记录撤下的工具。新任务中，即使应用仍保留某个工具的定义，只要在请求模型前将它过滤掉，模型就无法调用它。
+  - The tools_removed field lists withdrawn tools. In new runs, a tool filtered out before a model request cannot be called even if the application still defines it.
+- 开发者也可以指定压缩时要保留哪些状态。例如，任务跟踪工具可以按看板 ID 分别保留最新快照。
+  - A capability can also specify which state to keep during compaction. For example, a task tracker can retain the most recent snapshot for each board ID.
+
+### 为什么重要 / Why it matters
+
+应用可以在长任务执行期间调整智能体能执行的操作，同时保留最新的任务状态。
+
+Long-running agents can retain current task state while the application changes which actions are available to them.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/pydantic/pydantic-ai/pull/16804) · [Evidence 2](https://github.com/pydantic/pydantic-ai/pull/18146)
+
+---
+
 <a id="2026-12-21-openai-agents-python-029-a2a-executor"></a>
 ## [OpenAI Agents SDK for Python 0.29.0 支持通过 A2A 提供智能体服务](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0)
 
@@ -75,6 +111,78 @@ Recording the model ID and reasoning effort alongside task results helps teams r
 
 ---
 
+<a id="2026-12-21-sharpa-dexwla-dexterous-control"></a>
+## [Sharpa 报告 DexWLA 在十项真机操作任务上的零样本成功率为 65%](https://arxiv.org/abs/2612.35449)
+
+**English:** [Sharpa reports 65% zero-shot success for DexWLA across ten physical manipulation tasks](https://arxiv.org/abs/2612.35449)
+
+- **发布 / Published:** `2026-12-21T18:44:21Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.35449) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `tactile-sensing`, `vision-language-models`, `closed-loop-control`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+Sharpa 让视觉语言模型理解指令，由 DexWLA 控制灵巧手。系统中的评估模块检查操作进度，物体偏离位置时可要求灵巧手先执行纠正动作。
+
+Sharpa pairs a vision-language model that interprets instructions with DexWLA, which controls a dexterous hand. A critic checks progress and can request a corrective move when an object slips out of place.
+
+### 技术点 / Technical points
+
+- 在 Sharpa North 真机上，DexWLA 的推理频率为 25 Hz。训练数据包括约 3.2 万小时的第一视角视频和 2,400 小时结合视觉与触觉的示范。
+  - On the Sharpa North robot, DexWLA ran inference at 25 Hz. Training data included about 32,000 hours of first-person video and 2,400 hours of demonstrations combining vision and touch.
+- 在另一项仿真滑块拼图实验中，研究者在第二步后挪动一块拼图。126 组配对试验中，系统的完成率为 92.1%，Code as Policy 基线为 55.6%。
+  - In a separate simulated sliding puzzle, researchers displaced a tile after the second move. Across 126 paired trials, the system solved 92.1% of puzzles, compared with 55.6% for the Code as Policy baseline.
+
+### 为什么重要 / Why it matters
+
+拼图实验单独检验了一项实用能力，即机器人能否先纠正物体错位，再接着完成后续步骤。
+
+The puzzle tests whether a robot can correct a misplaced object before continuing a longer sequence.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.35449v1)
+
+---
+
+<a id="2026-12-21-beyonddrc-analog-layout-stress-tests"></a>
+## [BeyondDRC 用五项物理应力测试对比智能体与专家的模拟电路版图](https://arxiv.org/abs/2612.35410)
+
+**English:** [BeyondDRC compares agent and expert chip layouts under five physical stress tests](https://arxiv.org/abs/2612.35410)
+
+- **发布 / Published:** `2026-12-21T18:23:37Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.35410) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `engineering-agents`, `tool-use`, `reliability`, `chip-design`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+BeyondDRC 让九个智能体为 30 种 SKY130A 模拟电路设计版图。作者报告，在通过基础验证的 146 份智能体版图中，94.5% 在至少一项额外应力测试中落后于同一电路的专家版图。
+
+BeyondDRC evaluates nine agents on 30 SKY130A analog circuits. The authors report that of 146 agent layouts that passed basic verification, 94.5% trailed the human reference for the same circuit on at least one additional stress test.
+
+### 技术点 / Technical points
+
+- 第一阶段检查设计规则、电路连接和仿真电气性能。智能体和人类设计者事先都看不到第二阶段的五项测试。
+  - The first stage checks design rules, circuit connectivity and simulated electrical performance. The five subsequent tests were hidden from agents and human designers alike.
+- 去掉过孔冗余测试后，仍有 45.9% 的合格版图在至少一项测试中落后于专家。余下四项测试包括电迁移和衬底耦合。
+  - Even after excluding via redundancy, 45.9% of the verified layouts still trailed experts on at least one of the other four tests, which include electromigration and substrate coupling.
+
+### 为什么重要 / Why it matters
+
+基准让研究人员在流片前就能发现常规版图验证可能遗漏的可靠性差距。
+
+The benchmark reveals reliability differences that a pass on routine layout checks can hide before a chip is fabricated.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.35410v1) · [Evidence 2](https://github.com/LiixTT/BeyondDRC)
+
+---
+
 <a id="2026-12-21-earendil-pi-roam-public-alpha"></a>
 ## [Pi Roam 开启公开 Alpha 测试，支持自托管的多人智能体工作区](https://earendil.com/posts/announcing-roam-and-seed/)
 
@@ -112,6 +220,42 @@ Teams can share tools and project context while limiting which resources an agen
 
 ---
 
+<a id="2026-12-21-datum-scripted-robot-demonstrations"></a>
+## [Datum 用仿真脚本训练 4B 机器人智能体，LIBERO 成功率达 74.3%](https://arxiv.org/abs/2612.35146)
+
+**English:** [Datum trains a 4B robot agent with scripted demonstrations and reaches 74.3% on LIBERO](https://arxiv.org/abs/2612.35146)
+
+- **发布 / Published:** `2026-12-21T16:30:59Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.35146) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `robot-use`, `vision-language-models`, `supervised-fine-tuning`, `sim-to-real`, `reinforcement-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+Datum 利用仿真器状态生成训练样例，把每一步的动作理由与机器人的文本指令配对。团队用这些样例微调 Qwen3.5-4B，无需人工示范或更大的教师模型。
+
+Datum uses simulator state to generate examples that pair a reason for each move with a text command for the robot. The team fine-tuned Qwen3.5-4B on these examples without human demonstrations or a larger teacher model.
+
+### 技术点 / Technical points
+
+- 作者报告，监督微调后 Datum 在 LIBERO 上的成功率为 74.3%，PEAR-27B 为 74.4%。再用在线强化学习更新 40 次后，Datum 的成功率达到 80.6%。
+  - The authors report 74.3% success on LIBERO after supervised fine-tuning, compared with 74.4% for PEAR-27B. Another 40 updates with online reinforcement learning raised Datum’s score to 80.6%.
+- 仅在模拟的 Franka 机械臂上完成监督微调后，模型直接控制另一种实体机械臂，在 20 次试验中有 15 次把指定物体放入篮子。
+  - After training on a simulated Franka, the supervised model placed a named object in a basket in 15 of 20 trials on a different physical arm without further training.
+
+### 为什么重要 / Why it matters
+
+当初始尝试很少成功、奖励信号不足时，脚本生成的示范可以先让小模型学会基本操作。
+
+Scripted examples give a small model a starting set of skills when successful attempts are too rare to learn from rewards alone.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.35146v1)
+
+---
+
 <a id="2026-12-21-openai-voyager-gpt-ada"></a>
 ## [OpenAI 通过 Voyager 向合作机构开放 GPT-Ada，公布多智能体优化与机器人实测结果](https://openai.com/index/voyager/)
 
@@ -146,6 +290,78 @@ The paired robotics tasks give researchers a way to compare how a policy handles
 
 [Evidence 1](https://openai.com/news/rss.xml)
 [Discussion 1](https://news.ycombinator.com/item?id=50990681)
+
+---
+
+<a id="2026-12-21-deepmind-agent-action-oversight"></a>
+## [Google DeepMind 公布智能体操作执行前安全审查的初步结果](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)
+
+**English:** [Google DeepMind reports early results from reviewing agent actions before execution](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)
+
+- **发布 / Published:** `2026-12-21T14:00:00Z`
+- **来源 / Source:** [Google DeepMind](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `safety`, `prompt-injection`, `monitoring`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+Google DeepMind 介绍了一种在操作执行前进行检查的监督智能体。它用程序规则处理大多数决策，只在特定判断中调用模型，并在同一会话的多步操作中追踪文件和数据的来源。
+
+Google DeepMind described an oversight agent that checks proposed actions before they run. Most decisions use rules in code, with a model called in for specific judgments. The system tracks where files and data come from across steps in a session.
+
+### 技术点 / Technical points
+
+- 据 DeepMind 披露，Gray Swan AI 在采用 Gemini 3.8 Flash 的智能体上测试发现，在原有防护上增加监督后，成功的提示注入攻击数量降至原来的约三分之一。
+  - According to DeepMind, Gray Swan AI tests on a Gemini 3.8 Flash agent found that adding oversight to existing safeguards reduced successful prompt injections to roughly one-third of the previous level.
+- 另一项指标来自 Google 内部实际工作流程，其中近 99% 的操作无需中断即可执行。
+  - In a separate deployment measure, nearly 99% of actions in live internal Google workflows proceeded without interruption.
+
+### 为什么重要 / Why it matters
+
+分别报告攻击结果和操作中断情况，便于团队同时评估防护效果和日常工作受到的影响。
+
+Reporting attack outcomes and interruptions separately helps teams judge both the protection a review adds and how often it slows routine work.
+
+### 链接 / Links
+
+[Evidence 1](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/)
+
+---
+
+<a id="2026-12-21-smat-self-managing-agent-teams"></a>
+## [SMAT 在五项 ProgramBench 难题上超过由 32 个智能体组成的固定团队](https://arxiv.org/abs/2612.34628)
+
+**English:** [SMAT outperforms fixed teams of 32 agents on five difficult ProgramBench tasks](https://arxiv.org/abs/2612.34628)
+
+- **发布 / Published:** `2026-12-21T12:11:29Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.34628) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `coding-agents`, `coordination`, `shared-memory`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `91/100`
+
+### 摘要 / Summary
+
+在 SMAT 中，每个智能体都能招募同伴、暂停或恢复工作，并更新共享上下文。作者选取 ProgramBench 中最难的五项程序重建任务，报告该方法以更低的成本取得了更高的测试通过率。
+
+Self-Managing Agent Teams (SMAT) lets any agent recruit teammates, pause or resume work and update shared context. On the five hardest program reconstruction tasks selected from ProgramBench, the authors report a higher test pass rate at lower cost than fixed teams.
+
+### 技术点 / Technical points
+
+- 每项任务限时三小时，SMAT 平均有 16.5 个成员在工作。与固定使用 32 个智能体的 Agensh 相比，平均通过率高出 8.91 个百分点，总成本低 43.2%。
+  - Over three hours per task, SMAT averaged 16.5 active members. Its mean pass rate was 8.91 percentage points higher than that of 32-agent Agensh teams, and total cost was 43.2% lower.
+- 研究者将 16 次独立运行通过的测试合并去重，并用总成本设定预算。在五个程序中，有四个程序的 SMAT 方案在预算内通过了比这个基线更多的测试。
+  - Under the budget for 16 independent runs, a single SMAT solution passed more tests on four of five programs than all 16 runs combined, counting each test only once.
+
+### 为什么重要 / Why it matters
+
+这项实验检验了当可并行处理的工作量发生变化时，智能体能否将各自的局部成果整合成一个可运行的程序。
+
+The experiment measures whether agents can integrate partial solutions into one working program as the amount of parallel work changes.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.34628v1)
 
 ---
 

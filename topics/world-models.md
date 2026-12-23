@@ -2,6 +2,42 @@
 
 # World models / 世界模型
 
+<a id="2026-12-22-flowrdm-cosmos3-physics-iq-videos"></a>
+## [EPFL VITA 公开 1,584 段 Physics-IQ Verified 视频，对比 FlowRDM 的两种采样方式](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified)
+
+**English:** [EPFL VITA shares 1,584 Physics-IQ Verified videos comparing two sampling methods for FlowRDM](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified)
+
+- **发布 / Published:** `2026-12-22T14:17:44Z`
+- **来源 / Source:** [EPFL VITA Lab](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `physical-reasoning`, `video-prediction`, `benchmark`, `dataset`, `sampling`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+EPFL VITA 用 FlowRDM 对 Cosmos3-Super 进行后训练，公开了该模型预测后续运动的八轮视频。单次采样和八选一各占四轮，每轮包含 198 段时长五秒的视频。
+
+EPFL VITA published eight runs of video predictions from Cosmos3-Super after post-training with FlowRDM. Four runs used one sample per prompt and four selected one of eight candidates. Each run contains 198 five-second clips.
+
+### 技术点 / Technical points
+
+- 团队自报的 Physics-IQ Verified 平均分分别为 64.16% 和 67.36%，四轮间的样本标准差分别为 0.48 和 0.52 个百分点。
+  - The team reports average Physics-IQ Verified scores of 64.16% for single samples and 67.36% for selected samples. The sample standard deviations across runs were 0.48 and 0.52 percentage points, respectively.
+- 筛选器按四项运动指标将每个候选与其余七个逐一比较，再合并排名。筛选过程不使用真实参考视频。
+  - The selector compares each candidate with the other seven on four motion metrics and combines the rankings. It has no access to the reference video.
+
+### 为什么重要 / Why it matters
+
+研究者可以用这两组视频对照分析，同一模型增加采样次数并筛选结果后，预测的运动和评测得分会发生哪些变化。
+
+The two sets let researchers compare predicted motion and scores when the same model gets more attempts per scene and a selector chooses the output.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified/commit/4697e4df68b131f05798ea6bba4b57bbe34c601d) · [Evidence 2](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified/raw/main/cosmos3-super-flowrdm-v2v-bpp-bon1/submission.yaml) · [Evidence 3](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified/raw/main/cosmos3-super-flowrdm-v2v-bpp-bon8/submission.yaml)
+
+---
+
 <a id="2026-12-21-phyground-verified-physics-ratings"></a>
 ## [PhyGround-Verified 修正 16 条提示，公开 2,452 段视频及人工评分](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified)
 
@@ -143,6 +179,78 @@ The results distinguish more accurate motion prediction from better task perform
 ### 链接 / Links
 
 [Evidence 1](https://github.com/Appendix41/as2-supermimic/tree/main/as2-world-model) · [Evidence 2](https://huggingface.co/Appendix41/AS2-World-Model) · [Evidence 3](https://huggingface.co/datasets/Appendix41/AS2-Motion-53)
+
+---
+
+<a id="2026-12-21-reworldmodel-backward-subgoals"></a>
+## [ReWorldModel 从终点反推中间目标，改进长程规划](https://arxiv.org/abs/2612.34388)
+
+**English:** [ReWorldModel works backward from a distant goal to find intermediate targets](https://arxiv.org/abs/2612.34388)
+
+- **发布 / Published:** `2026-12-21T09:36:14Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.34388) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `latent-dynamics`, `planning`, `long-horizon`, `prediction`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+ReWorldModel 在潜在空间中同时学习预测下一状态和上一状态。规划器从终点反推可能经过的中间状态，再用正向预测检查能否从这些状态沿原路回到终点。
+
+ReWorldModel learns to predict both the next and the previous state in a latent space. Its planner starts at the goal, works backward to propose intermediate targets and checks whether forward actions can retrace the path.
+
+### 技术点 / Technical points
+
+- 在使用同一双向模型、预测次数相近的条件下，作者报告该方法在 PushT 和 Two-Room 远距离任务上的成功率分别为 68.0% 和 82.7%，表现最好的正向搜索分别为 51.3% 和 59.8%。
+  - With comparable prediction budgets and the same bidirectional model, the authors report 68.0% success on distant PushT goals and 82.7% on Two-Room. The best forward searches reached 51.3% and 59.8%, respectively.
+- Cube 上的差距较小，两者分别为 56.2% 和 54.8%。在九宫格迷宫里，距离达到四个房间或更远时，所有规划器都很难抵达目标。
+  - The gain was smaller on Cube, at 56.2% versus 54.8%. In a nine-room maze, all planners struggled with goals four or more rooms away.
+
+### 为什么重要 / Why it matters
+
+在预测次数相近时，这组对照能看出哪些任务适合先设置中间目标，哪些任务延长正向搜索就能取得相近效果。
+
+The comparison isolates when choosing intermediate targets helps more than spending the same prediction budget on longer forward searches.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.34388v1)
+
+---
+
+<a id="2026-12-21-rehearsal-saros-robot-policy-training"></a>
+## [Rehearsal 用 Saros 世界模型模拟多种动作，训练机器人操作策略](https://arxiv.org/abs/2612.34257)
+
+**English:** [Rehearsal trains robot policies by testing alternative actions in the Saros world model](https://arxiv.org/abs/2612.34257)
+
+- **发布 / Published:** `2026-12-21T08:12:24Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.34257) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `vla`, `world-model`, `reinforcement-learning`, `offline-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+在 Rehearsal 框架中，RIMPO 从机器人操作记录中选出关键决策点，在世界模型里尝试多种短动作序列。作者报告，在 200 项真机操作任务上，后训练使平均成功率从 62.3% 提高到 87.4%。
+
+In the Rehearsal framework, RIMPO branches off from key moments in recorded robot trajectories and simulates short sequences of actions. The authors report that post-training lifted average success from 62.3% to 87.4% across 200 real-world manipulation tasks.
+
+### 技术点 / Technical points
+
+- 团队用 5,000 小时的机器人操作数据继续预训练 Saros。RIMPO 按每项任务的评分标准，评估模拟动作能让任务推进多少、执行质量如何。
+  - The team continued pretraining Saros on 5,000 hours of robot experience. RIMPO scores the resulting predictions against task-specific criteria for progress and execution quality.
+- 最大规模的策略实验使用了三种机器人平台的 2,000 小时数据。团队在后训练前后以相同条件对每项任务各测试十次。
+  - The largest policy experiment used 2,000 hours of data from three robot platforms. The team ran ten trials per task before and after post-training under matched conditions.
+
+### 为什么重要 / Why it matters
+
+机器人可以从同一决策点反复练习，学习采集数据时没有尝试过的动作。
+
+A recorded decision can supply several practice attempts, letting a robot learn from alternatives it never tried during data collection.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.34257v1)
 
 ---
 

@@ -2,6 +2,115 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-22-pydantic-ai-284-tool-withdrawal"></a>
+## [Pydantic AI 2.84.0 在压缩上下文后仍会阻止调用已撤下的工具](https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0)
+
+**English:** [Pydantic AI 2.84.0 keeps withdrawn tools unavailable after context compaction](https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0)
+
+- **发布 / Published:** `2026-12-22T23:46:34Z`
+- **来源 / Source:** [Pydantic AI](https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `context-management`, `agent-runtime`, `open-source`, `reliability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+Pydantic AI 现在会记录任务执行期间哪些工具变得不可用，通知模型并拒绝对这些工具的调用。应用卸载某项能力后，即使对话上下文经过压缩，对应工具也会保持停用。
+
+Pydantic AI now records when a tool becomes unavailable during a run, tells the model and rejects calls to that tool. When an application unloads a capability, its tools stay withdrawn through context compaction.
+
+### 技术点 / Technical points
+
+- tools_removed 字段记录撤下的工具。新任务中，即使应用仍保留某个工具的定义，只要在请求模型前将它过滤掉，模型就无法调用它。
+  - The tools_removed field lists withdrawn tools. In new runs, a tool filtered out before a model request cannot be called even if the application still defines it.
+- 开发者也可以指定压缩时要保留哪些状态。例如，任务跟踪工具可以按看板 ID 分别保留最新快照。
+  - A capability can also specify which state to keep during compaction. For example, a task tracker can retain the most recent snapshot for each board ID.
+
+### 为什么重要 / Why it matters
+
+应用可以在长任务执行期间调整智能体能执行的操作，同时保留最新的任务状态。
+
+Long-running agents can retain current task state while the application changes which actions are available to them.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/pydantic/pydantic-ai/pull/16804) · [Evidence 2](https://github.com/pydantic/pydantic-ai/pull/18146)
+
+---
+
+<a id="2026-12-22-figure-the-loop-fleet-reinforcement-learning"></a>
+## [Figure 展示 The Loop 实验室，400 台人形机器人共享操作经验](https://www.youtube.com/watch?v=LBAOxETOE70)
+
+**English:** [Figure shows 400 humanoids sharing experience at The Loop robotics lab](https://www.youtube.com/watch?v=LBAOxETOE70)
+
+- **发布 / Published:** `2026-12-22T16:04:17Z`
+- **来源 / Source:** [Figure](https://www.youtube.com/watch?v=LBAOxETOE70) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `humanoid`, `reinforcement-learning`, `manipulation`, `fleet-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
+
+### 摘要 / Summary
+
+Figure 发布了真机强化学习实验室 The Loop 的演示视频。据该公司介绍，400 台人形机器人在这里练习洗碗和将餐具放入洗碗机，每五分钟集中上传一次成功和失败的操作记录。
+
+Figure released a video of The Loop, a facility for reinforcement learning on physical robots. The company says 400 humanoids practice washing dishes and loading dishwashers, pooling data from successful and failed attempts every five minutes.
+
+### 技术点 / Technical points
+
+- Figure 用汇总的操作记录微调模型，再通过无线网络向机器人下发更新后的策略。
+  - Figure uses the pooled experience to fine-tune its models and sends updated policies back to the robots wirelessly.
+- 研究人员可以将机器人分组，在相近的物理条件下对比学习算法，或调整特定行为的奖励。
+  - Teams can split the robots into groups to compare learning algorithms or change the rewards for particular behaviors under similar physical conditions.
+
+### 为什么重要 / Why it matters
+
+这套设施便于开展大规模真机对照实验。学到的策略能否适应布局各异的家庭厨房，仍需验证。
+
+The setup allows controlled comparisons on physical hardware. How well the policies transfer to different home kitchens remains an open question.
+
+### 链接 / Links
+
+[Evidence 1](https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale)
+[Discussion 1](https://www.reddit.com/r/singularity/comments/1yr4aic/introducing_the_loop_realworld_reinforcement/)
+
+---
+
+<a id="2026-12-22-flowrdm-cosmos3-physics-iq-videos"></a>
+## [EPFL VITA 公开 1,584 段 Physics-IQ Verified 视频，对比 FlowRDM 的两种采样方式](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified)
+
+**English:** [EPFL VITA shares 1,584 Physics-IQ Verified videos comparing two sampling methods for FlowRDM](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified)
+
+- **发布 / Published:** `2026-12-22T14:17:44Z`
+- **来源 / Source:** [EPFL VITA Lab](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified) · `primary`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `physical-reasoning`, `video-prediction`, `benchmark`, `dataset`, `sampling`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
+
+### 摘要 / Summary
+
+EPFL VITA 用 FlowRDM 对 Cosmos3-Super 进行后训练，公开了该模型预测后续运动的八轮视频。单次采样和八选一各占四轮，每轮包含 198 段时长五秒的视频。
+
+EPFL VITA published eight runs of video predictions from Cosmos3-Super after post-training with FlowRDM. Four runs used one sample per prompt and four selected one of eight candidates. Each run contains 198 five-second clips.
+
+### 技术点 / Technical points
+
+- 团队自报的 Physics-IQ Verified 平均分分别为 64.16% 和 67.36%，四轮间的样本标准差分别为 0.48 和 0.52 个百分点。
+  - The team reports average Physics-IQ Verified scores of 64.16% for single samples and 67.36% for selected samples. The sample standard deviations across runs were 0.48 and 0.52 percentage points, respectively.
+- 筛选器按四项运动指标将每个候选与其余七个逐一比较，再合并排名。筛选过程不使用真实参考视频。
+  - The selector compares each candidate with the other seven on four motion metrics and combines the rankings. It has no access to the reference video.
+
+### 为什么重要 / Why it matters
+
+研究者可以用这两组视频对照分析，同一模型增加采样次数并筛选结果后，预测的运动和评测得分会发生哪些变化。
+
+The two sets let researchers compare predicted motion and scores when the same model gets more attempts per scene and a selector chooses the output.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified/commit/4697e4df68b131f05798ea6bba4b57bbe34c601d) · [Evidence 2](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified/raw/main/cosmos3-super-flowrdm-v2v-bpp-bon1/submission.yaml) · [Evidence 3](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified/raw/main/cosmos3-super-flowrdm-v2v-bpp-bon8/submission.yaml)
+
+---
+
 <a id="2026-12-21-openai-agents-python-029-a2a-executor"></a>
 ## [OpenAI Agents SDK for Python 0.29.0 支持通过 A2A 提供智能体服务](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0)
 
@@ -111,6 +220,78 @@ Recording the model ID and reasoning effort alongside task results helps teams r
 
 ---
 
+<a id="2026-12-21-sharpa-dexwla-dexterous-control"></a>
+## [Sharpa 报告 DexWLA 在十项真机操作任务上的零样本成功率为 65%](https://arxiv.org/abs/2612.35449)
+
+**English:** [Sharpa reports 65% zero-shot success for DexWLA across ten physical manipulation tasks](https://arxiv.org/abs/2612.35449)
+
+- **发布 / Published:** `2026-12-21T18:44:21Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.35449) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `tactile-sensing`, `vision-language-models`, `closed-loop-control`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+Sharpa 让视觉语言模型理解指令，由 DexWLA 控制灵巧手。系统中的评估模块检查操作进度，物体偏离位置时可要求灵巧手先执行纠正动作。
+
+Sharpa pairs a vision-language model that interprets instructions with DexWLA, which controls a dexterous hand. A critic checks progress and can request a corrective move when an object slips out of place.
+
+### 技术点 / Technical points
+
+- 在 Sharpa North 真机上，DexWLA 的推理频率为 25 Hz。训练数据包括约 3.2 万小时的第一视角视频和 2,400 小时结合视觉与触觉的示范。
+  - On the Sharpa North robot, DexWLA ran inference at 25 Hz. Training data included about 32,000 hours of first-person video and 2,400 hours of demonstrations combining vision and touch.
+- 在另一项仿真滑块拼图实验中，研究者在第二步后挪动一块拼图。126 组配对试验中，系统的完成率为 92.1%，Code as Policy 基线为 55.6%。
+  - In a separate simulated sliding puzzle, researchers displaced a tile after the second move. Across 126 paired trials, the system solved 92.1% of puzzles, compared with 55.6% for the Code as Policy baseline.
+
+### 为什么重要 / Why it matters
+
+拼图实验单独检验了一项实用能力，即机器人能否先纠正物体错位，再接着完成后续步骤。
+
+The puzzle tests whether a robot can correct a misplaced object before continuing a longer sequence.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.35449v1)
+
+---
+
+<a id="2026-12-21-beyonddrc-analog-layout-stress-tests"></a>
+## [BeyondDRC 用五项物理应力测试对比智能体与专家的模拟电路版图](https://arxiv.org/abs/2612.35410)
+
+**English:** [BeyondDRC compares agent and expert chip layouts under five physical stress tests](https://arxiv.org/abs/2612.35410)
+
+- **发布 / Published:** `2026-12-21T18:23:37Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.35410) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `engineering-agents`, `tool-use`, `reliability`, `chip-design`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+BeyondDRC 让九个智能体为 30 种 SKY130A 模拟电路设计版图。作者报告，在通过基础验证的 146 份智能体版图中，94.5% 在至少一项额外应力测试中落后于同一电路的专家版图。
+
+BeyondDRC evaluates nine agents on 30 SKY130A analog circuits. The authors report that of 146 agent layouts that passed basic verification, 94.5% trailed the human reference for the same circuit on at least one additional stress test.
+
+### 技术点 / Technical points
+
+- 第一阶段检查设计规则、电路连接和仿真电气性能。智能体和人类设计者事先都看不到第二阶段的五项测试。
+  - The first stage checks design rules, circuit connectivity and simulated electrical performance. The five subsequent tests were hidden from agents and human designers alike.
+- 去掉过孔冗余测试后，仍有 45.9% 的合格版图在至少一项测试中落后于专家。余下四项测试包括电迁移和衬底耦合。
+  - Even after excluding via redundancy, 45.9% of the verified layouts still trailed experts on at least one of the other four tests, which include electromigration and substrate coupling.
+
+### 为什么重要 / Why it matters
+
+基准让研究人员在流片前就能发现常规版图验证可能遗漏的可靠性差距。
+
+The benchmark reveals reliability differences that a pass on routine layout checks can hide before a chip is fabricated.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.35410v1) · [Evidence 2](https://github.com/LiixTT/BeyondDRC)
+
+---
+
 <a id="2026-12-21-earendil-pi-roam-public-alpha"></a>
 ## [Pi Roam 开启公开 Alpha 测试，支持自托管的多人智能体工作区](https://earendil.com/posts/announcing-roam-and-seed/)
 
@@ -148,6 +329,42 @@ Teams can share tools and project context while limiting which resources an agen
 
 ---
 
+<a id="2026-12-21-datum-scripted-robot-demonstrations"></a>
+## [Datum 用仿真脚本训练 4B 机器人智能体，LIBERO 成功率达 74.3%](https://arxiv.org/abs/2612.35146)
+
+**English:** [Datum trains a 4B robot agent with scripted demonstrations and reaches 74.3% on LIBERO](https://arxiv.org/abs/2612.35146)
+
+- **发布 / Published:** `2026-12-21T16:30:59Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.35146) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `robot-use`, `vision-language-models`, `supervised-fine-tuning`, `sim-to-real`, `reinforcement-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+Datum 利用仿真器状态生成训练样例，把每一步的动作理由与机器人的文本指令配对。团队用这些样例微调 Qwen3.5-4B，无需人工示范或更大的教师模型。
+
+Datum uses simulator state to generate examples that pair a reason for each move with a text command for the robot. The team fine-tuned Qwen3.5-4B on these examples without human demonstrations or a larger teacher model.
+
+### 技术点 / Technical points
+
+- 作者报告，监督微调后 Datum 在 LIBERO 上的成功率为 74.3%，PEAR-27B 为 74.4%。再用在线强化学习更新 40 次后，Datum 的成功率达到 80.6%。
+  - The authors report 74.3% success on LIBERO after supervised fine-tuning, compared with 74.4% for PEAR-27B. Another 40 updates with online reinforcement learning raised Datum’s score to 80.6%.
+- 仅在模拟的 Franka 机械臂上完成监督微调后，模型直接控制另一种实体机械臂，在 20 次试验中有 15 次把指定物体放入篮子。
+  - After training on a simulated Franka, the supervised model placed a named object in a basket in 15 of 20 trials on a different physical arm without further training.
+
+### 为什么重要 / Why it matters
+
+当初始尝试很少成功、奖励信号不足时，脚本生成的示范可以先让小模型学会基本操作。
+
+Scripted examples give a small model a starting set of skills when successful attempts are too rare to learn from rewards alone.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.35146v1)
+
+---
+
 <a id="2026-12-21-openai-voyager-gpt-ada"></a>
 ## [OpenAI 通过 Voyager 向合作机构开放 GPT-Ada，公布多智能体优化与机器人实测结果](https://openai.com/index/voyager/)
 
@@ -182,6 +399,42 @@ The paired robotics tasks give researchers a way to compare how a policy handles
 
 [Evidence 1](https://openai.com/news/rss.xml)
 [Discussion 1](https://news.ycombinator.com/item?id=50990681)
+
+---
+
+<a id="2026-12-21-deepmind-agent-action-oversight"></a>
+## [Google DeepMind 公布智能体操作执行前安全审查的初步结果](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)
+
+**English:** [Google DeepMind reports early results from reviewing agent actions before execution](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)
+
+- **发布 / Published:** `2026-12-21T14:00:00Z`
+- **来源 / Source:** [Google DeepMind](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `tool-use`, `safety`, `prompt-injection`, `monitoring`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+Google DeepMind 介绍了一种在操作执行前进行检查的监督智能体。它用程序规则处理大多数决策，只在特定判断中调用模型，并在同一会话的多步操作中追踪文件和数据的来源。
+
+Google DeepMind described an oversight agent that checks proposed actions before they run. Most decisions use rules in code, with a model called in for specific judgments. The system tracks where files and data come from across steps in a session.
+
+### 技术点 / Technical points
+
+- 据 DeepMind 披露，Gray Swan AI 在采用 Gemini 3.8 Flash 的智能体上测试发现，在原有防护上增加监督后，成功的提示注入攻击数量降至原来的约三分之一。
+  - According to DeepMind, Gray Swan AI tests on a Gemini 3.8 Flash agent found that adding oversight to existing safeguards reduced successful prompt injections to roughly one-third of the previous level.
+- 另一项指标来自 Google 内部实际工作流程，其中近 99% 的操作无需中断即可执行。
+  - In a separate deployment measure, nearly 99% of actions in live internal Google workflows proceeded without interruption.
+
+### 为什么重要 / Why it matters
+
+分别报告攻击结果和操作中断情况，便于团队同时评估防护效果和日常工作受到的影响。
+
+Reporting attack outcomes and interruptions separately helps teams judge both the protection a review adds and how often it slows routine work.
+
+### 链接 / Links
+
+[Evidence 1](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/)
 
 ---
 
@@ -257,6 +510,42 @@ Teams can compare how much memory they save at startup with how often each preci
 
 ---
 
+<a id="2026-12-21-smat-self-managing-agent-teams"></a>
+## [SMAT 在五项 ProgramBench 难题上超过由 32 个智能体组成的固定团队](https://arxiv.org/abs/2612.34628)
+
+**English:** [SMAT outperforms fixed teams of 32 agents on five difficult ProgramBench tasks](https://arxiv.org/abs/2612.34628)
+
+- **发布 / Published:** `2026-12-21T12:11:29Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.34628) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multi-agent`, `coding-agents`, `coordination`, `shared-memory`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `91/100`
+
+### 摘要 / Summary
+
+在 SMAT 中，每个智能体都能招募同伴、暂停或恢复工作，并更新共享上下文。作者选取 ProgramBench 中最难的五项程序重建任务，报告该方法以更低的成本取得了更高的测试通过率。
+
+Self-Managing Agent Teams (SMAT) lets any agent recruit teammates, pause or resume work and update shared context. On the five hardest program reconstruction tasks selected from ProgramBench, the authors report a higher test pass rate at lower cost than fixed teams.
+
+### 技术点 / Technical points
+
+- 每项任务限时三小时，SMAT 平均有 16.5 个成员在工作。与固定使用 32 个智能体的 Agensh 相比，平均通过率高出 8.91 个百分点，总成本低 43.2%。
+  - Over three hours per task, SMAT averaged 16.5 active members. Its mean pass rate was 8.91 percentage points higher than that of 32-agent Agensh teams, and total cost was 43.2% lower.
+- 研究者将 16 次独立运行通过的测试合并去重，并用总成本设定预算。在五个程序中，有四个程序的 SMAT 方案在预算内通过了比这个基线更多的测试。
+  - Under the budget for 16 independent runs, a single SMAT solution passed more tests on four of five programs than all 16 runs combined, counting each test only once.
+
+### 为什么重要 / Why it matters
+
+这项实验检验了当可并行处理的工作量发生变化时，智能体能否将各自的局部成果整合成一个可运行的程序。
+
+The experiment measures whether agents can integrate partial solutions into one working program as the amount of parallel work changes.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.34628v1)
+
+---
+
 <a id="2026-12-21-as2-supermimic-flight-dynamics"></a>
 ## [AS2-SuperMimic 开源四足机器人世界模型，校正起跳、腾空和落地预测](https://github.com/Appendix41/as2-supermimic/commit/5e8162936c387ec30a3bcd6b864efd5f6b4a0643)
 
@@ -290,6 +579,78 @@ The results distinguish more accurate motion prediction from better task perform
 ### 链接 / Links
 
 [Evidence 1](https://github.com/Appendix41/as2-supermimic/tree/main/as2-world-model) · [Evidence 2](https://huggingface.co/Appendix41/AS2-World-Model) · [Evidence 3](https://huggingface.co/datasets/Appendix41/AS2-Motion-53)
+
+---
+
+<a id="2026-12-21-reworldmodel-backward-subgoals"></a>
+## [ReWorldModel 从终点反推中间目标，改进长程规划](https://arxiv.org/abs/2612.34388)
+
+**English:** [ReWorldModel works backward from a distant goal to find intermediate targets](https://arxiv.org/abs/2612.34388)
+
+- **发布 / Published:** `2026-12-21T09:36:14Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.34388) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `latent-dynamics`, `planning`, `long-horizon`, `prediction`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+ReWorldModel 在潜在空间中同时学习预测下一状态和上一状态。规划器从终点反推可能经过的中间状态，再用正向预测检查能否从这些状态沿原路回到终点。
+
+ReWorldModel learns to predict both the next and the previous state in a latent space. Its planner starts at the goal, works backward to propose intermediate targets and checks whether forward actions can retrace the path.
+
+### 技术点 / Technical points
+
+- 在使用同一双向模型、预测次数相近的条件下，作者报告该方法在 PushT 和 Two-Room 远距离任务上的成功率分别为 68.0% 和 82.7%，表现最好的正向搜索分别为 51.3% 和 59.8%。
+  - With comparable prediction budgets and the same bidirectional model, the authors report 68.0% success on distant PushT goals and 82.7% on Two-Room. The best forward searches reached 51.3% and 59.8%, respectively.
+- Cube 上的差距较小，两者分别为 56.2% 和 54.8%。在九宫格迷宫里，距离达到四个房间或更远时，所有规划器都很难抵达目标。
+  - The gain was smaller on Cube, at 56.2% versus 54.8%. In a nine-room maze, all planners struggled with goals four or more rooms away.
+
+### 为什么重要 / Why it matters
+
+在预测次数相近时，这组对照能看出哪些任务适合先设置中间目标，哪些任务延长正向搜索就能取得相近效果。
+
+The comparison isolates when choosing intermediate targets helps more than spending the same prediction budget on longer forward searches.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.34388v1)
+
+---
+
+<a id="2026-12-21-rehearsal-saros-robot-policy-training"></a>
+## [Rehearsal 用 Saros 世界模型模拟多种动作，训练机器人操作策略](https://arxiv.org/abs/2612.34257)
+
+**English:** [Rehearsal trains robot policies by testing alternative actions in the Saros world model](https://arxiv.org/abs/2612.34257)
+
+- **发布 / Published:** `2026-12-21T08:12:24Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.34257) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `vla`, `world-model`, `reinforcement-learning`, `offline-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+在 Rehearsal 框架中，RIMPO 从机器人操作记录中选出关键决策点，在世界模型里尝试多种短动作序列。作者报告，在 200 项真机操作任务上，后训练使平均成功率从 62.3% 提高到 87.4%。
+
+In the Rehearsal framework, RIMPO branches off from key moments in recorded robot trajectories and simulates short sequences of actions. The authors report that post-training lifted average success from 62.3% to 87.4% across 200 real-world manipulation tasks.
+
+### 技术点 / Technical points
+
+- 团队用 5,000 小时的机器人操作数据继续预训练 Saros。RIMPO 按每项任务的评分标准，评估模拟动作能让任务推进多少、执行质量如何。
+  - The team continued pretraining Saros on 5,000 hours of robot experience. RIMPO scores the resulting predictions against task-specific criteria for progress and execution quality.
+- 最大规模的策略实验使用了三种机器人平台的 2,000 小时数据。团队在后训练前后以相同条件对每项任务各测试十次。
+  - The largest policy experiment used 2,000 hours of data from three robot platforms. The team ran ten trials per task before and after post-training under matched conditions.
+
+### 为什么重要 / Why it matters
+
+机器人可以从同一决策点反复练习，学习采集数据时没有尝试过的动作。
+
+A recorded decision can supply several practice attempts, letting a robot learn from alternatives it never tried during data collection.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.34257v1)
 
 ---
 
@@ -362,363 +723,3 @@ Researchers can locate the contact or release that caused a manipulation failure
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Classify-Objects-By-Language-10K/commit/50186119385e00cabbfd78e0558d03947efb2c24) · [Evidence 2](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Deposit-Coin-10K) · [Evidence 3](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Align-Blocks-10K) · [Evidence 4](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Cover-Blocks-10K) · [Evidence 5](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Swap-Blocks-10K) · [Evidence 6](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Press-By-Number-10K)
-
----
-
-<a id="2026-12-20-worldide-8b-spatial-state-weights"></a>
-## [WorldIDE 发布 80 亿参数模型权重和 45,472 条训练样本，用于跟踪视频中的空间关系](https://huggingface.co/mis2/WorldIDE-8B)
-
-**English:** [WorldIDE releases 8B weights and 45,472 training examples for tracking spatial relations in video](https://huggingface.co/mis2/WorldIDE-8B)
-
-- **发布 / Published:** `2026-12-20T19:33:22Z`
-- **来源 / Source:** [WorldIDE](https://huggingface.co/mis2/WorldIDE-8B) · `primary`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `spatial-intelligence`, `video-understanding`, `temporal-reasoning`, `vision-language-model`, `dataset`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
-
-### 摘要 / Summary
-
-WorldIDE 团队发布了基于 Qwen3-VL-8B-Instruct 微调的权重及训练标注。模型学习区分不同的观测过程，例如两段视频中相同物体同时出现，但观察者走过的路线不同。
-
-The WorldIDE team released a Qwen3-VL-8B-Instruct checkpoint and its training annotations. The model learns to distinguish video histories in which the same objects appear together but the observer follows different paths.
-
-### 技术点 / Technical points
-
-- 训练样本覆盖类别、度量、轨迹和观察者运动四类关系。针对同一视频的多个问题可以复用一份视觉表示。
-  - The training set covers four kinds of relations involving categories, measurements, trajectories and observer motion. Multiple questions about one video can reuse the same visual representation.
-- 作者报告，在 OST-Bench、UCS-Bench 和 SIS-Bench 上，模型的平均准确率比同等条件下的基础模型高 13.25 个百分点。
-  - The authors report a 13.25 percentage point gain in mean accuracy over the matched base model across OST-Bench, UCS-Bench and SIS-Bench.
-
-### 为什么重要 / Why it matters
-
-研究者可以用这些权重和标注检验视频表示能否保留观测顺序和视角变化，并用它们回答不同问题。
-
-The release lets researchers test whether a video representation retains the order of observations and changes in viewpoint across different questions.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/mis2/WorldIDE-8B/commit/18647c06bfde9745b9be9ec3b170fbe2b973285c) · [Evidence 2](https://huggingface.co/datasets/mis2/WorldIDE-Annotations) · [Evidence 3](https://github.com/yihaohu0118/WorldIDE) · [Evidence 4](https://arxiv.org/abs/2611.41228)
-
----
-
-<a id="2026-12-20-physbooth-030-photography-agents"></a>
-## [PhysBooth 0.3.0 让摄影智能体在仿真中操控相机和灯光](https://pypi.org/project/physbooth/0.3.0/)
-
-**English:** [PhysBooth 0.3.0 gives photography agents a simulated camera and lighting controls](https://pypi.org/project/physbooth/0.3.0/)
-
-- **发布 / Published:** `2026-12-20T15:34:11.558354Z`
-- **来源 / Source:** [PhysBooth](https://pypi.org/project/physbooth/0.3.0/) · `primary`
-- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
-- **标签 / Tags:** `simulation`, `planning`, `tool-use`, `photography`, `computer-vision`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
-
-### 摘要 / Summary
-
-PhysBooth 发布 Python 软件包，让智能体在拍摄前调整人物姿态、移动相机并布置灯光。Blender 仿真环境会返回取景画面、相机读数和每步操作的结果。
-
-PhysBooth released a Python package that lets an agent pose a subject, move a camera and adjust lighting before taking a picture. A Blender session returns a viewfinder image, camera readings and the result of each action.
-
-### 技术点 / Technical points
-
-- 内置影棚和人偶无需额外下载角色或场景。单独发布的场景库列出 50 个经过光照标定的三维场景。
-  - The built-in studio and mannequin work without extra downloads of characters or scenes. A separate library lists 50 calibrated 3D scenes.
-- 在脚本演示中，智能体添加两盏灯后检查快门速度，再将曝光时间从 1/507 秒延长至 1/8 秒，让驶过的列车呈现运动模糊。
-  - In a scripted example, the agent checks the shutter speed after adding two lights, then changes the exposure from 1/507 to 1/8 of a second to blur a passing train.
-
-### 为什么重要 / Why it matters
-
-研究者可以逐步检查智能体如何结合视觉反馈和测光读数，在按下快门前调整拍摄方案。
-
-The simulator lets researchers inspect how an agent uses visual feedback and meter readings to revise a shot before capture.
-
-### 链接 / Links
-
-[Evidence 1](https://pypi.org/pypi/physbooth/0.3.0/json) · [Evidence 2](https://huggingface.co/datasets/Ruixiang/PhysBooth) · [Evidence 3](https://huggingface.co/datasets/Ruixiang/PhysBooth/commit/8d099f259fa5912cd18c6a59449d56e480141ec1)
-
----
-
-<a id="2026-12-20-dexjoco-x-xl-vla-seven-hands"></a>
-## [Dexverse-CSI 发布 XL-VLA 在七种灵巧手、三项任务上的评测结果](https://huggingface.co/Dexverse-CSI/DexJoCo-X_single_XL-VLA_pi05_full)
-
-**English:** [Dexverse-CSI releases XL-VLA results for seven robot hands across three tasks](https://huggingface.co/Dexverse-CSI/DexJoCo-X_single_XL-VLA_pi05_full)
-
-- **发布 / Published:** `2026-12-20T14:30:25Z`
-- **来源 / Source:** [Dexverse-CSI](https://huggingface.co/Dexverse-CSI/DexJoCo-X_single_XL-VLA_pi05_full) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `vla`, `benchmark`, `simulation`, `cross-embodiment`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
-
-### 摘要 / Summary
-
-Dexverse-CSI 发布了基于 π0.5 和 SmolVLA 的两套 XL-VLA 策略，并按手型列出它们在 DexJoCo-X 单臂基准上的表现。在一轮仿真评测中，两套策略各运行 1,050 次，分别成功 541 次和 498 次。
-
-Dexverse-CSI published XL-VLA policies based on π0.5 and SmolVLA with per-hand results for the DexJoCo-X single-arm benchmark. In one simulation round of 1,050 trials per policy, the two variants succeeded in 541 and 498 trials respectively.
-
-### 技术点 / Technical points
-
-- 每套策略都用七种手型测试了锤钉、提桶和单手汉诺塔三项任务，每种组合各测试 50 次。
-  - Each hand and task combination ran 50 times. The tasks were hammering a nail, picking up a bucket and playing the Tower of Hanoi with one hand.
-- 每套策略在每项任务上共测试 350 次。提桶时，π0.5 版成功 254 次，SmolVLA 版成功 175 次。单手汉诺塔上，SmolVLA 版成功 93 次，π0.5 版成功 41 次。
-  - In 350 trials per task and policy, the π0.5 variant led SmolVLA 254 to 175 on bucket pickup. SmolVLA led 93 to 41 on the Tower of Hanoi.
-
-### 为什么重要 / Why it matters
-
-逐项结果显示了两套策略的排名在哪些任务上发生反转，便于团队按所需的操作技能选择策略。
-
-The task breakdown shows where the ranking reverses, which helps teams select a policy for the manipulation skill they need.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/Dexverse-CSI/DexJoCo-X_single_XL-VLA_pi05_full/commit/cb3dadd098de610611cd217ed69c5ed81a429354) · [Evidence 2](https://huggingface.co/Dexverse-CSI/DexJoCo-X_single_XL-VLA_smolvla_full) · [Evidence 3](https://huggingface.co/Dexverse-CSI/DexJoCo-X_single_XL-VLA_smolvla_full/commit/958feb2b765b0943ccd400ad31ca81bcaff4eba9) · [Evidence 4](https://huggingface.co/Dexverse-CSI/DexJoCo-X_single_XL-VLA_pi05_full/blob/main/eval/metrics.json) · [Evidence 5](https://huggingface.co/Dexverse-CSI/DexJoCo-X_single_XL-VLA_smolvla_full/blob/main/eval/metrics.json)
-
----
-
-<a id="2026-12-20-robotvalues-household-decisions-dataset"></a>
-## [RobotValues 发布 8,707 个家庭场景，测试机器人如何权衡相互冲突的需求](https://huggingface.co/datasets/holi-lab/RobotValues)
-
-**English:** [RobotValues releases 8,707 household scenarios for testing robot decisions when priorities conflict](https://huggingface.co/datasets/holi-lab/RobotValues)
-
-- **发布 / Published:** `2026-12-20T13:51:22Z`
-- **来源 / Source:** [Seoul National University](https://huggingface.co/datasets/holi-lab/RobotValues) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `benchmark`, `dataset`, `planning`, `human-robot-interaction`, `multimodal`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
-
-### 摘要 / Summary
-
-首尔大学研究团队发布 RobotValues 数据集，用于评估视觉语言模型如何为家用机器人选择下一步动作。例如，用户请机器人送来茶点，却在送达前睡着了。机器人需要决定是否叫醒她。
-
-Seoul National University researchers released RobotValues to study how vision-language models choose a household robot’s next action. In one scenario, a user asks for a snack and falls asleep before it arrives, leaving the robot to decide whether to wake her.
-
-### 技术点 / Technical points
-
-- 每个场景包含第一视角图像、情境信息和 2 至 17 个备选动作。全部 59,612 个选项均标注了各自优先考虑的价值取向。
-  - Each scene pairs a first-person image and context with 2 to 17 possible actions. The 59,612 options carry labels describing the priorities they serve.
-- 图像、情境、动作及标注均由模型生成。独立测试集包含 1,336 个场景。
-  - The images, scenarios, actions and labels are synthetic. The held-out test split contains 1,336 scenarios.
-
-### 为什么重要 / Why it matters
-
-研究者可以将模型的默认选择与用户明确指定某项需求优先时的选择作比较。
-
-Researchers can compare a model’s default choices with how it responds when a user explicitly asks it to prioritize a particular need.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/holi-lab/RobotValues/commit/65f66247f50539083b4313171131c75326e5261e) · [Evidence 2](https://github.com/holi-lab/RobotValues) · [Evidence 3](https://arxiv.org/abs/2606.03312)
-
----
-
-<a id="2026-12-20-robojepa-libero-goal-continual-learning"></a>
-## [lejelly 发布七种规模的 RoboJEPA 在十项 LIBERO-Goal 任务上的持续学习权重](https://huggingface.co/lejelly/icwm2027-robojepa-4b-libero-goal-cl)
-
-**English:** [lejelly releases continual learning checkpoints for seven RoboJEPA sizes on ten LIBERO-Goal tasks](https://huggingface.co/lejelly/icwm2027-robojepa-4b-libero-goal-cl)
-
-- **发布 / Published:** `2026-12-20T09:27:09Z`
-- **来源 / Source:** [lejelly](https://huggingface.co/lejelly/icwm2027-robojepa-4b-libero-goal-cl) · `primary`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `continual-learning`, `action-conditioning`, `libero`, `world-model`, `jepa`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `78/100`
-
-### 摘要 / Summary
-
-Hugging Face 贡献者 lejelly 发布了七种规模的 RoboJEPA 预测器中间权重，参数量从 2,200 万到 40 亿。研究者可以逐阶段追踪模型依次学习十项机器人仿真任务时的变化。
-
-Hugging Face contributor lejelly published intermediate weights for seven RoboJEPA predictors ranging from 22M to 4B parameters. The files capture how the predictors change as they learn a sequence of ten simulated robot tasks.
-
-### 技术点 / Technical points
-
-- 训练只更新以动作为条件的预测器。训练期间冻结的 V-JEPA 2.1 视觉编码器需另行获取。
-  - Training updates only the action-conditioned predictor. The frozen V-JEPA 2.1 visual encoder must be obtained separately.
-- 40 亿参数版本提供顺序微调、经验回放及十项任务联合训练的基线权重。经验回放为每项已学任务保留 2% 的训练片段。
-  - The 4B release includes sequential fine-tuning, experience replay and a baseline trained jointly on all ten tasks. Replay retains 2% of the training clips from each earlier task.
-
-### 为什么重要 / Why it matters
-
-借助这些权重，研究者可以检查预测器从哪个阶段开始遗忘旧任务，并比较经验回放在不同模型规模下的效果。
-
-The checkpoints let researchers test when a predictor starts to forget earlier tasks and whether replay helps at different model sizes.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/lejelly/icwm2027-robojepa-4b-libero-goal-cl/commit/eda9389f842cf113e859210a042d15ed3f55d45b) · [Evidence 2](https://huggingface.co/lejelly/icwm2027-robojepa-22m-libero-goal-cl) · [Evidence 3](https://huggingface.co/lejelly/icwm2027-robojepa-50m-libero-goal-cl) · [Evidence 4](https://huggingface.co/lejelly/icwm2027-robojepa-100m-libero-goal-cl) · [Evidence 5](https://huggingface.co/lejelly/icwm2027-robojepa-300m-libero-goal-cl) · [Evidence 6](https://huggingface.co/lejelly/icwm2027-robojepa-1b-libero-goal-cl) · [Evidence 7](https://huggingface.co/lejelly/icwm2027-robojepa-2b-libero-goal-cl)
-
----
-
-<a id="2026-12-20-ap2-vla-unitree-g1-simulation-data"></a>
-## [AP²-VLA 发布 591 段宇树 G1 仿真示范及六套任务策略](https://huggingface.co/datasets/xzpAM/AP2-VLA-Data)
-
-**English:** [AP²-VLA releases 591 simulated Unitree G1 demonstrations and six task policies](https://huggingface.co/datasets/xzpAM/AP2-VLA-Data)
-
-- **发布 / Published:** `2026-12-20T08:13:14Z`
-- **来源 / Source:** [AP²-VLA](https://huggingface.co/datasets/xzpAM/AP2-VLA-Data) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `vla`, `humanoid`, `mobile-manipulation`, `simulation`, `dataset`, `imitation-learning`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
-
-### 摘要 / Summary
-
-AP²-VLA 团队发布了弯腰拾取、物品交接等六项全身操作任务的示范和策略。团队以南加州大学 PSI 实验室的仿真数据为基础，将控制指令与观测对齐，并重新渲染第一视角视频。
-
-The AP²-VLA team released demonstrations and policies for six whole-body manipulation tasks, including bending to pick up objects and handing them over. The team adapted USC PSI Lab simulations by aligning commands with observations and rendering new first-person video.
-
-### 技术点 / Technical points
-
-- 535 段训练示范和 56 段验证示范以 50 Hz 同步记录 RGB 视频、32 维状态和 36 维控制指令。
-  - The 535 training and 56 validation episodes pair RGB video with 32-dimensional states and 36-dimensional commands at 50 Hz.
-- 每套策略根据一帧图像、语言指令和机器人状态预测连续 30 步动作。SIMPLE 评测配置另设 180 种初始条件，与验证示范分开。
-  - Each policy predicts 30 successive actions from an image, a language instruction and the robot state. The SIMPLE evaluation setup defines 180 initial conditions separate from the validation episodes.
-
-### 为什么重要 / Why it matters
-
-研究者可以分别考察策略模仿录制动作的准确度，以及它在仿真中自主控制机器人完成任务的成功率。
-
-Researchers can compare how closely a policy imitates recorded actions with how often it completes a task when controlling the simulator.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/xzpAM/AP2-VLA-Data/commit/11d409c8e74f9b4fccadf18a766ee3ac2953f320) · [Evidence 2](https://huggingface.co/xzpAM/AP2-VLA) · [Evidence 3](https://huggingface.co/xzpAM/AP2-VLA/commit/24653030da77d0b29f5f048fe1cb143e8704069b)
-
----
-
-<a id="2026-12-19-echo-roboworld-fast-lora-bimanual-video"></a>
-## [Echo-RoboWorld 发布八步 LoRA 适配器，根据双臂轨迹预测视频](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA)
-
-**English:** [Echo-RoboWorld releases an eight-step LoRA adapter for video prediction from dual-arm trajectories](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA)
-
-- **发布 / Published:** `2026-12-19T21:08:47Z`
-- **来源 / Source:** [Echo-RoboWorld](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
-- **标签 / Tags:** `robotics`, `video-generation`, `manipulation`, `action-conditioning`, `lora`, `distillation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
-
-### 摘要 / Summary
-
-Echo-RoboWorld 团队发布了适用于 MiniMax-H3 的轻量适配器。给定头部相机的首帧图像、场景描述和机器人双臂的同步运动轨迹，模型可预测同一相机随后看到的画面。
-
-The Echo-RoboWorld team released a compact adapter for MiniMax-H3. Given an initial head-camera image, a scene description and synchronized trajectories for both robot arms, the model predicts the subsequent view from the same camera.
-
-### 技术点 / Technical points
-
-- 适配器结合视频稀疏注意力和蒸馏技术，将生成过程压缩到八步。独立编码器把两个末端执行器的运动转换为空间条件输入。
-  - The adapter combines sparse video attention with distillation for eight-step generation. A separate encoder maps the two end effectors’ movements into spatial inputs.
-- 适配器包小于 100 MB，需搭配 MiniMax-H3 基础模型使用。默认配置生成 243 帧视频，帧率为每秒 24 帧。
-  - The package is under 100 MB and requires the MiniMax-H3 base model. The default configuration specifies 243 frames at 24 frames per second.
-
-### 为什么重要 / Why it matters
-
-已有 MiniMax-H3 的团队可以预览不同双臂轨迹可能引起的场景变化，省去再次下载完整视频模型的开销。
-
-Teams that already have MiniMax-H3 can preview how different arm trajectories might change a scene without downloading another full video model.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA/commit/2ff27c3019b46810cacf9d8defa9384ce2e75f2b) · [Evidence 2](https://github.com/WayneJin0918/Echo-RoboWorld) · [Evidence 3](https://arxiv.org/abs/2612.18985)
-
----
-
-<a id="2026-12-19-dawn-robotltx-simulation-weights"></a>
-## [DAWN 发布 LIBERO 和 RoboTwin 操作策略及 RobotLTX 权重](https://huggingface.co/zbzzbz/DAWN)
-
-**English:** [DAWN releases LIBERO and RoboTwin policies alongside RobotLTX weights](https://huggingface.co/zbzzbz/DAWN)
-
-- **发布 / Published:** `2026-12-19T14:29:24Z`
-- **来源 / Source:** [DAWN](https://huggingface.co/zbzzbz/DAWN) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
-- **标签 / Tags:** `robotics`, `manipulation`, `vla`, `distillation`, `simulation`, `open-weights`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `85/100`
-
-### 摘要 / Summary
-
-DAWN 团队开放了两套仿真操作策略，以及 RobotLTX 视频模型和世界动作模型。训练时，策略从视频教师模型中学习场景如何变化。推理时，仅用 Qwen3-VL 和动作预测头就能生成一段机器人动作。
-
-The DAWN team released two simulation policies and the RobotLTX video and world action models. During training, the policies learn how scenes change from a video teacher. At inference, Qwen3-VL and an action head generate a sequence of robot movements on their own.
-
-### 技术点 / Technical points
-
-- LIBERO 策略每次预测 8 步，每步 7 个数值。RoboTwin 策略还会读取关节和夹爪状态，每次预测 50 步，每步 14 个数值。
-  - The LIBERO policy predicts eight steps with seven values per step. The RoboTwin policy also reads joint and gripper states and predicts 50 steps with 14 values each.
-- 独立的 RobotLTX 世界动作模型仍需针对具体任务微调并设置归一化参数，才能控制仿真机器人。
-  - The separate RobotLTX world action model needs task-specific fine-tuning and normalization before it can control a simulated robot.
-
-### 为什么重要 / Why it matters
-
-研究人员可以在推理时关闭视频教师模型，检验操作策略保留了多少从视频中学到的运动规律。
-
-Researchers can test how much the policy learned about motion from video while keeping the video teacher out of the robot’s control loop.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/zbzzbz/DAWN/commit/0cf1bd45e9bfbf56fcfd39bca7e588b5aa65248c) · [Evidence 2](https://github.com/LogosIntelligenceLab/DAWN) · [Evidence 3](https://arxiv.org/abs/2612.23828)
-
----
-
-<a id="2026-12-19-pydantic-ai-283-pax-command-review"></a>
-## [Pydantic AI 2.83.0 让 Pax 审查权限规则未明确处理的命令](https://github.com/pydantic/pydantic-ai/releases/tag/v2.83.0)
-
-**English:** [Pydantic AI 2.83.0 lets Pax review shell commands that permission rules leave undecided](https://github.com/pydantic/pydantic-ai/releases/tag/v2.83.0)
-
-- **发布 / Published:** `2026-12-19T13:25:09Z`
-- **来源 / Source:** [Pydantic AI](https://github.com/pydantic/pydantic-ai/releases/tag/v2.83.0) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `coding-agents`, `tool-use`, `permissions`, `human-in-the-loop`, `safety`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
-
-### 摘要 / Summary
-
-在自动权限模式下，编程智能体 Pax 可以让模型审查拟执行的终端命令。如果模型发现风险、无法确定或审查失败，Pax 会请求用户批准。无交互会话则拒绝执行这类命令。
-
-Pax can now request a model review of a proposed shell command in automatic permission mode. If the reviewer flags the command, is unsure or fails, Pax asks the user for approval. Headless sessions deny such commands.
-
-### 技术点 / Technical points
-
-- 审查模型只看拟执行的调用和本轮用户提示，不接收此前的对话或工具输出。
-  - The reviewer sees the proposed call and the current user prompt. Earlier conversation turns and tool outputs stay out of the review.
-- 要求人工确认的规则仍然优先。在自动和只读模式下，标为 read_only=False 的工具默认进入审查流程或请求用户确认。
-  - Rules that require human confirmation still take precedence. In automatic and read-only modes, tools marked read_only=False now default to review or a user prompt.
-
-### 为什么重要 / Why it matters
-
-开发者可以对指定命令保留强制人工审批，同时让模型审查规则没有覆盖的情况。
-
-Developers can keep human approval mandatory for selected commands while using model review for cases their rules do not cover.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/pydantic/pydantic-ai/pull/16458) · [Evidence 2](https://github.com/pydantic/pydantic-ai/pull/18533)
-
----
-
-<a id="2026-12-19-twinenv-bench-environment-checklist"></a>
-## [TwinEnv-Bench 评测中，环境检查清单让 56 项隐性约束任务的平均通过率提升 29.3 个百分点](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench)
-
-**English:** [TwinEnv-Bench finds a 29.3 percentage point gain from an environment checklist on 56 tasks with hidden constraints](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench)
-
-- **发布 / Published:** `2026-12-19T09:40:52Z`
-- **来源 / Source:** [TraceLite AI](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `benchmark`, `coding-agents`, `tool-use`, `reliability`, `environment-adaptation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
-
-### 摘要 / Summary
-
-TraceLite AI 更新了 TwinEnv-Bench 的 3,906 次对照实验结果，比较两种提示智能体检查运行环境的方式。在样例运行时不显露环境限制的任务上，九个模型的平均首次通过率从无提醒时的 46.0% 升至使用五项清单时的 75.3%。
-
-TraceLite AI updated TwinEnv-Bench with 3,906 runs comparing two prompts for checking the execution environment. On tasks where sample runs did not reveal the constraint, mean Pass@1 across nine models rose from 46.0% without a reminder to 75.3% with a five-point checklist.
-
-### 技术点 / Technical points
-
-- 全部 93 项任务各有两个环境。任务指令保持一致，第二个环境相对基准只改变一项系统属性。
-  - Each of the 93 tasks pairs a baseline with a second environment that changes one system property while keeping the task instructions fixed.
-- 在同样的 56 项任务上，两句简短提醒使平均通过率达到 71.3%。两种提醒条件下，六个模型每项任务各运行三次，另三个各运行一次。
-  - A two-sentence reminder reached 71.3% on the same 56 tasks. In each prompt condition, six models ran three trials per task and three ran one.
-
-### 为什么重要 / Why it matters
-
-这组对照能量化智能体在动手前核查部署条件的收益，尤其适用于样例能通过、实际运行却可能失败的任务。
-
-The comparison measures the value of checking deployment conditions up front when a successful sample run can mask a later failure.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/commit/27374fb65e1b44d5765ab52d3a6b0bd452b89778) · [Evidence 2](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/commit/5daca1dd25cf908e7069d3f4d14f7dc3bae96961) · [Evidence 3](https://github.com/TraceLite-AI/TwinEnv-Bench)

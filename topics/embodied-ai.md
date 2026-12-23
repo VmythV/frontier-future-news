@@ -2,6 +2,115 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-22-figure-the-loop-fleet-reinforcement-learning"></a>
+## [Figure 展示 The Loop 实验室，400 台人形机器人共享操作经验](https://www.youtube.com/watch?v=LBAOxETOE70)
+
+**English:** [Figure shows 400 humanoids sharing experience at The Loop robotics lab](https://www.youtube.com/watch?v=LBAOxETOE70)
+
+- **发布 / Published:** `2026-12-22T16:04:17Z`
+- **来源 / Source:** [Figure](https://www.youtube.com/watch?v=LBAOxETOE70) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `humanoid`, `reinforcement-learning`, `manipulation`, `fleet-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
+
+### 摘要 / Summary
+
+Figure 发布了真机强化学习实验室 The Loop 的演示视频。据该公司介绍，400 台人形机器人在这里练习洗碗和将餐具放入洗碗机，每五分钟集中上传一次成功和失败的操作记录。
+
+Figure released a video of The Loop, a facility for reinforcement learning on physical robots. The company says 400 humanoids practice washing dishes and loading dishwashers, pooling data from successful and failed attempts every five minutes.
+
+### 技术点 / Technical points
+
+- Figure 用汇总的操作记录微调模型，再通过无线网络向机器人下发更新后的策略。
+  - Figure uses the pooled experience to fine-tune its models and sends updated policies back to the robots wirelessly.
+- 研究人员可以将机器人分组，在相近的物理条件下对比学习算法，或调整特定行为的奖励。
+  - Teams can split the robots into groups to compare learning algorithms or change the rewards for particular behaviors under similar physical conditions.
+
+### 为什么重要 / Why it matters
+
+这套设施便于开展大规模真机对照实验。学到的策略能否适应布局各异的家庭厨房，仍需验证。
+
+The setup allows controlled comparisons on physical hardware. How well the policies transfer to different home kitchens remains an open question.
+
+### 链接 / Links
+
+[Evidence 1](https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale)
+[Discussion 1](https://www.reddit.com/r/singularity/comments/1yr4aic/introducing_the_loop_realworld_reinforcement/)
+
+---
+
+<a id="2026-12-21-sharpa-dexwla-dexterous-control"></a>
+## [Sharpa 报告 DexWLA 在十项真机操作任务上的零样本成功率为 65%](https://arxiv.org/abs/2612.35449)
+
+**English:** [Sharpa reports 65% zero-shot success for DexWLA across ten physical manipulation tasks](https://arxiv.org/abs/2612.35449)
+
+- **发布 / Published:** `2026-12-21T18:44:21Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.35449) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `tactile-sensing`, `vision-language-models`, `closed-loop-control`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+Sharpa 让视觉语言模型理解指令，由 DexWLA 控制灵巧手。系统中的评估模块检查操作进度，物体偏离位置时可要求灵巧手先执行纠正动作。
+
+Sharpa pairs a vision-language model that interprets instructions with DexWLA, which controls a dexterous hand. A critic checks progress and can request a corrective move when an object slips out of place.
+
+### 技术点 / Technical points
+
+- 在 Sharpa North 真机上，DexWLA 的推理频率为 25 Hz。训练数据包括约 3.2 万小时的第一视角视频和 2,400 小时结合视觉与触觉的示范。
+  - On the Sharpa North robot, DexWLA ran inference at 25 Hz. Training data included about 32,000 hours of first-person video and 2,400 hours of demonstrations combining vision and touch.
+- 在另一项仿真滑块拼图实验中，研究者在第二步后挪动一块拼图。126 组配对试验中，系统的完成率为 92.1%，Code as Policy 基线为 55.6%。
+  - In a separate simulated sliding puzzle, researchers displaced a tile after the second move. Across 126 paired trials, the system solved 92.1% of puzzles, compared with 55.6% for the Code as Policy baseline.
+
+### 为什么重要 / Why it matters
+
+拼图实验单独检验了一项实用能力，即机器人能否先纠正物体错位，再接着完成后续步骤。
+
+The puzzle tests whether a robot can correct a misplaced object before continuing a longer sequence.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.35449v1)
+
+---
+
+<a id="2026-12-21-datum-scripted-robot-demonstrations"></a>
+## [Datum 用仿真脚本训练 4B 机器人智能体，LIBERO 成功率达 74.3%](https://arxiv.org/abs/2612.35146)
+
+**English:** [Datum trains a 4B robot agent with scripted demonstrations and reaches 74.3% on LIBERO](https://arxiv.org/abs/2612.35146)
+
+- **发布 / Published:** `2026-12-21T16:30:59Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.35146) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `robot-use`, `vision-language-models`, `supervised-fine-tuning`, `sim-to-real`, `reinforcement-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+Datum 利用仿真器状态生成训练样例，把每一步的动作理由与机器人的文本指令配对。团队用这些样例微调 Qwen3.5-4B，无需人工示范或更大的教师模型。
+
+Datum uses simulator state to generate examples that pair a reason for each move with a text command for the robot. The team fine-tuned Qwen3.5-4B on these examples without human demonstrations or a larger teacher model.
+
+### 技术点 / Technical points
+
+- 作者报告，监督微调后 Datum 在 LIBERO 上的成功率为 74.3%，PEAR-27B 为 74.4%。再用在线强化学习更新 40 次后，Datum 的成功率达到 80.6%。
+  - The authors report 74.3% success on LIBERO after supervised fine-tuning, compared with 74.4% for PEAR-27B. Another 40 updates with online reinforcement learning raised Datum’s score to 80.6%.
+- 仅在模拟的 Franka 机械臂上完成监督微调后，模型直接控制另一种实体机械臂，在 20 次试验中有 15 次把指定物体放入篮子。
+  - After training on a simulated Franka, the supervised model placed a named object in a basket in 15 of 20 trials on a different physical arm without further training.
+
+### 为什么重要 / Why it matters
+
+当初始尝试很少成功、奖励信号不足时，脚本生成的示范可以先让小模型学会基本操作。
+
+Scripted examples give a small model a starting set of skills when successful attempts are too rare to learn from rewards alone.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.35146v1)
+
+---
+
 <a id="2026-12-21-openai-voyager-gpt-ada"></a>
 ## [OpenAI 通过 Voyager 向合作机构开放 GPT-Ada，公布多智能体优化与机器人实测结果](https://openai.com/index/voyager/)
 
@@ -108,6 +217,42 @@ The results distinguish more accurate motion prediction from better task perform
 ### 链接 / Links
 
 [Evidence 1](https://github.com/Appendix41/as2-supermimic/tree/main/as2-world-model) · [Evidence 2](https://huggingface.co/Appendix41/AS2-World-Model) · [Evidence 3](https://huggingface.co/datasets/Appendix41/AS2-Motion-53)
+
+---
+
+<a id="2026-12-21-rehearsal-saros-robot-policy-training"></a>
+## [Rehearsal 用 Saros 世界模型模拟多种动作，训练机器人操作策略](https://arxiv.org/abs/2612.34257)
+
+**English:** [Rehearsal trains robot policies by testing alternative actions in the Saros world model](https://arxiv.org/abs/2612.34257)
+
+- **发布 / Published:** `2026-12-21T08:12:24Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.34257) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `vla`, `world-model`, `reinforcement-learning`, `offline-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+在 Rehearsal 框架中，RIMPO 从机器人操作记录中选出关键决策点，在世界模型里尝试多种短动作序列。作者报告，在 200 项真机操作任务上，后训练使平均成功率从 62.3% 提高到 87.4%。
+
+In the Rehearsal framework, RIMPO branches off from key moments in recorded robot trajectories and simulates short sequences of actions. The authors report that post-training lifted average success from 62.3% to 87.4% across 200 real-world manipulation tasks.
+
+### 技术点 / Technical points
+
+- 团队用 5,000 小时的机器人操作数据继续预训练 Saros。RIMPO 按每项任务的评分标准，评估模拟动作能让任务推进多少、执行质量如何。
+  - The team continued pretraining Saros on 5,000 hours of robot experience. RIMPO scores the resulting predictions against task-specific criteria for progress and execution quality.
+- 最大规模的策略实验使用了三种机器人平台的 2,000 小时数据。团队在后训练前后以相同条件对每项任务各测试十次。
+  - The largest policy experiment used 2,000 hours of data from three robot platforms. The team ran ten trials per task before and after post-training under matched conditions.
+
+### 为什么重要 / Why it matters
+
+机器人可以从同一决策点反复练习，学习采集数据时没有尝试过的动作。
+
+A recorded decision can supply several practice attempts, letting a robot learn from alternatives it never tried during data collection.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.34257v1)
 
 ---
 
