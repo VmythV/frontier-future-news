@@ -2,6 +2,114 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-23-alphabrain-2-robocasa365-weights"></a>
+## [AI² Robotics XLab 发布面向 RoboCasa365 50 项任务的 AlphaBrain2.0 权重](https://huggingface.co/AlphaBrain2/AlphaBrain2_0_RoboCasa365)
+
+**English:** [AI² Robotics XLab releases AlphaBrain2.0 weights for 50 RoboCasa365 tasks](https://huggingface.co/AlphaBrain2/AlphaBrain2_0_RoboCasa365)
+
+- **发布 / Published:** `2026-12-23T11:45:31Z`
+- **来源 / Source:** [AI² Robotics XLab](https://huggingface.co/AlphaBrain2/AlphaBrain2_0_RoboCasa365) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `vla`, `manipulation`, `simulation`, `robocasa365`, `model-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+AI² Robotics XLab 发布了 AlphaBrain2.0 的权重、归一化参数及评测代码。团队在 RoboCasa365 v1.0.1 的 pretrain 子集上测试了 50 项仿真厨房任务，使用五个随机种子，每个种子下各项任务运行 30 次，平均成功率为 64.67%。
+
+AI² Robotics XLab published AlphaBrain2.0 weights, normalization data and evaluation code for the pretrain split of RoboCasa365 v1.0.1. The team reports 64.67% mean success over 50 simulated kitchen tasks, with 30 trials per task for each of five random seeds.
+
+### 技术点 / Technical points
+
+- 策略读取左侧、右侧和腕部相机的画面，每次预测 50 步动作，执行其中 15 步后重新规划。
+  - The policy uses left, right and wrist camera views. It predicts 50 action steps and executes 15 before replanning.
+- 在 18 项已见原子任务、16 项已见组合任务和 16 项未见组合任务上，平均成功率依次为 82.48%、61.33% 和 47.96%。
+  - Success averaged 82.48% on 18 seen atomic tasks, 61.33% on 16 seen composite tasks and 47.96% on 16 unseen composite tasks.
+
+### 为什么重要 / Why it matters
+
+有了权重和评测方案，其他团队可以进一步分析，为什么机器人面对陌生的厨房动作组合时更容易失败。
+
+The released weights and evaluation protocol let other teams investigate why the policy struggles more with unfamiliar combinations of kitchen actions.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/AlphaBrain2/AlphaBrain2_0_RoboCasa365/commit/62547c0f8efef10a7814ca98ac47ff74eeaef225) · [Evidence 2](https://github.com/AlphaBrainGroup/AlphaBrain2_0_RoboCasa365)
+
+---
+
+<a id="2026-12-22-rap-world-model-planning-early-stopping"></a>
+## [RAP 在 12 项规划测试中将每次决策的世界模型评估次数平均减少 29%](https://arxiv.org/abs/2612.37619)
+
+**English:** [RAP cuts world model evaluations per decision by 29% in 12 planning tests](https://arxiv.org/abs/2612.37619)
+
+- **发布 / Published:** `2026-12-22T18:09:15Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37619) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `planning`, `robotics`, `early-stopping`, `manipulation`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+当继续优化动作序列的预计收益小到世界模型难以可靠分辨时，RAP 就会停止搜索。作者报告，在 12 项闭环测试中，RAP 的成功率与默认搜索预算下的结果相近，每次决策所需的模型评估次数平均减少 29%。
+
+Resolution-Aware Planning (RAP) stops refining an action sequence when the predicted gain falls below what the world model can reliably distinguish. Across 12 closed-loop tests, the authors report similar success to the default search budget with 29% fewer model evaluations per decision on average.
+
+### 技术点 / Technical points
+
+- RAP 根据已执行方案的预测误差估算停止阈值，无需为目标任务标注成败或重置场景。
+  - RAP estimates its stopping threshold from prediction errors on plans already executed. It needs no success labels or scene resets for the target task.
+- 在 JEPA-WM 的 Meta-World Reach 测试中，提前停止让默认规划器的成功率提高了 15.5 个百分点。换用 MPPI 规划器时，成功率较 MPPI 默认设置下降了 12.8 个百分点。
+  - On Meta-World Reach with JEPA-WM, early stopping raised success by 15.5 percentage points with the default planner but lowered it by 12.8 points with MPPI, each relative to its own baseline.
+
+### 为什么重要 / Why it matters
+
+同一条停止规则可能给两种规划器带来相反效果，因此设定计算预算时需要搭配实际使用的控制器验证。
+
+The same stopping rule can have opposite effects on two planners, so a compute budget needs testing with the controller that will use it.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.37619v1)
+
+---
+
+<a id="2026-12-22-rua-arena-robot-agent-transfer"></a>
+## [RUA-Arena 通过 4,410 次仿真评估机器人智能体的技能迁移能力](https://arxiv.org/abs/2612.37516)
+
+**English:** [RUA-Arena tests how robot agents transfer skills across 4,410 simulated trials](https://arxiv.org/abs/2612.37516)
+
+- **发布 / Published:** `2026-12-22T17:18:34Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37516) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `benchmark`, `simulation`, `self-improvement`, `generalization`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+RUA-Arena 在三种基础模型上比较了七套智能体框架。练习结束后，评测者将代码、技能、提示词和记忆设为只读，再让智能体应对新情况。作者报告，表现最好的组合在六组留出测试中的平均成功率为 68.9%。
+
+RUA-Arena compares seven agent frameworks on three base models. After practice, the evaluators freeze each framework’s code, skills, prompts and memory, then test it under new conditions. The authors report a best average success rate of 68.9% across six held-out splits.
+
+### 技术点 / Technical points
+
+- 所有试验均在 NVIDIA Isaac Sim 中进行。前五组测试分别改变场景、物体、任务规则、指令和机器人本体，第六组同时引入多种变化。
+  - All trials ran in NVIDIA Isaac Sim. The tests vary the scene, objects, task rules, instructions and robot body, with a sixth split combining changes.
+- 在 GPT-6.3 Astra 上，EmbodiedEvo 排名第一。在 Gemini 4 Neon 上，ENPIRE 以 48.3% 居首，与多套框架成绩接近。
+  - EmbodiedEvo led on GPT-6.3 Astra. On Gemini 4 Neon, ENPIRE scored highest at 48.3%, with several close rivals.
+
+### 为什么重要 / Why it matters
+
+测试前固定智能体的软件和记忆，可以单独衡量练习成果的迁移效果，排除在测试场景中继续反复练习的影响。
+
+Freezing the agent’s software before testing makes it possible to measure what transferred from practice without giving it extra attempts to adapt to the test scenes.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.37516v1) · [Evidence 2](https://xwzhang221.github.io/RUA-Arena/) · [Evidence 3](https://github.com/xwzhang221/RUA-Arena)
+
+---
+
 <a id="2026-12-22-figure-the-loop-fleet-reinforcement-learning"></a>
 ## [Figure 展示 The Loop 实验室，400 台人形机器人共享操作经验](https://www.youtube.com/watch?v=LBAOxETOE70)
 
@@ -36,6 +144,78 @@ The setup allows controlled comparisons on physical hardware. How well the polic
 
 [Evidence 1](https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale)
 [Discussion 1](https://www.reddit.com/r/singularity/comments/1yr4aic/introducing_the_loop_realworld_reinforcement/)
+
+---
+
+<a id="2026-12-22-raiden-bimanual-policy-evaluation"></a>
+## [Raiden-Sim 在九项双臂任务中复现了五种策略的真机总排名](https://arxiv.org/abs/2612.36361)
+
+**English:** [Raiden-Sim reproduces the overall ranking of five policies across nine real bimanual tasks](https://arxiv.org/abs/2612.36361)
+
+- **发布 / Published:** `2026-12-22T06:13:15Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.36361) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `bimanual-manipulation`, `simulation`, `benchmark`, `dataset`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+丰田研究院团队在 12 月 22 日提交至 arXiv 的论文中报告，他们在 YAM 双臂平台上进行了 3,150 次真机试验，并在 Raiden-Sim 中按每次试验的初始条件逐一复测。汇总九项任务后，仿真与真机给出的五种控制策略排名一致。
+
+In their December 22 arXiv submission, the Toyota Research Institute team reports pairing 3,150 trials on real YAM arms with simulations starting from the same conditions. Across nine tasks, the five policies had the same overall ranking in Raiden-Sim and on hardware.
+
+### 技术点 / Technical points
+
+- 每项任务配有 200 次遥操作示范。真机工作站和经过校准的数字孪生共用一套评测软件。
+  - The benchmark includes 200 teleoperated demonstrations per task. The same evaluation software runs on a physical station and its calibrated digital twin.
+- 团队按任务比较各策略完成的步骤比例。仿真与真机进度的平均皮尔逊相关系数在分布内初始条件下为 0.82，在分布外为 0.86。
+  - For each task, the team compared how much of it each policy completed. The mean Pearson correlation between simulated and real progress was 0.82 for in-distribution starts and 0.86 for out-of-distribution starts.
+
+### 为什么重要 / Why it matters
+
+团队可以先用仿真筛选策略，把真机测试时间留给排名仍有分歧的任务。
+
+Teams could use the simulator to shortlist policies before spending robot time on the tasks where rankings still differ.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.36361v1) · [Evidence 2](https://raiden.tri.global/) · [Evidence 3](https://tri-ml.github.io/raiden/)
+
+---
+
+<a id="2026-12-22-memseek-humanoid-search-recall"></a>
+## [MemSeek 让宇树 G1 凭空间记忆找回视野外的物体](https://arxiv.org/abs/2612.36166)
+
+**English:** [MemSeek guides a Unitree G1 back to objects it has seen before](https://arxiv.org/abs/2612.36166)
+
+- **发布 / Published:** `2026-12-22T02:57:51Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.36166) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `humanoid`, `vla`, `spatial-memory`, `active-perception`, `robotics`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+MemSeek 把视觉搜索和记录物体位置的地图结合起来。在一项初步真机试验中，宇树 G1 拿起毛巾后要重新找到被屏风挡住的洗衣篮。使用 MemSeek 时，篮子重新进入视野的中位用时为 39.0 秒，使用 π0.5 时为 108.8 秒。
+
+MemSeek combines visual search with a map of previously seen objects. In a preliminary test on a Unitree G1, the robot picked up a towel and had to find a laundry basket hidden behind a screen. The median time to bring the basket back into view was 39.0 seconds with MemSeek and 108.8 seconds with π0.5.
+
+### 技术点 / Technical points
+
+- 团队采集了 60 小时的遥操作示范，涵盖全身移动、颈部转动和灵巧手动作。
+  - The team collected 60 hours of teleoperation data covering whole-body motion, neck turns and dexterous hand actions.
+- 机器人转向记忆中的位置时，记忆模块可以引导身体和视线，双臂和双手则始终由视觉模块控制。
+  - When the robot turns back toward a remembered location, memory can steer its body and gaze. Vision continues to guide its arms and hands.
+
+### 为什么重要 / Why it matters
+
+这项试验单独考察了家务中的一个常见步骤，即机器人转身取物后，能否迅速找回放置物品的位置。
+
+The test isolates a common step in household tasks, finding a destination again after turning away to pick something up.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.36166v1) · [Evidence 2](https://dscho1234.github.io/MemSeek/)
 
 ---
 

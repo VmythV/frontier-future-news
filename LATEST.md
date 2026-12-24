@@ -2,6 +2,78 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-23-alphabrain-2-robocasa365-weights"></a>
+## [AI² Robotics XLab 发布面向 RoboCasa365 50 项任务的 AlphaBrain2.0 权重](https://huggingface.co/AlphaBrain2/AlphaBrain2_0_RoboCasa365)
+
+**English:** [AI² Robotics XLab releases AlphaBrain2.0 weights for 50 RoboCasa365 tasks](https://huggingface.co/AlphaBrain2/AlphaBrain2_0_RoboCasa365)
+
+- **发布 / Published:** `2026-12-23T11:45:31Z`
+- **来源 / Source:** [AI² Robotics XLab](https://huggingface.co/AlphaBrain2/AlphaBrain2_0_RoboCasa365) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `vla`, `manipulation`, `simulation`, `robocasa365`, `model-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+AI² Robotics XLab 发布了 AlphaBrain2.0 的权重、归一化参数及评测代码。团队在 RoboCasa365 v1.0.1 的 pretrain 子集上测试了 50 项仿真厨房任务，使用五个随机种子，每个种子下各项任务运行 30 次，平均成功率为 64.67%。
+
+AI² Robotics XLab published AlphaBrain2.0 weights, normalization data and evaluation code for the pretrain split of RoboCasa365 v1.0.1. The team reports 64.67% mean success over 50 simulated kitchen tasks, with 30 trials per task for each of five random seeds.
+
+### 技术点 / Technical points
+
+- 策略读取左侧、右侧和腕部相机的画面，每次预测 50 步动作，执行其中 15 步后重新规划。
+  - The policy uses left, right and wrist camera views. It predicts 50 action steps and executes 15 before replanning.
+- 在 18 项已见原子任务、16 项已见组合任务和 16 项未见组合任务上，平均成功率依次为 82.48%、61.33% 和 47.96%。
+  - Success averaged 82.48% on 18 seen atomic tasks, 61.33% on 16 seen composite tasks and 47.96% on 16 unseen composite tasks.
+
+### 为什么重要 / Why it matters
+
+有了权重和评测方案，其他团队可以进一步分析，为什么机器人面对陌生的厨房动作组合时更容易失败。
+
+The released weights and evaluation protocol let other teams investigate why the policy struggles more with unfamiliar combinations of kitchen actions.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/AlphaBrain2/AlphaBrain2_0_RoboCasa365/commit/62547c0f8efef10a7814ca98ac47ff74eeaef225) · [Evidence 2](https://github.com/AlphaBrainGroup/AlphaBrain2_0_RoboCasa365)
+
+---
+
+<a id="2026-12-23-codex-0180-mcp-task-progress"></a>
+## [Codex 0.180.0 可跟踪长时间运行的 MCP 任务并在终端显示进度](https://github.com/openai/codex/releases/tag/rust-v0.180.0)
+
+**English:** [Codex 0.180.0 tracks long-running MCP tasks and shows progress in the terminal](https://github.com/openai/codex/releases/tag/rust-v0.180.0)
+
+- **发布 / Published:** `2026-12-23T01:47:07Z`
+- **来源 / Source:** [OpenAI Codex](https://github.com/openai/codex/releases/tag/rust-v0.180.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `mcp`, `tool-use`, `agent-runtime`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+通过模型上下文协议（MCP）调用工具时，如果服务端先返回任务 ID，新版 Codex 会持续跟踪任务，直到取得最终结果。交互式终端和 codex exec 都能显示任务进度及等待输入的状态。
+
+When a Model Context Protocol (MCP) tool returns a task ID before the result is ready, Codex now follows the task to completion. The interactive terminal and codex exec show progress and indicate when the server needs more input.
+
+### 技术点 / Technical points
+
+- 服务端接受任务后，Codex 会释放并发调用名额，供其他工具使用。如果状态查询暂时失败，Codex 可以重试查询，无需重新调用原工具。
+  - Once the server accepts the task, Codex frees the call slot for other work. It can retry a failed status query without invoking the original tool again.
+- 终端在原工具调用所在行更新状态。读取 JSONL 输出的程序可以通过 item.updated 事件的 progress 字段获取进度。
+  - The terminal updates the original tool call in place. Programs reading JSONL output can follow the progress field in item.updated events.
+
+### 为什么重要 / Why it matters
+
+自动化流程可以识别工具何时需要补充输入，也能避免因一次查询失败而重复启动耗时任务。
+
+An unattended workflow can tell when a tool needs input and avoid starting the same long-running job twice after a temporary polling failure.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/openai/codex/pull/68372) · [Evidence 2](https://github.com/openai/codex/pull/68972)
+
+---
+
 <a id="2026-12-22-pydantic-ai-284-tool-withdrawal"></a>
 ## [Pydantic AI 2.84.0 在压缩上下文后仍会阻止调用已撤下的工具](https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0)
 
@@ -35,6 +107,150 @@ Long-running agents can retain current task state while the application changes 
 ### 链接 / Links
 
 [Evidence 1](https://github.com/pydantic/pydantic-ai/pull/16804) · [Evidence 2](https://github.com/pydantic/pydantic-ai/pull/18146)
+
+---
+
+<a id="2026-12-22-voxwm-voxel-edits-offscreen-dynamics"></a>
+## [VoxWM 保留三维场景中的改动，并推演视野外的水流和熔岩](https://arxiv.org/abs/2612.37697)
+
+**English:** [VoxWM preserves 3D edits and simulates fluids beyond the camera’s view](https://arxiv.org/abs/2612.37697)
+
+- **发布 / Published:** `2026-12-22T18:44:22Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37697) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `simulation`, `spatial-memory`, `learned-physics`, `voxel-maps`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
+
+### 摘要 / Summary
+
+VoxWM 用一张共享体素地图保存模拟世界。不同神经网络分别负责扩展地形、更新附近区域和渲染当前视图。镜头转开后，附近的流体仍会继续运动。作者报告，在 48 个测试案例中，回到静态编辑区时，放置和挖除方块的改动全部保留。
+
+VoxWM stores a simulated world in a shared grid of 3D cells. Separate neural networks extend the terrain, update nearby regions even when the camera turns away, and render the current view. In 48 test cases the authors report that every block placed or removed in the static editing test stayed changed on return.
+
+### 技术点 / Technical points
+
+- 模拟器将用户的改动直接写入地图。VoxEvolve 每步更新 27 个活跃区块，其中包括镜头外的区块。
+  - The simulator writes user edits directly to the grid. VoxEvolve updates 27 active chunks per step, including chunks outside the camera view.
+- 在视野外动态变化测试中，预测状态与参考状态的交并比（IoU）分别为 VoxWM 0.3954、PERSIST-S 0.1152 和 PERSIST-XL 0.0901。
+  - For off-screen dynamics, the overlap between predicted and reference states, measured by intersection over union, was 0.3954 for VoxWM, 0.1152 for PERSIST-S and 0.0901 for PERSIST-XL.
+
+### 为什么重要 / Why it matters
+
+分别检验静态改动和动态变化，可以看出模拟器在记住已建结构的同时，能否预测周围环境如何演变。
+
+Separate tests for edits and motion reveal whether a simulator can remember a structure while predicting how its surroundings change.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.37697v1) · [Evidence 2](https://mengmaor.github.io/VoxWM/)
+
+---
+
+<a id="2026-12-22-rap-world-model-planning-early-stopping"></a>
+## [RAP 在 12 项规划测试中将每次决策的世界模型评估次数平均减少 29%](https://arxiv.org/abs/2612.37619)
+
+**English:** [RAP cuts world model evaluations per decision by 29% in 12 planning tests](https://arxiv.org/abs/2612.37619)
+
+- **发布 / Published:** `2026-12-22T18:09:15Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37619) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `planning`, `robotics`, `early-stopping`, `manipulation`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+当继续优化动作序列的预计收益小到世界模型难以可靠分辨时，RAP 就会停止搜索。作者报告，在 12 项闭环测试中，RAP 的成功率与默认搜索预算下的结果相近，每次决策所需的模型评估次数平均减少 29%。
+
+Resolution-Aware Planning (RAP) stops refining an action sequence when the predicted gain falls below what the world model can reliably distinguish. Across 12 closed-loop tests, the authors report similar success to the default search budget with 29% fewer model evaluations per decision on average.
+
+### 技术点 / Technical points
+
+- RAP 根据已执行方案的预测误差估算停止阈值，无需为目标任务标注成败或重置场景。
+  - RAP estimates its stopping threshold from prediction errors on plans already executed. It needs no success labels or scene resets for the target task.
+- 在 JEPA-WM 的 Meta-World Reach 测试中，提前停止让默认规划器的成功率提高了 15.5 个百分点。换用 MPPI 规划器时，成功率较 MPPI 默认设置下降了 12.8 个百分点。
+  - On Meta-World Reach with JEPA-WM, early stopping raised success by 15.5 percentage points with the default planner but lowered it by 12.8 points with MPPI, each relative to its own baseline.
+
+### 为什么重要 / Why it matters
+
+同一条停止规则可能给两种规划器带来相反效果，因此设定计算预算时需要搭配实际使用的控制器验证。
+
+The same stopping rule can have opposite effects on two planners, so a compute budget needs testing with the controller that will use it.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.37619v1)
+
+---
+
+<a id="2026-12-22-deepswe-pro-interdependent-requirements"></a>
+## [DeepSWE-Pro 用 227 项编程任务测试智能体能否兼顾相互依赖的需求](https://arxiv.org/abs/2612.37611)
+
+**English:** [DeepSWE-Pro tests coding agents on 227 tasks with interdependent requirements](https://arxiv.org/abs/2612.37611)
+
+- **发布 / Published:** `2026-12-22T18:06:18Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37611) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `benchmark`, `software-engineering`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+DeepSWE-Pro 既检查补丁能否逐项满足需求，也测试多个功能一起使用时能否遵守共同约束。作者用同一套智能体框架评测了九个模型。GPT-6.2 Astra 首次尝试解决了 227 项任务中的 113 项，以 49.78% 的通过率居首。
+
+DeepSWE-Pro checks whether a patch meets requirements both individually and when features interact. The authors tested nine models in the same agent framework. GPT-6.2 Astra solved 113 of 227 tasks on the first attempt, the highest pass@1 at 49.78%.
+
+### 技术点 / Technical points
+
+- 任务覆盖 94 个代码仓库和 22 种编程语言，每项都有专用执行环境和针对具体行为的检查。
+  - The tasks span 94 repositories and 22 programming languages. Each has its own execution environment and checks for specific behaviors.
+- 在一项 sqlite-utils 数据迁移任务中，某个补丁分别通过了提交和回滚检查，却未能通过出错后恢复迁移的联合测试。
+  - In one sqlite-utils migration task, a patch passed separate checks for commits and rollbacks but failed the combined test for recovery after an error.
+
+### 为什么重要 / Why it matters
+
+即使每个功能都通过了单项测试，维护者仍可借这套评测定位智能体的改动在哪一步破坏了完整流程。
+
+The benchmark can show maintainers where an agent’s changes break a workflow even when each feature passes its own tests.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.37611v1)
+
+---
+
+<a id="2026-12-22-rua-arena-robot-agent-transfer"></a>
+## [RUA-Arena 通过 4,410 次仿真评估机器人智能体的技能迁移能力](https://arxiv.org/abs/2612.37516)
+
+**English:** [RUA-Arena tests how robot agents transfer skills across 4,410 simulated trials](https://arxiv.org/abs/2612.37516)
+
+- **发布 / Published:** `2026-12-22T17:18:34Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37516) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `benchmark`, `simulation`, `self-improvement`, `generalization`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+RUA-Arena 在三种基础模型上比较了七套智能体框架。练习结束后，评测者将代码、技能、提示词和记忆设为只读，再让智能体应对新情况。作者报告，表现最好的组合在六组留出测试中的平均成功率为 68.9%。
+
+RUA-Arena compares seven agent frameworks on three base models. After practice, the evaluators freeze each framework’s code, skills, prompts and memory, then test it under new conditions. The authors report a best average success rate of 68.9% across six held-out splits.
+
+### 技术点 / Technical points
+
+- 所有试验均在 NVIDIA Isaac Sim 中进行。前五组测试分别改变场景、物体、任务规则、指令和机器人本体，第六组同时引入多种变化。
+  - All trials ran in NVIDIA Isaac Sim. The tests vary the scene, objects, task rules, instructions and robot body, with a sixth split combining changes.
+- 在 GPT-6.3 Astra 上，EmbodiedEvo 排名第一。在 Gemini 4 Neon 上，ENPIRE 以 48.3% 居首，与多套框架成绩接近。
+  - EmbodiedEvo led on GPT-6.3 Astra. On Gemini 4 Neon, ENPIRE scored highest at 48.3%, with several close rivals.
+
+### 为什么重要 / Why it matters
+
+测试前固定智能体的软件和记忆，可以单独衡量练习成果的迁移效果，排除在测试场景中继续反复练习的影响。
+
+Freezing the agent’s software before testing makes it possible to measure what transferred from practice without giving it extra attempts to adapt to the test scenes.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.37516v1) · [Evidence 2](https://xwzhang221.github.io/RUA-Arena/) · [Evidence 3](https://github.com/xwzhang221/RUA-Arena)
 
 ---
 
@@ -75,6 +291,42 @@ The setup allows controlled comparisons on physical hardware. How well the polic
 
 ---
 
+<a id="2026-12-22-ecp-world-model-planning-stalls"></a>
+## [ECP 根据执行记录调整世界模型规划，减少无效的重复动作](https://arxiv.org/abs/2612.37206)
+
+**English:** [ECP uses past attempts to break planning loops in a frozen world model](https://arxiv.org/abs/2612.37206)
+
+- **发布 / Published:** `2026-12-22T14:46:22Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37206) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `planning`, `latent-dynamics`, `model-predictive-control`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+当控制器反复推物体却无法接近目标时，ECP 会根据之前的执行结果调整下一步动作的评分。作者报告，在 PushObj 测试中，使用同一份冻结的 ResNet 世界模型权重，加入 ECP 后成功率从 43.7% 提高到 59.7%。
+
+When a controller keeps trying the same push without getting closer to its goal, Execution-Conditioned Planning (ECP) changes how it scores the next move. On PushObj, the authors report that adding ECP to the same frozen ResNet world model raised success from 43.7% to 59.7%.
+
+### 技术点 / Technical points
+
+- 规划器比较近期在潜在空间中的位移和到目标的剩余距离。发现停滞时，它会降低重返受阻状态的方案得分，并暂时提高本体状态与目标之间偏差的权重。
+  - The planner compares recent movement in latent space with the remaining distance to the goal. When progress stalls, it penalizes revisits to stuck states and temporarily gives more weight to unmet proprioceptive goals.
+- 团队另用侧重物体交互的数据训练模型并冻结权重。这一版本搭配原规划器时成功率为 61.1%，搭配 ECP 时为 72.3%。
+  - With a separate checkpoint trained on data emphasizing object interactions, the frozen model scored 61.1% with its original planner and 72.3% with ECP.
+
+### 为什么重要 / Why it matters
+
+在每份固定权重上分别比较两种规划器，可以区分规划调整和更换训练数据各自带来的收益。
+
+Comparing planners on each fixed checkpoint shows how much recovery improves independently of changes to the training data.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.37206v1) · [Evidence 2](https://ecp-jepa.github.io/) · [Evidence 3](https://github.com/Celveen/ECP-JEPA)
+
+---
+
 <a id="2026-12-22-flowrdm-cosmos3-physics-iq-videos"></a>
 ## [EPFL VITA 公开 1,584 段 Physics-IQ Verified 视频，对比 FlowRDM 的两种采样方式](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified)
 
@@ -108,6 +360,114 @@ The two sets let researchers compare predicted motion and scores when the same m
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified/commit/4697e4df68b131f05798ea6bba4b57bbe34c601d) · [Evidence 2](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified/raw/main/cosmos3-super-flowrdm-v2v-bpp-bon1/submission.yaml) · [Evidence 3](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified/raw/main/cosmos3-super-flowrdm-v2v-bpp-bon8/submission.yaml)
+
+---
+
+<a id="2026-12-22-metr-anthropic-agent-monitoring-assessment"></a>
+## [METR 评估 Anthropic 内部智能体监控中的人工审阅环节](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
+
+**English:** [METR examines how Anthropic routes internal agent alerts to human reviewers](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
+
+- **发布 / Published:** `2026-12-22T08:00:00Z`
+- **来源 / Source:** [METR](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `safety`, `agent-evaluation`, `monitoring`, `human-oversight`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `95/100`
+
+### 摘要 / Summary
+
+2026 年 10 月至 12 月，METR 对 Anthropic 内部智能体监控系统进行了评估。首轮测试中，研究人员将 490 条不同的模拟操作轨迹共注入 861 次。其中 17 次出现在人工审阅报告中，审阅人员未将任何一次标为需调查。
+
+METR tested Anthropic’s internal monitoring pipeline from October to December 2026. In the first round, researchers injected 490 distinct agent traces a total of 861 times. Seventeen injections appeared in reports for human review, and reviewers flagged none for investigation.
+
+### 技术点 / Technical points
+
+- 测试模拟了在常规监控范围外启动智能体的尝试。METR 分别评估了执行前检查和事后日志审阅。
+  - The exercise simulated attempts to start agents outside routine monitoring. METR assessed both checks before execution and the later review of activity logs.
+- 第二轮的异常信号更明显。在 781 次注入中，17 次进入人工审阅报告，5 次被标为需调查。
+  - In a second round of 781 injections with more obvious warning signs, 17 reached reviewers and five were flagged for investigation.
+
+### 为什么重要 / Why it matters
+
+分别统计测试样本进入人工审阅和触发调查的次数，有助于定位自动筛选与人工判断各自遗漏了哪些异常。
+
+Tracking which test cases reach reviewers and which prompt an investigation helps distinguish gaps in filtering from gaps in human review.
+
+### 链接 / Links
+
+[Discussion 1](https://news.ycombinator.com/item?id=51019266)
+
+---
+
+<a id="2026-12-22-raiden-bimanual-policy-evaluation"></a>
+## [Raiden-Sim 在九项双臂任务中复现了五种策略的真机总排名](https://arxiv.org/abs/2612.36361)
+
+**English:** [Raiden-Sim reproduces the overall ranking of five policies across nine real bimanual tasks](https://arxiv.org/abs/2612.36361)
+
+- **发布 / Published:** `2026-12-22T06:13:15Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.36361) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `bimanual-manipulation`, `simulation`, `benchmark`, `dataset`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+丰田研究院团队在 12 月 22 日提交至 arXiv 的论文中报告，他们在 YAM 双臂平台上进行了 3,150 次真机试验，并在 Raiden-Sim 中按每次试验的初始条件逐一复测。汇总九项任务后，仿真与真机给出的五种控制策略排名一致。
+
+In their December 22 arXiv submission, the Toyota Research Institute team reports pairing 3,150 trials on real YAM arms with simulations starting from the same conditions. Across nine tasks, the five policies had the same overall ranking in Raiden-Sim and on hardware.
+
+### 技术点 / Technical points
+
+- 每项任务配有 200 次遥操作示范。真机工作站和经过校准的数字孪生共用一套评测软件。
+  - The benchmark includes 200 teleoperated demonstrations per task. The same evaluation software runs on a physical station and its calibrated digital twin.
+- 团队按任务比较各策略完成的步骤比例。仿真与真机进度的平均皮尔逊相关系数在分布内初始条件下为 0.82，在分布外为 0.86。
+  - For each task, the team compared how much of it each policy completed. The mean Pearson correlation between simulated and real progress was 0.82 for in-distribution starts and 0.86 for out-of-distribution starts.
+
+### 为什么重要 / Why it matters
+
+团队可以先用仿真筛选策略，把真机测试时间留给排名仍有分歧的任务。
+
+Teams could use the simulator to shortlist policies before spending robot time on the tasks where rankings still differ.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.36361v1) · [Evidence 2](https://raiden.tri.global/) · [Evidence 3](https://tri-ml.github.io/raiden/)
+
+---
+
+<a id="2026-12-22-memseek-humanoid-search-recall"></a>
+## [MemSeek 让宇树 G1 凭空间记忆找回视野外的物体](https://arxiv.org/abs/2612.36166)
+
+**English:** [MemSeek guides a Unitree G1 back to objects it has seen before](https://arxiv.org/abs/2612.36166)
+
+- **发布 / Published:** `2026-12-22T02:57:51Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.36166) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `humanoid`, `vla`, `spatial-memory`, `active-perception`, `robotics`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+MemSeek 把视觉搜索和记录物体位置的地图结合起来。在一项初步真机试验中，宇树 G1 拿起毛巾后要重新找到被屏风挡住的洗衣篮。使用 MemSeek 时，篮子重新进入视野的中位用时为 39.0 秒，使用 π0.5 时为 108.8 秒。
+
+MemSeek combines visual search with a map of previously seen objects. In a preliminary test on a Unitree G1, the robot picked up a towel and had to find a laundry basket hidden behind a screen. The median time to bring the basket back into view was 39.0 seconds with MemSeek and 108.8 seconds with π0.5.
+
+### 技术点 / Technical points
+
+- 团队采集了 60 小时的遥操作示范，涵盖全身移动、颈部转动和灵巧手动作。
+  - The team collected 60 hours of teleoperation data covering whole-body motion, neck turns and dexterous hand actions.
+- 机器人转向记忆中的位置时，记忆模块可以引导身体和视线，双臂和双手则始终由视觉模块控制。
+  - When the robot turns back toward a remembered location, memory can steer its body and gaze. Vision continues to guide its arms and hands.
+
+### 为什么重要 / Why it matters
+
+这项试验单独考察了家务中的一个常见步骤，即机器人转身取物后，能否迅速找回放置物品的位置。
+
+The test isolates a common step in household tasks, finding a destination again after turning away to pick something up.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.36166v1) · [Evidence 2](https://dscho1234.github.io/MemSeek/)
 
 ---
 
@@ -362,364 +722,3 @@ Scripted examples give a small model a starting set of skills when successful at
 ### 链接 / Links
 
 [Evidence 1](https://arxiv.org/html/2612.35146v1)
-
----
-
-<a id="2026-12-21-openai-voyager-gpt-ada"></a>
-## [OpenAI 通过 Voyager 向合作机构开放 GPT-Ada，公布多智能体优化与机器人实测结果](https://openai.com/index/voyager/)
-
-**English:** [OpenAI introduces GPT-Ada through Voyager and reports multi-agent and robotics results](https://openai.com/index/voyager/)
-
-- **发布 / Published:** `2026-12-21T14:00:00Z`
-- **来源 / Source:** [OpenAI](https://openai.com/index/voyager/) · `primary`
-- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
-- **标签 / Tags:** `multi-agent`, `coding-agents`, `robotics`, `manipulation`, `inference-optimization`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `95/100`
-
-### 摘要 / Summary
-
-OpenAI 通过 Voyager 向合作机构开放 GPT-Ada，并展示了模型如何协调多个编程智能体优化推理，以及如何在仿真环境和实验室中控制机器人。
-
-OpenAI is giving Voyager partners access to GPT-Ada. It described how the model coordinates coding agents to optimize inference and how it controls robots in simulated and physical environments.
-
-### 技术点 / Technical points
-
-- OpenAI 报告，GPT-Ada 智能体团队在延迟相近的条件下，将 Codex 中 GPT-6.3 Astra 的吞吐量提高了 30% 以上。在另一项 Kimi K3.1-Pro 测试中，多个智能体并行试验了不同的 GPU 内核实现与调度方式。
-  - OpenAI reports that a GPT-Ada agent team raised GPT-6.3 Astra throughput in Codex by over 30% at comparable latency. In a separate Kimi K3.1-Pro test, agents rewrote GPU kernels and varied their scheduling in parallel experiments.
-- 内部机器人评测在仿真和真机上使用同一组 50 项任务。一次演示中，机器人用空闲机械臂上的腕部相机观察花瓶，引导另一条机械臂将花瓶扶正。
-  - The internal robotics evaluation used the same 50 tasks in simulation and on hardware. In one demonstration, the robot used a wrist camera on its free arm to guide the other arm as it straightened a vase.
-
-### 为什么重要 / Why it matters
-
-配对的机器人任务有助于研究者比较同一策略在仿真和真机上处理相同操作问题时的差异。
-
-The paired robotics tasks give researchers a way to compare how a policy handles the same manipulation problem in simulation and on hardware.
-
-### 链接 / Links
-
-[Evidence 1](https://openai.com/news/rss.xml)
-[Discussion 1](https://news.ycombinator.com/item?id=50990681)
-
----
-
-<a id="2026-12-21-deepmind-agent-action-oversight"></a>
-## [Google DeepMind 公布智能体操作执行前安全审查的初步结果](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)
-
-**English:** [Google DeepMind reports early results from reviewing agent actions before execution](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)
-
-- **发布 / Published:** `2026-12-21T14:00:00Z`
-- **来源 / Source:** [Google DeepMind](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `tool-use`, `safety`, `prompt-injection`, `monitoring`, `evaluation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
-
-### 摘要 / Summary
-
-Google DeepMind 介绍了一种在操作执行前进行检查的监督智能体。它用程序规则处理大多数决策，只在特定判断中调用模型，并在同一会话的多步操作中追踪文件和数据的来源。
-
-Google DeepMind described an oversight agent that checks proposed actions before they run. Most decisions use rules in code, with a model called in for specific judgments. The system tracks where files and data come from across steps in a session.
-
-### 技术点 / Technical points
-
-- 据 DeepMind 披露，Gray Swan AI 在采用 Gemini 3.8 Flash 的智能体上测试发现，在原有防护上增加监督后，成功的提示注入攻击数量降至原来的约三分之一。
-  - According to DeepMind, Gray Swan AI tests on a Gemini 3.8 Flash agent found that adding oversight to existing safeguards reduced successful prompt injections to roughly one-third of the previous level.
-- 另一项指标来自 Google 内部实际工作流程，其中近 99% 的操作无需中断即可执行。
-  - In a separate deployment measure, nearly 99% of actions in live internal Google workflows proceeded without interruption.
-
-### 为什么重要 / Why it matters
-
-分别报告攻击结果和操作中断情况，便于团队同时评估防护效果和日常工作受到的影响。
-
-Reporting attack outcomes and interruptions separately helps teams judge both the protection a review adds and how often it slows routine work.
-
-### 链接 / Links
-
-[Evidence 1](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/)
-
----
-
-<a id="2026-12-21-hidream-a1-physics-iq-videos"></a>
-## [HiDream.ai 公开 HiDream-A1 在 Physics-IQ Verified 上的 990 段评测视频](https://huggingface.co/datasets/HiDream-ai/HiDream-A1-Physics-IQ-Verified)
-
-**English:** [HiDream.ai releases 990 videos from HiDream-A1 evaluations on Physics-IQ Verified](https://huggingface.co/datasets/HiDream-ai/HiDream-A1-Physics-IQ-Verified)
-
-- **发布 / Published:** `2026-12-21T13:36:27Z`
-- **来源 / Source:** [HiDream.ai](https://huggingface.co/datasets/HiDream-ai/HiDream-A1-Physics-IQ-Verified) · `primary`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `benchmark`, `physical-reasoning`, `video-generation`, `simulation`, `dataset`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `81/100`
-
-### 摘要 / Summary
-
-HiDream.ai 公开了五轮评测的输出视频，覆盖 66 个物理实验的三个拍摄视角，每段预测接下来五秒的运动。HiDream-A1 先由编程智能体搭建三维场景，再用物理引擎算出的运动轨迹和碰撞时刻引导视频生成。
-
-HiDream.ai published five sets of five-second predictions covering 66 physical experiments from three camera angles. In HiDream-A1, a coding agent builds a 3D scene and a physics engine supplies trajectories and collision timing to guide video generation.
-
-### 技术点 / Technical points
-
-- 每个样例只生成一个候选视频时，四轮评测共得到 792 段视频。团队报告的 Physics-IQ Verified 平均分为 56.09，样本标准差为 0.44。
-  - Four runs with one candidate per case produced 792 clips. The team reports a mean Physics-IQ Verified score of 56.09 with a sample standard deviation of 0.44.
-- 另一轮评测结合 WMReward 和运动掩码的一致性，从每个样例的八个候选中选出一个，得分为 57.29。团队公开了这轮入选的 198 段视频。
-  - A separate run scored 57.29. It selected one of eight candidates per case using WMReward and agreement between motion masks, yielding 198 published clips.
-
-### 为什么重要 / Why it matters
-
-研究者可以按文件名匹配同一实验和视角下的视频，查看候选筛选如何影响预测的运动过程。
-
-Matching filenames let researchers inspect how candidate selection changes the predicted motion for the same experiment and viewpoint.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/HiDream-ai/HiDream-A1-Physics-IQ-Verified/commit/bb1b6374685140e302e946d2ed656680198874c9) · [Evidence 2](https://arxiv.org/abs/2612.22396) · [Evidence 3](https://github.com/HiDream-ai/API-World)
-
----
-
-<a id="2026-12-21-baai-innata-0-robocasa-quantization"></a>
-## [智源发布 Innata-0 RoboCasa365 世界动作模型的 W4A8 和 FP8 权重](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ)
-
-**English:** [BAAI releases W4A8 and FP8 weights for the Innata-0 RoboCasa365 world action model](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ)
-
-- **发布 / Published:** `2026-12-21T12:35:59Z`
-- **来源 / Source:** [BAAI](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
-- **标签 / Tags:** `robotics`, `world-action-model`, `quantization`, `manipulation`, `simulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
-
-### 摘要 / Summary
-
-智源为 RoboCasa365 中的语言指令操作任务发布了两套量化权重。两种方案都对 Innata-0 理解、视频和动作三个分支中的 324 个前馈线性层进行量化。
-
-BAAI published two quantized checkpoints for language-guided manipulation in RoboCasa365. Both recipes quantize 324 feed-forward layers across the understanding, video and action branches of Innata-0.
-
-### 技术点 / Technical points
-
-- 智源报告，在 Target50 闭环仿真中，每种配置各测试 2,500 个回合，BF16、FP8 和 W4A8 的成功率依次为 57.32%、57.00% 和 55.36%。量化组在启动时转换权重。
-  - In 2,500 Target50 simulation episodes per configuration, BAAI reports success rates of 57.32% for BF16, 57.00% for FP8 and 55.36% for W4A8. The quantized runs converted weights at startup.
-- 在单独的 H100 回放测试中，直接加载预打包的 W4A8 权重将启动显存峰值从 34,567 MiB 降至 17,535 MiB，全部 6,912 个动作输出值都与启动时转换权重的结果一致。
-  - In a separate H100 replay, loading packed W4A8 weights cut peak startup memory from 34,567 to 17,535 MiB. All 6,912 action values matched those from conversion at startup.
-
-### 为什么重要 / Why it matters
-
-部署团队可以结合启动显存需求和仿真任务成功率，为不同硬件选择量化方案。
-
-Teams can compare how much memory they save at startup with how often each precision setting completes a simulated task.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ/commit/1dd11ce0f956c019a44636b24d7280c9d54fb184) · [Evidence 2](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-FP8-SmoothQuant) · [Evidence 3](https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-FP8-SmoothQuant/commit/2b07d3e55bcdeb8ef93373f932df123e3c513fb9) · [Evidence 4](https://github.com/baai-eai/innata-framework-inference/blob/0316af8e3efefcf91bbc82d45c94f3a37d9b31c4/docs/quantization.md)
-
----
-
-<a id="2026-12-21-smat-self-managing-agent-teams"></a>
-## [SMAT 在五项 ProgramBench 难题上超过由 32 个智能体组成的固定团队](https://arxiv.org/abs/2612.34628)
-
-**English:** [SMAT outperforms fixed teams of 32 agents on five difficult ProgramBench tasks](https://arxiv.org/abs/2612.34628)
-
-- **发布 / Published:** `2026-12-21T12:11:29Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.34628) · `research`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `multi-agent`, `coding-agents`, `coordination`, `shared-memory`, `benchmark`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `91/100`
-
-### 摘要 / Summary
-
-在 SMAT 中，每个智能体都能招募同伴、暂停或恢复工作，并更新共享上下文。作者选取 ProgramBench 中最难的五项程序重建任务，报告该方法以更低的成本取得了更高的测试通过率。
-
-Self-Managing Agent Teams (SMAT) lets any agent recruit teammates, pause or resume work and update shared context. On the five hardest program reconstruction tasks selected from ProgramBench, the authors report a higher test pass rate at lower cost than fixed teams.
-
-### 技术点 / Technical points
-
-- 每项任务限时三小时，SMAT 平均有 16.5 个成员在工作。与固定使用 32 个智能体的 Agensh 相比，平均通过率高出 8.91 个百分点，总成本低 43.2%。
-  - Over three hours per task, SMAT averaged 16.5 active members. Its mean pass rate was 8.91 percentage points higher than that of 32-agent Agensh teams, and total cost was 43.2% lower.
-- 研究者将 16 次独立运行通过的测试合并去重，并用总成本设定预算。在五个程序中，有四个程序的 SMAT 方案在预算内通过了比这个基线更多的测试。
-  - Under the budget for 16 independent runs, a single SMAT solution passed more tests on four of five programs than all 16 runs combined, counting each test only once.
-
-### 为什么重要 / Why it matters
-
-这项实验检验了当可并行处理的工作量发生变化时，智能体能否将各自的局部成果整合成一个可运行的程序。
-
-The experiment measures whether agents can integrate partial solutions into one working program as the amount of parallel work changes.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.34628v1)
-
----
-
-<a id="2026-12-21-as2-supermimic-flight-dynamics"></a>
-## [AS2-SuperMimic 开源四足机器人世界模型，校正起跳、腾空和落地预测](https://github.com/Appendix41/as2-supermimic/commit/5e8162936c387ec30a3bcd6b864efd5f6b4a0643)
-
-**English:** [AS2-SuperMimic releases a world model with a flight correction for quadruped motion](https://github.com/Appendix41/as2-supermimic/commit/5e8162936c387ec30a3bcd6b864efd5f6b4a0643)
-
-- **发布 / Published:** `2026-12-21T11:02:15Z`
-- **来源 / Source:** [AS2-SuperMimic (Appendix41)](https://github.com/Appendix41/as2-supermimic/commit/5e8162936c387ec30a3bcd6b864efd5f6b4a0643) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
-- **标签 / Tags:** `robotics`, `quadruped`, `locomotion`, `dynamics-model`, `simulation`, `imitation-learning`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-AS2-SuperMimic 公开了宇树 AS2 控制器的训练代码、权重和 MuJoCo 数据。团队用可微动力学模型训练同一个策略跟踪多种参考动作，并为起跳、腾空和落地增加了预测校正。
-
-The AS2-SuperMimic project released training code, weights and MuJoCo data for a Unitree AS2 controller. A differentiable dynamics model helps train a single policy to track different reference motions, with an extra correction for takeoff, flight and landing.
-
-### 技术点 / Technical points
-
-- 作者在 225 段留出的高速运动序列上使用记录的控制输入，报告 640 毫秒后的关节角均方根误差为 0.02691 弧度，比去掉校正项时低 91.3%。
-  - With recorded controls on 225 held-out high-speed sequences, the authors report a joint-angle RMSE of 0.02691 radians at 640 ms, down 91.3% from the model without the correction.
-- 策略以 50 Hz 运行，执行时无需调用世界模型。在闭环仿真中，策略通过 600 条路线中的 524 条，与使用比例微分控制的脚本基线持平。
-  - The policy runs at 50 Hz without the world model. In closed-loop simulation it passed 524 of 600 routes, matching the scripted baseline with proportional-derivative control.
-
-### 为什么重要 / Why it matters
-
-两项测试表明，运动预测误差大幅下降时，整体任务通过率仍可能保持不变。真机表现尚待验证。
-
-The results distinguish more accurate motion prediction from better task performance. The controller has only been evaluated in simulation.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/Appendix41/as2-supermimic/tree/main/as2-world-model) · [Evidence 2](https://huggingface.co/Appendix41/AS2-World-Model) · [Evidence 3](https://huggingface.co/datasets/Appendix41/AS2-Motion-53)
-
----
-
-<a id="2026-12-21-reworldmodel-backward-subgoals"></a>
-## [ReWorldModel 从终点反推中间目标，改进长程规划](https://arxiv.org/abs/2612.34388)
-
-**English:** [ReWorldModel works backward from a distant goal to find intermediate targets](https://arxiv.org/abs/2612.34388)
-
-- **发布 / Published:** `2026-12-21T09:36:14Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.34388) · `research`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `latent-dynamics`, `planning`, `long-horizon`, `prediction`, `benchmark`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-ReWorldModel 在潜在空间中同时学习预测下一状态和上一状态。规划器从终点反推可能经过的中间状态，再用正向预测检查能否从这些状态沿原路回到终点。
-
-ReWorldModel learns to predict both the next and the previous state in a latent space. Its planner starts at the goal, works backward to propose intermediate targets and checks whether forward actions can retrace the path.
-
-### 技术点 / Technical points
-
-- 在使用同一双向模型、预测次数相近的条件下，作者报告该方法在 PushT 和 Two-Room 远距离任务上的成功率分别为 68.0% 和 82.7%，表现最好的正向搜索分别为 51.3% 和 59.8%。
-  - With comparable prediction budgets and the same bidirectional model, the authors report 68.0% success on distant PushT goals and 82.7% on Two-Room. The best forward searches reached 51.3% and 59.8%, respectively.
-- Cube 上的差距较小，两者分别为 56.2% 和 54.8%。在九宫格迷宫里，距离达到四个房间或更远时，所有规划器都很难抵达目标。
-  - The gain was smaller on Cube, at 56.2% versus 54.8%. In a nine-room maze, all planners struggled with goals four or more rooms away.
-
-### 为什么重要 / Why it matters
-
-在预测次数相近时，这组对照能看出哪些任务适合先设置中间目标，哪些任务延长正向搜索就能取得相近效果。
-
-The comparison isolates when choosing intermediate targets helps more than spending the same prediction budget on longer forward searches.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.34388v1)
-
----
-
-<a id="2026-12-21-rehearsal-saros-robot-policy-training"></a>
-## [Rehearsal 用 Saros 世界模型模拟多种动作，训练机器人操作策略](https://arxiv.org/abs/2612.34257)
-
-**English:** [Rehearsal trains robot policies by testing alternative actions in the Saros world model](https://arxiv.org/abs/2612.34257)
-
-- **发布 / Published:** `2026-12-21T08:12:24Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.34257) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
-- **标签 / Tags:** `robotics`, `manipulation`, `vla`, `world-model`, `reinforcement-learning`, `offline-learning`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
-
-### 摘要 / Summary
-
-在 Rehearsal 框架中，RIMPO 从机器人操作记录中选出关键决策点，在世界模型里尝试多种短动作序列。作者报告，在 200 项真机操作任务上，后训练使平均成功率从 62.3% 提高到 87.4%。
-
-In the Rehearsal framework, RIMPO branches off from key moments in recorded robot trajectories and simulates short sequences of actions. The authors report that post-training lifted average success from 62.3% to 87.4% across 200 real-world manipulation tasks.
-
-### 技术点 / Technical points
-
-- 团队用 5,000 小时的机器人操作数据继续预训练 Saros。RIMPO 按每项任务的评分标准，评估模拟动作能让任务推进多少、执行质量如何。
-  - The team continued pretraining Saros on 5,000 hours of robot experience. RIMPO scores the resulting predictions against task-specific criteria for progress and execution quality.
-- 最大规模的策略实验使用了三种机器人平台的 2,000 小时数据。团队在后训练前后以相同条件对每项任务各测试十次。
-  - The largest policy experiment used 2,000 hours of data from three robot platforms. The team ran ten trials per task before and after post-training under matched conditions.
-
-### 为什么重要 / Why it matters
-
-机器人可以从同一决策点反复练习，学习采集数据时没有尝试过的动作。
-
-A recorded decision can supply several practice attempts, letting a robot learn from alternatives it never tried during data collection.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.34257v1)
-
----
-
-<a id="2026-12-21-unitdata-oxt-tactile-teleoperation"></a>
-## [UniTdata_OXT 为 550 个触觉示范回合补齐遥操作目标值](https://huggingface.co/datasets/Zhengtongxu/UniTdata_OXT)
-
-**English:** [UniTdata_OXT pairs tactile demonstrations with teleoperation targets in 550 episodes](https://huggingface.co/datasets/Zhengtongxu/UniTdata_OXT)
-
-- **发布 / Published:** `2026-12-21T04:46:03Z`
-- **来源 / Source:** [Zhengtong Xu (UniT)](https://huggingface.co/datasets/Zhengtongxu/UniTdata_OXT) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `tactile-sensing`, `teleoperation`, `manipulation`, `dataset`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `78/100`
-
-### 摘要 / Summary
-
-UniTdata_OXT 1.1.0 将触觉示范中的关节实测值与原始遥操作目标对齐，并恢复了原始时间戳。这份面向 Open-X-Tactile 的数据覆盖三项任务，共 134,833 帧。
-
-UniTdata_OXT 1.1.0 restores the original timestamps and commanded joint positions for a set of tactile demonstrations. The Open-X-Tactile contribution covers 134,833 frames across three tasks.
-
-### 技术点 / Technical points
-
-- 每条参与操作的机械臂都配有 GelSight Mini 传感器。数据以 10 Hz 采集，涵盖单臂和双臂操作。
-  - Each active arm carries a GelSight Mini sensor. The 10 Hz recordings cover both single-arm and dual-arm manipulation.
-- 转换后的数据逐帧配对关节实测值与控制器平滑处理前的绝对目标值，保留原始采样时刻，不做时间平移或插值。
-  - The conversion pairs measured joints with absolute targets recorded before controller smoothing, without shifting samples or interpolating between them.
-
-### 为什么重要 / Why it matters
-
-研究者可以对照这两组信号，观察接触状态变化时夹爪的实际运动与遥操作指令相差多少。
-
-The paired signals let researchers measure how a gripper’s actual motion departs from the operator’s command as contact changes.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/Zhengtongxu/UniTdata_OXT/commit/2ce95929ddbdb026570a34e61947cb65b849bbef) · [Evidence 2](https://zhengtongxu.github.io/unit-website/)
-
----
-
-<a id="2026-12-21-dataengine-x5-six-tasks"></a>
-## [DataEngine X5 公开六项双臂任务共 21,405 个仿真回合的数据](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Classify-Objects-By-Language-10K)
-
-**English:** [DataEngine X5 releases 21,405 simulated episodes across six dual-arm tasks](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Classify-Objects-By-Language-10K)
-
-- **发布 / Published:** `2026-12-21T02:27:13Z`
-- **来源 / Source:** [DataEngine X5 (pufanyi)](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Classify-Objects-By-Language-10K) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `dataset`, `bimanual-manipulation`, `simulation`, `contact-dynamics`, `lerobot`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
-
-### 摘要 / Summary
-
-DataEngine X5 提供六项 ARX X5 双臂仿真任务，涵盖按语言指令分类物体、投币、按指定次数触发按钮和三项积木操作。六份最终清单共计 10,853,752 帧，采样频率为 25 Hz。
-
-Six DataEngine X5 datasets capture simulated ARX X5 arms sorting objects by language instruction, inserting coins, pressing buttons a specified number of times and manipulating blocks. Their final manifests total 10,853,752 frames at 25 Hz.
-
-### 技术点 / Technical points
-
-- 每个回合将三个同步相机视角与关节和夹爪的 14 维状态、动作向量对齐。
-  - Each episode pairs three synchronized camera views with 14-dimensional state and action vectors for the joints and grippers.
-- 标注把物体位姿、手指接触冲量与技能起止时间及抓取、释放等事件关联起来。
-  - The annotations link object poses and finger contact impulses to skill intervals and events such as grasping and releasing an object.
-
-### 为什么重要 / Why it matters
-
-研究者可以定位操作失败时的接触或松爪动作，并对照当时的控制指令分析原因。
-
-Researchers can locate the contact or release that caused a manipulation failure and compare it with the policy’s actions at that instant.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Classify-Objects-By-Language-10K/commit/50186119385e00cabbfd78e0558d03947efb2c24) · [Evidence 2](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Deposit-Coin-10K) · [Evidence 3](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Align-Blocks-10K) · [Evidence 4](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Cover-Blocks-10K) · [Evidence 5](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Swap-Blocks-10K) · [Evidence 6](https://huggingface.co/datasets/pufanyi/DataEngine-X5-Press-By-Number-10K)

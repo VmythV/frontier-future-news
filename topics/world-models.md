@@ -2,6 +2,114 @@
 
 # World models / 世界模型
 
+<a id="2026-12-22-voxwm-voxel-edits-offscreen-dynamics"></a>
+## [VoxWM 保留三维场景中的改动，并推演视野外的水流和熔岩](https://arxiv.org/abs/2612.37697)
+
+**English:** [VoxWM preserves 3D edits and simulates fluids beyond the camera’s view](https://arxiv.org/abs/2612.37697)
+
+- **发布 / Published:** `2026-12-22T18:44:22Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37697) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `simulation`, `spatial-memory`, `learned-physics`, `voxel-maps`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
+
+### 摘要 / Summary
+
+VoxWM 用一张共享体素地图保存模拟世界。不同神经网络分别负责扩展地形、更新附近区域和渲染当前视图。镜头转开后，附近的流体仍会继续运动。作者报告，在 48 个测试案例中，回到静态编辑区时，放置和挖除方块的改动全部保留。
+
+VoxWM stores a simulated world in a shared grid of 3D cells. Separate neural networks extend the terrain, update nearby regions even when the camera turns away, and render the current view. In 48 test cases the authors report that every block placed or removed in the static editing test stayed changed on return.
+
+### 技术点 / Technical points
+
+- 模拟器将用户的改动直接写入地图。VoxEvolve 每步更新 27 个活跃区块，其中包括镜头外的区块。
+  - The simulator writes user edits directly to the grid. VoxEvolve updates 27 active chunks per step, including chunks outside the camera view.
+- 在视野外动态变化测试中，预测状态与参考状态的交并比（IoU）分别为 VoxWM 0.3954、PERSIST-S 0.1152 和 PERSIST-XL 0.0901。
+  - For off-screen dynamics, the overlap between predicted and reference states, measured by intersection over union, was 0.3954 for VoxWM, 0.1152 for PERSIST-S and 0.0901 for PERSIST-XL.
+
+### 为什么重要 / Why it matters
+
+分别检验静态改动和动态变化，可以看出模拟器在记住已建结构的同时，能否预测周围环境如何演变。
+
+Separate tests for edits and motion reveal whether a simulator can remember a structure while predicting how its surroundings change.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.37697v1) · [Evidence 2](https://mengmaor.github.io/VoxWM/)
+
+---
+
+<a id="2026-12-22-rap-world-model-planning-early-stopping"></a>
+## [RAP 在 12 项规划测试中将每次决策的世界模型评估次数平均减少 29%](https://arxiv.org/abs/2612.37619)
+
+**English:** [RAP cuts world model evaluations per decision by 29% in 12 planning tests](https://arxiv.org/abs/2612.37619)
+
+- **发布 / Published:** `2026-12-22T18:09:15Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37619) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `planning`, `robotics`, `early-stopping`, `manipulation`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+当继续优化动作序列的预计收益小到世界模型难以可靠分辨时，RAP 就会停止搜索。作者报告，在 12 项闭环测试中，RAP 的成功率与默认搜索预算下的结果相近，每次决策所需的模型评估次数平均减少 29%。
+
+Resolution-Aware Planning (RAP) stops refining an action sequence when the predicted gain falls below what the world model can reliably distinguish. Across 12 closed-loop tests, the authors report similar success to the default search budget with 29% fewer model evaluations per decision on average.
+
+### 技术点 / Technical points
+
+- RAP 根据已执行方案的预测误差估算停止阈值，无需为目标任务标注成败或重置场景。
+  - RAP estimates its stopping threshold from prediction errors on plans already executed. It needs no success labels or scene resets for the target task.
+- 在 JEPA-WM 的 Meta-World Reach 测试中，提前停止让默认规划器的成功率提高了 15.5 个百分点。换用 MPPI 规划器时，成功率较 MPPI 默认设置下降了 12.8 个百分点。
+  - On Meta-World Reach with JEPA-WM, early stopping raised success by 15.5 percentage points with the default planner but lowered it by 12.8 points with MPPI, each relative to its own baseline.
+
+### 为什么重要 / Why it matters
+
+同一条停止规则可能给两种规划器带来相反效果，因此设定计算预算时需要搭配实际使用的控制器验证。
+
+The same stopping rule can have opposite effects on two planners, so a compute budget needs testing with the controller that will use it.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.37619v1)
+
+---
+
+<a id="2026-12-22-ecp-world-model-planning-stalls"></a>
+## [ECP 根据执行记录调整世界模型规划，减少无效的重复动作](https://arxiv.org/abs/2612.37206)
+
+**English:** [ECP uses past attempts to break planning loops in a frozen world model](https://arxiv.org/abs/2612.37206)
+
+- **发布 / Published:** `2026-12-22T14:46:22Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37206) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `planning`, `latent-dynamics`, `model-predictive-control`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
+
+### 摘要 / Summary
+
+当控制器反复推物体却无法接近目标时，ECP 会根据之前的执行结果调整下一步动作的评分。作者报告，在 PushObj 测试中，使用同一份冻结的 ResNet 世界模型权重，加入 ECP 后成功率从 43.7% 提高到 59.7%。
+
+When a controller keeps trying the same push without getting closer to its goal, Execution-Conditioned Planning (ECP) changes how it scores the next move. On PushObj, the authors report that adding ECP to the same frozen ResNet world model raised success from 43.7% to 59.7%.
+
+### 技术点 / Technical points
+
+- 规划器比较近期在潜在空间中的位移和到目标的剩余距离。发现停滞时，它会降低重返受阻状态的方案得分，并暂时提高本体状态与目标之间偏差的权重。
+  - The planner compares recent movement in latent space with the remaining distance to the goal. When progress stalls, it penalizes revisits to stuck states and temporarily gives more weight to unmet proprioceptive goals.
+- 团队另用侧重物体交互的数据训练模型并冻结权重。这一版本搭配原规划器时成功率为 61.1%，搭配 ECP 时为 72.3%。
+  - With a separate checkpoint trained on data emphasizing object interactions, the frozen model scored 61.1% with its original planner and 72.3% with ECP.
+
+### 为什么重要 / Why it matters
+
+在每份固定权重上分别比较两种规划器，可以区分规划调整和更换训练数据各自带来的收益。
+
+Comparing planners on each fixed checkpoint shows how much recovery improves independently of changes to the training data.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.37206v1) · [Evidence 2](https://ecp-jepa.github.io/) · [Evidence 3](https://github.com/Celveen/ECP-JEPA)
+
+---
+
 <a id="2026-12-22-flowrdm-cosmos3-physics-iq-videos"></a>
 ## [EPFL VITA 公开 1,584 段 Physics-IQ Verified 视频，对比 FlowRDM 的两种采样方式](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified)
 

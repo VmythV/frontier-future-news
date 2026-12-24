@@ -2,6 +2,42 @@
 
 # Agents / 智能体
 
+<a id="2026-12-23-codex-0180-mcp-task-progress"></a>
+## [Codex 0.180.0 可跟踪长时间运行的 MCP 任务并在终端显示进度](https://github.com/openai/codex/releases/tag/rust-v0.180.0)
+
+**English:** [Codex 0.180.0 tracks long-running MCP tasks and shows progress in the terminal](https://github.com/openai/codex/releases/tag/rust-v0.180.0)
+
+- **发布 / Published:** `2026-12-23T01:47:07Z`
+- **来源 / Source:** [OpenAI Codex](https://github.com/openai/codex/releases/tag/rust-v0.180.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `mcp`, `tool-use`, `agent-runtime`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
+
+### 摘要 / Summary
+
+通过模型上下文协议（MCP）调用工具时，如果服务端先返回任务 ID，新版 Codex 会持续跟踪任务，直到取得最终结果。交互式终端和 codex exec 都能显示任务进度及等待输入的状态。
+
+When a Model Context Protocol (MCP) tool returns a task ID before the result is ready, Codex now follows the task to completion. The interactive terminal and codex exec show progress and indicate when the server needs more input.
+
+### 技术点 / Technical points
+
+- 服务端接受任务后，Codex 会释放并发调用名额，供其他工具使用。如果状态查询暂时失败，Codex 可以重试查询，无需重新调用原工具。
+  - Once the server accepts the task, Codex frees the call slot for other work. It can retry a failed status query without invoking the original tool again.
+- 终端在原工具调用所在行更新状态。读取 JSONL 输出的程序可以通过 item.updated 事件的 progress 字段获取进度。
+  - The terminal updates the original tool call in place. Programs reading JSONL output can follow the progress field in item.updated events.
+
+### 为什么重要 / Why it matters
+
+自动化流程可以识别工具何时需要补充输入，也能避免因一次查询失败而重复启动耗时任务。
+
+An unattended workflow can tell when a tool needs input and avoid starting the same long-running job twice after a temporary polling failure.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/openai/codex/pull/68372) · [Evidence 2](https://github.com/openai/codex/pull/68972)
+
+---
+
 <a id="2026-12-22-pydantic-ai-284-tool-withdrawal"></a>
 ## [Pydantic AI 2.84.0 在压缩上下文后仍会阻止调用已撤下的工具](https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0)
 
@@ -35,6 +71,114 @@ Long-running agents can retain current task state while the application changes 
 ### 链接 / Links
 
 [Evidence 1](https://github.com/pydantic/pydantic-ai/pull/16804) · [Evidence 2](https://github.com/pydantic/pydantic-ai/pull/18146)
+
+---
+
+<a id="2026-12-22-deepswe-pro-interdependent-requirements"></a>
+## [DeepSWE-Pro 用 227 项编程任务测试智能体能否兼顾相互依赖的需求](https://arxiv.org/abs/2612.37611)
+
+**English:** [DeepSWE-Pro tests coding agents on 227 tasks with interdependent requirements](https://arxiv.org/abs/2612.37611)
+
+- **发布 / Published:** `2026-12-22T18:06:18Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37611) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `coding-agents`, `benchmark`, `software-engineering`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+DeepSWE-Pro 既检查补丁能否逐项满足需求，也测试多个功能一起使用时能否遵守共同约束。作者用同一套智能体框架评测了九个模型。GPT-6.2 Astra 首次尝试解决了 227 项任务中的 113 项，以 49.78% 的通过率居首。
+
+DeepSWE-Pro checks whether a patch meets requirements both individually and when features interact. The authors tested nine models in the same agent framework. GPT-6.2 Astra solved 113 of 227 tasks on the first attempt, the highest pass@1 at 49.78%.
+
+### 技术点 / Technical points
+
+- 任务覆盖 94 个代码仓库和 22 种编程语言，每项都有专用执行环境和针对具体行为的检查。
+  - The tasks span 94 repositories and 22 programming languages. Each has its own execution environment and checks for specific behaviors.
+- 在一项 sqlite-utils 数据迁移任务中，某个补丁分别通过了提交和回滚检查，却未能通过出错后恢复迁移的联合测试。
+  - In one sqlite-utils migration task, a patch passed separate checks for commits and rollbacks but failed the combined test for recovery after an error.
+
+### 为什么重要 / Why it matters
+
+即使每个功能都通过了单项测试，维护者仍可借这套评测定位智能体的改动在哪一步破坏了完整流程。
+
+The benchmark can show maintainers where an agent’s changes break a workflow even when each feature passes its own tests.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.37611v1)
+
+---
+
+<a id="2026-12-22-rua-arena-robot-agent-transfer"></a>
+## [RUA-Arena 通过 4,410 次仿真评估机器人智能体的技能迁移能力](https://arxiv.org/abs/2612.37516)
+
+**English:** [RUA-Arena tests how robot agents transfer skills across 4,410 simulated trials](https://arxiv.org/abs/2612.37516)
+
+- **发布 / Published:** `2026-12-22T17:18:34Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37516) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `benchmark`, `simulation`, `self-improvement`, `generalization`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+RUA-Arena 在三种基础模型上比较了七套智能体框架。练习结束后，评测者将代码、技能、提示词和记忆设为只读，再让智能体应对新情况。作者报告，表现最好的组合在六组留出测试中的平均成功率为 68.9%。
+
+RUA-Arena compares seven agent frameworks on three base models. After practice, the evaluators freeze each framework’s code, skills, prompts and memory, then test it under new conditions. The authors report a best average success rate of 68.9% across six held-out splits.
+
+### 技术点 / Technical points
+
+- 所有试验均在 NVIDIA Isaac Sim 中进行。前五组测试分别改变场景、物体、任务规则、指令和机器人本体，第六组同时引入多种变化。
+  - All trials ran in NVIDIA Isaac Sim. The tests vary the scene, objects, task rules, instructions and robot body, with a sixth split combining changes.
+- 在 GPT-6.3 Astra 上，EmbodiedEvo 排名第一。在 Gemini 4 Neon 上，ENPIRE 以 48.3% 居首，与多套框架成绩接近。
+  - EmbodiedEvo led on GPT-6.3 Astra. On Gemini 4 Neon, ENPIRE scored highest at 48.3%, with several close rivals.
+
+### 为什么重要 / Why it matters
+
+测试前固定智能体的软件和记忆，可以单独衡量练习成果的迁移效果，排除在测试场景中继续反复练习的影响。
+
+Freezing the agent’s software before testing makes it possible to measure what transferred from practice without giving it extra attempts to adapt to the test scenes.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.37516v1) · [Evidence 2](https://xwzhang221.github.io/RUA-Arena/) · [Evidence 3](https://github.com/xwzhang221/RUA-Arena)
+
+---
+
+<a id="2026-12-22-metr-anthropic-agent-monitoring-assessment"></a>
+## [METR 评估 Anthropic 内部智能体监控中的人工审阅环节](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
+
+**English:** [METR examines how Anthropic routes internal agent alerts to human reviewers](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
+
+- **发布 / Published:** `2026-12-22T08:00:00Z`
+- **来源 / Source:** [METR](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `safety`, `agent-evaluation`, `monitoring`, `human-oversight`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `95/100`
+
+### 摘要 / Summary
+
+2026 年 10 月至 12 月，METR 对 Anthropic 内部智能体监控系统进行了评估。首轮测试中，研究人员将 490 条不同的模拟操作轨迹共注入 861 次。其中 17 次出现在人工审阅报告中，审阅人员未将任何一次标为需调查。
+
+METR tested Anthropic’s internal monitoring pipeline from October to December 2026. In the first round, researchers injected 490 distinct agent traces a total of 861 times. Seventeen injections appeared in reports for human review, and reviewers flagged none for investigation.
+
+### 技术点 / Technical points
+
+- 测试模拟了在常规监控范围外启动智能体的尝试。METR 分别评估了执行前检查和事后日志审阅。
+  - The exercise simulated attempts to start agents outside routine monitoring. METR assessed both checks before execution and the later review of activity logs.
+- 第二轮的异常信号更明显。在 781 次注入中，17 次进入人工审阅报告，5 次被标为需调查。
+  - In a second round of 781 injections with more obvious warning signs, 17 reached reviewers and five were flagged for investigation.
+
+### 为什么重要 / Why it matters
+
+分别统计测试样本进入人工审阅和触发调查的次数，有助于定位自动筛选与人工判断各自遗漏了哪些异常。
+
+Tracking which test cases reach reviewers and which prompt an investigation helps distinguish gaps in filtering from gaps in human review.
+
+### 链接 / Links
+
+[Discussion 1](https://news.ycombinator.com/item?id=51019266)
 
 ---
 

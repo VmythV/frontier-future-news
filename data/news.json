@@ -42024,6 +42024,495 @@
         "technical_depth": 13,
         "traction": 0
       }
+    },
+    {
+      "id": "2026-12-22-memseek-humanoid-search-recall",
+      "published_at": "2026-12-22T02:57:51Z",
+      "collected_at": "2026-12-24T00:11:56Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "humanoid",
+        "vla",
+        "spatial-memory",
+        "active-perception",
+        "robotics"
+      ],
+      "title_en": "MemSeek guides a Unitree G1 back to objects it has seen before",
+      "title_zh": "MemSeek 让宇树 G1 凭空间记忆找回视野外的物体",
+      "summary_en": "MemSeek combines visual search with a map of previously seen objects. In a preliminary test on a Unitree G1, the robot picked up a towel and had to find a laundry basket hidden behind a screen. The median time to bring the basket back into view was 39.0 seconds with MemSeek and 108.8 seconds with π0.5.",
+      "summary_zh": "MemSeek 把视觉搜索和记录物体位置的地图结合起来。在一项初步真机试验中，宇树 G1 拿起毛巾后要重新找到被屏风挡住的洗衣篮。使用 MemSeek 时，篮子重新进入视野的中位用时为 39.0 秒，使用 π0.5 时为 108.8 秒。",
+      "tech_points_en": [
+        "The team collected 60 hours of teleoperation data covering whole-body motion, neck turns and dexterous hand actions.",
+        "When the robot turns back toward a remembered location, memory can steer its body and gaze. Vision continues to guide its arms and hands."
+      ],
+      "tech_points_zh": [
+        "团队采集了 60 小时的遥操作示范，涵盖全身移动、颈部转动和灵巧手动作。",
+        "机器人转向记忆中的位置时，记忆模块可以引导身体和视线，双臂和双手则始终由视觉模块控制。"
+      ],
+      "why_it_matters_en": "The test isolates a common step in household tasks, finding a destination again after turning away to pick something up.",
+      "why_it_matters_zh": "这项试验单独考察了家务中的一个常见步骤，即机器人转身取物后，能否迅速找回放置物品的位置。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.36166",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.36166v1",
+        "https://dscho1234.github.io/MemSeek/"
+      ],
+      "confidence": "high",
+      "score": 84,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-22-raiden-bimanual-policy-evaluation",
+      "published_at": "2026-12-22T06:13:15Z",
+      "collected_at": "2026-12-24T00:11:56Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "bimanual-manipulation",
+        "simulation",
+        "benchmark",
+        "dataset"
+      ],
+      "title_en": "Raiden-Sim reproduces the overall ranking of five policies across nine real bimanual tasks",
+      "title_zh": "Raiden-Sim 在九项双臂任务中复现了五种策略的真机总排名",
+      "summary_en": "In their December 22 arXiv submission, the Toyota Research Institute team reports pairing 3,150 trials on real YAM arms with simulations starting from the same conditions. Across nine tasks, the five policies had the same overall ranking in Raiden-Sim and on hardware.",
+      "summary_zh": "丰田研究院团队在 12 月 22 日提交至 arXiv 的论文中报告，他们在 YAM 双臂平台上进行了 3,150 次真机试验，并在 Raiden-Sim 中按每次试验的初始条件逐一复测。汇总九项任务后，仿真与真机给出的五种控制策略排名一致。",
+      "tech_points_en": [
+        "The benchmark includes 200 teleoperated demonstrations per task. The same evaluation software runs on a physical station and its calibrated digital twin.",
+        "For each task, the team compared how much of it each policy completed. The mean Pearson correlation between simulated and real progress was 0.82 for in-distribution starts and 0.86 for out-of-distribution starts."
+      ],
+      "tech_points_zh": [
+        "每项任务配有 200 次遥操作示范。真机工作站和经过校准的数字孪生共用一套评测软件。",
+        "团队按任务比较各策略完成的步骤比例。仿真与真机进度的平均皮尔逊相关系数在分布内初始条件下为 0.82，在分布外为 0.86。"
+      ],
+      "why_it_matters_en": "Teams could use the simulator to shortlist policies before spending robot time on the tasks where rankings still differ.",
+      "why_it_matters_zh": "团队可以先用仿真筛选策略，把真机测试时间留给排名仍有分歧的任务。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.36361",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.36361v1",
+        "https://raiden.tri.global/",
+        "https://tri-ml.github.io/raiden/"
+      ],
+      "confidence": "high",
+      "score": 88,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-22-metr-anthropic-agent-monitoring-assessment",
+      "published_at": "2026-12-22T08:00:00Z",
+      "collected_at": "2026-12-24T00:11:56Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "safety",
+        "agent-evaluation",
+        "monitoring",
+        "human-oversight"
+      ],
+      "title_en": "METR examines how Anthropic routes internal agent alerts to human reviewers",
+      "title_zh": "METR 评估 Anthropic 内部智能体监控中的人工审阅环节",
+      "summary_en": "METR tested Anthropic’s internal monitoring pipeline from October to December 2026. In the first round, researchers injected 490 distinct agent traces a total of 861 times. Seventeen injections appeared in reports for human review, and reviewers flagged none for investigation.",
+      "summary_zh": "2026 年 10 月至 12 月，METR 对 Anthropic 内部智能体监控系统进行了评估。首轮测试中，研究人员将 490 条不同的模拟操作轨迹共注入 861 次。其中 17 次出现在人工审阅报告中，审阅人员未将任何一次标为需调查。",
+      "tech_points_en": [
+        "The exercise simulated attempts to start agents outside routine monitoring. METR assessed both checks before execution and the later review of activity logs.",
+        "In a second round of 781 injections with more obvious warning signs, 17 reached reviewers and five were flagged for investigation."
+      ],
+      "tech_points_zh": [
+        "测试模拟了在常规监控范围外启动智能体的尝试。METR 分别评估了执行前检查和事后日志审阅。",
+        "第二轮的异常信号更明显。在 781 次注入中，17 次进入人工审阅报告，5 次被标为需调查。"
+      ],
+      "why_it_matters_en": "Tracking which test cases reach reviewers and which prompt an investigation helps distinguish gaps in filtering from gaps in human review.",
+      "why_it_matters_zh": "分别统计测试样本进入人工审阅和触发调查的次数，有助于定位自动筛选与人工判断各自遗漏了哪些异常。",
+      "source": {
+        "name": "METR",
+        "type": "primary",
+        "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+        "language": "en"
+      },
+      "discussion_urls": [
+        "https://news.ycombinator.com/item?id=51019266"
+      ],
+      "evidence_urls": [],
+      "confidence": "high",
+      "score": 95,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 19,
+        "technical_depth": 15,
+        "traction": 6
+      }
+    },
+    {
+      "id": "2026-12-22-ecp-world-model-planning-stalls",
+      "published_at": "2026-12-22T14:46:22Z",
+      "collected_at": "2026-12-24T00:11:56Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "planning",
+        "latent-dynamics",
+        "model-predictive-control",
+        "simulation"
+      ],
+      "title_en": "ECP uses past attempts to break planning loops in a frozen world model",
+      "title_zh": "ECP 根据执行记录调整世界模型规划，减少无效的重复动作",
+      "summary_en": "When a controller keeps trying the same push without getting closer to its goal, Execution-Conditioned Planning (ECP) changes how it scores the next move. On PushObj, the authors report that adding ECP to the same frozen ResNet world model raised success from 43.7% to 59.7%.",
+      "summary_zh": "当控制器反复推物体却无法接近目标时，ECP 会根据之前的执行结果调整下一步动作的评分。作者报告，在 PushObj 测试中，使用同一份冻结的 ResNet 世界模型权重，加入 ECP 后成功率从 43.7% 提高到 59.7%。",
+      "tech_points_en": [
+        "The planner compares recent movement in latent space with the remaining distance to the goal. When progress stalls, it penalizes revisits to stuck states and temporarily gives more weight to unmet proprioceptive goals.",
+        "With a separate checkpoint trained on data emphasizing object interactions, the frozen model scored 61.1% with its original planner and 72.3% with ECP."
+      ],
+      "tech_points_zh": [
+        "规划器比较近期在潜在空间中的位移和到目标的剩余距离。发现停滞时，它会降低重返受阻状态的方案得分，并暂时提高本体状态与目标之间偏差的权重。",
+        "团队另用侧重物体交互的数据训练模型并冻结权重。这一版本搭配原规划器时成功率为 61.1%，搭配 ECP 时为 72.3%。"
+      ],
+      "why_it_matters_en": "Comparing planners on each fixed checkpoint shows how much recovery improves independently of changes to the training data.",
+      "why_it_matters_zh": "在每份固定权重上分别比较两种规划器，可以区分规划调整和更换训练数据各自带来的收益。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.37206",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.37206v1",
+        "https://ecp-jepa.github.io/",
+        "https://github.com/Celveen/ECP-JEPA"
+      ],
+      "confidence": "high",
+      "score": 87,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-22-rua-arena-robot-agent-transfer",
+      "published_at": "2026-12-22T17:18:34Z",
+      "collected_at": "2026-12-24T00:11:56Z",
+      "categories": [
+        "embodied-ai",
+        "agents"
+      ],
+      "tags": [
+        "robotics",
+        "benchmark",
+        "simulation",
+        "self-improvement",
+        "generalization"
+      ],
+      "title_en": "RUA-Arena tests how robot agents transfer skills across 4,410 simulated trials",
+      "title_zh": "RUA-Arena 通过 4,410 次仿真评估机器人智能体的技能迁移能力",
+      "summary_en": "RUA-Arena compares seven agent frameworks on three base models. After practice, the evaluators freeze each framework’s code, skills, prompts and memory, then test it under new conditions. The authors report a best average success rate of 68.9% across six held-out splits.",
+      "summary_zh": "RUA-Arena 在三种基础模型上比较了七套智能体框架。练习结束后，评测者将代码、技能、提示词和记忆设为只读，再让智能体应对新情况。作者报告，表现最好的组合在六组留出测试中的平均成功率为 68.9%。",
+      "tech_points_en": [
+        "All trials ran in NVIDIA Isaac Sim. The tests vary the scene, objects, task rules, instructions and robot body, with a sixth split combining changes.",
+        "EmbodiedEvo led on GPT-6.3 Astra. On Gemini 4 Neon, ENPIRE scored highest at 48.3%, with several close rivals."
+      ],
+      "tech_points_zh": [
+        "所有试验均在 NVIDIA Isaac Sim 中进行。前五组测试分别改变场景、物体、任务规则、指令和机器人本体，第六组同时引入多种变化。",
+        "在 GPT-6.3 Astra 上，EmbodiedEvo 排名第一。在 Gemini 4 Neon 上，ENPIRE 以 48.3% 居首，与多套框架成绩接近。"
+      ],
+      "why_it_matters_en": "Freezing the agent’s software before testing makes it possible to measure what transferred from practice without giving it extra attempts to adapt to the test scenes.",
+      "why_it_matters_zh": "测试前固定智能体的软件和记忆，可以单独衡量练习成果的迁移效果，排除在测试场景中继续反复练习的影响。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.37516",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.37516v1",
+        "https://xwzhang221.github.io/RUA-Arena/",
+        "https://github.com/xwzhang221/RUA-Arena"
+      ],
+      "confidence": "high",
+      "score": 88,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-22-deepswe-pro-interdependent-requirements",
+      "published_at": "2026-12-22T18:06:18Z",
+      "collected_at": "2026-12-24T00:11:56Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "coding-agents",
+        "benchmark",
+        "software-engineering",
+        "evaluation"
+      ],
+      "title_en": "DeepSWE-Pro tests coding agents on 227 tasks with interdependent requirements",
+      "title_zh": "DeepSWE-Pro 用 227 项编程任务测试智能体能否兼顾相互依赖的需求",
+      "summary_en": "DeepSWE-Pro checks whether a patch meets requirements both individually and when features interact. The authors tested nine models in the same agent framework. GPT-6.2 Astra solved 113 of 227 tasks on the first attempt, the highest pass@1 at 49.78%.",
+      "summary_zh": "DeepSWE-Pro 既检查补丁能否逐项满足需求，也测试多个功能一起使用时能否遵守共同约束。作者用同一套智能体框架评测了九个模型。GPT-6.2 Astra 首次尝试解决了 227 项任务中的 113 项，以 49.78% 的通过率居首。",
+      "tech_points_en": [
+        "The tasks span 94 repositories and 22 programming languages. Each has its own execution environment and checks for specific behaviors.",
+        "In one sqlite-utils migration task, a patch passed separate checks for commits and rollbacks but failed the combined test for recovery after an error."
+      ],
+      "tech_points_zh": [
+        "任务覆盖 94 个代码仓库和 22 种编程语言，每项都有专用执行环境和针对具体行为的检查。",
+        "在一项 sqlite-utils 数据迁移任务中，某个补丁分别通过了提交和回滚检查，却未能通过出错后恢复迁移的联合测试。"
+      ],
+      "why_it_matters_en": "The benchmark can show maintainers where an agent’s changes break a workflow even when each feature passes its own tests.",
+      "why_it_matters_zh": "即使每个功能都通过了单项测试，维护者仍可借这套评测定位智能体的改动在哪一步破坏了完整流程。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.37611",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.37611v1"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 24,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-22-rap-world-model-planning-early-stopping",
+      "published_at": "2026-12-22T18:09:15Z",
+      "collected_at": "2026-12-24T00:11:56Z",
+      "categories": [
+        "world-models",
+        "embodied-ai"
+      ],
+      "tags": [
+        "planning",
+        "robotics",
+        "early-stopping",
+        "manipulation",
+        "simulation"
+      ],
+      "title_en": "RAP cuts world model evaluations per decision by 29% in 12 planning tests",
+      "title_zh": "RAP 在 12 项规划测试中将每次决策的世界模型评估次数平均减少 29%",
+      "summary_en": "Resolution-Aware Planning (RAP) stops refining an action sequence when the predicted gain falls below what the world model can reliably distinguish. Across 12 closed-loop tests, the authors report similar success to the default search budget with 29% fewer model evaluations per decision on average.",
+      "summary_zh": "当继续优化动作序列的预计收益小到世界模型难以可靠分辨时，RAP 就会停止搜索。作者报告，在 12 项闭环测试中，RAP 的成功率与默认搜索预算下的结果相近，每次决策所需的模型评估次数平均减少 29%。",
+      "tech_points_en": [
+        "RAP estimates its stopping threshold from prediction errors on plans already executed. It needs no success labels or scene resets for the target task.",
+        "On Meta-World Reach with JEPA-WM, early stopping raised success by 15.5 percentage points with the default planner but lowered it by 12.8 points with MPPI, each relative to its own baseline."
+      ],
+      "tech_points_zh": [
+        "RAP 根据已执行方案的预测误差估算停止阈值，无需为目标任务标注成败或重置场景。",
+        "在 JEPA-WM 的 Meta-World Reach 测试中，提前停止让默认规划器的成功率提高了 15.5 个百分点。换用 MPPI 规划器时，成功率较 MPPI 默认设置下降了 12.8 个百分点。"
+      ],
+      "why_it_matters_en": "The same stopping rule can have opposite effects on two planners, so a compute budget needs testing with the controller that will use it.",
+      "why_it_matters_zh": "同一条停止规则可能给两种规划器带来相反效果，因此设定计算预算时需要搭配实际使用的控制器验证。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.37619",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.37619v1"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 24,
+        "novelty": 17,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-22-voxwm-voxel-edits-offscreen-dynamics",
+      "published_at": "2026-12-22T18:44:22Z",
+      "collected_at": "2026-12-24T00:11:56Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "simulation",
+        "spatial-memory",
+        "learned-physics",
+        "voxel-maps"
+      ],
+      "title_en": "VoxWM preserves 3D edits and simulates fluids beyond the camera’s view",
+      "title_zh": "VoxWM 保留三维场景中的改动，并推演视野外的水流和熔岩",
+      "summary_en": "VoxWM stores a simulated world in a shared grid of 3D cells. Separate neural networks extend the terrain, update nearby regions even when the camera turns away, and render the current view. In 48 test cases the authors report that every block placed or removed in the static editing test stayed changed on return.",
+      "summary_zh": "VoxWM 用一张共享体素地图保存模拟世界。不同神经网络分别负责扩展地形、更新附近区域和渲染当前视图。镜头转开后，附近的流体仍会继续运动。作者报告，在 48 个测试案例中，回到静态编辑区时，放置和挖除方块的改动全部保留。",
+      "tech_points_en": [
+        "The simulator writes user edits directly to the grid. VoxEvolve updates 27 active chunks per step, including chunks outside the camera view.",
+        "For off-screen dynamics, the overlap between predicted and reference states, measured by intersection over union, was 0.3954 for VoxWM, 0.1152 for PERSIST-S and 0.0901 for PERSIST-XL."
+      ],
+      "tech_points_zh": [
+        "模拟器将用户的改动直接写入地图。VoxEvolve 每步更新 27 个活跃区块，其中包括镜头外的区块。",
+        "在视野外动态变化测试中，预测状态与参考状态的交并比（IoU）分别为 VoxWM 0.3954、PERSIST-S 0.1152 和 PERSIST-XL 0.0901。"
+      ],
+      "why_it_matters_en": "Separate tests for edits and motion reveal whether a simulator can remember a structure while predicting how its surroundings change.",
+      "why_it_matters_zh": "分别检验静态改动和动态变化，可以看出模拟器在记住已建结构的同时，能否预测周围环境如何演变。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.37697",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.37697v1",
+        "https://mengmaor.github.io/VoxWM/"
+      ],
+      "confidence": "high",
+      "score": 89,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 19,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-23-codex-0180-mcp-task-progress",
+      "published_at": "2026-12-23T01:47:07Z",
+      "collected_at": "2026-12-24T00:11:56Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "coding-agents",
+        "mcp",
+        "tool-use",
+        "agent-runtime",
+        "open-source"
+      ],
+      "title_en": "Codex 0.180.0 tracks long-running MCP tasks and shows progress in the terminal",
+      "title_zh": "Codex 0.180.0 可跟踪长时间运行的 MCP 任务并在终端显示进度",
+      "summary_en": "When a Model Context Protocol (MCP) tool returns a task ID before the result is ready, Codex now follows the task to completion. The interactive terminal and codex exec show progress and indicate when the server needs more input.",
+      "summary_zh": "通过模型上下文协议（MCP）调用工具时，如果服务端先返回任务 ID，新版 Codex 会持续跟踪任务，直到取得最终结果。交互式终端和 codex exec 都能显示任务进度及等待输入的状态。",
+      "tech_points_en": [
+        "Once the server accepts the task, Codex frees the call slot for other work. It can retry a failed status query without invoking the original tool again.",
+        "The terminal updates the original tool call in place. Programs reading JSONL output can follow the progress field in item.updated events."
+      ],
+      "tech_points_zh": [
+        "服务端接受任务后，Codex 会释放并发调用名额，供其他工具使用。如果状态查询暂时失败，Codex 可以重试查询，无需重新调用原工具。",
+        "终端在原工具调用所在行更新状态。读取 JSONL 输出的程序可以通过 item.updated 事件的 progress 字段获取进度。"
+      ],
+      "why_it_matters_en": "An unattended workflow can tell when a tool needs input and avoid starting the same long-running job twice after a temporary polling failure.",
+      "why_it_matters_zh": "自动化流程可以识别工具何时需要补充输入，也能避免因一次查询失败而重复启动耗时任务。",
+      "source": {
+        "name": "OpenAI Codex",
+        "type": "primary",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/openai/codex/pull/68372",
+        "https://github.com/openai/codex/pull/68972"
+      ],
+      "confidence": "high",
+      "score": 83,
+      "score_breakdown": {
+        "relevance": 28,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-23-alphabrain-2-robocasa365-weights",
+      "published_at": "2026-12-23T11:45:31Z",
+      "collected_at": "2026-12-24T00:11:56Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "vla",
+        "manipulation",
+        "simulation",
+        "robocasa365",
+        "model-weights"
+      ],
+      "title_en": "AI² Robotics XLab releases AlphaBrain2.0 weights for 50 RoboCasa365 tasks",
+      "title_zh": "AI² Robotics XLab 发布面向 RoboCasa365 50 项任务的 AlphaBrain2.0 权重",
+      "summary_en": "AI² Robotics XLab published AlphaBrain2.0 weights, normalization data and evaluation code for the pretrain split of RoboCasa365 v1.0.1. The team reports 64.67% mean success over 50 simulated kitchen tasks, with 30 trials per task for each of five random seeds.",
+      "summary_zh": "AI² Robotics XLab 发布了 AlphaBrain2.0 的权重、归一化参数及评测代码。团队在 RoboCasa365 v1.0.1 的 pretrain 子集上测试了 50 项仿真厨房任务，使用五个随机种子，每个种子下各项任务运行 30 次，平均成功率为 64.67%。",
+      "tech_points_en": [
+        "The policy uses left, right and wrist camera views. It predicts 50 action steps and executes 15 before replanning.",
+        "Success averaged 82.48% on 18 seen atomic tasks, 61.33% on 16 seen composite tasks and 47.96% on 16 unseen composite tasks."
+      ],
+      "tech_points_zh": [
+        "策略读取左侧、右侧和腕部相机的画面，每次预测 50 步动作，执行其中 15 步后重新规划。",
+        "在 18 项已见原子任务、16 项已见组合任务和 16 项未见组合任务上，平均成功率依次为 82.48%、61.33% 和 47.96%。"
+      ],
+      "why_it_matters_en": "The released weights and evaluation protocol let other teams investigate why the policy struggles more with unfamiliar combinations of kitchen actions.",
+      "why_it_matters_zh": "有了权重和评测方案，其他团队可以进一步分析，为什么机器人面对陌生的厨房动作组合时更容易失败。",
+      "source": {
+        "name": "AI² Robotics XLab",
+        "type": "primary",
+        "url": "https://huggingface.co/AlphaBrain2/AlphaBrain2_0_RoboCasa365",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/AlphaBrain2/AlphaBrain2_0_RoboCasa365/commit/62547c0f8efef10a7814ca98ac47ff74eeaef225",
+        "https://github.com/AlphaBrainGroup/AlphaBrain2_0_RoboCasa365"
+      ],
+      "confidence": "high",
+      "score": 83,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 15,
+        "technical_depth": 14,
+        "traction": 0
+      }
     }
   ]
 }
