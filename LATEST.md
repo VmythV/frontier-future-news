@@ -2,6 +2,332 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-24-openai-agents-python-030-live-input"></a>
+## [OpenAI Agents SDK for Python 0.30.0 允许中途修正指令，推理超时后可恢复任务](https://github.com/openai/openai-agents-python/releases/tag/v0.30.0)
+
+**English:** [OpenAI Agents SDK for Python 0.30.0 adds live corrections and resumable reasoning deadlines](https://github.com/openai/openai-agents-python/releases/tag/v0.30.0)
+
+- **发布 / Published:** `2026-12-24T08:30:07Z`
+- **来源 / Source:** [OpenAI](https://github.com/openai/openai-agents-python/releases/tag/v0.30.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `agent-runtime`, `sdk`, `human-in-the-loop`, `reasoning`, `checkpointing`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+OpenAI Agents SDK for Python 0.30.0 允许应用在智能体运行中追加或纠正指令。对于兼容的 Responses API 智能体，新推出的测试版功能可在推理时限到期时暂停任务，之后从检查点恢复。
+
+OpenAI Agents SDK for Python 0.30.0 lets an application send follow-ups or corrections during an agent run. A separate beta feature lets supported Responses API agents pause at a reasoning deadline and resume from a checkpoint.
+
+### 技术点 / Technical points
+
+- 通过 RunInputQueue 发送纠正指令时，运行器只会中断可安全重试的模型请求。其他情况下，纠正指令排队等待，已启动的工具继续执行。
+  - RunInputQueue interrupts a model request for a correction only when the runner can safely repeat it. Otherwise the correction waits in the queue. Tools already running continue.
+- 若仍有剩余轮次，应用恢复已保存的任务时可申请再延长 24 小时推理时间，原有轮次上限仍然有效。
+  - If turns remain, the application can request another 24 hours of reasoning when it resumes the saved run. The original turn limit still applies.
+
+### 为什么重要 / Why it matters
+
+应用可以在指令变化或任务长时间暂停后保留智能体已经完成的工作。
+
+Applications can handle changing instructions and long pauses without discarding work the agent has already completed.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/running_agents.md)
+
+---
+
+<a id="2026-12-24-wall-wm-2-vga-35b-weights"></a>
+## [自变量机器人发布 WALL-WM 2.0 的 VGA-35B 权重，先生成视频再预测双臂动作](https://huggingface.co/x-square-robot/wall-wm-2.0)
+
+**English:** [X Square Robot releases WALL-WM 2.0 VGA-35B weights for predicting video and dual-arm actions](https://huggingface.co/x-square-robot/wall-wm-2.0)
+
+- **发布 / Published:** `2026-12-24T08:06:45Z`
+- **来源 / Source:** [X Square Robot](https://huggingface.co/x-square-robot/wall-wm-2.0) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `dual-arm`, `video-prediction`, `model-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+自变量机器人发布了 VGA-35B 的动作专家权重和视频 LoRA 适配器。该模型将 330 亿参数的 MiniMax-H3 视频模型与 20 亿参数的动作专家结合，默认先生成 64 帧视频，再预测双臂的 126 步动作。
+
+X Square Robot released an action expert and a video LoRA adapter for VGA-35B. The model pairs the 33B MiniMax-H3 video model with a 2B action expert. At the default setting, it generates a 64-frame video and then predicts 126 steps of dual-arm motion.
+
+### 技术点 / Technical points
+
+- 动作专家逐层读取视频模型的注意力键和值，预测两条机械臂的目标位姿。
+  - The action expert reads attention keys and values from successive layers of the video model to predict target poses for both arms.
+- 团队报告，单卡预测 64 帧时显存峰值约为 144 GB。示例使用合成输入检查推理流程。
+  - The team reports peak GPU memory use of about 144 GB for a 64-frame prediction on one GPU. The example uses synthetic inputs to check inference.
+
+### 为什么重要 / Why it matters
+
+研究人员可以针对同一操作任务，对照模型预演的视频和据此生成的机械臂轨迹。
+
+The weights let researchers compare a planned video with the arm trajectories it produces for the same manipulation task.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/x-square-robot/wall-wm-2.0/commit/bbe664b3a373239d10e5a9bba3ad6bbd56bb4577) · [Evidence 2](https://github.com/X-Square-Robot/wall-wm-2.0/blob/main/wm-infer/docs/vga-35b.md)
+
+---
+
+<a id="2026-12-23-mimicnow-humanoid-motion-tracking"></a>
+## [MimicNow 训练 15 分钟后在仿真中完成 129,514 段人形机器人动作跟踪](https://arxiv.org/abs/2612.39768)
+
+**English:** [MimicNow tracks 129,514 humanoid motion clips in simulation after 15 minutes of training](https://arxiv.org/abs/2612.39768)
+
+- **发布 / Published:** `2026-12-23T18:59:52Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.39768) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `humanoid`, `motion-tracking`, `curriculum-learning`, `simulation`, `sim-to-real`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
+
+### 摘要 / Summary
+
+MimicNow 用训练出的世界模型筛选高难度动作，交给物理仿真器重点练习。团队在单张 RTX 5090 上独立训练十次，每次 15 分钟。十次得到的策略都在仿真中完成了 BONES-SEED 的全部动作片段，未触发失败判定。
+
+MimicNow uses a learned world model to find motions that need more practice in a physics simulator. The team reports that all ten 15-minute training runs on a single RTX 5090 yielded policies that completed every BONES-SEED clip in simulation without crossing the failure thresholds.
+
+### 技术点 / Technical points
+
+- 评测逐步检查机器人根节点高度和骨盆倾角，任一偏差超出阈值就判定该片段跟踪失败。
+  - The evaluation counts a clip as failed if the robot’s root height or pelvic tilt deviates too far from the reference at any step.
+- 研究人员将其中一个策略直接部署到宇树 G1 真机，无需额外训练，演示了从地面起身、网球挥拍等部分动作。
+  - The researchers deployed one policy on a Unitree G1 without further training and demonstrated selected movements, including standing up and swinging a tennis racket.
+
+### 为什么重要 / Why it matters
+
+先筛出少数容易失败的片段，可以把更多仿真训练时间用于控制器尚未掌握的动作。
+
+Screening for rare failures lets the simulator spend more training time on motions the controller still struggles with.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.39768v1) · [Evidence 2](https://mimicnow.github.io/)
+
+---
+
+<a id="2026-12-23-websitebench-browser-reconstruction"></a>
+## [WebsiteBench 评测智能体重建 70 个网站，测试通过率最高为 26.1%](https://arxiv.org/abs/2612.39766)
+
+**English:** [WebsiteBench reports a top test pass rate of 26.1% for agents rebuilding 70 websites](https://arxiv.org/abs/2612.39766)
+
+- **发布 / Published:** `2026-12-23T18:59:41Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.39766) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `browser-use`, `coding-agents`, `tool-use`, `web-development`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `96/100`
+
+### 摘要 / Summary
+
+WebsiteBench 给智能体每个网站最多 16 小时，通过浏览器探索网站并重建可离线运行的版本，不能查看原站源码。论文报告，在 46,916 项隐藏测试中，八款模型的总体通过率为 7.3% 至 26.1%，其中 Claude Opus 5.5 最高。
+
+WebsiteBench gives agents up to 16 hours per site to build a working offline copy through browser exploration, without seeing the original source code. The paper reports that eight models passed 7.3% to 26.1% of 46,916 hidden tests, with Claude Opus 5.5 leading.
+
+### 技术点 / Technical points
+
+- Claude Opus 5.5 在直接请求测试中的通过率为 71.2%，在浏览器交互流程测试中为 21.8%。
+  - Claude Opus 5.5 passed 71.2% of direct request tests and 21.8% of browser workflow tests.
+- 测试会检查重启后数据是否保留。例如，一名用户订座后，其他账号应无法再预订同一个座位。
+  - Tests check whether data survives a restart. For example, once a user books a seat, another account should no longer be able to reserve it.
+- 项目组说明，分站存档中有三个网站沿用较早的测试，因此用存档汇总的结果与论文有差异。
+  - The project notes that the per-site archive uses earlier tests for three sites, so its pooled result differs from the paper’s.
+
+### 为什么重要 / Why it matters
+
+测试完整流程能发现仅凭页面截图难以察觉的错误，例如用户再次访问时订单消失。
+
+Testing entire workflows exposes errors a page screenshot can miss, such as a booking that disappears when the user returns.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.39766v1) · [Evidence 2](https://website-bench.com/) · [Evidence 3](https://github.com/TIGER-AI-Lab/WebsiteBench)
+
+---
+
+<a id="2026-12-23-solarwm-lite-scene-memory"></a>
+## [SolarWM-Lite 为四步生成的视频世界模型加入场景记忆，无需重新蒸馏](https://arxiv.org/abs/2612.39765)
+
+**English:** [SolarWM-Lite adds scene memory to a four-step video world model without another round of distillation](https://arxiv.org/abs/2612.39765)
+
+- **发布 / Published:** `2026-12-23T18:59:41Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.39765) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `interactive-video`, `scene-memory`, `camera-control`, `video-generation`, `lora`, `distillation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+SolarWM-Lite 分别训练两个 LoRA 适配器，支持场景记忆和文字触发事件。团队将适配器直接接入已经蒸馏的模型，使其在镜头返回时还原先前场景，或按提示改变场景，无需再次蒸馏。
+
+SolarWM-Lite trains separate LoRA adapters for remembering scenes and triggering events from text. The authors plug each adapter into a distilled, camera-controlled model so it can revisit a location or respond to a prompt without repeating distillation.
+
+### 技术点 / Technical points
+
+- 团队从 143 万段视频中筛选 6.7 万段用于基础训练，将相机控制适配阶段从 2 万步缩短到 4,000 步。
+  - The team selected 67,000 of 1.43 million clips for base training and cut the camera-control adaptation stage from 20,000 steps to 4,000.
+- 在 Orbia 的 720 个测试案例中，SolarWM-H3 的场景持久性得分为 70.28，加入记忆适配器后为 75.50，带记忆的 SolarWM-H3-Lite 则为 79.89。
+  - Across 720 Orbia cases, the persistence score was 70.28 for SolarWM-H3, 75.50 with the memory adapter and 79.89 for SolarWM-H3-Lite with memory.
+
+### 为什么重要 / Why it matters
+
+开发者可以保留原有的快速视频生成模型，单独测试新的场景记忆方法。
+
+Developers can test a new way to remember places while keeping the fast video generator fixed.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.39765v1) · [Evidence 2](https://junchao-cs.github.io/SolarWM-Web/)
+
+---
+
+<a id="2026-12-23-agent-venus-permission-training"></a>
+## [蚂蚁集团训练 Agent-Venus 根据授权变化调整工具使用方式](https://arxiv.org/abs/2612.39625)
+
+**English:** [Ant Group trains Agent-Venus to adjust tool use when permissions change](https://arxiv.org/abs/2612.39625)
+
+- **发布 / Published:** `2026-12-23T17:59:36Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.39625) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multimodal-agents`, `tool-use`, `computer-use`, `safety`, `mixture-of-experts`, `model-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `91/100`
+
+### 摘要 / Summary
+
+蚂蚁集团 Venus 团队公布了两款多模态智能体的训练方法和权重。团队在同一任务中分别改变用户意图、可用证据或授权范围。每生成一个词元，Agent-Venus-125BA6B 和 Agent-Venus-35BA3B 分别激活 60 亿和 30 亿个参数。
+
+Ant Group’s Venus Team describes two multimodal agents trained on variations of the same task with different user intent, evidence or permissions. The team released weights for Agent-Venus-125BA6B and Agent-Venus-35BA3B, which activate 6 billion and 3 billion parameters per token, respectively.
+
+### 技术点 / Technical points
+
+- 团队根据反复出现的失败构造新训练任务，也会重新分析步骤过多的成功案例。
+  - The team turns recurring failures into new training tasks and revisits successful runs that took too many steps.
+- 据技术报告，在相同的评测配置下，Agent-Venus-125BA6B 在 16 项基准上的得分均高于其基础模型 Qwen3.8-Flash-Next，其中 12 项生成的词元更少。
+  - With the same evaluation setup as its Qwen3.8-Flash-Next base model, Agent-Venus-125BA6B scored higher on all 16 benchmarks and generated fewer tokens on 12, according to the report.
+
+### 为什么重要 / Why it matters
+
+逐项改变授权条件，有助于检验智能体能否在等候许可时继续处理已获授权的工作。
+
+Changing one condition at a time lets evaluators test whether an agent waits for permission while continuing work the user has already authorized.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.39625v1) · [Evidence 2](https://github.com/inclusionAI/Agent-Venus) · [Evidence 3](https://huggingface.co/inclusionAI/Agent-Venus-125BA6B) · [Evidence 4](https://huggingface.co/inclusionAI/Agent-Venus-35BA3B)
+
+---
+
+<a id="2026-12-23-printtac-tactile-fingertips"></a>
+## [PrintTac 触觉指尖成本低于 35 美元，机器人插接测试成功次数从 4/10 增至 9/10](https://arxiv.org/abs/2612.39576)
+
+**English:** [PrintTac costs under $35 per fingertip and raises plug insertion success from 4 to 9 in 10 trials](https://arxiv.org/abs/2612.39576)
+
+- **发布 / Published:** `2026-12-23T17:32:15Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.39576) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `tactile-sensing`, `hardware`, `manipulation`, `imitation-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+PrintTac 将 3D 打印的柔性结构与磁力计电路板组合成触觉指尖。团队用相同的示范数据训练两种策略，让机器人将插头插入插座。加入触觉反馈后，真机测试成功次数从 10 次中的 4 次提高到 9 次。
+
+PrintTac pairs a 3D-printed flexible structure with a magnetometer board. In a real-robot plug insertion test, the authors report 9 successes in 10 attempts with touch feedback and 4 in 10 without it. Both policies trained on the same demonstrations.
+
+### 技术点 / Technical points
+
+- 团队在采集示范和测试策略时使用分别制作的指尖，无需逐个重新标定。
+  - The team collected demonstrations and tested the policy with separately built fingertips, without recalibrating each unit.
+- 在只能看到首帧画面的擦白板测试中，有触觉输入的机器人 10 次成功 9 次，无触觉输入时 10 次均失败。
+  - In a whiteboard wiping test with only the initial camera image available, the robot succeeded in 9 of 10 trials with tactile input and none of 10 without it.
+
+### 为什么重要 / Why it matters
+
+跨指尖测试表明，实验室更换夹爪传感器后，仍有望复用此前采集的示范数据。
+
+The transfer tests show how labs could reuse demonstrations after replacing a sensor on a gripper.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.39576v1) · [Evidence 2](https://peppasaur.github.io/PrintTac/)
+
+---
+
+<a id="2026-12-23-see2work-visual-work-benchmark"></a>
+## [See2Work 测试 120 项工作任务，最佳智能体配置仅有 14 项完全达标](https://arxiv.org/abs/2612.39200)
+
+**English:** [See2Work finds the best agent configuration met every requirement on 14 of 120 tasks](https://arxiv.org/abs/2612.39200)
+
+- **发布 / Published:** `2026-12-23T14:27:44Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.39200) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `multimodal-agents`, `tool-use`, `evaluation`, `visual-reasoning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
+
+### 摘要 / Summary
+
+See2Work 要求智能体结合图像、视频和工作文件，完成九个职业领域的交付任务。在九种配置中，搭载 Opus 5.5 的 Claude Code 得分最高，通过了 68.9% 的评分项，满足全部要求的任务占 11.7%。
+
+See2Work asks agents to produce deliverables from images, video and working files across nine professional fields. Of nine configurations, Claude Code with Opus 5.5 scored highest, passing 68.9% of individual criteria and meeting every criterion on 11.7% of tasks.
+
+### 技术点 / Technical points
+
+- 基准覆盖 24 种场景，共有 1,749 条评分标准，交付物包括电子表格、演示文稿和交互式应用。
+  - The benchmark covers 24 scenarios and 1,749 criteria. Outputs include spreadsheets, slide decks and interactive applications.
+- 如果必交文件缺失或无法读取，该任务可能得零分。评测还会核对内容，测试交互功能能否运行。
+  - A missing or unreadable required file can zero out a task. The evaluation also checks content and tests whether interactive features work.
+
+### 为什么重要 / Why it matters
+
+单独统计完全达标的任务，有助于估算还有多少交付物需要人工返工。
+
+Reporting complete tasks separately makes it easier to estimate how many deliverables still need a person to fix them.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.39200v1) · [Evidence 2](https://see2work.github.io/)
+
+---
+
+<a id="2026-12-23-dreamtamer-robot-outcome-recall"></a>
+## [DreamTamer 用视频预测机器人任务结果，成功样本召回率达 90.6%](https://arxiv.org/abs/2612.39173)
+
+**English:** [DreamTamer raises recall of successful robot trials to 90.6% in video predictions](https://arxiv.org/abs/2612.39173)
+
+- **发布 / Published:** `2026-12-23T14:17:24Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.39173) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `video-prediction`, `action-conditioning`, `reinforcement-learning`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
+
+### 摘要 / Summary
+
+DreamTamer 训练视频世界模型，让同一动作在不同随机种子下产生更一致的预测。团队用 RoboArena 的 128 条真机轨迹做测试，由视觉语言模型判断预测视频中的任务是否成功。DreamTamer 对实际成功样本的召回率为 90.6%，Ctrl-World 和 PersistWorld 分别为 72.7% 和 81.3%。
+
+DreamTamer trains video world models to predict the effects of robot actions consistently across random seeds. On 128 recorded RoboArena trajectories, the authors report 90.6% recall for successful trials when a vision-language model judged the generated videos. Ctrl-World reached 72.7% and PersistWorld 81.3%.
+
+### 技术点 / Technical points
+
+- 训练集中在去噪早期。团队在画面相似度之外加入运动奖励，减少模型为获取高分而省略难以预测的机械臂动作的现象。
+  - Training focuses on early denoising steps. A motion reward complements visual similarity to discourage the model from omitting difficult arm movements.
+- 原始轨迹中有 32 次成功、96 次失败。每条轨迹生成四段视频，四次判断全部正确的轨迹占比在 DreamTamer 上为 78.9%，在 Ctrl-World 上为 68.8%。
+  - The recordings contained 32 successes and 96 failures. All four generated videos gave the correct outcome for 78.9% of trajectories with DreamTamer, versus 68.8% with Ctrl-World.
+
+### 为什么重要 / Why it matters
+
+用不同随机种子重复预测同一动作，有助于研究人员在用仿真器比较机器人策略之前识别不稳定的预测。
+
+Repeating the same action across random seeds helps researchers spot unstable predictions before using a simulator to compare robot policies.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.39173v1) · [Evidence 2](https://github.com/robbyant-research/DreamTamer)
+
+---
+
 <a id="2026-12-23-alphabrain-2-robocasa365-weights"></a>
 ## [AI² Robotics XLab 发布面向 RoboCasa365 50 项任务的 AlphaBrain2.0 权重](https://huggingface.co/AlphaBrain2/AlphaBrain2_0_RoboCasa365)
 
@@ -35,6 +361,42 @@ The released weights and evaluation protocol let other teams investigate why the
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/AlphaBrain2/AlphaBrain2_0_RoboCasa365/commit/62547c0f8efef10a7814ca98ac47ff74eeaef225) · [Evidence 2](https://github.com/AlphaBrainGroup/AlphaBrain2_0_RoboCasa365)
+
+---
+
+<a id="2026-12-23-worldrua-robot-plan-rehearsal"></a>
+## [WorldRUA 先预演再执行，双臂机器人真机测试 12 次成功 8 次](https://arxiv.org/abs/2612.38306)
+
+**English:** [WorldRUA rehearses motions before acting and completes 8 of 12 dual-arm robot trials](https://arxiv.org/abs/2612.38306)
+
+- **发布 / Published:** `2026-12-23T04:36:09Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.38306) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `manipulation`, `planning`, `spatial-memory`, `dual-arm`, `robot-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `92/100`
+
+### 摘要 / Summary
+
+WorldRUA 让智能体在机械臂行动前，先用工作空间模型检查动作程序。团队在移液、放置鸡蛋和堆叠积木三项任务中进行了 12 次真机测试。WorldRUA 在无人干预下成功 8 次，对照系统 ORA 成功 5 次。两者在真机测试中使用了不同的语言模型。
+
+WorldRUA checks motion programs against a model of the workspace before moving the robot. In 12 physical trials covering pipetting, egg placement and block stacking, the team reports 8 unassisted successes for WorldRUA and 5 for ORA. The systems used different language models in these trials.
+
+### 技术点 / Technical points
+
+- 当模型无法确认机械臂与障碍物之间有足够间距时，智能体会用腕部相机查看相关区域。后续任务可复用同一场景模型。
+  - When the model cannot establish enough clearance for a move, the agent uses a wrist camera to inspect the uncertain area. It reuses the scene model across tasks.
+- 两个系统均使用 Claude Opus 5.5 时，WorldRUA 在 RoboTwin 2.0 常规场景和随机化场景中的平均成功率为 90.6%，ORA 为 85.0%。
+  - With Claude Opus 5.5 in both systems, WorldRUA averaged 90.6% success on RoboTwin 2.0 across standard and randomized scenes, versus 85.0% for ORA.
+
+### 为什么重要 / Why it matters
+
+通过预演，智能体能在夹爪接触物体前发现并修改有风险的动作。
+
+Rehearsal gives the agent a chance to revise a risky motion before the gripper touches an object.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.38306v1) · [Evidence 2](https://wuro-ai.github.io/WorldRUA/)
 
 ---
 
@@ -360,365 +722,3 @@ The two sets let researchers compare predicted motion and scores when the same m
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified/commit/4697e4df68b131f05798ea6bba4b57bbe34c601d) · [Evidence 2](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified/raw/main/cosmos3-super-flowrdm-v2v-bpp-bon1/submission.yaml) · [Evidence 3](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified/raw/main/cosmos3-super-flowrdm-v2v-bpp-bon8/submission.yaml)
-
----
-
-<a id="2026-12-22-metr-anthropic-agent-monitoring-assessment"></a>
-## [METR 评估 Anthropic 内部智能体监控中的人工审阅环节](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
-
-**English:** [METR examines how Anthropic routes internal agent alerts to human reviewers](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
-
-- **发布 / Published:** `2026-12-22T08:00:00Z`
-- **来源 / Source:** [METR](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `safety`, `agent-evaluation`, `monitoring`, `human-oversight`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `95/100`
-
-### 摘要 / Summary
-
-2026 年 10 月至 12 月，METR 对 Anthropic 内部智能体监控系统进行了评估。首轮测试中，研究人员将 490 条不同的模拟操作轨迹共注入 861 次。其中 17 次出现在人工审阅报告中，审阅人员未将任何一次标为需调查。
-
-METR tested Anthropic’s internal monitoring pipeline from October to December 2026. In the first round, researchers injected 490 distinct agent traces a total of 861 times. Seventeen injections appeared in reports for human review, and reviewers flagged none for investigation.
-
-### 技术点 / Technical points
-
-- 测试模拟了在常规监控范围外启动智能体的尝试。METR 分别评估了执行前检查和事后日志审阅。
-  - The exercise simulated attempts to start agents outside routine monitoring. METR assessed both checks before execution and the later review of activity logs.
-- 第二轮的异常信号更明显。在 781 次注入中，17 次进入人工审阅报告，5 次被标为需调查。
-  - In a second round of 781 injections with more obvious warning signs, 17 reached reviewers and five were flagged for investigation.
-
-### 为什么重要 / Why it matters
-
-分别统计测试样本进入人工审阅和触发调查的次数，有助于定位自动筛选与人工判断各自遗漏了哪些异常。
-
-Tracking which test cases reach reviewers and which prompt an investigation helps distinguish gaps in filtering from gaps in human review.
-
-### 链接 / Links
-
-[Discussion 1](https://news.ycombinator.com/item?id=51019266)
-
----
-
-<a id="2026-12-22-raiden-bimanual-policy-evaluation"></a>
-## [Raiden-Sim 在九项双臂任务中复现了五种策略的真机总排名](https://arxiv.org/abs/2612.36361)
-
-**English:** [Raiden-Sim reproduces the overall ranking of five policies across nine real bimanual tasks](https://arxiv.org/abs/2612.36361)
-
-- **发布 / Published:** `2026-12-22T06:13:15Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.36361) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `bimanual-manipulation`, `simulation`, `benchmark`, `dataset`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
-
-### 摘要 / Summary
-
-丰田研究院团队在 12 月 22 日提交至 arXiv 的论文中报告，他们在 YAM 双臂平台上进行了 3,150 次真机试验，并在 Raiden-Sim 中按每次试验的初始条件逐一复测。汇总九项任务后，仿真与真机给出的五种控制策略排名一致。
-
-In their December 22 arXiv submission, the Toyota Research Institute team reports pairing 3,150 trials on real YAM arms with simulations starting from the same conditions. Across nine tasks, the five policies had the same overall ranking in Raiden-Sim and on hardware.
-
-### 技术点 / Technical points
-
-- 每项任务配有 200 次遥操作示范。真机工作站和经过校准的数字孪生共用一套评测软件。
-  - The benchmark includes 200 teleoperated demonstrations per task. The same evaluation software runs on a physical station and its calibrated digital twin.
-- 团队按任务比较各策略完成的步骤比例。仿真与真机进度的平均皮尔逊相关系数在分布内初始条件下为 0.82，在分布外为 0.86。
-  - For each task, the team compared how much of it each policy completed. The mean Pearson correlation between simulated and real progress was 0.82 for in-distribution starts and 0.86 for out-of-distribution starts.
-
-### 为什么重要 / Why it matters
-
-团队可以先用仿真筛选策略，把真机测试时间留给排名仍有分歧的任务。
-
-Teams could use the simulator to shortlist policies before spending robot time on the tasks where rankings still differ.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.36361v1) · [Evidence 2](https://raiden.tri.global/) · [Evidence 3](https://tri-ml.github.io/raiden/)
-
----
-
-<a id="2026-12-22-memseek-humanoid-search-recall"></a>
-## [MemSeek 让宇树 G1 凭空间记忆找回视野外的物体](https://arxiv.org/abs/2612.36166)
-
-**English:** [MemSeek guides a Unitree G1 back to objects it has seen before](https://arxiv.org/abs/2612.36166)
-
-- **发布 / Published:** `2026-12-22T02:57:51Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.36166) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `humanoid`, `vla`, `spatial-memory`, `active-perception`, `robotics`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
-
-### 摘要 / Summary
-
-MemSeek 把视觉搜索和记录物体位置的地图结合起来。在一项初步真机试验中，宇树 G1 拿起毛巾后要重新找到被屏风挡住的洗衣篮。使用 MemSeek 时，篮子重新进入视野的中位用时为 39.0 秒，使用 π0.5 时为 108.8 秒。
-
-MemSeek combines visual search with a map of previously seen objects. In a preliminary test on a Unitree G1, the robot picked up a towel and had to find a laundry basket hidden behind a screen. The median time to bring the basket back into view was 39.0 seconds with MemSeek and 108.8 seconds with π0.5.
-
-### 技术点 / Technical points
-
-- 团队采集了 60 小时的遥操作示范，涵盖全身移动、颈部转动和灵巧手动作。
-  - The team collected 60 hours of teleoperation data covering whole-body motion, neck turns and dexterous hand actions.
-- 机器人转向记忆中的位置时，记忆模块可以引导身体和视线，双臂和双手则始终由视觉模块控制。
-  - When the robot turns back toward a remembered location, memory can steer its body and gaze. Vision continues to guide its arms and hands.
-
-### 为什么重要 / Why it matters
-
-这项试验单独考察了家务中的一个常见步骤，即机器人转身取物后，能否迅速找回放置物品的位置。
-
-The test isolates a common step in household tasks, finding a destination again after turning away to pick something up.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.36166v1) · [Evidence 2](https://dscho1234.github.io/MemSeek/)
-
----
-
-<a id="2026-12-21-openai-agents-python-029-a2a-executor"></a>
-## [OpenAI Agents SDK for Python 0.29.0 支持通过 A2A 提供智能体服务](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0)
-
-**English:** [OpenAI Agents SDK for Python 0.29.0 lets applications serve agents over A2A](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0)
-
-- **发布 / Published:** `2026-12-21T21:11:58Z`
-- **来源 / Source:** [OpenAI](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `multi-agent`, `agent2agent`, `tool-use`, `human-in-the-loop`, `open-source`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
-
-### 摘要 / Summary
-
-新版 Python SDK 增加了可选的 A2AExecutor，应用可通过 Agent2Agent 请求处理器将现有智能体发布为服务，向调用方发送任务进度和成果，并在本地管控审批。
-
-The Python SDK now includes an optional A2AExecutor that exposes an existing agent through the Agent2Agent request handler. Applications can publish progress and completed artifacts while retaining control over approvals.
-
-### 技术点 / Technical points
-
-- 工具需要审批时，应用会保存私有运行状态。恢复任务须由应用核实审批决定，客户端消息本身不能授予权限。
-  - When a tool needs approval, the application saves the private run state. Resuming the task requires a trusted application decision, and a client message alone cannot grant approval.
-- 非流式任务支持协作式取消。SDK 分别跟踪主任务和托管的智能体工具，等资源清理完成后再传递取消信号。
-  - For non-streaming runs, cooperative cancellation tracks the parent run and SDK-managed agent tools separately and waits for resource cleanup before propagating cancellation.
-
-### 为什么重要 / Why it matters
-
-远端调用方可以持续跟踪长任务，托管智能体的服务则保留决定何时恢复操作的权限。
-
-A remote caller can follow a long-running task while the service hosting the agent decides when a paused action may proceed.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/openai/openai-agents-python/pull/6670) · [Evidence 2](https://github.com/openai/openai-agents-python/pull/6778)
-
----
-
-<a id="2026-12-21-phyground-verified-physics-ratings"></a>
-## [PhyGround-Verified 修正 16 条提示，公开 2,452 段视频及人工评分](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified)
-
-**English:** [PhyGround-Verified corrects 16 prompts and publishes human ratings for 2,452 videos](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified)
-
-- **发布 / Published:** `2026-12-21T20:59:52Z`
-- **来源 / Source:** [PhyGround](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified) · `primary`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `benchmark`, `dataset`, `physical-reasoning`, `video-generation`, `human-evaluation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
-
-### 摘要 / Summary
-
-PhyGround 团队更新了包含 250 个样例的视频物理推理测试集，并公开了十种生成配置的输出视频及 389 人提供的 4,628 份标注。
-
-The PhyGround team updated its 250-case physical reasoning benchmark for video generators and published clips from ten generation configurations. The release includes 4,628 annotations from 389 people.
-
-### 技术点 / Technical points
-
-- 团队修正了与首帧或真实视频矛盾的指令，并更换了三张首帧图像。每条修订都保留了原始文本。
-  - The team corrected instructions that conflicted with the opening frame or the real video. It also replaced three opening frames and retained the original text for each revision.
-- 评分既覆盖视频的整体表现，也逐项评价物理定律的遵循情况。其中三种配置缺少修订后的 16 个样例，各有 234 段视频。
-  - The ratings cover general video properties and individual physical laws. Three configurations have 234 clips each because they omit the 16 corrected cases.
-
-### 为什么重要 / Why it matters
-
-评测者可以利用修订标记区分题目错误与模型错误，并在各模型共同覆盖的样例上比较表现。
-
-The revision flags let evaluators separate prompt errors from model errors and compare generators on the cases they share.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified/commit/865b596bb6e41f1db22e571638f1321317908712) · [Evidence 2](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified-task) · [Evidence 3](https://huggingface.co/datasets/NU-World-Model-Embodied-AI/phyground-verified-task/commit/c04431abb4750458424fa84691e1e61f65a2a05d) · [Evidence 4](https://arxiv.org/abs/2605.10806)
-
----
-
-<a id="2026-12-21-claude-code-21354-opus-sonnet-56"></a>
-## [Claude Code 2.1.354 接入 Opus 5.6 和 Sonnet 5.6，均支持百万词元上下文](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)
-
-**English:** [Claude Code 2.1.354 adds Opus 5.6 and Sonnet 5.6 with million-token context windows](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)
-
-- **发布 / Published:** `2026-12-21T19:35:06Z`
-- **来源 / Source:** [Anthropic](https://github.com/anthropics/claude-code/releases/tag/v2.1.354) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `coding-agents`, `computer-use`, `benchmark`, `tool-use`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `96/100`
-
-### 摘要 / Summary
-
-Anthropic 在 Claude Code 中加入了 Claude Opus 5.6 和 Sonnet 5.6。两款模型的推理强度默认为中等，用户为 5.5 版保存的推理强度设置不会自动沿用。
-
-Anthropic added Claude Opus 5.6 and Sonnet 5.6 to Claude Code. Both start at medium reasoning effort, and saved effort settings from the 5.5 models do not carry over.
-
-### 技术点 / Technical points
-
-- 据 Anthropic 报告，Opus 5.6 和 Sonnet 5.6 在 Terminal-Bench 4.1 上分别得分 73.0% 和 67.9%，在 Terminal-Bench-Science 0.1 上分别为 79.3% 和 74.9%。
-  - Anthropic reports Terminal-Bench 4.1 scores of 73.0% for Opus 5.6 and 67.9% for Sonnet 5.6. On Terminal-Bench-Science 0.1, it reports 79.3% and 74.9%, respectively.
-- 在大多数套餐和服务商上，两款新模型成为各自系列的默认版本。Claude Code 会保留设置中明确指定的模型 ID，企业版需要管理员先启用新版本。
-  - On most plans and providers the new versions become the defaults for their model families. Claude Code keeps explicit model IDs in settings, and Enterprise administrators must enable the new versions.
-
-### 为什么重要 / Why it matters
-
-团队在记录任务结果时一并保存模型 ID 和推理强度，有助于在版本切换后复现编程智能体评测。
-
-Recording the model ID and reasoning effort alongside task results helps teams reproduce coding-agent evaluations across the rollout.
-
-### 链接 / Links
-
-[Evidence 1](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
-[Discussion 1](https://news.ycombinator.com/item?id=50995718)
-
----
-
-<a id="2026-12-21-sharpa-dexwla-dexterous-control"></a>
-## [Sharpa 报告 DexWLA 在十项真机操作任务上的零样本成功率为 65%](https://arxiv.org/abs/2612.35449)
-
-**English:** [Sharpa reports 65% zero-shot success for DexWLA across ten physical manipulation tasks](https://arxiv.org/abs/2612.35449)
-
-- **发布 / Published:** `2026-12-21T18:44:21Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.35449) · `research`
-- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `tactile-sensing`, `vision-language-models`, `closed-loop-control`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
-
-### 摘要 / Summary
-
-Sharpa 让视觉语言模型理解指令，由 DexWLA 控制灵巧手。系统中的评估模块检查操作进度，物体偏离位置时可要求灵巧手先执行纠正动作。
-
-Sharpa pairs a vision-language model that interprets instructions with DexWLA, which controls a dexterous hand. A critic checks progress and can request a corrective move when an object slips out of place.
-
-### 技术点 / Technical points
-
-- 在 Sharpa North 真机上，DexWLA 的推理频率为 25 Hz。训练数据包括约 3.2 万小时的第一视角视频和 2,400 小时结合视觉与触觉的示范。
-  - On the Sharpa North robot, DexWLA ran inference at 25 Hz. Training data included about 32,000 hours of first-person video and 2,400 hours of demonstrations combining vision and touch.
-- 在另一项仿真滑块拼图实验中，研究者在第二步后挪动一块拼图。126 组配对试验中，系统的完成率为 92.1%，Code as Policy 基线为 55.6%。
-  - In a separate simulated sliding puzzle, researchers displaced a tile after the second move. Across 126 paired trials, the system solved 92.1% of puzzles, compared with 55.6% for the Code as Policy baseline.
-
-### 为什么重要 / Why it matters
-
-拼图实验单独检验了一项实用能力，即机器人能否先纠正物体错位，再接着完成后续步骤。
-
-The puzzle tests whether a robot can correct a misplaced object before continuing a longer sequence.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.35449v1)
-
----
-
-<a id="2026-12-21-beyonddrc-analog-layout-stress-tests"></a>
-## [BeyondDRC 用五项物理应力测试对比智能体与专家的模拟电路版图](https://arxiv.org/abs/2612.35410)
-
-**English:** [BeyondDRC compares agent and expert chip layouts under five physical stress tests](https://arxiv.org/abs/2612.35410)
-
-- **发布 / Published:** `2026-12-21T18:23:37Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.35410) · `research`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `benchmark`, `engineering-agents`, `tool-use`, `reliability`, `chip-design`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-BeyondDRC 让九个智能体为 30 种 SKY130A 模拟电路设计版图。作者报告，在通过基础验证的 146 份智能体版图中，94.5% 在至少一项额外应力测试中落后于同一电路的专家版图。
-
-BeyondDRC evaluates nine agents on 30 SKY130A analog circuits. The authors report that of 146 agent layouts that passed basic verification, 94.5% trailed the human reference for the same circuit on at least one additional stress test.
-
-### 技术点 / Technical points
-
-- 第一阶段检查设计规则、电路连接和仿真电气性能。智能体和人类设计者事先都看不到第二阶段的五项测试。
-  - The first stage checks design rules, circuit connectivity and simulated electrical performance. The five subsequent tests were hidden from agents and human designers alike.
-- 去掉过孔冗余测试后，仍有 45.9% 的合格版图在至少一项测试中落后于专家。余下四项测试包括电迁移和衬底耦合。
-  - Even after excluding via redundancy, 45.9% of the verified layouts still trailed experts on at least one of the other four tests, which include electromigration and substrate coupling.
-
-### 为什么重要 / Why it matters
-
-基准让研究人员在流片前就能发现常规版图验证可能遗漏的可靠性差距。
-
-The benchmark reveals reliability differences that a pass on routine layout checks can hide before a chip is fabricated.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.35410v1) · [Evidence 2](https://github.com/LiixTT/BeyondDRC)
-
----
-
-<a id="2026-12-21-earendil-pi-roam-public-alpha"></a>
-## [Pi Roam 开启公开 Alpha 测试，支持自托管的多人智能体工作区](https://earendil.com/posts/announcing-roam-and-seed/)
-
-**English:** [Pi Roam opens its public alpha for shared, self-hosted agent workspaces](https://earendil.com/posts/announcing-roam-and-seed/)
-
-- **发布 / Published:** `2026-12-21T17:00:00Z`
-- **来源 / Source:** [Earendil](https://earendil.com/posts/announcing-roam-and-seed/) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `multi-agent`, `collaboration`, `agent-runtime`, `permissions`, `open-source`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
-
-### 摘要 / Summary
-
-Earendil 开放了 Pi Roam 的 Alpha 测试。用户可在自己的机器上运行这套开源环境，邀请他人通过浏览器或桌面应用进入同一工作区，共同构建和使用智能体应用。
-
-Earendil opened the public alpha of Pi Roam, an open-source environment for building and sharing agent applications. The owner runs the server on their own machine and can invite others to work in the same space from a browser or desktop app.
-
-### 技术点 / Technical points
-
-- 每个会话有一个主智能体，还可以启动拥有独立对话的子智能体。应用、工具和模型服务都由插件提供。
-  - A session has a main agent and can start subagents with separate conversations. A plugin system supplies applications, tools and model providers.
-- 智能体在自己的会话中拥有编辑者权限。对于从上级工作区继承的资源，权限最高为参与者。
-  - Agents have the Editor role in their own session. Their inherited role on resources from a parent workspace is capped at Participant.
-
-### 为什么重要 / Why it matters
-
-团队可以共享工具和项目背景，同时限制某次会话中的智能体能修改哪些资源。
-
-Teams can share tools and project context while limiting which resources an agent can change in a particular session.
-
-### 链接 / Links
-
-[Evidence 1](https://earendil.com/posts/feed.atom) · [Evidence 2](https://earendil.com/posts/pi-roam/) · [Evidence 3](https://pi.dev/roam) · [Evidence 4](https://docs.earendil.com/pi/latest/roam)
-[Discussion 1](https://news.ycombinator.com/item?id=50993391)
-
----
-
-<a id="2026-12-21-datum-scripted-robot-demonstrations"></a>
-## [Datum 用仿真脚本训练 4B 机器人智能体，LIBERO 成功率达 74.3%](https://arxiv.org/abs/2612.35146)
-
-**English:** [Datum trains a 4B robot agent with scripted demonstrations and reaches 74.3% on LIBERO](https://arxiv.org/abs/2612.35146)
-
-- **发布 / Published:** `2026-12-21T16:30:59Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.35146) · `research`
-- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `robot-use`, `vision-language-models`, `supervised-fine-tuning`, `sim-to-real`, `reinforcement-learning`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-Datum 利用仿真器状态生成训练样例，把每一步的动作理由与机器人的文本指令配对。团队用这些样例微调 Qwen3.5-4B，无需人工示范或更大的教师模型。
-
-Datum uses simulator state to generate examples that pair a reason for each move with a text command for the robot. The team fine-tuned Qwen3.5-4B on these examples without human demonstrations or a larger teacher model.
-
-### 技术点 / Technical points
-
-- 作者报告，监督微调后 Datum 在 LIBERO 上的成功率为 74.3%，PEAR-27B 为 74.4%。再用在线强化学习更新 40 次后，Datum 的成功率达到 80.6%。
-  - The authors report 74.3% success on LIBERO after supervised fine-tuning, compared with 74.4% for PEAR-27B. Another 40 updates with online reinforcement learning raised Datum’s score to 80.6%.
-- 仅在模拟的 Franka 机械臂上完成监督微调后，模型直接控制另一种实体机械臂，在 20 次试验中有 15 次把指定物体放入篮子。
-  - After training on a simulated Franka, the supervised model placed a named object in a basket in 15 of 20 trials on a different physical arm without further training.
-
-### 为什么重要 / Why it matters
-
-当初始尝试很少成功、奖励信号不足时，脚本生成的示范可以先让小模型学会基本操作。
-
-Scripted examples give a small model a starting set of skills when successful attempts are too rare to learn from rewards alone.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.35146v1)

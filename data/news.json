@@ -42513,6 +42513,509 @@
         "technical_depth": 14,
         "traction": 0
       }
+    },
+    {
+      "id": "2026-12-23-worldrua-robot-plan-rehearsal",
+      "published_at": "2026-12-23T04:36:09Z",
+      "collected_at": "2026-12-25T00:09:45Z",
+      "categories": [
+        "agents",
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "manipulation",
+        "planning",
+        "spatial-memory",
+        "dual-arm",
+        "robot-use"
+      ],
+      "title_en": "WorldRUA rehearses motions before acting and completes 8 of 12 dual-arm robot trials",
+      "title_zh": "WorldRUA 先预演再执行，双臂机器人真机测试 12 次成功 8 次",
+      "summary_en": "WorldRUA checks motion programs against a model of the workspace before moving the robot. In 12 physical trials covering pipetting, egg placement and block stacking, the team reports 8 unassisted successes for WorldRUA and 5 for ORA. The systems used different language models in these trials.",
+      "summary_zh": "WorldRUA 让智能体在机械臂行动前，先用工作空间模型检查动作程序。团队在移液、放置鸡蛋和堆叠积木三项任务中进行了 12 次真机测试。WorldRUA 在无人干预下成功 8 次，对照系统 ORA 成功 5 次。两者在真机测试中使用了不同的语言模型。",
+      "tech_points_en": [
+        "When the model cannot establish enough clearance for a move, the agent uses a wrist camera to inspect the uncertain area. It reuses the scene model across tasks.",
+        "With Claude Opus 5.5 in both systems, WorldRUA averaged 90.6% success on RoboTwin 2.0 across standard and randomized scenes, versus 85.0% for ORA."
+      ],
+      "tech_points_zh": [
+        "当模型无法确认机械臂与障碍物之间有足够间距时，智能体会用腕部相机查看相关区域。后续任务可复用同一场景模型。",
+        "两个系统均使用 Claude Opus 5.5 时，WorldRUA 在 RoboTwin 2.0 常规场景和随机化场景中的平均成功率为 90.6%，ORA 为 85.0%。"
+      ],
+      "why_it_matters_en": "Rehearsal gives the agent a chance to revise a risky motion before the gripper touches an object.",
+      "why_it_matters_zh": "通过预演，智能体能在夹爪接触物体前发现并修改有风险的动作。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.38306",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.38306v1",
+        "https://wuro-ai.github.io/WorldRUA/"
+      ],
+      "confidence": "high",
+      "score": 92,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 19,
+        "technical_depth": 15,
+        "traction": 3
+      }
+    },
+    {
+      "id": "2026-12-23-dreamtamer-robot-outcome-recall",
+      "published_at": "2026-12-23T14:17:24Z",
+      "collected_at": "2026-12-25T00:09:45Z",
+      "categories": [
+        "embodied-ai",
+        "world-models"
+      ],
+      "tags": [
+        "robotics",
+        "video-prediction",
+        "action-conditioning",
+        "reinforcement-learning",
+        "evaluation"
+      ],
+      "title_en": "DreamTamer raises recall of successful robot trials to 90.6% in video predictions",
+      "title_zh": "DreamTamer 用视频预测机器人任务结果，成功样本召回率达 90.6%",
+      "summary_en": "DreamTamer trains video world models to predict the effects of robot actions consistently across random seeds. On 128 recorded RoboArena trajectories, the authors report 90.6% recall for successful trials when a vision-language model judged the generated videos. Ctrl-World reached 72.7% and PersistWorld 81.3%.",
+      "summary_zh": "DreamTamer 训练视频世界模型，让同一动作在不同随机种子下产生更一致的预测。团队用 RoboArena 的 128 条真机轨迹做测试，由视觉语言模型判断预测视频中的任务是否成功。DreamTamer 对实际成功样本的召回率为 90.6%，Ctrl-World 和 PersistWorld 分别为 72.7% 和 81.3%。",
+      "tech_points_en": [
+        "Training focuses on early denoising steps. A motion reward complements visual similarity to discourage the model from omitting difficult arm movements.",
+        "The recordings contained 32 successes and 96 failures. All four generated videos gave the correct outcome for 78.9% of trajectories with DreamTamer, versus 68.8% with Ctrl-World."
+      ],
+      "tech_points_zh": [
+        "训练集中在去噪早期。团队在画面相似度之外加入运动奖励，减少模型为获取高分而省略难以预测的机械臂动作的现象。",
+        "原始轨迹中有 32 次成功、96 次失败。每条轨迹生成四段视频，四次判断全部正确的轨迹占比在 DreamTamer 上为 78.9%，在 Ctrl-World 上为 68.8%。"
+      ],
+      "why_it_matters_en": "Repeating the same action across random seeds helps researchers spot unstable predictions before using a simulator to compare robot policies.",
+      "why_it_matters_zh": "用不同随机种子重复预测同一动作，有助于研究人员在用仿真器比较机器人策略之前识别不稳定的预测。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.39173",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.39173v1",
+        "https://github.com/robbyant-research/DreamTamer"
+      ],
+      "confidence": "high",
+      "score": 90,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 2
+      }
+    },
+    {
+      "id": "2026-12-23-see2work-visual-work-benchmark",
+      "published_at": "2026-12-23T14:27:44Z",
+      "collected_at": "2026-12-25T00:09:45Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "benchmark",
+        "multimodal-agents",
+        "tool-use",
+        "evaluation",
+        "visual-reasoning"
+      ],
+      "title_en": "See2Work finds the best agent configuration met every requirement on 14 of 120 tasks",
+      "title_zh": "See2Work 测试 120 项工作任务，最佳智能体配置仅有 14 项完全达标",
+      "summary_en": "See2Work asks agents to produce deliverables from images, video and working files across nine professional fields. Of nine configurations, Claude Code with Opus 5.5 scored highest, passing 68.9% of individual criteria and meeting every criterion on 11.7% of tasks.",
+      "summary_zh": "See2Work 要求智能体结合图像、视频和工作文件，完成九个职业领域的交付任务。在九种配置中，搭载 Opus 5.5 的 Claude Code 得分最高，通过了 68.9% 的评分项，满足全部要求的任务占 11.7%。",
+      "tech_points_en": [
+        "The benchmark covers 24 scenarios and 1,749 criteria. Outputs include spreadsheets, slide decks and interactive applications.",
+        "A missing or unreadable required file can zero out a task. The evaluation also checks content and tests whether interactive features work."
+      ],
+      "tech_points_zh": [
+        "基准覆盖 24 种场景，共有 1,749 条评分标准，交付物包括电子表格、演示文稿和交互式应用。",
+        "如果必交文件缺失或无法读取，该任务可能得零分。评测还会核对内容，测试交互功能能否运行。"
+      ],
+      "why_it_matters_en": "Reporting complete tasks separately makes it easier to estimate how many deliverables still need a person to fix them.",
+      "why_it_matters_zh": "单独统计完全达标的任务，有助于估算还有多少交付物需要人工返工。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.39200",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.39200v1",
+        "https://see2work.github.io/"
+      ],
+      "confidence": "high",
+      "score": 89,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 3
+      }
+    },
+    {
+      "id": "2026-12-23-printtac-tactile-fingertips",
+      "published_at": "2026-12-23T17:32:15Z",
+      "collected_at": "2026-12-25T00:09:45Z",
+      "categories": [
+        "embodied-ai"
+      ],
+      "tags": [
+        "robotics",
+        "tactile-sensing",
+        "hardware",
+        "manipulation",
+        "imitation-learning"
+      ],
+      "title_en": "PrintTac costs under $35 per fingertip and raises plug insertion success from 4 to 9 in 10 trials",
+      "title_zh": "PrintTac 触觉指尖成本低于 35 美元，机器人插接测试成功次数从 4/10 增至 9/10",
+      "summary_en": "PrintTac pairs a 3D-printed flexible structure with a magnetometer board. In a real-robot plug insertion test, the authors report 9 successes in 10 attempts with touch feedback and 4 in 10 without it. Both policies trained on the same demonstrations.",
+      "summary_zh": "PrintTac 将 3D 打印的柔性结构与磁力计电路板组合成触觉指尖。团队用相同的示范数据训练两种策略，让机器人将插头插入插座。加入触觉反馈后，真机测试成功次数从 10 次中的 4 次提高到 9 次。",
+      "tech_points_en": [
+        "The team collected demonstrations and tested the policy with separately built fingertips, without recalibrating each unit.",
+        "In a whiteboard wiping test with only the initial camera image available, the robot succeeded in 9 of 10 trials with tactile input and none of 10 without it."
+      ],
+      "tech_points_zh": [
+        "团队在采集示范和测试策略时使用分别制作的指尖，无需逐个重新标定。",
+        "在只能看到首帧画面的擦白板测试中，有触觉输入的机器人 10 次成功 9 次，无触觉输入时 10 次均失败。"
+      ],
+      "why_it_matters_en": "The transfer tests show how labs could reuse demonstrations after replacing a sensor on a gripper.",
+      "why_it_matters_zh": "跨指尖测试表明，实验室更换夹爪传感器后，仍有望复用此前采集的示范数据。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.39576",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.39576v1",
+        "https://peppasaur.github.io/PrintTac/"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-23-agent-venus-permission-training",
+      "published_at": "2026-12-23T17:59:36Z",
+      "collected_at": "2026-12-25T00:09:45Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "multimodal-agents",
+        "tool-use",
+        "computer-use",
+        "safety",
+        "mixture-of-experts",
+        "model-weights"
+      ],
+      "title_en": "Ant Group trains Agent-Venus to adjust tool use when permissions change",
+      "title_zh": "蚂蚁集团训练 Agent-Venus 根据授权变化调整工具使用方式",
+      "summary_en": "Ant Group’s Venus Team describes two multimodal agents trained on variations of the same task with different user intent, evidence or permissions. The team released weights for Agent-Venus-125BA6B and Agent-Venus-35BA3B, which activate 6 billion and 3 billion parameters per token, respectively.",
+      "summary_zh": "蚂蚁集团 Venus 团队公布了两款多模态智能体的训练方法和权重。团队在同一任务中分别改变用户意图、可用证据或授权范围。每生成一个词元，Agent-Venus-125BA6B 和 Agent-Venus-35BA3B 分别激活 60 亿和 30 亿个参数。",
+      "tech_points_en": [
+        "The team turns recurring failures into new training tasks and revisits successful runs that took too many steps.",
+        "With the same evaluation setup as its Qwen3.8-Flash-Next base model, Agent-Venus-125BA6B scored higher on all 16 benchmarks and generated fewer tokens on 12, according to the report."
+      ],
+      "tech_points_zh": [
+        "团队根据反复出现的失败构造新训练任务，也会重新分析步骤过多的成功案例。",
+        "据技术报告，在相同的评测配置下，Agent-Venus-125BA6B 在 16 项基准上的得分均高于其基础模型 Qwen3.8-Flash-Next，其中 12 项生成的词元更少。"
+      ],
+      "why_it_matters_en": "Changing one condition at a time lets evaluators test whether an agent waits for permission while continuing work the user has already authorized.",
+      "why_it_matters_zh": "逐项改变授权条件，有助于检验智能体能否在等候许可时继续处理已获授权的工作。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.39625",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.39625v1",
+        "https://github.com/inclusionAI/Agent-Venus",
+        "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
+        "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"
+      ],
+      "confidence": "high",
+      "score": 91,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 15,
+        "traction": 4
+      }
+    },
+    {
+      "id": "2026-12-23-solarwm-lite-scene-memory",
+      "published_at": "2026-12-23T18:59:41Z",
+      "collected_at": "2026-12-25T00:09:45Z",
+      "categories": [
+        "world-models"
+      ],
+      "tags": [
+        "interactive-video",
+        "scene-memory",
+        "camera-control",
+        "video-generation",
+        "lora",
+        "distillation"
+      ],
+      "title_en": "SolarWM-Lite adds scene memory to a four-step video world model without another round of distillation",
+      "title_zh": "SolarWM-Lite 为四步生成的视频世界模型加入场景记忆，无需重新蒸馏",
+      "summary_en": "SolarWM-Lite trains separate LoRA adapters for remembering scenes and triggering events from text. The authors plug each adapter into a distilled, camera-controlled model so it can revisit a location or respond to a prompt without repeating distillation.",
+      "summary_zh": "SolarWM-Lite 分别训练两个 LoRA 适配器，支持场景记忆和文字触发事件。团队将适配器直接接入已经蒸馏的模型，使其在镜头返回时还原先前场景，或按提示改变场景，无需再次蒸馏。",
+      "tech_points_en": [
+        "The team selected 67,000 of 1.43 million clips for base training and cut the camera-control adaptation stage from 20,000 steps to 4,000.",
+        "Across 720 Orbia cases, the persistence score was 70.28 for SolarWM-H3, 75.50 with the memory adapter and 79.89 for SolarWM-H3-Lite with memory."
+      ],
+      "tech_points_zh": [
+        "团队从 143 万段视频中筛选 6.7 万段用于基础训练，将相机控制适配阶段从 2 万步缩短到 4,000 步。",
+        "在 Orbia 的 720 个测试案例中，SolarWM-H3 的场景持久性得分为 70.28，加入记忆适配器后为 75.50，带记忆的 SolarWM-H3-Lite 则为 79.89。"
+      ],
+      "why_it_matters_en": "Developers can test a new way to remember places while keeping the fast video generator fixed.",
+      "why_it_matters_zh": "开发者可以保留原有的快速视频生成模型，单独测试新的场景记忆方法。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.39765",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.39765v1",
+        "https://junchao-cs.github.io/SolarWM-Web/"
+      ],
+      "confidence": "high",
+      "score": 88,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 18,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-23-websitebench-browser-reconstruction",
+      "published_at": "2026-12-23T18:59:41Z",
+      "collected_at": "2026-12-25T00:09:45Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "benchmark",
+        "browser-use",
+        "coding-agents",
+        "tool-use",
+        "web-development"
+      ],
+      "title_en": "WebsiteBench reports a top test pass rate of 26.1% for agents rebuilding 70 websites",
+      "title_zh": "WebsiteBench 评测智能体重建 70 个网站，测试通过率最高为 26.1%",
+      "summary_en": "WebsiteBench gives agents up to 16 hours per site to build a working offline copy through browser exploration, without seeing the original source code. The paper reports that eight models passed 7.3% to 26.1% of 46,916 hidden tests, with Claude Opus 5.5 leading.",
+      "summary_zh": "WebsiteBench 给智能体每个网站最多 16 小时，通过浏览器探索网站并重建可离线运行的版本，不能查看原站源码。论文报告，在 46,916 项隐藏测试中，八款模型的总体通过率为 7.3% 至 26.1%，其中 Claude Opus 5.5 最高。",
+      "tech_points_en": [
+        "Claude Opus 5.5 passed 71.2% of direct request tests and 21.8% of browser workflow tests.",
+        "Tests check whether data survives a restart. For example, once a user books a seat, another account should no longer be able to reserve it.",
+        "The project notes that the per-site archive uses earlier tests for three sites, so its pooled result differs from the paper’s."
+      ],
+      "tech_points_zh": [
+        "Claude Opus 5.5 在直接请求测试中的通过率为 71.2%，在浏览器交互流程测试中为 21.8%。",
+        "测试会检查重启后数据是否保留。例如，一名用户订座后，其他账号应无法再预订同一个座位。",
+        "项目组说明，分站存档中有三个网站沿用较早的测试，因此用存档汇总的结果与论文有差异。"
+      ],
+      "why_it_matters_en": "Testing entire workflows exposes errors a page screenshot can miss, such as a booking that disappears when the user returns.",
+      "why_it_matters_zh": "测试完整流程能发现仅凭页面截图难以察觉的错误，例如用户再次访问时订单消失。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.39766",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.39766v1",
+        "https://website-bench.com/",
+        "https://github.com/TIGER-AI-Lab/WebsiteBench"
+      ],
+      "confidence": "high",
+      "score": 96,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 19,
+        "technical_depth": 15,
+        "traction": 7
+      }
+    },
+    {
+      "id": "2026-12-23-mimicnow-humanoid-motion-tracking",
+      "published_at": "2026-12-23T18:59:52Z",
+      "collected_at": "2026-12-25T00:09:45Z",
+      "categories": [
+        "embodied-ai",
+        "world-models"
+      ],
+      "tags": [
+        "robotics",
+        "humanoid",
+        "motion-tracking",
+        "curriculum-learning",
+        "simulation",
+        "sim-to-real"
+      ],
+      "title_en": "MimicNow tracks 129,514 humanoid motion clips in simulation after 15 minutes of training",
+      "title_zh": "MimicNow 训练 15 分钟后在仿真中完成 129,514 段人形机器人动作跟踪",
+      "summary_en": "MimicNow uses a learned world model to find motions that need more practice in a physics simulator. The team reports that all ten 15-minute training runs on a single RTX 5090 yielded policies that completed every BONES-SEED clip in simulation without crossing the failure thresholds.",
+      "summary_zh": "MimicNow 用训练出的世界模型筛选高难度动作，交给物理仿真器重点练习。团队在单张 RTX 5090 上独立训练十次，每次 15 分钟。十次得到的策略都在仿真中完成了 BONES-SEED 的全部动作片段，未触发失败判定。",
+      "tech_points_en": [
+        "The evaluation counts a clip as failed if the robot’s root height or pelvic tilt deviates too far from the reference at any step.",
+        "The researchers deployed one policy on a Unitree G1 without further training and demonstrated selected movements, including standing up and swinging a tennis racket."
+      ],
+      "tech_points_zh": [
+        "评测逐步检查机器人根节点高度和骨盆倾角，任一偏差超出阈值就判定该片段跟踪失败。",
+        "研究人员将其中一个策略直接部署到宇树 G1 真机，无需额外训练，演示了从地面起身、网球挥拍等部分动作。"
+      ],
+      "why_it_matters_en": "Screening for rare failures lets the simulator spend more training time on motions the controller still struggles with.",
+      "why_it_matters_zh": "先筛出少数容易失败的片段，可以把更多仿真训练时间用于控制器尚未掌握的动作。",
+      "source": {
+        "name": "arXiv",
+        "type": "research",
+        "url": "https://arxiv.org/abs/2612.39768",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://arxiv.org/html/2612.39768v1",
+        "https://mimicnow.github.io/"
+      ],
+      "confidence": "high",
+      "score": 89,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 19,
+        "technical_depth": 15,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-24-wall-wm-2-vga-35b-weights",
+      "published_at": "2026-12-24T08:06:45Z",
+      "collected_at": "2026-12-25T00:09:45Z",
+      "categories": [
+        "embodied-ai",
+        "world-models"
+      ],
+      "tags": [
+        "robotics",
+        "manipulation",
+        "dual-arm",
+        "video-prediction",
+        "model-weights"
+      ],
+      "title_en": "X Square Robot releases WALL-WM 2.0 VGA-35B weights for predicting video and dual-arm actions",
+      "title_zh": "自变量机器人发布 WALL-WM 2.0 的 VGA-35B 权重，先生成视频再预测双臂动作",
+      "summary_en": "X Square Robot released an action expert and a video LoRA adapter for VGA-35B. The model pairs the 33B MiniMax-H3 video model with a 2B action expert. At the default setting, it generates a 64-frame video and then predicts 126 steps of dual-arm motion.",
+      "summary_zh": "自变量机器人发布了 VGA-35B 的动作专家权重和视频 LoRA 适配器。该模型将 330 亿参数的 MiniMax-H3 视频模型与 20 亿参数的动作专家结合，默认先生成 64 帧视频，再预测双臂的 126 步动作。",
+      "tech_points_en": [
+        "The action expert reads attention keys and values from successive layers of the video model to predict target poses for both arms.",
+        "The team reports peak GPU memory use of about 144 GB for a 64-frame prediction on one GPU. The example uses synthetic inputs to check inference."
+      ],
+      "tech_points_zh": [
+        "动作专家逐层读取视频模型的注意力键和值，预测两条机械臂的目标位姿。",
+        "团队报告，单卡预测 64 帧时显存峰值约为 144 GB。示例使用合成输入检查推理流程。"
+      ],
+      "why_it_matters_en": "The weights let researchers compare a planned video with the arm trajectories it produces for the same manipulation task.",
+      "why_it_matters_zh": "研究人员可以针对同一操作任务，对照模型预演的视频和据此生成的机械臂轨迹。",
+      "source": {
+        "name": "X Square Robot",
+        "type": "primary",
+        "url": "https://huggingface.co/x-square-robot/wall-wm-2.0",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://huggingface.co/x-square-robot/wall-wm-2.0/commit/bbe664b3a373239d10e5a9bba3ad6bbd56bb4577",
+        "https://github.com/X-Square-Robot/wall-wm-2.0/blob/main/wm-infer/docs/vga-35b.md"
+      ],
+      "confidence": "high",
+      "score": 86,
+      "score_breakdown": {
+        "relevance": 30,
+        "evidence": 25,
+        "novelty": 17,
+        "technical_depth": 14,
+        "traction": 0
+      }
+    },
+    {
+      "id": "2026-12-24-openai-agents-python-030-live-input",
+      "published_at": "2026-12-24T08:30:07Z",
+      "collected_at": "2026-12-25T00:09:45Z",
+      "categories": [
+        "agents"
+      ],
+      "tags": [
+        "agent-runtime",
+        "sdk",
+        "human-in-the-loop",
+        "reasoning",
+        "checkpointing",
+        "open-source"
+      ],
+      "title_en": "OpenAI Agents SDK for Python 0.30.0 adds live corrections and resumable reasoning deadlines",
+      "title_zh": "OpenAI Agents SDK for Python 0.30.0 允许中途修正指令，推理超时后可恢复任务",
+      "summary_en": "OpenAI Agents SDK for Python 0.30.0 lets an application send follow-ups or corrections during an agent run. A separate beta feature lets supported Responses API agents pause at a reasoning deadline and resume from a checkpoint.",
+      "summary_zh": "OpenAI Agents SDK for Python 0.30.0 允许应用在智能体运行中追加或纠正指令。对于兼容的 Responses API 智能体，新推出的测试版功能可在推理时限到期时暂停任务，之后从检查点恢复。",
+      "tech_points_en": [
+        "RunInputQueue interrupts a model request for a correction only when the runner can safely repeat it. Otherwise the correction waits in the queue. Tools already running continue.",
+        "If turns remain, the application can request another 24 hours of reasoning when it resumes the saved run. The original turn limit still applies."
+      ],
+      "tech_points_zh": [
+        "通过 RunInputQueue 发送纠正指令时，运行器只会中断可安全重试的模型请求。其他情况下，纠正指令排队等待，已启动的工具继续执行。",
+        "若仍有剩余轮次，应用恢复已保存的任务时可申请再延长 24 小时推理时间，原有轮次上限仍然有效。"
+      ],
+      "why_it_matters_en": "Applications can handle changing instructions and long pauses without discarding work the agent has already completed.",
+      "why_it_matters_zh": "应用可以在指令变化或任务长时间暂停后保留智能体已经完成的工作。",
+      "source": {
+        "name": "OpenAI",
+        "type": "primary",
+        "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0",
+        "language": "en"
+      },
+      "discussion_urls": [],
+      "evidence_urls": [
+        "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/running_agents.md"
+      ],
+      "confidence": "high",
+      "score": 84,
+      "score_breakdown": {
+        "relevance": 29,
+        "evidence": 25,
+        "novelty": 16,
+        "technical_depth": 14,
+        "traction": 0
+      }
     }
   ]
 }

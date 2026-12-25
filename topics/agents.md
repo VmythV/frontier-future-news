@@ -2,6 +2,188 @@
 
 # Agents / 智能体
 
+<a id="2026-12-24-openai-agents-python-030-live-input"></a>
+## [OpenAI Agents SDK for Python 0.30.0 允许中途修正指令，推理超时后可恢复任务](https://github.com/openai/openai-agents-python/releases/tag/v0.30.0)
+
+**English:** [OpenAI Agents SDK for Python 0.30.0 adds live corrections and resumable reasoning deadlines](https://github.com/openai/openai-agents-python/releases/tag/v0.30.0)
+
+- **发布 / Published:** `2026-12-24T08:30:07Z`
+- **来源 / Source:** [OpenAI](https://github.com/openai/openai-agents-python/releases/tag/v0.30.0) · `primary`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `agent-runtime`, `sdk`, `human-in-the-loop`, `reasoning`, `checkpointing`, `open-source`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+OpenAI Agents SDK for Python 0.30.0 允许应用在智能体运行中追加或纠正指令。对于兼容的 Responses API 智能体，新推出的测试版功能可在推理时限到期时暂停任务，之后从检查点恢复。
+
+OpenAI Agents SDK for Python 0.30.0 lets an application send follow-ups or corrections during an agent run. A separate beta feature lets supported Responses API agents pause at a reasoning deadline and resume from a checkpoint.
+
+### 技术点 / Technical points
+
+- 通过 RunInputQueue 发送纠正指令时，运行器只会中断可安全重试的模型请求。其他情况下，纠正指令排队等待，已启动的工具继续执行。
+  - RunInputQueue interrupts a model request for a correction only when the runner can safely repeat it. Otherwise the correction waits in the queue. Tools already running continue.
+- 若仍有剩余轮次，应用恢复已保存的任务时可申请再延长 24 小时推理时间，原有轮次上限仍然有效。
+  - If turns remain, the application can request another 24 hours of reasoning when it resumes the saved run. The original turn limit still applies.
+
+### 为什么重要 / Why it matters
+
+应用可以在指令变化或任务长时间暂停后保留智能体已经完成的工作。
+
+Applications can handle changing instructions and long pauses without discarding work the agent has already completed.
+
+### 链接 / Links
+
+[Evidence 1](https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/running_agents.md)
+
+---
+
+<a id="2026-12-23-websitebench-browser-reconstruction"></a>
+## [WebsiteBench 评测智能体重建 70 个网站，测试通过率最高为 26.1%](https://arxiv.org/abs/2612.39766)
+
+**English:** [WebsiteBench reports a top test pass rate of 26.1% for agents rebuilding 70 websites](https://arxiv.org/abs/2612.39766)
+
+- **发布 / Published:** `2026-12-23T18:59:41Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.39766) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `browser-use`, `coding-agents`, `tool-use`, `web-development`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `96/100`
+
+### 摘要 / Summary
+
+WebsiteBench 给智能体每个网站最多 16 小时，通过浏览器探索网站并重建可离线运行的版本，不能查看原站源码。论文报告，在 46,916 项隐藏测试中，八款模型的总体通过率为 7.3% 至 26.1%，其中 Claude Opus 5.5 最高。
+
+WebsiteBench gives agents up to 16 hours per site to build a working offline copy through browser exploration, without seeing the original source code. The paper reports that eight models passed 7.3% to 26.1% of 46,916 hidden tests, with Claude Opus 5.5 leading.
+
+### 技术点 / Technical points
+
+- Claude Opus 5.5 在直接请求测试中的通过率为 71.2%，在浏览器交互流程测试中为 21.8%。
+  - Claude Opus 5.5 passed 71.2% of direct request tests and 21.8% of browser workflow tests.
+- 测试会检查重启后数据是否保留。例如，一名用户订座后，其他账号应无法再预订同一个座位。
+  - Tests check whether data survives a restart. For example, once a user books a seat, another account should no longer be able to reserve it.
+- 项目组说明，分站存档中有三个网站沿用较早的测试，因此用存档汇总的结果与论文有差异。
+  - The project notes that the per-site archive uses earlier tests for three sites, so its pooled result differs from the paper’s.
+
+### 为什么重要 / Why it matters
+
+测试完整流程能发现仅凭页面截图难以察觉的错误，例如用户再次访问时订单消失。
+
+Testing entire workflows exposes errors a page screenshot can miss, such as a booking that disappears when the user returns.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.39766v1) · [Evidence 2](https://website-bench.com/) · [Evidence 3](https://github.com/TIGER-AI-Lab/WebsiteBench)
+
+---
+
+<a id="2026-12-23-agent-venus-permission-training"></a>
+## [蚂蚁集团训练 Agent-Venus 根据授权变化调整工具使用方式](https://arxiv.org/abs/2612.39625)
+
+**English:** [Ant Group trains Agent-Venus to adjust tool use when permissions change](https://arxiv.org/abs/2612.39625)
+
+- **发布 / Published:** `2026-12-23T17:59:36Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.39625) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `multimodal-agents`, `tool-use`, `computer-use`, `safety`, `mixture-of-experts`, `model-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `91/100`
+
+### 摘要 / Summary
+
+蚂蚁集团 Venus 团队公布了两款多模态智能体的训练方法和权重。团队在同一任务中分别改变用户意图、可用证据或授权范围。每生成一个词元，Agent-Venus-125BA6B 和 Agent-Venus-35BA3B 分别激活 60 亿和 30 亿个参数。
+
+Ant Group’s Venus Team describes two multimodal agents trained on variations of the same task with different user intent, evidence or permissions. The team released weights for Agent-Venus-125BA6B and Agent-Venus-35BA3B, which activate 6 billion and 3 billion parameters per token, respectively.
+
+### 技术点 / Technical points
+
+- 团队根据反复出现的失败构造新训练任务，也会重新分析步骤过多的成功案例。
+  - The team turns recurring failures into new training tasks and revisits successful runs that took too many steps.
+- 据技术报告，在相同的评测配置下，Agent-Venus-125BA6B 在 16 项基准上的得分均高于其基础模型 Qwen3.8-Flash-Next，其中 12 项生成的词元更少。
+  - With the same evaluation setup as its Qwen3.8-Flash-Next base model, Agent-Venus-125BA6B scored higher on all 16 benchmarks and generated fewer tokens on 12, according to the report.
+
+### 为什么重要 / Why it matters
+
+逐项改变授权条件，有助于检验智能体能否在等候许可时继续处理已获授权的工作。
+
+Changing one condition at a time lets evaluators test whether an agent waits for permission while continuing work the user has already authorized.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.39625v1) · [Evidence 2](https://github.com/inclusionAI/Agent-Venus) · [Evidence 3](https://huggingface.co/inclusionAI/Agent-Venus-125BA6B) · [Evidence 4](https://huggingface.co/inclusionAI/Agent-Venus-35BA3B)
+
+---
+
+<a id="2026-12-23-see2work-visual-work-benchmark"></a>
+## [See2Work 测试 120 项工作任务，最佳智能体配置仅有 14 项完全达标](https://arxiv.org/abs/2612.39200)
+
+**English:** [See2Work finds the best agent configuration met every requirement on 14 of 120 tasks](https://arxiv.org/abs/2612.39200)
+
+- **发布 / Published:** `2026-12-23T14:27:44Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.39200) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `multimodal-agents`, `tool-use`, `evaluation`, `visual-reasoning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
+
+### 摘要 / Summary
+
+See2Work 要求智能体结合图像、视频和工作文件，完成九个职业领域的交付任务。在九种配置中，搭载 Opus 5.5 的 Claude Code 得分最高，通过了 68.9% 的评分项，满足全部要求的任务占 11.7%。
+
+See2Work asks agents to produce deliverables from images, video and working files across nine professional fields. Of nine configurations, Claude Code with Opus 5.5 scored highest, passing 68.9% of individual criteria and meeting every criterion on 11.7% of tasks.
+
+### 技术点 / Technical points
+
+- 基准覆盖 24 种场景，共有 1,749 条评分标准，交付物包括电子表格、演示文稿和交互式应用。
+  - The benchmark covers 24 scenarios and 1,749 criteria. Outputs include spreadsheets, slide decks and interactive applications.
+- 如果必交文件缺失或无法读取，该任务可能得零分。评测还会核对内容，测试交互功能能否运行。
+  - A missing or unreadable required file can zero out a task. The evaluation also checks content and tests whether interactive features work.
+
+### 为什么重要 / Why it matters
+
+单独统计完全达标的任务，有助于估算还有多少交付物需要人工返工。
+
+Reporting complete tasks separately makes it easier to estimate how many deliverables still need a person to fix them.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.39200v1) · [Evidence 2](https://see2work.github.io/)
+
+---
+
+<a id="2026-12-23-worldrua-robot-plan-rehearsal"></a>
+## [WorldRUA 先预演再执行，双臂机器人真机测试 12 次成功 8 次](https://arxiv.org/abs/2612.38306)
+
+**English:** [WorldRUA rehearses motions before acting and completes 8 of 12 dual-arm robot trials](https://arxiv.org/abs/2612.38306)
+
+- **发布 / Published:** `2026-12-23T04:36:09Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.38306) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `manipulation`, `planning`, `spatial-memory`, `dual-arm`, `robot-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `92/100`
+
+### 摘要 / Summary
+
+WorldRUA 让智能体在机械臂行动前，先用工作空间模型检查动作程序。团队在移液、放置鸡蛋和堆叠积木三项任务中进行了 12 次真机测试。WorldRUA 在无人干预下成功 8 次，对照系统 ORA 成功 5 次。两者在真机测试中使用了不同的语言模型。
+
+WorldRUA checks motion programs against a model of the workspace before moving the robot. In 12 physical trials covering pipetting, egg placement and block stacking, the team reports 8 unassisted successes for WorldRUA and 5 for ORA. The systems used different language models in these trials.
+
+### 技术点 / Technical points
+
+- 当模型无法确认机械臂与障碍物之间有足够间距时，智能体会用腕部相机查看相关区域。后续任务可复用同一场景模型。
+  - When the model cannot establish enough clearance for a move, the agent uses a wrist camera to inspect the uncertain area. It reuses the scene model across tasks.
+- 两个系统均使用 Claude Opus 5.5 时，WorldRUA 在 RoboTwin 2.0 常规场景和随机化场景中的平均成功率为 90.6%，ORA 为 85.0%。
+  - With Claude Opus 5.5 in both systems, WorldRUA averaged 90.6% success on RoboTwin 2.0 across standard and randomized scenes, versus 85.0% for ORA.
+
+### 为什么重要 / Why it matters
+
+通过预演，智能体能在夹爪接触物体前发现并修改有风险的动作。
+
+Rehearsal gives the agent a chance to revise a risky motion before the gripper touches an object.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.38306v1) · [Evidence 2](https://wuro-ai.github.io/WorldRUA/)
+
+---
+
 <a id="2026-12-23-codex-0180-mcp-task-progress"></a>
 ## [Codex 0.180.0 可跟踪长时间运行的 MCP 任务并在终端显示进度](https://github.com/openai/codex/releases/tag/rust-v0.180.0)
 

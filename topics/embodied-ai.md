@@ -2,6 +2,150 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-24-wall-wm-2-vga-35b-weights"></a>
+## [自变量机器人发布 WALL-WM 2.0 的 VGA-35B 权重，先生成视频再预测双臂动作](https://huggingface.co/x-square-robot/wall-wm-2.0)
+
+**English:** [X Square Robot releases WALL-WM 2.0 VGA-35B weights for predicting video and dual-arm actions](https://huggingface.co/x-square-robot/wall-wm-2.0)
+
+- **发布 / Published:** `2026-12-24T08:06:45Z`
+- **来源 / Source:** [X Square Robot](https://huggingface.co/x-square-robot/wall-wm-2.0) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `manipulation`, `dual-arm`, `video-prediction`, `model-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+自变量机器人发布了 VGA-35B 的动作专家权重和视频 LoRA 适配器。该模型将 330 亿参数的 MiniMax-H3 视频模型与 20 亿参数的动作专家结合，默认先生成 64 帧视频，再预测双臂的 126 步动作。
+
+X Square Robot released an action expert and a video LoRA adapter for VGA-35B. The model pairs the 33B MiniMax-H3 video model with a 2B action expert. At the default setting, it generates a 64-frame video and then predicts 126 steps of dual-arm motion.
+
+### 技术点 / Technical points
+
+- 动作专家逐层读取视频模型的注意力键和值，预测两条机械臂的目标位姿。
+  - The action expert reads attention keys and values from successive layers of the video model to predict target poses for both arms.
+- 团队报告，单卡预测 64 帧时显存峰值约为 144 GB。示例使用合成输入检查推理流程。
+  - The team reports peak GPU memory use of about 144 GB for a 64-frame prediction on one GPU. The example uses synthetic inputs to check inference.
+
+### 为什么重要 / Why it matters
+
+研究人员可以针对同一操作任务，对照模型预演的视频和据此生成的机械臂轨迹。
+
+The weights let researchers compare a planned video with the arm trajectories it produces for the same manipulation task.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/x-square-robot/wall-wm-2.0/commit/bbe664b3a373239d10e5a9bba3ad6bbd56bb4577) · [Evidence 2](https://github.com/X-Square-Robot/wall-wm-2.0/blob/main/wm-infer/docs/vga-35b.md)
+
+---
+
+<a id="2026-12-23-mimicnow-humanoid-motion-tracking"></a>
+## [MimicNow 训练 15 分钟后在仿真中完成 129,514 段人形机器人动作跟踪](https://arxiv.org/abs/2612.39768)
+
+**English:** [MimicNow tracks 129,514 humanoid motion clips in simulation after 15 minutes of training](https://arxiv.org/abs/2612.39768)
+
+- **发布 / Published:** `2026-12-23T18:59:52Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.39768) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `humanoid`, `motion-tracking`, `curriculum-learning`, `simulation`, `sim-to-real`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
+
+### 摘要 / Summary
+
+MimicNow 用训练出的世界模型筛选高难度动作，交给物理仿真器重点练习。团队在单张 RTX 5090 上独立训练十次，每次 15 分钟。十次得到的策略都在仿真中完成了 BONES-SEED 的全部动作片段，未触发失败判定。
+
+MimicNow uses a learned world model to find motions that need more practice in a physics simulator. The team reports that all ten 15-minute training runs on a single RTX 5090 yielded policies that completed every BONES-SEED clip in simulation without crossing the failure thresholds.
+
+### 技术点 / Technical points
+
+- 评测逐步检查机器人根节点高度和骨盆倾角，任一偏差超出阈值就判定该片段跟踪失败。
+  - The evaluation counts a clip as failed if the robot’s root height or pelvic tilt deviates too far from the reference at any step.
+- 研究人员将其中一个策略直接部署到宇树 G1 真机，无需额外训练，演示了从地面起身、网球挥拍等部分动作。
+  - The researchers deployed one policy on a Unitree G1 without further training and demonstrated selected movements, including standing up and swinging a tennis racket.
+
+### 为什么重要 / Why it matters
+
+先筛出少数容易失败的片段，可以把更多仿真训练时间用于控制器尚未掌握的动作。
+
+Screening for rare failures lets the simulator spend more training time on motions the controller still struggles with.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.39768v1) · [Evidence 2](https://mimicnow.github.io/)
+
+---
+
+<a id="2026-12-23-printtac-tactile-fingertips"></a>
+## [PrintTac 触觉指尖成本低于 35 美元，机器人插接测试成功次数从 4/10 增至 9/10](https://arxiv.org/abs/2612.39576)
+
+**English:** [PrintTac costs under $35 per fingertip and raises plug insertion success from 4 to 9 in 10 trials](https://arxiv.org/abs/2612.39576)
+
+- **发布 / Published:** `2026-12-23T17:32:15Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.39576) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `tactile-sensing`, `hardware`, `manipulation`, `imitation-learning`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+PrintTac 将 3D 打印的柔性结构与磁力计电路板组合成触觉指尖。团队用相同的示范数据训练两种策略，让机器人将插头插入插座。加入触觉反馈后，真机测试成功次数从 10 次中的 4 次提高到 9 次。
+
+PrintTac pairs a 3D-printed flexible structure with a magnetometer board. In a real-robot plug insertion test, the authors report 9 successes in 10 attempts with touch feedback and 4 in 10 without it. Both policies trained on the same demonstrations.
+
+### 技术点 / Technical points
+
+- 团队在采集示范和测试策略时使用分别制作的指尖，无需逐个重新标定。
+  - The team collected demonstrations and tested the policy with separately built fingertips, without recalibrating each unit.
+- 在只能看到首帧画面的擦白板测试中，有触觉输入的机器人 10 次成功 9 次，无触觉输入时 10 次均失败。
+  - In a whiteboard wiping test with only the initial camera image available, the robot succeeded in 9 of 10 trials with tactile input and none of 10 without it.
+
+### 为什么重要 / Why it matters
+
+跨指尖测试表明，实验室更换夹爪传感器后，仍有望复用此前采集的示范数据。
+
+The transfer tests show how labs could reuse demonstrations after replacing a sensor on a gripper.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.39576v1) · [Evidence 2](https://peppasaur.github.io/PrintTac/)
+
+---
+
+<a id="2026-12-23-dreamtamer-robot-outcome-recall"></a>
+## [DreamTamer 用视频预测机器人任务结果，成功样本召回率达 90.6%](https://arxiv.org/abs/2612.39173)
+
+**English:** [DreamTamer raises recall of successful robot trials to 90.6% in video predictions](https://arxiv.org/abs/2612.39173)
+
+- **发布 / Published:** `2026-12-23T14:17:24Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.39173) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `video-prediction`, `action-conditioning`, `reinforcement-learning`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `90/100`
+
+### 摘要 / Summary
+
+DreamTamer 训练视频世界模型，让同一动作在不同随机种子下产生更一致的预测。团队用 RoboArena 的 128 条真机轨迹做测试，由视觉语言模型判断预测视频中的任务是否成功。DreamTamer 对实际成功样本的召回率为 90.6%，Ctrl-World 和 PersistWorld 分别为 72.7% 和 81.3%。
+
+DreamTamer trains video world models to predict the effects of robot actions consistently across random seeds. On 128 recorded RoboArena trajectories, the authors report 90.6% recall for successful trials when a vision-language model judged the generated videos. Ctrl-World reached 72.7% and PersistWorld 81.3%.
+
+### 技术点 / Technical points
+
+- 训练集中在去噪早期。团队在画面相似度之外加入运动奖励，减少模型为获取高分而省略难以预测的机械臂动作的现象。
+  - Training focuses on early denoising steps. A motion reward complements visual similarity to discourage the model from omitting difficult arm movements.
+- 原始轨迹中有 32 次成功、96 次失败。每条轨迹生成四段视频，四次判断全部正确的轨迹占比在 DreamTamer 上为 78.9%，在 Ctrl-World 上为 68.8%。
+  - The recordings contained 32 successes and 96 failures. All four generated videos gave the correct outcome for 78.9% of trajectories with DreamTamer, versus 68.8% with Ctrl-World.
+
+### 为什么重要 / Why it matters
+
+用不同随机种子重复预测同一动作，有助于研究人员在用仿真器比较机器人策略之前识别不稳定的预测。
+
+Repeating the same action across random seeds helps researchers spot unstable predictions before using a simulator to compare robot policies.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.39173v1) · [Evidence 2](https://github.com/robbyant-research/DreamTamer)
+
+---
+
 <a id="2026-12-23-alphabrain-2-robocasa365-weights"></a>
 ## [AI² Robotics XLab 发布面向 RoboCasa365 50 项任务的 AlphaBrain2.0 权重](https://huggingface.co/AlphaBrain2/AlphaBrain2_0_RoboCasa365)
 
@@ -35,6 +179,42 @@ The released weights and evaluation protocol let other teams investigate why the
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/AlphaBrain2/AlphaBrain2_0_RoboCasa365/commit/62547c0f8efef10a7814ca98ac47ff74eeaef225) · [Evidence 2](https://github.com/AlphaBrainGroup/AlphaBrain2_0_RoboCasa365)
+
+---
+
+<a id="2026-12-23-worldrua-robot-plan-rehearsal"></a>
+## [WorldRUA 先预演再执行，双臂机器人真机测试 12 次成功 8 次](https://arxiv.org/abs/2612.38306)
+
+**English:** [WorldRUA rehearses motions before acting and completes 8 of 12 dual-arm robot trials](https://arxiv.org/abs/2612.38306)
+
+- **发布 / Published:** `2026-12-23T04:36:09Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.38306) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `manipulation`, `planning`, `spatial-memory`, `dual-arm`, `robot-use`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `92/100`
+
+### 摘要 / Summary
+
+WorldRUA 让智能体在机械臂行动前，先用工作空间模型检查动作程序。团队在移液、放置鸡蛋和堆叠积木三项任务中进行了 12 次真机测试。WorldRUA 在无人干预下成功 8 次，对照系统 ORA 成功 5 次。两者在真机测试中使用了不同的语言模型。
+
+WorldRUA checks motion programs against a model of the workspace before moving the robot. In 12 physical trials covering pipetting, egg placement and block stacking, the team reports 8 unassisted successes for WorldRUA and 5 for ORA. The systems used different language models in these trials.
+
+### 技术点 / Technical points
+
+- 当模型无法确认机械臂与障碍物之间有足够间距时，智能体会用腕部相机查看相关区域。后续任务可复用同一场景模型。
+  - When the model cannot establish enough clearance for a move, the agent uses a wrist camera to inspect the uncertain area. It reuses the scene model across tasks.
+- 两个系统均使用 Claude Opus 5.5 时，WorldRUA 在 RoboTwin 2.0 常规场景和随机化场景中的平均成功率为 90.6%，ORA 为 85.0%。
+  - With Claude Opus 5.5 in both systems, WorldRUA averaged 90.6% success on RoboTwin 2.0 across standard and randomized scenes, versus 85.0% for ORA.
+
+### 为什么重要 / Why it matters
+
+通过预演，智能体能在夹爪接触物体前发现并修改有风险的动作。
+
+Rehearsal gives the agent a chance to revise a risky motion before the gripper touches an object.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.38306v1) · [Evidence 2](https://wuro-ai.github.io/WorldRUA/)
 
 ---
 
