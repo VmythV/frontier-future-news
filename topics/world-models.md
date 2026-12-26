@@ -2,6 +2,186 @@
 
 # World models / 世界模型
 
+<a id="2026-12-25-compass-1-navigation-checkpoint"></a>
+## [OpenDriveLab 发布 Compass 1 导航权重和宇树 Go2 客户端](https://huggingface.co/OpenDriveLab/Compass-1)
+
+**English:** [OpenDriveLab releases Compass 1 navigation weights and a Unitree Go2 client](https://huggingface.co/OpenDriveLab/Compass-1)
+
+- **发布 / Published:** `2026-12-25T13:08:26Z`
+- **来源 / Source:** [OpenDriveLab](https://huggingface.co/OpenDriveLab/Compass-1) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `navigation`, `vision-language-navigation`, `video-prediction`, `memory`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+OpenDriveLab 公开了用真实导航数据训练的 Compass 1 推理权重，并发布推理引擎和宇树 Go2 客户端。模型结合语言指令、单目图像和历史关键帧规划移动路线。
+
+OpenDriveLab released an inference checkpoint for Compass 1 trained on real-world navigation data, along with an inference engine and a Unitree Go2 client. The model uses instructions, monocular images and a history of keyframes to plan movement.
+
+### 技术点 / Technical points
+
+- Compass 1 基于 Cosmos3-Edge 微调，训练时将未来 12 帧画面与 12 个动作逐一配对。推理引擎最多保留 63 个历史关键帧。
+  - Compass 1 builds on Cosmos3-Edge. Training pairs 12 future video frames with 12 corresponding actions, and the inference engine retains up to 63 past keyframes.
+- 服务端先返回 12 步的位移和朝向变化量，再单独发送机器人是否应该停止移动的判断结果。
+  - The server returns a sequence of 12 changes in position and heading, then sends a separate decision on whether the robot should stop.
+
+### 为什么重要 / Why it matters
+
+研究人员可以用这套权重和客户端，测试移动机器人怎样依据视觉记忆找回已离开视野的目标。
+
+The checkpoint and client let researchers test how visual memory guides a mobile robot back to a target that has left the camera’s view.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/OpenDriveLab/Compass-1/commit/0df035bf399432c597230e6abcade84daf99f709) · [Evidence 2](https://github.com/OpenDriveLab/Compass)
+
+---
+
+<a id="2026-12-24-worldshop-persistent-scene-edits"></a>
+## [WorldShop 在 WorldPlay 1.5 中修改场景，镜头返回后 95% 的局部编辑符合要求](https://arxiv.org/abs/2612.41455)
+
+**English:** [WorldShop passes 95 of 100 local edit tests when the camera returns in WorldPlay 1.5](https://arxiv.org/abs/2612.41455)
+
+- **发布 / Published:** `2026-12-24T18:59:54Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.41455) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `interactive-generation`, `video-generation`, `scene-editing`, `memory`, `consistency`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+WorldShop 直接修改交互式世界模型的视觉记忆，无需重新训练。作者报告，在 WorldPlay 1.5 上，镜头移开再返回时，100 次局部编辑有 95 次符合要求，100 次全局编辑有 97 次符合要求。
+
+WorldShop edits an interactive world model’s visual memory without retraining it. With WorldPlay 1.5, the authors report that 95 of 100 local edits and 97 of 100 scene-wide edits met the requested change when the camera returned.
+
+### 技术点 / Technical points
+
+- 系统将有重叠的视角拼成全景图，编辑后把改动同步写回各个视角的记忆，供后续画面生成时调用。
+  - The system stitches overlapping views into a panorama, applies an edit and writes the change back to the stored views so later frames can retrieve it.
+- 作者分时段独立评分。编辑刚完成时，局部编辑有 97 次通过，全局编辑有 99 次通过。镜头返回后，两类测试各自重新评估全部 100 个案例。
+  - The authors scored each viewing period separately. Immediately after editing, 97 local and 99 scene-wide cases passed. The return scores use all 100 cases of each type.
+
+### 为什么重要 / Why it matters
+
+让镜头重访同一地点，可以检验模型凭记忆重建场景时能否保留改动。
+
+Returning to the same place tests whether an edit persists when the model must reconstruct a scene from memory.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/pdf/2612.41455) · [Evidence 2](https://worldshop-edit.github.io/)
+
+---
+
+<a id="2026-12-24-w-wam-q-vla-controlled-comparison"></a>
+## [在相同数据下训练，W-WAM 在 114 项机器人仿真任务中有 62 项胜过 Q-VLA](https://arxiv.org/abs/2612.41454)
+
+**English:** [W-WAM beats Q-VLA on 62 of 114 simulated robot tasks with matched training data](https://arxiv.org/abs/2612.41454)
+
+- **发布 / Published:** `2026-12-24T18:59:52Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.41454) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `world-action-model`, `vla`, `manipulation`, `video-prediction`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+研究团队在 LIBERO、RoboTwin 和 RoboCasa 上对比了视频模型驱动的机器人策略和视觉语言动作策略。W-WAM 对阵 Q-VLA 取得 62 胜、20 平、32 负。去掉训练中的未来视频预测任务后，W-WAM 在六组对照实验中均落后于 Q-VLA。
+
+Researchers compared a video-based robot policy with a vision-language-action policy on LIBERO, RoboTwin and RoboCasa. W-WAM won 62 tasks, tied 20 and lost 32. Removing future video prediction from training put W-WAM behind Q-VLA in all six settings tested.
+
+### 技术点 / Technical points
+
+- 两套策略的动作模块设计、机器人示范数据和训练日程相同。标准版 W-WAM 在训练时预测视频，推理时直接输出动作。
+  - The policies used identical action module designs, robot demonstrations and training schedules. Standard W-WAM predicts video during training and produces actions directly at inference.
+- 四项真机任务中，W-WAM 和 Q-VLA 在标准条件下的成功率分别为 78% 和 72%，加入干扰物后分别为 40% 和 26.67%。
+  - Across four real robot tasks, W-WAM and Q-VLA succeeded in 78% and 72% of standard trials. With distractors, their success rates were 40% and 26.67%.
+
+### 为什么重要 / Why it matters
+
+这组对照实验表明，机器人执行动作时即使省去视频生成步骤，训练时学习预测视频仍能改善控制效果。
+
+The comparison shows that predicting video during training can improve control even when the robot skips video generation at run time.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.41454v1) · [Evidence 2](https://github.com/iPPLab/WAM-vs-VLA) · [Evidence 3](https://huggingface.co/ipplab/WAM-vs-VLA)
+
+---
+
+<a id="2026-12-24-mora-world-simulated-demonstrations"></a>
+## [MoRA-World 生成训练数据，五项真机任务平均成功率从 18% 升至 66%](https://arxiv.org/abs/2612.40964)
+
+**English:** [MoRA-World training data lifts average success from 18% to 66% on five real robot tasks](https://arxiv.org/abs/2612.40964)
+
+- **发布 / Published:** `2026-12-24T13:25:18Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.40964) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `neural-simulation`, `video-generation`, `sim-to-real`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+MoRA-World 用物理引擎模拟交互，用视频模型生成机器人看到的画面。作者报告，在三项桌面操作和两项移动作业中，用合成示范训练或微调的策略在真机上平均成功率为 66%，基线策略为 18%。
+
+MoRA-World combines a physics simulator with a video model that renders what the robot sees. The authors report that policies trained or fine-tuned on the resulting demonstrations averaged 66% success across three tabletop and two mobile tasks, compared with 18% for the baselines.
+
+### 技术点 / Technical points
+
+- 编程智能体把一次示范转成程序，布局变化或动作失败时，程序会重新规划。系统为通过仿真验证的轨迹生成对应的相机画面。
+  - A coding agent turns one demonstration into a program that replans for different layouts and failures. The system pairs trajectories that pass simulation checks with matching camera views.
+- 每组策略与任务的组合都做了十次真机试验。垃圾桶倒地时，基础策略一次也没能把瓶子放进桶里，微调后成功了四次。
+  - Each policy and task combination had ten real trials. With a tipped bin, the base policy never deposited the bottle. After fine-tuning, it succeeded in four trials.
+
+### 为什么重要 / Why it matters
+
+在仿真中改变物体布局，可以让机器人练习多种失败恢复方法，减少人工反复摆放实物的工作。
+
+Varying layouts in simulation gives a robot more ways to practice recovering from failures without repeatedly resetting physical props.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.40964v1) · [Evidence 2](https://morphi-ai.github.io/world-engine/)
+
+---
+
+<a id="2026-12-24-ls-jepa-latent-replanning"></a>
+## [LS-JEPA 在四项仿真控制任务中平均成功率达 98.92%](https://arxiv.org/abs/2612.40732)
+
+**English:** [LS-JEPA reaches 98.92% average success on four simulated control tasks](https://arxiv.org/abs/2612.40732)
+
+- **发布 / Published:** `2026-12-24T10:29:30Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.40732) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `latent-dynamics`, `planning`, `model-based-control`, `jepa`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+LS-JEPA 同时学习动作如何改变潜在状态，以及哪些动作能到达目标状态。研究团队报告，在目标相隔 25 步的设定下，模型在四个仿真环境中的平均成功率为 98.92%，每次规划耗时 11 毫秒，不计渲染时间。
+
+LS-JEPA learns how actions change a latent state and which actions can reach a target state. For goals 25 steps ahead, the authors report 98.92% mean success across four environments and 11 ms per planning decision, excluding rendering.
+
+### 技术点 / Technical points
+
+- 模型直接解码出动作序列，再根据新观测修正下一步动作，无需采样多组候选序列。
+  - The model decodes a sequence of actions directly, then uses a fresh observation to correct the next action without sampling candidate sequences.
+- 在 Push-T、OGBench-Cube、Reacher 和 Two-Room 上，单次解码的平均成功率为 93.08%。加入重新规划后，Reacher 的成功率从 80% 升至 99.67%。
+  - Across Push-T, OGBench-Cube, Reacher and Two-Room, a single pass averaged 93.08% success. Replanning raised Reacher success from 80% to 99.67%.
+
+### 为什么重要 / Why it matters
+
+这组对照实验量化了在动作搜索时间有限时，利用新观测修正计划的收益。
+
+The comparison shows how much a controller can gain from fresh observations when there is little time to search over actions.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.40732v1) · [Evidence 2](https://github.com/danmo497/LS-JEPA)
+
+---
+
 <a id="2026-12-24-wall-wm-2-vga-35b-weights"></a>
 ## [自变量机器人发布 WALL-WM 2.0 的 VGA-35B 权重，先生成视频再预测双臂动作](https://huggingface.co/x-square-robot/wall-wm-2.0)
 

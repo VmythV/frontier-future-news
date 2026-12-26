@@ -2,6 +2,150 @@
 
 # Embodied AI / 具身智能
 
+<a id="2026-12-25-compass-1-navigation-checkpoint"></a>
+## [OpenDriveLab 发布 Compass 1 导航权重和宇树 Go2 客户端](https://huggingface.co/OpenDriveLab/Compass-1)
+
+**English:** [OpenDriveLab releases Compass 1 navigation weights and a Unitree Go2 client](https://huggingface.co/OpenDriveLab/Compass-1)
+
+- **发布 / Published:** `2026-12-25T13:08:26Z`
+- **来源 / Source:** [OpenDriveLab](https://huggingface.co/OpenDriveLab/Compass-1) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `navigation`, `vision-language-navigation`, `video-prediction`, `memory`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+OpenDriveLab 公开了用真实导航数据训练的 Compass 1 推理权重，并发布推理引擎和宇树 Go2 客户端。模型结合语言指令、单目图像和历史关键帧规划移动路线。
+
+OpenDriveLab released an inference checkpoint for Compass 1 trained on real-world navigation data, along with an inference engine and a Unitree Go2 client. The model uses instructions, monocular images and a history of keyframes to plan movement.
+
+### 技术点 / Technical points
+
+- Compass 1 基于 Cosmos3-Edge 微调，训练时将未来 12 帧画面与 12 个动作逐一配对。推理引擎最多保留 63 个历史关键帧。
+  - Compass 1 builds on Cosmos3-Edge. Training pairs 12 future video frames with 12 corresponding actions, and the inference engine retains up to 63 past keyframes.
+- 服务端先返回 12 步的位移和朝向变化量，再单独发送机器人是否应该停止移动的判断结果。
+  - The server returns a sequence of 12 changes in position and heading, then sends a separate decision on whether the robot should stop.
+
+### 为什么重要 / Why it matters
+
+研究人员可以用这套权重和客户端，测试移动机器人怎样依据视觉记忆找回已离开视野的目标。
+
+The checkpoint and client let researchers test how visual memory guides a mobile robot back to a target that has left the camera’s view.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/OpenDriveLab/Compass-1/commit/0df035bf399432c597230e6abcade84daf99f709) · [Evidence 2](https://github.com/OpenDriveLab/Compass)
+
+---
+
+<a id="2026-12-24-w-wam-q-vla-controlled-comparison"></a>
+## [在相同数据下训练，W-WAM 在 114 项机器人仿真任务中有 62 项胜过 Q-VLA](https://arxiv.org/abs/2612.41454)
+
+**English:** [W-WAM beats Q-VLA on 62 of 114 simulated robot tasks with matched training data](https://arxiv.org/abs/2612.41454)
+
+- **发布 / Published:** `2026-12-24T18:59:52Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.41454) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `world-action-model`, `vla`, `manipulation`, `video-prediction`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+研究团队在 LIBERO、RoboTwin 和 RoboCasa 上对比了视频模型驱动的机器人策略和视觉语言动作策略。W-WAM 对阵 Q-VLA 取得 62 胜、20 平、32 负。去掉训练中的未来视频预测任务后，W-WAM 在六组对照实验中均落后于 Q-VLA。
+
+Researchers compared a video-based robot policy with a vision-language-action policy on LIBERO, RoboTwin and RoboCasa. W-WAM won 62 tasks, tied 20 and lost 32. Removing future video prediction from training put W-WAM behind Q-VLA in all six settings tested.
+
+### 技术点 / Technical points
+
+- 两套策略的动作模块设计、机器人示范数据和训练日程相同。标准版 W-WAM 在训练时预测视频，推理时直接输出动作。
+  - The policies used identical action module designs, robot demonstrations and training schedules. Standard W-WAM predicts video during training and produces actions directly at inference.
+- 四项真机任务中，W-WAM 和 Q-VLA 在标准条件下的成功率分别为 78% 和 72%，加入干扰物后分别为 40% 和 26.67%。
+  - Across four real robot tasks, W-WAM and Q-VLA succeeded in 78% and 72% of standard trials. With distractors, their success rates were 40% and 26.67%.
+
+### 为什么重要 / Why it matters
+
+这组对照实验表明，机器人执行动作时即使省去视频生成步骤，训练时学习预测视频仍能改善控制效果。
+
+The comparison shows that predicting video during training can improve control even when the robot skips video generation at run time.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.41454v1) · [Evidence 2](https://github.com/iPPLab/WAM-vs-VLA) · [Evidence 3](https://huggingface.co/ipplab/WAM-vs-VLA)
+
+---
+
+<a id="2026-12-24-rua-r1-multi-simulator-training"></a>
+## [RUA-R1 跨七个仿真器训练，在四项机器人操作基准上平均成功率达 80%](https://arxiv.org/abs/2612.41437)
+
+**English:** [RUA-R1 trains across seven simulators and averages 80% success on four robot benchmarks](https://arxiv.org/abs/2612.41437)
+
+- **发布 / Published:** `2026-12-24T18:58:11Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.41437) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `reinforcement-learning`, `simulation`, `manipulation`, `sim-to-real`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+RUA-R1 团队在 13,890 个仿真场景中对 Qwen3.8-27B 进行在线强化学习。作者报告，在感知和运动工具相同的条件下，基础模型在四项仿真基准上的平均成功率为 19.9%，训练后的 RUA-R1 达到 80.0%。
+
+The RUA-R1 team trained Qwen3.8-27B through online reinforcement learning across 13,890 simulated scenarios. With the same perception and motion tools, the base model averaged 19.9% success across four simulated benchmarks and RUA-R1 reached 80.0%.
+
+### 技术点 / Technical points
+
+- 七个仿真器涵盖五种物理引擎和十种机器人构型。训练过程优先抽取多次尝试中既有成功也有失败的任务。
+  - The simulations spanned five physics engines and ten robot designs. The training procedure gave more weight to tasks where some attempts succeeded and others failed.
+- RUA-R1 在 LIBERO 上的成功率为 89.0%，未经额外训练，在加入扰动的 LIBERO-PRO 上达到 88.3%。团队还在四种实体机器人平台上测试了该策略。
+  - RUA-R1 scored 89.0% on LIBERO and 88.3% on the perturbed LIBERO-PRO benchmark without additional training. The team also tested the policy on four physical robot platforms.
+
+### 为什么重要 / Why it matters
+
+固定感知和运动工具后，可以更清楚地衡量策略通过反复练习获得的提升。
+
+The matched tools help isolate how much the policy learns from practice beyond the gains from a better perception interface.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.41437v1) · [Evidence 2](https://rua-r1.github.io/)
+
+---
+
+<a id="2026-12-24-mora-world-simulated-demonstrations"></a>
+## [MoRA-World 生成训练数据，五项真机任务平均成功率从 18% 升至 66%](https://arxiv.org/abs/2612.40964)
+
+**English:** [MoRA-World training data lifts average success from 18% to 66% on five real robot tasks](https://arxiv.org/abs/2612.40964)
+
+- **发布 / Published:** `2026-12-24T13:25:18Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.40964) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `neural-simulation`, `video-generation`, `sim-to-real`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+MoRA-World 用物理引擎模拟交互，用视频模型生成机器人看到的画面。作者报告，在三项桌面操作和两项移动作业中，用合成示范训练或微调的策略在真机上平均成功率为 66%，基线策略为 18%。
+
+MoRA-World combines a physics simulator with a video model that renders what the robot sees. The authors report that policies trained or fine-tuned on the resulting demonstrations averaged 66% success across three tabletop and two mobile tasks, compared with 18% for the baselines.
+
+### 技术点 / Technical points
+
+- 编程智能体把一次示范转成程序，布局变化或动作失败时，程序会重新规划。系统为通过仿真验证的轨迹生成对应的相机画面。
+  - A coding agent turns one demonstration into a program that replans for different layouts and failures. The system pairs trajectories that pass simulation checks with matching camera views.
+- 每组策略与任务的组合都做了十次真机试验。垃圾桶倒地时，基础策略一次也没能把瓶子放进桶里，微调后成功了四次。
+  - Each policy and task combination had ten real trials. With a tipped bin, the base policy never deposited the bottle. After fine-tuning, it succeeded in four trials.
+
+### 为什么重要 / Why it matters
+
+在仿真中改变物体布局，可以让机器人练习多种失败恢复方法，减少人工反复摆放实物的工作。
+
+Varying layouts in simulation gives a robot more ways to practice recovering from failures without repeatedly resetting physical props.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.40964v1) · [Evidence 2](https://morphi-ai.github.io/world-engine/)
+
+---
+
 <a id="2026-12-24-wall-wm-2-vga-35b-weights"></a>
 ## [自变量机器人发布 WALL-WM 2.0 的 VGA-35B 权重，先生成视频再预测双臂动作](https://huggingface.co/x-square-robot/wall-wm-2.0)
 
@@ -35,6 +179,78 @@ The weights let researchers compare a planned video with the arm trajectories it
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/x-square-robot/wall-wm-2.0/commit/bbe664b3a373239d10e5a9bba3ad6bbd56bb4577) · [Evidence 2](https://github.com/X-Square-Robot/wall-wm-2.0/blob/main/wm-infer/docs/vga-35b.md)
+
+---
+
+<a id="2026-12-24-wedex-bimanual-reliability"></a>
+## [WEDex 双手真机测试中，最佳模型仅在 33 项任务中的 5 项上连续十次成功](https://arxiv.org/abs/2612.40532)
+
+**English:** [WEDex’s top model succeeds ten times out of ten on just 5 of 33 real robot tasks](https://arxiv.org/abs/2612.40532)
+
+- **发布 / Published:** `2026-12-24T07:56:50Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.40532) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `bimanual`, `tool-use`, `benchmark`, `reliability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+WorldEngine AI 让七个模型操控一台配有两只五指手的机器人。启用全部工具时，表现最好的 GPT-6.3 Astra 在 330 次试验中成功 149 次。它在 22 项任务中至少成功过一次，在其中 5 项上十次都成功。
+
+WorldEngine AI tested seven models on a robot with two five-fingered hands. With all tools enabled, GPT-6.3 Astra led with 149 successes in 330 trials. It completed 22 tasks at least once but only five on every attempt.
+
+### 技术点 / Technical points
+
+- 每个模型都读取三个摄像头的画面和机器人状态的文字描述，再调用工具移动手臂、调整手指姿态。
+  - Each model received images from three cameras and a text description of the robot’s state. It used tool calls to move the arms and adjust the fingers.
+- 人工评审逐步打分。机器人常在需要用手中物体操作另一物体时卡住，例如把钥匙插进锁孔。
+  - Human judges scored each step. A common sticking point was using a grasped object to act on another, such as fitting a key into a lock.
+
+### 为什么重要 / Why it matters
+
+重复试验能检验模型首次完成一项操作后，能否稳定复现。
+
+Repeated trials reveal which manipulation skills a model can perform reliably after its first success.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.40532v1) · [Evidence 2](https://worldengine.ai/wedex/)
+
+---
+
+<a id="2026-12-24-phai-e1-robot-planner-weights"></a>
+## [PhaiModelLab 发布 Phai-E1 权重，机器人可在执行失败后重新规划](https://huggingface.co/PhaiModelLab/Phai-E1)
+
+**English:** [PhaiModelLab releases Phai-E1 weights for robot planning and failure recovery](https://huggingface.co/PhaiModelLab/Phai-E1)
+
+- **发布 / Published:** `2026-12-24T03:33:44Z`
+- **来源 / Source:** [PhaiModelLab](https://huggingface.co/PhaiModelLab/Phai-E1) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `planning`, `tool-use`, `vla`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+40 亿参数的 Phai-E1 将机器人任务拆成多个步骤，调用外部工具执行。团队报告，在 LIBERO-Pro 仿真测试中，单用 Pi0.5 的平均成功率为 53%，接入 Phai-E1 后为 75%。
+
+The 4B-parameter Phai-E1 model breaks robot tasks into steps and calls external tools to execute them. In the team’s LIBERO-Pro simulation tests, pairing the planner with Pi0.5 raised average success from 53% with Pi0.5 alone to 75%.
+
+### 技术点 / Technical points
+
+- 团队用超过 10 万条真机轨迹及仿真轨迹微调 Qwen3.5-4B-Instruct。
+  - The team fine-tuned Qwen3.5-4B-Instruct on more than 100,000 trajectories from physical robots plus simulated trajectories.
+- 运动规划器或技能模块返回失败信息后，Phai-E1 可以调整计划并重新调用工具。电机指令由外部控制器负责。
+  - When a motion planner or skill reports a failure, Phai-E1 can revise the plan and issue a new tool call. The external controller handles motor commands.
+
+### 为什么重要 / Why it matters
+
+开发者可以沿用原有底层控制器，单独测试机器人在某一步失败后能否继续完成任务。
+
+The weights let developers test recovery from failed steps while keeping the same low-level robot controller.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/PhaiModelLab/Phai-E1/commit/41dd90440dcb31998f5d5aa7b032ab7df500a98a) · [Evidence 2](https://huggingface.co/PhaiModelLab/Phai-E1/blob/main/_bench_total.png)
 
 ---
 

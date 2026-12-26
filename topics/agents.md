@@ -2,6 +2,114 @@
 
 # Agents / 智能体
 
+<a id="2026-12-24-rsibench-agent-harness-revisions"></a>
+## [RSIBench 让七个智能体改写自身运行框架，未见任务得分提高 0.55 至 8.33 个百分点](https://arxiv.org/abs/2612.41450)
+
+**English:** [RSIBench finds gains of 0.55 to 8.33 percentage points on unseen tasks after agents revise their own runtimes](https://arxiv.org/abs/2612.41450)
+
+- **发布 / Published:** `2026-12-24T18:59:37Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.41450) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `self-improvement`, `coding-agents`, `tool-use`, `generalization`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+RSIBench 固定模型权重，让智能体尝试改进自身使用的 Pi 运行框架。经过五轮修改，七个模型在未见任务上的总分均有提升，其中只有 Claude Opus 5 在四个领域都有进步。
+
+RSIBench tests whether agents can improve their own Pi runtime while model weights stay fixed. After five rounds of revisions, all seven models scored higher overall on unseen tasks. Only Claude Opus 5 improved in all four domains.
+
+### 技术点 / Technical points
+
+- 基准将 100 项任务平分为训练集和测试集。智能体根据执行记录修改代码和提示词，只有训练分数提高时才保留改动。
+  - The benchmark splits 100 tasks evenly between training and evaluation. Agents use execution traces to edit code and prompts, keeping a revision only if training scores improve.
+- Claude Opus 5 的总分提高了 8.33 个百分点。GPT-5.5 的总分提高了 0.55 个百分点，在未见过的科学任务上却下降了 8.33 个百分点。
+  - Claude Opus 5 gained 8.33 percentage points overall. GPT-5.5 gained 0.55 points overall but lost 8.33 points on held-out science tasks.
+
+### 为什么重要 / Why it matters
+
+分领域复测有助于识别哪些改动虽然改善了熟悉任务的表现，却损害了新任务上的表现。
+
+Testing each domain separately shows when a change that helps on familiar tasks harms performance on new ones.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.41450v1) · [Evidence 2](https://rsigym.org/)
+
+---
+
+<a id="2026-12-24-rua-r1-multi-simulator-training"></a>
+## [RUA-R1 跨七个仿真器训练，在四项机器人操作基准上平均成功率达 80%](https://arxiv.org/abs/2612.41437)
+
+**English:** [RUA-R1 trains across seven simulators and averages 80% success on four robot benchmarks](https://arxiv.org/abs/2612.41437)
+
+- **发布 / Published:** `2026-12-24T18:58:11Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.41437) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `reinforcement-learning`, `simulation`, `manipulation`, `sim-to-real`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+RUA-R1 团队在 13,890 个仿真场景中对 Qwen3.8-27B 进行在线强化学习。作者报告，在感知和运动工具相同的条件下，基础模型在四项仿真基准上的平均成功率为 19.9%，训练后的 RUA-R1 达到 80.0%。
+
+The RUA-R1 team trained Qwen3.8-27B through online reinforcement learning across 13,890 simulated scenarios. With the same perception and motion tools, the base model averaged 19.9% success across four simulated benchmarks and RUA-R1 reached 80.0%.
+
+### 技术点 / Technical points
+
+- 七个仿真器涵盖五种物理引擎和十种机器人构型。训练过程优先抽取多次尝试中既有成功也有失败的任务。
+  - The simulations spanned five physics engines and ten robot designs. The training procedure gave more weight to tasks where some attempts succeeded and others failed.
+- RUA-R1 在 LIBERO 上的成功率为 89.0%，未经额外训练，在加入扰动的 LIBERO-PRO 上达到 88.3%。团队还在四种实体机器人平台上测试了该策略。
+  - RUA-R1 scored 89.0% on LIBERO and 88.3% on the perturbed LIBERO-PRO benchmark without additional training. The team also tested the policy on four physical robot platforms.
+
+### 为什么重要 / Why it matters
+
+固定感知和运动工具后，可以更清楚地衡量策略通过反复练习获得的提升。
+
+The matched tools help isolate how much the policy learns from practice beyond the gains from a better perception interface.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.41437v1) · [Evidence 2](https://rua-r1.github.io/)
+
+---
+
+<a id="2026-12-24-evolvingresearch-changing-requirements"></a>
+## [EvolvingResearch 发现五个研究智能体在用户转换方向后都容易保留过时内容](https://arxiv.org/abs/2612.41016)
+
+**English:** [EvolvingResearch finds all five research agents struggle to drop old material when users change direction](https://arxiv.org/abs/2612.41016)
+
+- **发布 / Published:** `2026-12-24T14:06:36Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.41016) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `research-agents`, `multi-turn`, `instruction-following`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+EvolvingResearch 用 150 项任务、543 轮交互测试智能体如何修改研究报告。用户改变研究方向时，五个模型在遵守新研究范围上的得分都低于满足新增要求的得分。
+
+EvolvingResearch tests how agents revise reports over 543 turns in 150 tasks. When users switched direction, all five models scored lower on respecting the revised scope than on meeting new requirements.
+
+### 技术点 / Technical points
+
+- 各模型使用相同的 ReAct 框架，每项任务接收相同的请求序列。用户会要求深入分析、撤回要求、转换方向，或组合这些变化。
+  - All models used the same ReAct setup and received the same sequence of requests for each task. Changes included requests for more detail, withdrawals, switches of direction and combinations of these.
+- 用户转换方向时，评审模型给出的两项分数分别为 52.49 至 60.38 分（遵守研究范围）和 70.65 至 83.29 分（满足新增要求），满分均为 100 分。
+  - On direction changes, the model judge gave scores of 52.49 to 60.38 out of 100 for scope compliance and 70.65 to 83.29 for new requirements.
+
+### 为什么重要 / Why it matters
+
+检查智能体是否删去了用户已撤回的内容，可以发现只核对新增要求时容易遗漏的错误。
+
+Checking what an agent removes from a revised report can uncover errors that a checklist of new requests would miss.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.41016v1) · [Evidence 2](https://github.com/zjukg/EvolvingResearch)
+
+---
+
 <a id="2026-12-24-openai-agents-python-030-live-input"></a>
 ## [OpenAI Agents SDK for Python 0.30.0 允许中途修正指令，推理超时后可恢复任务](https://github.com/openai/openai-agents-python/releases/tag/v0.30.0)
 
@@ -35,6 +143,78 @@ Applications can handle changing instructions and long pauses without discarding
 ### 链接 / Links
 
 [Evidence 1](https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/running_agents.md)
+
+---
+
+<a id="2026-12-24-wedex-bimanual-reliability"></a>
+## [WEDex 双手真机测试中，最佳模型仅在 33 项任务中的 5 项上连续十次成功](https://arxiv.org/abs/2612.40532)
+
+**English:** [WEDex’s top model succeeds ten times out of ten on just 5 of 33 real robot tasks](https://arxiv.org/abs/2612.40532)
+
+- **发布 / Published:** `2026-12-24T07:56:50Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.40532) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `bimanual`, `tool-use`, `benchmark`, `reliability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+WorldEngine AI 让七个模型操控一台配有两只五指手的机器人。启用全部工具时，表现最好的 GPT-6.3 Astra 在 330 次试验中成功 149 次。它在 22 项任务中至少成功过一次，在其中 5 项上十次都成功。
+
+WorldEngine AI tested seven models on a robot with two five-fingered hands. With all tools enabled, GPT-6.3 Astra led with 149 successes in 330 trials. It completed 22 tasks at least once but only five on every attempt.
+
+### 技术点 / Technical points
+
+- 每个模型都读取三个摄像头的画面和机器人状态的文字描述，再调用工具移动手臂、调整手指姿态。
+  - Each model received images from three cameras and a text description of the robot’s state. It used tool calls to move the arms and adjust the fingers.
+- 人工评审逐步打分。机器人常在需要用手中物体操作另一物体时卡住，例如把钥匙插进锁孔。
+  - Human judges scored each step. A common sticking point was using a grasped object to act on another, such as fitting a key into a lock.
+
+### 为什么重要 / Why it matters
+
+重复试验能检验模型首次完成一项操作后，能否稳定复现。
+
+Repeated trials reveal which manipulation skills a model can perform reliably after its first success.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.40532v1) · [Evidence 2](https://worldengine.ai/wedex/)
+
+---
+
+<a id="2026-12-24-phai-e1-robot-planner-weights"></a>
+## [PhaiModelLab 发布 Phai-E1 权重，机器人可在执行失败后重新规划](https://huggingface.co/PhaiModelLab/Phai-E1)
+
+**English:** [PhaiModelLab releases Phai-E1 weights for robot planning and failure recovery](https://huggingface.co/PhaiModelLab/Phai-E1)
+
+- **发布 / Published:** `2026-12-24T03:33:44Z`
+- **来源 / Source:** [PhaiModelLab](https://huggingface.co/PhaiModelLab/Phai-E1) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `planning`, `tool-use`, `vla`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+40 亿参数的 Phai-E1 将机器人任务拆成多个步骤，调用外部工具执行。团队报告，在 LIBERO-Pro 仿真测试中，单用 Pi0.5 的平均成功率为 53%，接入 Phai-E1 后为 75%。
+
+The 4B-parameter Phai-E1 model breaks robot tasks into steps and calls external tools to execute them. In the team’s LIBERO-Pro simulation tests, pairing the planner with Pi0.5 raised average success from 53% with Pi0.5 alone to 75%.
+
+### 技术点 / Technical points
+
+- 团队用超过 10 万条真机轨迹及仿真轨迹微调 Qwen3.5-4B-Instruct。
+  - The team fine-tuned Qwen3.5-4B-Instruct on more than 100,000 trajectories from physical robots plus simulated trajectories.
+- 运动规划器或技能模块返回失败信息后，Phai-E1 可以调整计划并重新调用工具。电机指令由外部控制器负责。
+  - When a motion planner or skill reports a failure, Phai-E1 can revise the plan and issue a new tool call. The external controller handles motor commands.
+
+### 为什么重要 / Why it matters
+
+开发者可以沿用原有底层控制器，单独测试机器人在某一步失败后能否继续完成任务。
+
+The weights let developers test recovery from failed steps while keeping the same low-level robot controller.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/PhaiModelLab/Phai-E1/commit/41dd90440dcb31998f5d5aa7b032ab7df500a98a) · [Evidence 2](https://huggingface.co/PhaiModelLab/Phai-E1/blob/main/_bench_total.png)
 
 ---
 

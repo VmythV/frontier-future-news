@@ -2,6 +2,294 @@
 
 # Latest frontier AI news / 最新前沿 AI 新闻
 
+<a id="2026-12-25-compass-1-navigation-checkpoint"></a>
+## [OpenDriveLab 发布 Compass 1 导航权重和宇树 Go2 客户端](https://huggingface.co/OpenDriveLab/Compass-1)
+
+**English:** [OpenDriveLab releases Compass 1 navigation weights and a Unitree Go2 client](https://huggingface.co/OpenDriveLab/Compass-1)
+
+- **发布 / Published:** `2026-12-25T13:08:26Z`
+- **来源 / Source:** [OpenDriveLab](https://huggingface.co/OpenDriveLab/Compass-1) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `navigation`, `vision-language-navigation`, `video-prediction`, `memory`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+OpenDriveLab 公开了用真实导航数据训练的 Compass 1 推理权重，并发布推理引擎和宇树 Go2 客户端。模型结合语言指令、单目图像和历史关键帧规划移动路线。
+
+OpenDriveLab released an inference checkpoint for Compass 1 trained on real-world navigation data, along with an inference engine and a Unitree Go2 client. The model uses instructions, monocular images and a history of keyframes to plan movement.
+
+### 技术点 / Technical points
+
+- Compass 1 基于 Cosmos3-Edge 微调，训练时将未来 12 帧画面与 12 个动作逐一配对。推理引擎最多保留 63 个历史关键帧。
+  - Compass 1 builds on Cosmos3-Edge. Training pairs 12 future video frames with 12 corresponding actions, and the inference engine retains up to 63 past keyframes.
+- 服务端先返回 12 步的位移和朝向变化量，再单独发送机器人是否应该停止移动的判断结果。
+  - The server returns a sequence of 12 changes in position and heading, then sends a separate decision on whether the robot should stop.
+
+### 为什么重要 / Why it matters
+
+研究人员可以用这套权重和客户端，测试移动机器人怎样依据视觉记忆找回已离开视野的目标。
+
+The checkpoint and client let researchers test how visual memory guides a mobile robot back to a target that has left the camera’s view.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/OpenDriveLab/Compass-1/commit/0df035bf399432c597230e6abcade84daf99f709) · [Evidence 2](https://github.com/OpenDriveLab/Compass)
+
+---
+
+<a id="2026-12-24-worldshop-persistent-scene-edits"></a>
+## [WorldShop 在 WorldPlay 1.5 中修改场景，镜头返回后 95% 的局部编辑符合要求](https://arxiv.org/abs/2612.41455)
+
+**English:** [WorldShop passes 95 of 100 local edit tests when the camera returns in WorldPlay 1.5](https://arxiv.org/abs/2612.41455)
+
+- **发布 / Published:** `2026-12-24T18:59:54Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.41455) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `interactive-generation`, `video-generation`, `scene-editing`, `memory`, `consistency`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
+
+### 摘要 / Summary
+
+WorldShop 直接修改交互式世界模型的视觉记忆，无需重新训练。作者报告，在 WorldPlay 1.5 上，镜头移开再返回时，100 次局部编辑有 95 次符合要求，100 次全局编辑有 97 次符合要求。
+
+WorldShop edits an interactive world model’s visual memory without retraining it. With WorldPlay 1.5, the authors report that 95 of 100 local edits and 97 of 100 scene-wide edits met the requested change when the camera returned.
+
+### 技术点 / Technical points
+
+- 系统将有重叠的视角拼成全景图，编辑后把改动同步写回各个视角的记忆，供后续画面生成时调用。
+  - The system stitches overlapping views into a panorama, applies an edit and writes the change back to the stored views so later frames can retrieve it.
+- 作者分时段独立评分。编辑刚完成时，局部编辑有 97 次通过，全局编辑有 99 次通过。镜头返回后，两类测试各自重新评估全部 100 个案例。
+  - The authors scored each viewing period separately. Immediately after editing, 97 local and 99 scene-wide cases passed. The return scores use all 100 cases of each type.
+
+### 为什么重要 / Why it matters
+
+让镜头重访同一地点，可以检验模型凭记忆重建场景时能否保留改动。
+
+Returning to the same place tests whether an edit persists when the model must reconstruct a scene from memory.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/pdf/2612.41455) · [Evidence 2](https://worldshop-edit.github.io/)
+
+---
+
+<a id="2026-12-24-w-wam-q-vla-controlled-comparison"></a>
+## [在相同数据下训练，W-WAM 在 114 项机器人仿真任务中有 62 项胜过 Q-VLA](https://arxiv.org/abs/2612.41454)
+
+**English:** [W-WAM beats Q-VLA on 62 of 114 simulated robot tasks with matched training data](https://arxiv.org/abs/2612.41454)
+
+- **发布 / Published:** `2026-12-24T18:59:52Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.41454) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, World models / 世界模型
+- **标签 / Tags:** `robotics`, `world-action-model`, `vla`, `manipulation`, `video-prediction`, `benchmark`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+研究团队在 LIBERO、RoboTwin 和 RoboCasa 上对比了视频模型驱动的机器人策略和视觉语言动作策略。W-WAM 对阵 Q-VLA 取得 62 胜、20 平、32 负。去掉训练中的未来视频预测任务后，W-WAM 在六组对照实验中均落后于 Q-VLA。
+
+Researchers compared a video-based robot policy with a vision-language-action policy on LIBERO, RoboTwin and RoboCasa. W-WAM won 62 tasks, tied 20 and lost 32. Removing future video prediction from training put W-WAM behind Q-VLA in all six settings tested.
+
+### 技术点 / Technical points
+
+- 两套策略的动作模块设计、机器人示范数据和训练日程相同。标准版 W-WAM 在训练时预测视频，推理时直接输出动作。
+  - The policies used identical action module designs, robot demonstrations and training schedules. Standard W-WAM predicts video during training and produces actions directly at inference.
+- 四项真机任务中，W-WAM 和 Q-VLA 在标准条件下的成功率分别为 78% 和 72%，加入干扰物后分别为 40% 和 26.67%。
+  - Across four real robot tasks, W-WAM and Q-VLA succeeded in 78% and 72% of standard trials. With distractors, their success rates were 40% and 26.67%.
+
+### 为什么重要 / Why it matters
+
+这组对照实验表明，机器人执行动作时即使省去视频生成步骤，训练时学习预测视频仍能改善控制效果。
+
+The comparison shows that predicting video during training can improve control even when the robot skips video generation at run time.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.41454v1) · [Evidence 2](https://github.com/iPPLab/WAM-vs-VLA) · [Evidence 3](https://huggingface.co/ipplab/WAM-vs-VLA)
+
+---
+
+<a id="2026-12-24-rsibench-agent-harness-revisions"></a>
+## [RSIBench 让七个智能体改写自身运行框架，未见任务得分提高 0.55 至 8.33 个百分点](https://arxiv.org/abs/2612.41450)
+
+**English:** [RSIBench finds gains of 0.55 to 8.33 percentage points on unseen tasks after agents revise their own runtimes](https://arxiv.org/abs/2612.41450)
+
+- **发布 / Published:** `2026-12-24T18:59:37Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.41450) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `self-improvement`, `coding-agents`, `tool-use`, `generalization`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+RSIBench 固定模型权重，让智能体尝试改进自身使用的 Pi 运行框架。经过五轮修改，七个模型在未见任务上的总分均有提升，其中只有 Claude Opus 5 在四个领域都有进步。
+
+RSIBench tests whether agents can improve their own Pi runtime while model weights stay fixed. After five rounds of revisions, all seven models scored higher overall on unseen tasks. Only Claude Opus 5 improved in all four domains.
+
+### 技术点 / Technical points
+
+- 基准将 100 项任务平分为训练集和测试集。智能体根据执行记录修改代码和提示词，只有训练分数提高时才保留改动。
+  - The benchmark splits 100 tasks evenly between training and evaluation. Agents use execution traces to edit code and prompts, keeping a revision only if training scores improve.
+- Claude Opus 5 的总分提高了 8.33 个百分点。GPT-5.5 的总分提高了 0.55 个百分点，在未见过的科学任务上却下降了 8.33 个百分点。
+  - Claude Opus 5 gained 8.33 percentage points overall. GPT-5.5 gained 0.55 points overall but lost 8.33 points on held-out science tasks.
+
+### 为什么重要 / Why it matters
+
+分领域复测有助于识别哪些改动虽然改善了熟悉任务的表现，却损害了新任务上的表现。
+
+Testing each domain separately shows when a change that helps on familiar tasks harms performance on new ones.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.41450v1) · [Evidence 2](https://rsigym.org/)
+
+---
+
+<a id="2026-12-24-rua-r1-multi-simulator-training"></a>
+## [RUA-R1 跨七个仿真器训练，在四项机器人操作基准上平均成功率达 80%](https://arxiv.org/abs/2612.41437)
+
+**English:** [RUA-R1 trains across seven simulators and averages 80% success on four robot benchmarks](https://arxiv.org/abs/2612.41437)
+
+- **发布 / Published:** `2026-12-24T18:58:11Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.41437) · `research`
+- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `reinforcement-learning`, `simulation`, `manipulation`, `sim-to-real`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+RUA-R1 团队在 13,890 个仿真场景中对 Qwen3.8-27B 进行在线强化学习。作者报告，在感知和运动工具相同的条件下，基础模型在四项仿真基准上的平均成功率为 19.9%，训练后的 RUA-R1 达到 80.0%。
+
+The RUA-R1 team trained Qwen3.8-27B through online reinforcement learning across 13,890 simulated scenarios. With the same perception and motion tools, the base model averaged 19.9% success across four simulated benchmarks and RUA-R1 reached 80.0%.
+
+### 技术点 / Technical points
+
+- 七个仿真器涵盖五种物理引擎和十种机器人构型。训练过程优先抽取多次尝试中既有成功也有失败的任务。
+  - The simulations spanned five physics engines and ten robot designs. The training procedure gave more weight to tasks where some attempts succeeded and others failed.
+- RUA-R1 在 LIBERO 上的成功率为 89.0%，未经额外训练，在加入扰动的 LIBERO-PRO 上达到 88.3%。团队还在四种实体机器人平台上测试了该策略。
+  - RUA-R1 scored 89.0% on LIBERO and 88.3% on the perturbed LIBERO-PRO benchmark without additional training. The team also tested the policy on four physical robot platforms.
+
+### 为什么重要 / Why it matters
+
+固定感知和运动工具后，可以更清楚地衡量策略通过反复练习获得的提升。
+
+The matched tools help isolate how much the policy learns from practice beyond the gains from a better perception interface.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.41437v1) · [Evidence 2](https://rua-r1.github.io/)
+
+---
+
+<a id="2026-12-24-evolvingresearch-changing-requirements"></a>
+## [EvolvingResearch 发现五个研究智能体在用户转换方向后都容易保留过时内容](https://arxiv.org/abs/2612.41016)
+
+**English:** [EvolvingResearch finds all five research agents struggle to drop old material when users change direction](https://arxiv.org/abs/2612.41016)
+
+- **发布 / Published:** `2026-12-24T14:06:36Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.41016) · `research`
+- **分类 / Categories:** Agents / 智能体
+- **标签 / Tags:** `benchmark`, `research-agents`, `multi-turn`, `instruction-following`, `evaluation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+EvolvingResearch 用 150 项任务、543 轮交互测试智能体如何修改研究报告。用户改变研究方向时，五个模型在遵守新研究范围上的得分都低于满足新增要求的得分。
+
+EvolvingResearch tests how agents revise reports over 543 turns in 150 tasks. When users switched direction, all five models scored lower on respecting the revised scope than on meeting new requirements.
+
+### 技术点 / Technical points
+
+- 各模型使用相同的 ReAct 框架，每项任务接收相同的请求序列。用户会要求深入分析、撤回要求、转换方向，或组合这些变化。
+  - All models used the same ReAct setup and received the same sequence of requests for each task. Changes included requests for more detail, withdrawals, switches of direction and combinations of these.
+- 用户转换方向时，评审模型给出的两项分数分别为 52.49 至 60.38 分（遵守研究范围）和 70.65 至 83.29 分（满足新增要求），满分均为 100 分。
+  - On direction changes, the model judge gave scores of 52.49 to 60.38 out of 100 for scope compliance and 70.65 to 83.29 for new requirements.
+
+### 为什么重要 / Why it matters
+
+检查智能体是否删去了用户已撤回的内容，可以发现只核对新增要求时容易遗漏的错误。
+
+Checking what an agent removes from a revised report can uncover errors that a checklist of new requests would miss.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.41016v1) · [Evidence 2](https://github.com/zjukg/EvolvingResearch)
+
+---
+
+<a id="2026-12-24-mora-world-simulated-demonstrations"></a>
+## [MoRA-World 生成训练数据，五项真机任务平均成功率从 18% 升至 66%](https://arxiv.org/abs/2612.40964)
+
+**English:** [MoRA-World training data lifts average success from 18% to 66% on five real robot tasks](https://arxiv.org/abs/2612.40964)
+
+- **发布 / Published:** `2026-12-24T13:25:18Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.40964) · `research`
+- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
+- **标签 / Tags:** `robotics`, `neural-simulation`, `video-generation`, `sim-to-real`, `manipulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+MoRA-World 用物理引擎模拟交互，用视频模型生成机器人看到的画面。作者报告，在三项桌面操作和两项移动作业中，用合成示范训练或微调的策略在真机上平均成功率为 66%，基线策略为 18%。
+
+MoRA-World combines a physics simulator with a video model that renders what the robot sees. The authors report that policies trained or fine-tuned on the resulting demonstrations averaged 66% success across three tabletop and two mobile tasks, compared with 18% for the baselines.
+
+### 技术点 / Technical points
+
+- 编程智能体把一次示范转成程序，布局变化或动作失败时，程序会重新规划。系统为通过仿真验证的轨迹生成对应的相机画面。
+  - A coding agent turns one demonstration into a program that replans for different layouts and failures. The system pairs trajectories that pass simulation checks with matching camera views.
+- 每组策略与任务的组合都做了十次真机试验。垃圾桶倒地时，基础策略一次也没能把瓶子放进桶里，微调后成功了四次。
+  - Each policy and task combination had ten real trials. With a tipped bin, the base policy never deposited the bottle. After fine-tuning, it succeeded in four trials.
+
+### 为什么重要 / Why it matters
+
+在仿真中改变物体布局，可以让机器人练习多种失败恢复方法，减少人工反复摆放实物的工作。
+
+Varying layouts in simulation gives a robot more ways to practice recovering from failures without repeatedly resetting physical props.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.40964v1) · [Evidence 2](https://morphi-ai.github.io/world-engine/)
+
+---
+
+<a id="2026-12-24-ls-jepa-latent-replanning"></a>
+## [LS-JEPA 在四项仿真控制任务中平均成功率达 98.92%](https://arxiv.org/abs/2612.40732)
+
+**English:** [LS-JEPA reaches 98.92% average success on four simulated control tasks](https://arxiv.org/abs/2612.40732)
+
+- **发布 / Published:** `2026-12-24T10:29:30Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.40732) · `research`
+- **分类 / Categories:** World models / 世界模型
+- **标签 / Tags:** `latent-dynamics`, `planning`, `model-based-control`, `jepa`, `simulation`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `84/100`
+
+### 摘要 / Summary
+
+LS-JEPA 同时学习动作如何改变潜在状态，以及哪些动作能到达目标状态。研究团队报告，在目标相隔 25 步的设定下，模型在四个仿真环境中的平均成功率为 98.92%，每次规划耗时 11 毫秒，不计渲染时间。
+
+LS-JEPA learns how actions change a latent state and which actions can reach a target state. For goals 25 steps ahead, the authors report 98.92% mean success across four environments and 11 ms per planning decision, excluding rendering.
+
+### 技术点 / Technical points
+
+- 模型直接解码出动作序列，再根据新观测修正下一步动作，无需采样多组候选序列。
+  - The model decodes a sequence of actions directly, then uses a fresh observation to correct the next action without sampling candidate sequences.
+- 在 Push-T、OGBench-Cube、Reacher 和 Two-Room 上，单次解码的平均成功率为 93.08%。加入重新规划后，Reacher 的成功率从 80% 升至 99.67%。
+  - Across Push-T, OGBench-Cube, Reacher and Two-Room, a single pass averaged 93.08% success. Replanning raised Reacher success from 80% to 99.67%.
+
+### 为什么重要 / Why it matters
+
+这组对照实验量化了在动作搜索时间有限时，利用新观测修正计划的收益。
+
+The comparison shows how much a controller can gain from fresh observations when there is little time to search over actions.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.40732v1) · [Evidence 2](https://github.com/danmo497/LS-JEPA)
+
+---
+
 <a id="2026-12-24-openai-agents-python-030-live-input"></a>
 ## [OpenAI Agents SDK for Python 0.30.0 允许中途修正指令，推理超时后可恢复任务](https://github.com/openai/openai-agents-python/releases/tag/v0.30.0)
 
@@ -71,6 +359,78 @@ The weights let researchers compare a planned video with the arm trajectories it
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/x-square-robot/wall-wm-2.0/commit/bbe664b3a373239d10e5a9bba3ad6bbd56bb4577) · [Evidence 2](https://github.com/X-Square-Robot/wall-wm-2.0/blob/main/wm-infer/docs/vga-35b.md)
+
+---
+
+<a id="2026-12-24-wedex-bimanual-reliability"></a>
+## [WEDex 双手真机测试中，最佳模型仅在 33 项任务中的 5 项上连续十次成功](https://arxiv.org/abs/2612.40532)
+
+**English:** [WEDex’s top model succeeds ten times out of ten on just 5 of 33 real robot tasks](https://arxiv.org/abs/2612.40532)
+
+- **发布 / Published:** `2026-12-24T07:56:50Z`
+- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.40532) · `research`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `dexterous-manipulation`, `bimanual`, `tool-use`, `benchmark`, `reliability`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
+
+### 摘要 / Summary
+
+WorldEngine AI 让七个模型操控一台配有两只五指手的机器人。启用全部工具时，表现最好的 GPT-6.3 Astra 在 330 次试验中成功 149 次。它在 22 项任务中至少成功过一次，在其中 5 项上十次都成功。
+
+WorldEngine AI tested seven models on a robot with two five-fingered hands. With all tools enabled, GPT-6.3 Astra led with 149 successes in 330 trials. It completed 22 tasks at least once but only five on every attempt.
+
+### 技术点 / Technical points
+
+- 每个模型都读取三个摄像头的画面和机器人状态的文字描述，再调用工具移动手臂、调整手指姿态。
+  - Each model received images from three cameras and a text description of the robot’s state. It used tool calls to move the arms and adjust the fingers.
+- 人工评审逐步打分。机器人常在需要用手中物体操作另一物体时卡住，例如把钥匙插进锁孔。
+  - Human judges scored each step. A common sticking point was using a grasped object to act on another, such as fitting a key into a lock.
+
+### 为什么重要 / Why it matters
+
+重复试验能检验模型首次完成一项操作后，能否稳定复现。
+
+Repeated trials reveal which manipulation skills a model can perform reliably after its first success.
+
+### 链接 / Links
+
+[Evidence 1](https://arxiv.org/html/2612.40532v1) · [Evidence 2](https://worldengine.ai/wedex/)
+
+---
+
+<a id="2026-12-24-phai-e1-robot-planner-weights"></a>
+## [PhaiModelLab 发布 Phai-E1 权重，机器人可在执行失败后重新规划](https://huggingface.co/PhaiModelLab/Phai-E1)
+
+**English:** [PhaiModelLab releases Phai-E1 weights for robot planning and failure recovery](https://huggingface.co/PhaiModelLab/Phai-E1)
+
+- **发布 / Published:** `2026-12-24T03:33:44Z`
+- **来源 / Source:** [PhaiModelLab](https://huggingface.co/PhaiModelLab/Phai-E1) · `primary`
+- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
+- **标签 / Tags:** `robotics`, `planning`, `tool-use`, `vla`, `open-weights`
+- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
+
+### 摘要 / Summary
+
+40 亿参数的 Phai-E1 将机器人任务拆成多个步骤，调用外部工具执行。团队报告，在 LIBERO-Pro 仿真测试中，单用 Pi0.5 的平均成功率为 53%，接入 Phai-E1 后为 75%。
+
+The 4B-parameter Phai-E1 model breaks robot tasks into steps and calls external tools to execute them. In the team’s LIBERO-Pro simulation tests, pairing the planner with Pi0.5 raised average success from 53% with Pi0.5 alone to 75%.
+
+### 技术点 / Technical points
+
+- 团队用超过 10 万条真机轨迹及仿真轨迹微调 Qwen3.5-4B-Instruct。
+  - The team fine-tuned Qwen3.5-4B-Instruct on more than 100,000 trajectories from physical robots plus simulated trajectories.
+- 运动规划器或技能模块返回失败信息后，Phai-E1 可以调整计划并重新调用工具。电机指令由外部控制器负责。
+  - When a motion planner or skill reports a failure, Phai-E1 can revise the plan and issue a new tool call. The external controller handles motor commands.
+
+### 为什么重要 / Why it matters
+
+开发者可以沿用原有底层控制器，单独测试机器人在某一步失败后能否继续完成任务。
+
+The weights let developers test recovery from failed steps while keeping the same low-level robot controller.
+
+### 链接 / Links
+
+[Evidence 1](https://huggingface.co/PhaiModelLab/Phai-E1/commit/41dd90440dcb31998f5d5aa7b032ab7df500a98a) · [Evidence 2](https://huggingface.co/PhaiModelLab/Phai-E1/blob/main/_bench_total.png)
 
 ---
 
@@ -361,364 +721,3 @@ The released weights and evaluation protocol let other teams investigate why the
 ### 链接 / Links
 
 [Evidence 1](https://huggingface.co/AlphaBrain2/AlphaBrain2_0_RoboCasa365/commit/62547c0f8efef10a7814ca98ac47ff74eeaef225) · [Evidence 2](https://github.com/AlphaBrainGroup/AlphaBrain2_0_RoboCasa365)
-
----
-
-<a id="2026-12-23-worldrua-robot-plan-rehearsal"></a>
-## [WorldRUA 先预演再执行，双臂机器人真机测试 12 次成功 8 次](https://arxiv.org/abs/2612.38306)
-
-**English:** [WorldRUA rehearses motions before acting and completes 8 of 12 dual-arm robot trials](https://arxiv.org/abs/2612.38306)
-
-- **发布 / Published:** `2026-12-23T04:36:09Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.38306) · `research`
-- **分类 / Categories:** Agents / 智能体, Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `manipulation`, `planning`, `spatial-memory`, `dual-arm`, `robot-use`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `92/100`
-
-### 摘要 / Summary
-
-WorldRUA 让智能体在机械臂行动前，先用工作空间模型检查动作程序。团队在移液、放置鸡蛋和堆叠积木三项任务中进行了 12 次真机测试。WorldRUA 在无人干预下成功 8 次，对照系统 ORA 成功 5 次。两者在真机测试中使用了不同的语言模型。
-
-WorldRUA checks motion programs against a model of the workspace before moving the robot. In 12 physical trials covering pipetting, egg placement and block stacking, the team reports 8 unassisted successes for WorldRUA and 5 for ORA. The systems used different language models in these trials.
-
-### 技术点 / Technical points
-
-- 当模型无法确认机械臂与障碍物之间有足够间距时，智能体会用腕部相机查看相关区域。后续任务可复用同一场景模型。
-  - When the model cannot establish enough clearance for a move, the agent uses a wrist camera to inspect the uncertain area. It reuses the scene model across tasks.
-- 两个系统均使用 Claude Opus 5.5 时，WorldRUA 在 RoboTwin 2.0 常规场景和随机化场景中的平均成功率为 90.6%，ORA 为 85.0%。
-  - With Claude Opus 5.5 in both systems, WorldRUA averaged 90.6% success on RoboTwin 2.0 across standard and randomized scenes, versus 85.0% for ORA.
-
-### 为什么重要 / Why it matters
-
-通过预演，智能体能在夹爪接触物体前发现并修改有风险的动作。
-
-Rehearsal gives the agent a chance to revise a risky motion before the gripper touches an object.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.38306v1) · [Evidence 2](https://wuro-ai.github.io/WorldRUA/)
-
----
-
-<a id="2026-12-23-codex-0180-mcp-task-progress"></a>
-## [Codex 0.180.0 可跟踪长时间运行的 MCP 任务并在终端显示进度](https://github.com/openai/codex/releases/tag/rust-v0.180.0)
-
-**English:** [Codex 0.180.0 tracks long-running MCP tasks and shows progress in the terminal](https://github.com/openai/codex/releases/tag/rust-v0.180.0)
-
-- **发布 / Published:** `2026-12-23T01:47:07Z`
-- **来源 / Source:** [OpenAI Codex](https://github.com/openai/codex/releases/tag/rust-v0.180.0) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `coding-agents`, `mcp`, `tool-use`, `agent-runtime`, `open-source`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `83/100`
-
-### 摘要 / Summary
-
-通过模型上下文协议（MCP）调用工具时，如果服务端先返回任务 ID，新版 Codex 会持续跟踪任务，直到取得最终结果。交互式终端和 codex exec 都能显示任务进度及等待输入的状态。
-
-When a Model Context Protocol (MCP) tool returns a task ID before the result is ready, Codex now follows the task to completion. The interactive terminal and codex exec show progress and indicate when the server needs more input.
-
-### 技术点 / Technical points
-
-- 服务端接受任务后，Codex 会释放并发调用名额，供其他工具使用。如果状态查询暂时失败，Codex 可以重试查询，无需重新调用原工具。
-  - Once the server accepts the task, Codex frees the call slot for other work. It can retry a failed status query without invoking the original tool again.
-- 终端在原工具调用所在行更新状态。读取 JSONL 输出的程序可以通过 item.updated 事件的 progress 字段获取进度。
-  - The terminal updates the original tool call in place. Programs reading JSONL output can follow the progress field in item.updated events.
-
-### 为什么重要 / Why it matters
-
-自动化流程可以识别工具何时需要补充输入，也能避免因一次查询失败而重复启动耗时任务。
-
-An unattended workflow can tell when a tool needs input and avoid starting the same long-running job twice after a temporary polling failure.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/openai/codex/pull/68372) · [Evidence 2](https://github.com/openai/codex/pull/68972)
-
----
-
-<a id="2026-12-22-pydantic-ai-284-tool-withdrawal"></a>
-## [Pydantic AI 2.84.0 在压缩上下文后仍会阻止调用已撤下的工具](https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0)
-
-**English:** [Pydantic AI 2.84.0 keeps withdrawn tools unavailable after context compaction](https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0)
-
-- **发布 / Published:** `2026-12-22T23:46:34Z`
-- **来源 / Source:** [Pydantic AI](https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0) · `primary`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `tool-use`, `context-management`, `agent-runtime`, `open-source`, `reliability`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `80/100`
-
-### 摘要 / Summary
-
-Pydantic AI 现在会记录任务执行期间哪些工具变得不可用，通知模型并拒绝对这些工具的调用。应用卸载某项能力后，即使对话上下文经过压缩，对应工具也会保持停用。
-
-Pydantic AI now records when a tool becomes unavailable during a run, tells the model and rejects calls to that tool. When an application unloads a capability, its tools stay withdrawn through context compaction.
-
-### 技术点 / Technical points
-
-- tools_removed 字段记录撤下的工具。新任务中，即使应用仍保留某个工具的定义，只要在请求模型前将它过滤掉，模型就无法调用它。
-  - The tools_removed field lists withdrawn tools. In new runs, a tool filtered out before a model request cannot be called even if the application still defines it.
-- 开发者也可以指定压缩时要保留哪些状态。例如，任务跟踪工具可以按看板 ID 分别保留最新快照。
-  - A capability can also specify which state to keep during compaction. For example, a task tracker can retain the most recent snapshot for each board ID.
-
-### 为什么重要 / Why it matters
-
-应用可以在长任务执行期间调整智能体能执行的操作，同时保留最新的任务状态。
-
-Long-running agents can retain current task state while the application changes which actions are available to them.
-
-### 链接 / Links
-
-[Evidence 1](https://github.com/pydantic/pydantic-ai/pull/16804) · [Evidence 2](https://github.com/pydantic/pydantic-ai/pull/18146)
-
----
-
-<a id="2026-12-22-voxwm-voxel-edits-offscreen-dynamics"></a>
-## [VoxWM 保留三维场景中的改动，并推演视野外的水流和熔岩](https://arxiv.org/abs/2612.37697)
-
-**English:** [VoxWM preserves 3D edits and simulates fluids beyond the camera’s view](https://arxiv.org/abs/2612.37697)
-
-- **发布 / Published:** `2026-12-22T18:44:22Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37697) · `research`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `simulation`, `spatial-memory`, `learned-physics`, `voxel-maps`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
-
-### 摘要 / Summary
-
-VoxWM 用一张共享体素地图保存模拟世界。不同神经网络分别负责扩展地形、更新附近区域和渲染当前视图。镜头转开后，附近的流体仍会继续运动。作者报告，在 48 个测试案例中，回到静态编辑区时，放置和挖除方块的改动全部保留。
-
-VoxWM stores a simulated world in a shared grid of 3D cells. Separate neural networks extend the terrain, update nearby regions even when the camera turns away, and render the current view. In 48 test cases the authors report that every block placed or removed in the static editing test stayed changed on return.
-
-### 技术点 / Technical points
-
-- 模拟器将用户的改动直接写入地图。VoxEvolve 每步更新 27 个活跃区块，其中包括镜头外的区块。
-  - The simulator writes user edits directly to the grid. VoxEvolve updates 27 active chunks per step, including chunks outside the camera view.
-- 在视野外动态变化测试中，预测状态与参考状态的交并比（IoU）分别为 VoxWM 0.3954、PERSIST-S 0.1152 和 PERSIST-XL 0.0901。
-  - For off-screen dynamics, the overlap between predicted and reference states, measured by intersection over union, was 0.3954 for VoxWM, 0.1152 for PERSIST-S and 0.0901 for PERSIST-XL.
-
-### 为什么重要 / Why it matters
-
-分别检验静态改动和动态变化，可以看出模拟器在记住已建结构的同时，能否预测周围环境如何演变。
-
-Separate tests for edits and motion reveal whether a simulator can remember a structure while predicting how its surroundings change.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.37697v1) · [Evidence 2](https://mengmaor.github.io/VoxWM/)
-
----
-
-<a id="2026-12-22-rap-world-model-planning-early-stopping"></a>
-## [RAP 在 12 项规划测试中将每次决策的世界模型评估次数平均减少 29%](https://arxiv.org/abs/2612.37619)
-
-**English:** [RAP cuts world model evaluations per decision by 29% in 12 planning tests](https://arxiv.org/abs/2612.37619)
-
-- **发布 / Published:** `2026-12-22T18:09:15Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37619) · `research`
-- **分类 / Categories:** World models / 世界模型, Embodied AI / 具身智能
-- **标签 / Tags:** `planning`, `robotics`, `early-stopping`, `manipulation`, `simulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-当继续优化动作序列的预计收益小到世界模型难以可靠分辨时，RAP 就会停止搜索。作者报告，在 12 项闭环测试中，RAP 的成功率与默认搜索预算下的结果相近，每次决策所需的模型评估次数平均减少 29%。
-
-Resolution-Aware Planning (RAP) stops refining an action sequence when the predicted gain falls below what the world model can reliably distinguish. Across 12 closed-loop tests, the authors report similar success to the default search budget with 29% fewer model evaluations per decision on average.
-
-### 技术点 / Technical points
-
-- RAP 根据已执行方案的预测误差估算停止阈值，无需为目标任务标注成败或重置场景。
-  - RAP estimates its stopping threshold from prediction errors on plans already executed. It needs no success labels or scene resets for the target task.
-- 在 JEPA-WM 的 Meta-World Reach 测试中，提前停止让默认规划器的成功率提高了 15.5 个百分点。换用 MPPI 规划器时，成功率较 MPPI 默认设置下降了 12.8 个百分点。
-  - On Meta-World Reach with JEPA-WM, early stopping raised success by 15.5 percentage points with the default planner but lowered it by 12.8 points with MPPI, each relative to its own baseline.
-
-### 为什么重要 / Why it matters
-
-同一条停止规则可能给两种规划器带来相反效果，因此设定计算预算时需要搭配实际使用的控制器验证。
-
-The same stopping rule can have opposite effects on two planners, so a compute budget needs testing with the controller that will use it.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.37619v1)
-
----
-
-<a id="2026-12-22-deepswe-pro-interdependent-requirements"></a>
-## [DeepSWE-Pro 用 227 项编程任务测试智能体能否兼顾相互依赖的需求](https://arxiv.org/abs/2612.37611)
-
-**English:** [DeepSWE-Pro tests coding agents on 227 tasks with interdependent requirements](https://arxiv.org/abs/2612.37611)
-
-- **发布 / Published:** `2026-12-22T18:06:18Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37611) · `research`
-- **分类 / Categories:** Agents / 智能体
-- **标签 / Tags:** `coding-agents`, `benchmark`, `software-engineering`, `evaluation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `86/100`
-
-### 摘要 / Summary
-
-DeepSWE-Pro 既检查补丁能否逐项满足需求，也测试多个功能一起使用时能否遵守共同约束。作者用同一套智能体框架评测了九个模型。GPT-6.2 Astra 首次尝试解决了 227 项任务中的 113 项，以 49.78% 的通过率居首。
-
-DeepSWE-Pro checks whether a patch meets requirements both individually and when features interact. The authors tested nine models in the same agent framework. GPT-6.2 Astra solved 113 of 227 tasks on the first attempt, the highest pass@1 at 49.78%.
-
-### 技术点 / Technical points
-
-- 任务覆盖 94 个代码仓库和 22 种编程语言，每项都有专用执行环境和针对具体行为的检查。
-  - The tasks span 94 repositories and 22 programming languages. Each has its own execution environment and checks for specific behaviors.
-- 在一项 sqlite-utils 数据迁移任务中，某个补丁分别通过了提交和回滚检查，却未能通过出错后恢复迁移的联合测试。
-  - In one sqlite-utils migration task, a patch passed separate checks for commits and rollbacks but failed the combined test for recovery after an error.
-
-### 为什么重要 / Why it matters
-
-即使每个功能都通过了单项测试，维护者仍可借这套评测定位智能体的改动在哪一步破坏了完整流程。
-
-The benchmark can show maintainers where an agent’s changes break a workflow even when each feature passes its own tests.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.37611v1)
-
----
-
-<a id="2026-12-22-rua-arena-robot-agent-transfer"></a>
-## [RUA-Arena 通过 4,410 次仿真评估机器人智能体的技能迁移能力](https://arxiv.org/abs/2612.37516)
-
-**English:** [RUA-Arena tests how robot agents transfer skills across 4,410 simulated trials](https://arxiv.org/abs/2612.37516)
-
-- **发布 / Published:** `2026-12-22T17:18:34Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37516) · `research`
-- **分类 / Categories:** Embodied AI / 具身智能, Agents / 智能体
-- **标签 / Tags:** `robotics`, `benchmark`, `simulation`, `self-improvement`, `generalization`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `88/100`
-
-### 摘要 / Summary
-
-RUA-Arena 在三种基础模型上比较了七套智能体框架。练习结束后，评测者将代码、技能、提示词和记忆设为只读，再让智能体应对新情况。作者报告，表现最好的组合在六组留出测试中的平均成功率为 68.9%。
-
-RUA-Arena compares seven agent frameworks on three base models. After practice, the evaluators freeze each framework’s code, skills, prompts and memory, then test it under new conditions. The authors report a best average success rate of 68.9% across six held-out splits.
-
-### 技术点 / Technical points
-
-- 所有试验均在 NVIDIA Isaac Sim 中进行。前五组测试分别改变场景、物体、任务规则、指令和机器人本体，第六组同时引入多种变化。
-  - All trials ran in NVIDIA Isaac Sim. The tests vary the scene, objects, task rules, instructions and robot body, with a sixth split combining changes.
-- 在 GPT-6.3 Astra 上，EmbodiedEvo 排名第一。在 Gemini 4 Neon 上，ENPIRE 以 48.3% 居首，与多套框架成绩接近。
-  - EmbodiedEvo led on GPT-6.3 Astra. On Gemini 4 Neon, ENPIRE scored highest at 48.3%, with several close rivals.
-
-### 为什么重要 / Why it matters
-
-测试前固定智能体的软件和记忆，可以单独衡量练习成果的迁移效果，排除在测试场景中继续反复练习的影响。
-
-Freezing the agent’s software before testing makes it possible to measure what transferred from practice without giving it extra attempts to adapt to the test scenes.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.37516v1) · [Evidence 2](https://xwzhang221.github.io/RUA-Arena/) · [Evidence 3](https://github.com/xwzhang221/RUA-Arena)
-
----
-
-<a id="2026-12-22-figure-the-loop-fleet-reinforcement-learning"></a>
-## [Figure 展示 The Loop 实验室，400 台人形机器人共享操作经验](https://www.youtube.com/watch?v=LBAOxETOE70)
-
-**English:** [Figure shows 400 humanoids sharing experience at The Loop robotics lab](https://www.youtube.com/watch?v=LBAOxETOE70)
-
-- **发布 / Published:** `2026-12-22T16:04:17Z`
-- **来源 / Source:** [Figure](https://www.youtube.com/watch?v=LBAOxETOE70) · `primary`
-- **分类 / Categories:** Embodied AI / 具身智能
-- **标签 / Tags:** `robotics`, `humanoid`, `reinforcement-learning`, `manipulation`, `fleet-learning`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `89/100`
-
-### 摘要 / Summary
-
-Figure 发布了真机强化学习实验室 The Loop 的演示视频。据该公司介绍，400 台人形机器人在这里练习洗碗和将餐具放入洗碗机，每五分钟集中上传一次成功和失败的操作记录。
-
-Figure released a video of The Loop, a facility for reinforcement learning on physical robots. The company says 400 humanoids practice washing dishes and loading dishwashers, pooling data from successful and failed attempts every five minutes.
-
-### 技术点 / Technical points
-
-- Figure 用汇总的操作记录微调模型，再通过无线网络向机器人下发更新后的策略。
-  - Figure uses the pooled experience to fine-tune its models and sends updated policies back to the robots wirelessly.
-- 研究人员可以将机器人分组，在相近的物理条件下对比学习算法，或调整特定行为的奖励。
-  - Teams can split the robots into groups to compare learning algorithms or change the rewards for particular behaviors under similar physical conditions.
-
-### 为什么重要 / Why it matters
-
-这套设施便于开展大规模真机对照实验。学到的策略能否适应布局各异的家庭厨房，仍需验证。
-
-The setup allows controlled comparisons on physical hardware. How well the policies transfer to different home kitchens remains an open question.
-
-### 链接 / Links
-
-[Evidence 1](https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale)
-[Discussion 1](https://www.reddit.com/r/singularity/comments/1yr4aic/introducing_the_loop_realworld_reinforcement/)
-
----
-
-<a id="2026-12-22-ecp-world-model-planning-stalls"></a>
-## [ECP 根据执行记录调整世界模型规划，减少无效的重复动作](https://arxiv.org/abs/2612.37206)
-
-**English:** [ECP uses past attempts to break planning loops in a frozen world model](https://arxiv.org/abs/2612.37206)
-
-- **发布 / Published:** `2026-12-22T14:46:22Z`
-- **来源 / Source:** [arXiv](https://arxiv.org/abs/2612.37206) · `research`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `planning`, `latent-dynamics`, `model-predictive-control`, `simulation`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `87/100`
-
-### 摘要 / Summary
-
-当控制器反复推物体却无法接近目标时，ECP 会根据之前的执行结果调整下一步动作的评分。作者报告，在 PushObj 测试中，使用同一份冻结的 ResNet 世界模型权重，加入 ECP 后成功率从 43.7% 提高到 59.7%。
-
-When a controller keeps trying the same push without getting closer to its goal, Execution-Conditioned Planning (ECP) changes how it scores the next move. On PushObj, the authors report that adding ECP to the same frozen ResNet world model raised success from 43.7% to 59.7%.
-
-### 技术点 / Technical points
-
-- 规划器比较近期在潜在空间中的位移和到目标的剩余距离。发现停滞时，它会降低重返受阻状态的方案得分，并暂时提高本体状态与目标之间偏差的权重。
-  - The planner compares recent movement in latent space with the remaining distance to the goal. When progress stalls, it penalizes revisits to stuck states and temporarily gives more weight to unmet proprioceptive goals.
-- 团队另用侧重物体交互的数据训练模型并冻结权重。这一版本搭配原规划器时成功率为 61.1%，搭配 ECP 时为 72.3%。
-  - With a separate checkpoint trained on data emphasizing object interactions, the frozen model scored 61.1% with its original planner and 72.3% with ECP.
-
-### 为什么重要 / Why it matters
-
-在每份固定权重上分别比较两种规划器，可以区分规划调整和更换训练数据各自带来的收益。
-
-Comparing planners on each fixed checkpoint shows how much recovery improves independently of changes to the training data.
-
-### 链接 / Links
-
-[Evidence 1](https://arxiv.org/html/2612.37206v1) · [Evidence 2](https://ecp-jepa.github.io/) · [Evidence 3](https://github.com/Celveen/ECP-JEPA)
-
----
-
-<a id="2026-12-22-flowrdm-cosmos3-physics-iq-videos"></a>
-## [EPFL VITA 公开 1,584 段 Physics-IQ Verified 视频，对比 FlowRDM 的两种采样方式](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified)
-
-**English:** [EPFL VITA shares 1,584 Physics-IQ Verified videos comparing two sampling methods for FlowRDM](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified)
-
-- **发布 / Published:** `2026-12-22T14:17:44Z`
-- **来源 / Source:** [EPFL VITA Lab](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified) · `primary`
-- **分类 / Categories:** World models / 世界模型
-- **标签 / Tags:** `physical-reasoning`, `video-prediction`, `benchmark`, `dataset`, `sampling`
-- **可信度 / Confidence:** `high` · **评分 / Score:** `82/100`
-
-### 摘要 / Summary
-
-EPFL VITA 用 FlowRDM 对 Cosmos3-Super 进行后训练，公开了该模型预测后续运动的八轮视频。单次采样和八选一各占四轮，每轮包含 198 段时长五秒的视频。
-
-EPFL VITA published eight runs of video predictions from Cosmos3-Super after post-training with FlowRDM. Four runs used one sample per prompt and four selected one of eight candidates. Each run contains 198 five-second clips.
-
-### 技术点 / Technical points
-
-- 团队自报的 Physics-IQ Verified 平均分分别为 64.16% 和 67.36%，四轮间的样本标准差分别为 0.48 和 0.52 个百分点。
-  - The team reports average Physics-IQ Verified scores of 64.16% for single samples and 67.36% for selected samples. The sample standard deviations across runs were 0.48 and 0.52 percentage points, respectively.
-- 筛选器按四项运动指标将每个候选与其余七个逐一比较，再合并排名。筛选过程不使用真实参考视频。
-  - The selector compares each candidate with the other seven on four motion metrics and combines the rankings. It has no access to the reference video.
-
-### 为什么重要 / Why it matters
-
-研究者可以用这两组视频对照分析，同一模型增加采样次数并筛选结果后，预测的运动和评测得分会发生哪些变化。
-
-The two sets let researchers compare predicted motion and scores when the same model gets more attempts per scene and a selector chooses the output.
-
-### 链接 / Links
-
-[Evidence 1](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified/commit/4697e4df68b131f05798ea6bba4b57bbe34c601d) · [Evidence 2](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified/raw/main/cosmos3-super-flowrdm-v2v-bpp-bon1/submission.yaml) · [Evidence 3](https://huggingface.co/datasets/epfl-vita/flowrdm-physics-iq-verified/raw/main/cosmos3-super-flowrdm-v2v-bpp-bon8/submission.yaml)
